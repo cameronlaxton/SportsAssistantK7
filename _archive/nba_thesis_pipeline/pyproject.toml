@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nba-thesis"
+version = "0.1.0"
+description = "NBA Matchup Thesis engine - Track B (qualitative, scheme-first) of the betting-kb dual-track architecture"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7",
+    "anthropic>=1.0",
+    "tzdata>=2024.1",  # zoneinfo has no system tz database on Windows
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+ingest = ["nba_api>=1.4"]
+
+[project.scripts]
+nba-thesis = "nba_thesis.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+nba_thesis = ["reasoning/prompts/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]  # "." for the standalone nba_team_profile_generator.py

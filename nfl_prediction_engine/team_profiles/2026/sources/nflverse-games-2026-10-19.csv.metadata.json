@@ -1,0 +1,10 @@
+{
+  "key": "nflverse-games",
+  "url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+  "batch": "20261019T161225Z",
+  "final_url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+  "retrieved_at": "2026-10-19T16:12:26.675042+00:00",
+  "bytes": 2185304,
+  "sha256": "22cd4f2a93c08eb860a85efc1fdc9b296579088b927e4209125d6b8d965ace38",
+  "file": "nflverse-games-2026-10-19.csv"
+}

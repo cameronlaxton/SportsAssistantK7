@@ -1,0 +1,718 @@
+[
+ {
+  "player": "Brock Purdy",
+  "pos": "QB",
+  "stat": "passing yds",
+  "scenario": "Evans active",
+  "mean": 228.7,
+  "p10": 145,
+  "p20": 174,
+  "median": 229,
+  "hist_p20": 168.0,
+  "last10": [
+   127.0,
+   168.0,
+   189.0,
+   205.0,
+   218.0,
+   287.0,
+   295.0,
+   295.0,
+   297.0,
+   303.0
+  ],
+  "line": [
+   249.5,
+   -113,
+   -113
+  ],
+  "inputs": "28.2 att (2026) x 8.11 yd/att (last-10 pooled)"
+ },
+ {
+  "player": "Brock Purdy",
+  "pos": "QB",
+  "stat": "passing yds",
+  "scenario": "Evans out",
+  "mean": 220.7,
+  "p10": 137,
+  "p20": 166,
+  "median": 221,
+  "hist_p20": 168.0,
+  "last10": [
+   127.0,
+   168.0,
+   189.0,
+   205.0,
+   218.0,
+   287.0,
+   295.0,
+   295.0,
+   297.0,
+   303.0
+  ],
+  "line": [
+   249.5,
+   -113,
+   -113
+  ],
+  "inputs": "28.2 att (2026) x 7.83 yd/att (last-10 pooled, Evans targets re-priced at non-Evans 7.9 yd/tgt)"
+ },
+ {
+  "player": "Brock Purdy",
+  "pos": "QB",
+  "stat": "rushing yds",
+  "scenario": "",
+  "mean": 24.7,
+  "p10": 11,
+  "p20": 14,
+  "median": 22,
+  "hist_p20": 8.0,
+  "last10": [
+   4.0,
+   8.0,
+   11.0,
+   21.0,
+   28.0,
+   29.0,
+   30.0,
+   31.0,
+   35.0,
+   44.0
+  ],
+  "line": [
+   19.5,
+   -113,
+   -113
+  ],
+  "inputs": "4.0 car x 6.18 ypc"
+ },
+ {
+  "player": "Jayden Daniels",
+  "pos": "QB",
+  "stat": "passing yds",
+  "scenario": "",
+  "mean": 190.5,
+  "p10": 107,
+  "p20": 136,
+  "median": 191,
+  "hist_p20": 96.0,
+  "last10": [
+   78.0,
+   96.0,
+   153.0,
+   156.0,
+   164.0,
+   199.0,
+   200.0,
+   211.0,
+   231.0,
+   233.0
+  ],
+  "line": [
+   210.5,
+   -113,
+   -113
+  ],
+  "inputs": "29 att (dog script) x 6.57 yd/att (pooled 2025-26)"
+ },
+ {
+  "player": "Jayden Daniels",
+  "pos": "QB",
+  "stat": "rushing yds",
+  "scenario": "",
+  "mean": 43.1,
+  "p10": 20,
+  "p20": 24,
+  "median": 38,
+  "hist_p20": 17.0,
+  "last10": [
+   16.0,
+   17.0,
+   31.0,
+   36.0,
+   39.0,
+   51.0,
+   53.0,
+   69.0,
+   71.0,
+   104.0
+  ],
+  "line": [
+   37.5,
+   -113,
+   -113
+  ],
+  "inputs": "7.3 car x 5.9 ypc (pooled 2025-26 excl. 104-yd game)"
+ },
+ {
+  "player": "Christian McCaffrey",
+  "pos": "RB",
+  "stat": "rushing yds",
+  "scenario": "",
+  "mean": 54.5,
+  "p10": 27,
+  "p20": 33,
+  "median": 49,
+  "hist_p20": 23.0,
+  "last10": [
+   23.0,
+   23.0,
+   52.0,
+   53.0,
+   68.0,
+   68.0,
+   73.0,
+   75.0,
+   117.0,
+   140.0
+  ],
+  "line": [
+   61.5,
+   -113,
+   -113
+  ],
+  "inputs": "12.2 car x 4.46 ypc"
+ },
+ {
+  "player": "Christian McCaffrey",
+  "pos": "RB",
+  "stat": "receiving yds",
+  "scenario": "Evans active",
+  "mean": 30.0,
+  "p10": 12,
+  "p20": 15,
+  "median": 25,
+  "hist_p20": 15.0,
+  "last10": [
+   14.0,
+   15.0,
+   18.0,
+   20.0,
+   21.0,
+   29.0,
+   34.0,
+   41.0,
+   41.0,
+   43.0
+  ],
+  "line": [
+   39.5,
+   -113,
+   -113
+  ],
+  "inputs": "5.53 tgt x 5.41 yd/tgt"
+ },
+ {
+  "player": "Christian McCaffrey",
+  "pos": "RB",
+  "stat": "receiving yds",
+  "scenario": "Evans out",
+  "mean": 36.7,
+  "p10": 14,
+  "p20": 19,
+  "median": 31,
+  "hist_p20": 15.0,
+  "last10": [
+   14.0,
+   15.0,
+   18.0,
+   20.0,
+   21.0,
+   29.0,
+   34.0,
+   41.0,
+   41.0,
+   43.0
+  ],
+  "line": [
+   39.5,
+   -113,
+   -113
+  ],
+  "inputs": "6.78 tgt x 5.41 yd/tgt"
+ },
+ {
+  "player": "Kaelon Black",
+  "pos": "RB",
+  "stat": "rushing yds",
+  "scenario": "",
+  "mean": 27.2,
+  "p10": 13,
+  "p20": 16,
+  "median": 24,
+  "hist_p20": 13.0,
+  "last10": [
+   13.0,
+   16.0,
+   17.0,
+   25.0,
+   65.0
+  ],
+  "line": [
+   24.5,
+   -113,
+   -113
+  ],
+  "inputs": "7.4 car x 3.68 ypc (2026 only, rookie)"
+ },
+ {
+  "player": "Rachaad White",
+  "pos": "RB",
+  "stat": "rushing yds",
+  "scenario": "",
+  "mean": 52.1,
+  "p10": 25,
+  "p20": 31,
+  "median": 47,
+  "hist_p20": 10.0,
+  "last10": [
+   7.0,
+   10.0,
+   18.0,
+   20.0,
+   22.0,
+   23.0,
+   35.0,
+   43.0,
+   45.0,
+   53.0
+  ],
+  "line": [
+   44.5,
+   -113,
+   -113
+  ],
+  "inputs": "10.8 car x 4.84 ypc"
+ },
+ {
+  "player": "Rachaad White",
+  "pos": "RB",
+  "stat": "receiving yds",
+  "scenario": "",
+  "mean": 16.8,
+  "p10": 7,
+  "p20": 9,
+  "median": 14,
+  "hist_p20": 2.0,
+  "last10": [
+   2.0,
+   2.0,
+   5.0,
+   6.0,
+   6.0,
+   7.0,
+   15.0,
+   18.0,
+   22.0,
+   40.0
+  ],
+  "line": [
+   12.5,
+   -128,
+   100
+  ],
+  "inputs": "3.0 tgt (2.5 + share of Croskey-Merritt 1.4) x 5.59 yd/tgt"
+ },
+ {
+  "player": "Austin Ekeler",
+  "pos": "RB",
+  "stat": "rushing yds",
+  "scenario": "",
+  "mean": 19.8,
+  "p10": 10,
+  "p20": 12,
+  "median": 18,
+  "hist_p20": -1.0,
+  "last10": [
+   -1.0,
+   17.0,
+   26.0,
+   29.0
+  ],
+  "line": [
+   18.5,
+   -113,
+   -113
+  ],
+  "inputs": "5.9 car x 3.38 ypc (4 games since 2025)"
+ },
+ {
+  "player": "Austin Ekeler",
+  "pos": "RB",
+  "stat": "receiving yds",
+  "scenario": "",
+  "mean": 12.8,
+  "p10": 5,
+  "p20": 7,
+  "median": 11,
+  "hist_p20": 7.0,
+  "last10": [
+   7.0,
+   11.0,
+   15.0,
+   31.0
+  ],
+  "line": [
+   7.5,
+   -113,
+   -113
+  ],
+  "inputs": "2.0 tgt x 6.40 yd/tgt"
+ },
+ {
+  "player": "George Kittle",
+  "pos": "TE",
+  "stat": "receiving yds",
+  "scenario": "Evans active",
+  "mean": 59.7,
+  "p10": 23,
+  "p20": 30,
+  "median": 50,
+  "hist_p20": 24.0,
+  "last10": [
+   12.0,
+   24.0,
+   29.0,
+   67.0,
+   70.0,
+   78.0,
+   80.0,
+   82.0,
+   88.0,
+   115.0
+  ],
+  "line": [
+   66.5,
+   -113,
+   -113
+  ],
+  "inputs": "6.20 tgt x 9.63 yd/tgt"
+ },
+ {
+  "player": "George Kittle",
+  "pos": "TE",
+  "stat": "receiving yds",
+  "scenario": "Evans out",
+  "mean": 73.1,
+  "p10": 29,
+  "p20": 37,
+  "median": 61,
+  "hist_p20": 24.0,
+  "last10": [
+   12.0,
+   24.0,
+   29.0,
+   67.0,
+   70.0,
+   78.0,
+   80.0,
+   82.0,
+   88.0,
+   115.0
+  ],
+  "line": [
+   66.5,
+   -113,
+   -113
+  ],
+  "inputs": "7.59 tgt x 9.63 yd/tgt"
+ },
+ {
+  "player": "Mike Evans",
+  "pos": "WR",
+  "stat": "receiving yds",
+  "scenario": "if active",
+  "mean": 61.3,
+  "p10": 24,
+  "p20": 31,
+  "median": 51,
+  "hist_p20": 31.0,
+  "last10": [
+   0,
+   31.0,
+   31.0,
+   34.0,
+   34.0,
+   49.0,
+   54.0,
+   76.0,
+   113.0,
+   132.0
+  ],
+  "line": [
+   66.5,
+   -113,
+   -113
+  ],
+  "inputs": "7.53 tgt x 8.15 yd/tgt; only if active"
+ },
+ {
+  "player": "Brandin Cooks",
+  "pos": "WR",
+  "stat": "receiving yds",
+  "scenario": "Evans active",
+  "mean": 18.6,
+  "p10": 7,
+  "p20": 9,
+  "median": 16,
+  "hist_p20": 0,
+  "last10": [
+   0,
+   0,
+   0,
+   3.0,
+   7.0,
+   13.0,
+   16.0,
+   21.0,
+   22.0,
+   101.0
+  ],
+  "line": null,
+  "inputs": "2.33 tgt (1.5 base + depth share) x 7.96 yd/tgt; role uncertain, real zero risk"
+ },
+ {
+  "player": "Brandin Cooks",
+  "pos": "WR",
+  "stat": "receiving yds",
+  "scenario": "Evans out",
+  "mean": 27.6,
+  "p10": 11,
+  "p20": 14,
+  "median": 23,
+  "hist_p20": 0,
+  "last10": [
+   0,
+   0,
+   0,
+   3.0,
+   7.0,
+   13.0,
+   16.0,
+   21.0,
+   22.0,
+   101.0
+  ],
+  "line": null,
+  "inputs": "3.47 tgt (1.5 base + depth share) x 7.96 yd/tgt; role uncertain, real zero risk"
+ },
+ {
+  "player": "Terry McLaurin",
+  "pos": "WR",
+  "stat": "receiving yds",
+  "scenario": "Diggs active",
+  "mean": 58.2,
+  "p10": 23,
+  "p20": 30,
+  "median": 49,
+  "hist_p20": 41.0,
+  "last10": [
+   14.0,
+   41.0,
+   50.0,
+   53.0,
+   57.0,
+   62.0,
+   63.0,
+   69.0,
+   77.0,
+   96.0
+  ],
+  "line": [
+   49.5,
+   -113,
+   -113
+  ],
+  "inputs": "6.50 tgt (2026 WAS) x 8.95 yd/tgt"
+ },
+ {
+  "player": "Stefon Diggs",
+  "pos": "WR",
+  "stat": "receiving yds",
+  "scenario": "if active",
+  "mean": 66.6,
+  "p10": 26,
+  "p20": 34,
+  "median": 56,
+  "hist_p20": 26.0,
+  "last10": [
+   20.0,
+   26.0,
+   26.0,
+   33.0,
+   35.0,
+   43.0,
+   47.0,
+   55.0,
+   101.0,
+   138.0
+  ],
+  "line": [
+   38.5,
+   -113,
+   -113
+  ],
+  "inputs": "7.75 tgt (2026 WAS) x 8.59 yd/tgt"
+ },
+ {
+  "player": "Antonio Williams",
+  "pos": "WR",
+  "stat": "receiving yds",
+  "scenario": "Diggs active",
+  "mean": 31.0,
+  "p10": 12,
+  "p20": 16,
+  "median": 26,
+  "hist_p20": 15.0,
+  "last10": [
+   15.0,
+   21.0,
+   24.0,
+   31.0,
+   64.0
+  ],
+  "line": [
+   23.5,
+   -113,
+   -113
+  ],
+  "inputs": "4.40 tgt (2026 WAS) x 7.05 yd/tgt"
+ },
+ {
+  "player": "Chig Okonkwo",
+  "pos": "TE",
+  "stat": "receiving yds",
+  "scenario": "Diggs active",
+  "mean": 26.3,
+  "p10": 10,
+  "p20": 13,
+  "median": 22,
+  "hist_p20": 5.0,
+  "last10": [
+   2.0,
+   5.0,
+   16.0,
+   20.0,
+   29.0,
+   33.0,
+   40.0,
+   44.0,
+   55.0,
+   60.0
+  ],
+  "line": [
+   24.5,
+   -113,
+   -113
+  ],
+  "inputs": "4.33 tgt (2026 WAS) x 6.08 yd/tgt"
+ },
+ {
+  "player": "Dyami Brown",
+  "pos": "WR",
+  "stat": "receiving yds",
+  "scenario": "Diggs active",
+  "mean": 14.5,
+  "p10": 6,
+  "p20": 7,
+  "median": 12,
+  "hist_p20": 0,
+  "last10": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   2.0,
+   8.0,
+   21.0,
+   25.0,
+   65.0
+  ],
+  "line": null,
+  "inputs": "3.00 tgt (2026 WAS) x 4.84 yd/tgt"
+ },
+ {
+  "player": "Treylon Burks",
+  "pos": "WR",
+  "stat": "receiving yds",
+  "scenario": "Diggs active",
+  "mean": 13.7,
+  "p10": 5,
+  "p20": 7,
+  "median": 11,
+  "hist_p20": 0,
+  "last10": [
+   0,
+   0,
+   0,
+   5.0,
+   11.0,
+   12.0,
+   13.0,
+   26.0,
+   30.0,
+   47.0
+  ],
+  "line": null,
+  "inputs": "2.75 tgt (2026 WAS) x 4.97 yd/tgt"
+ },
+ {
+  "player": "Stefon Diggs",
+  "pos": "WR",
+  "stat": "receiving yds",
+  "scenario": "2026 rate",
+  "mean": 42.5,
+  "p10": 17,
+  "p20": 22,
+  "median": 36,
+  "hist_p20": 26.0,
+  "last10": [
+   20.0,
+   26.0,
+   26.0,
+   33.0,
+   35.0,
+   43.0,
+   47.0,
+   55.0,
+   101.0,
+   138.0
+  ],
+  "line": [
+   38.5,
+   -113,
+   -113
+  ],
+  "inputs": "7.75 tgt x 5.48 yd/tgt (2026 WAS only, sensitivity)"
+ },
+ {
+  "player": "Terry McLaurin",
+  "pos": "WR",
+  "stat": "receiving yds",
+  "scenario": "Diggs out",
+  "mean": 77.2,
+  "p10": 30,
+  "p20": 39,
+  "median": 65,
+  "hist_p20": 41.0,
+  "last10": [
+   14.0,
+   41.0,
+   50.0,
+   53.0,
+   57.0,
+   62.0,
+   63.0,
+   69.0,
+   77.0,
+   96.0
+  ],
+  "line": [
+   49.5,
+   -113,
+   -113
+  ],
+  "inputs": "8.62 tgt x 8.95 yd/tgt"
+ }
+]

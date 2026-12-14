@@ -1,0 +1,23 @@
+[
+  {
+    "file": "official-chi-coaches-2026-10-03.html",
+    "url": "https://www.chicagobears.com/team/coaches/",
+    "captured_at_from_file_mtime": "2026-10-03T15:48:07.060823+00:00",
+    "bytes": 340462,
+    "sha256": "0d8f34067e1e1b774850dfbb884c96c32e7789d78de98144c3d9cfdd7df0dd45"
+  },
+  {
+    "file": "official-hou-depth-2026-10-03.png",
+    "url": "https://static.clubs.nfl.com/image/upload/texans/tzlxyt90g3ccnnikdguu",
+    "captured_at_from_file_mtime": "2026-10-03T15:53:06.640448+00:00",
+    "bytes": 2528359,
+    "sha256": "d064430ab8dac380161a6cb1730286eb2cae041cb1e34e835d109594ee5f8169"
+  },
+  {
+    "file": "ftn_charting_2026.csv",
+    "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.csv",
+    "captured_at_from_file_mtime": "2026-10-03T15:48:06.343333+00:00",
+    "bytes": 1413071,
+    "sha256": "e3251098b6fcfd30367e41dfafb7d1afe6377871c0a3d4ac58370b214044a4b0"
+  }
+]

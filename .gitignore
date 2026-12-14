@@ -1,0 +1,19 @@
+# Local Python environments, bundled runtimes and caches
+.venv/
+_analysis_runtime/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Secrets
+.env
+
+# NBA raw data is re-fetched by update_nba_data.py; see nba_reasoning_engine/.gitignore
+
+# Saved copies of third-party web pages and screenshots stay local (copyright / site terms).
+# Their hashes, retrieval metadata and the facts extracted from them are committed.
+nfl_prediction_engine/team_profiles/*/sources/*.html
+nfl_prediction_engine/team_profiles/*/sources/*.htm
+nfl_prediction_engine/team_profiles/*/sources/*.png
+nfl_prediction_engine/team_profiles/*/sources/*.jpg
+nfl_prediction_engine/team_profiles/*/sources/web-*.txt

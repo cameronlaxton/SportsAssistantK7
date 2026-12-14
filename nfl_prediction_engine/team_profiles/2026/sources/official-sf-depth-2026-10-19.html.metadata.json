@@ -1,0 +1,10 @@
+{
+  "key": "official-sf-depth",
+  "url": "https://www.49ers.com/team/depth-chart",
+  "batch": "20261019T161225Z",
+  "final_url": "https://www.49ers.com/team/depth-chart",
+  "retrieved_at": "2026-10-19T16:12:28.029261+00:00",
+  "bytes": 273029,
+  "sha256": "890e5ebc4b573661a3cabcb8de29087e37e81803eb45b060e011a8d9674ab952",
+  "file": "official-sf-depth-2026-10-19.html"
+}

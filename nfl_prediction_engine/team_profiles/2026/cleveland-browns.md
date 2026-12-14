@@ -1,0 +1,62 @@
+## Cleveland Browns — Tactical & Metric Profile
+
+- **Snapshot:** Updated 2026-10-07 12:54 UTC / 2026-10-07 08:54 AM EDT (Indianapolis EDT = UTC−4). Sample Window: 2026 Regular Season Weeks 1–4 (Record: 3-1). Four games remain a provisional, noise-dominated baseline; record is not a rating.
+- **Next Opponent:** Week 5 at New York Jets; 2026-10-11, 1:00 PM ET; MetLife Stadium, East Rutherford, USA. [NFL schedule](https://www.nfl.com/schedules/2026/by-week/week-5).
+- **Canonical Sources:** [Sumer offense](https://sumersports.com/teams/offensive/), [defense](https://sumersports.com/teams/defensive/), [personnel](https://sumersports.com/teams/offensive/personnel-tendency/), player tables; [nflverse PBP](https://github.com/nflverse/nflverse-data/releases/tag/pbp), [FTN charting](https://github.com/nflverse/nflverse-data/releases/tag/ftn_charting); current official staff/depth pages; [NFL injuries](https://www.nfl.com/injuries/) and linked injury news.
+- **Provider Data Timestamps:** Sumer team/personnel 2026-10-06 03:51 AM EST (provider label); QB/RB/WR/TE 2026-10-06 04:55 AM ET. Sources retrieved October 6 UTC; exact times and hashes in [source manifest](sources/week5-source-manifest.json). Sharp tables still describe the September 29, Weeks 1–3 sample; NFL injury tables still show Week 4. New injury news has its own publication date below.
+- **Reliability & Extraction Flags:** Sumer cumulative EPA and nflverse game EPA are distinct series. Defensive EPA is offense-signed allowed EPA; lower is better. Python ranks use displayed values and competition ties. Provider success differs from the KBA down/distance success definition. Historical pressure/practice data are explicitly dated; absence from a report is not proof of health. Route share remains UNVERIFIED. FTN charting coverage is disclosed. No unavailable value is substituted with zero.
+- **Week 5 Verification:** [Definitions, exceptions and checks](sources/WEEK5-VERIFICATION.md); [machine-readable evidence](sources/week5-refresh-evidence.json). Previous profiles preserved in [Week 4 archive](archive/week-4/cleveland-browns.md).
+
+### 0. Weekly Matchup & Falsifier Audit (Week 4)
+
+- **Previous Matchup Result:** Pittsburgh Steelers 24 at Cleveland Browns 27; record 3-1. [NFL results](https://www.nfl.com/schedules/2026/by-week/week-4). nflverse game: **+0.099 EPA/play**, 48.33% EPA-positive success, **+0.303 EPA/dropback** (37 plays), **-0.228 EPA/designed run** (23 plays), 2 turnover play(s). A win/loss does not confirm a mechanism. [Game evidence](sources/week5-refresh-evidence.json).
+- **Best Feature Hypothesis:** Directional component **not tested**; mechanism **Inconclusive**. Prior: Cleveland generates 41.5% pressure against a Pittsburgh offense allowing 37.1% pressure and posting −0.22 EPA/play. Disrupting Rodgers is the clearest process edge. Observed: fresh game-specific pressure charting is UNVERIFIED; sacks and EPA do not test a pressure mechanism.
+- **Worst Feature Hypothesis:** Directional component **not tested**; mechanism **Inconclusive**. Prior: Browns pressure allowed is 44.2%, and both C Elgton Jenkins and G Teven Jenkins are OUT. Pittsburgh’s 36.6% pressure rate and 25.3% run stuff rate can compound Cleveland’s −0.20 rushing EPA/play. Observed: fresh game-specific pressure charting is UNVERIFIED; sacks and EPA do not test a pressure mechanism.
+- **Falsifiers Triggered:** Primary pressure-rate falsifier **Inconclusive / UNVERIFIED**: no fresh compatible game pressure numerator. Literal Sumer EPA/pass or EPA/rush tests remain UNVERIFIED where the old wording named those series; nflverse dropbacks/designed runs are disclosed proxies. A triggered cutoff contradicts only the directional component; a cutoff not triggering does not confirm the hypothesis.
+
+### 1. Identity & Scheme Baselines
+
+- **Coaching Staff:** HC / OC / DC: Todd Monken / Travis Switzer / Mike Rutenberg. Rechecked October 6 against the [official staff page](https://www.clevelandbrowns.com/team/coaches-roster/).
+- **Personnel Groupings (Sample: 229 charted plays):** 11: **64.19%** | 12: **18.34%** | 13: **UNVERIFIED**. Weeks 1–4, count/rate denominators reconciled. [Sumer personnel](https://sumersports.com/teams/offensive/personnel-tendency/).
+- **Scheme Rates:** PROE **+0.98 percentage points** (nflfastR; 223 eligible plays); situation-neutral game-clock tempo **31.70 s** (63 intervals), Weeks 1–4. Sharp historical motion **55.1%** and play action **17.4%** remain Weeks 1–3. [Definitions](sources/WEEK5-VERIFICATION.md); [Sharp tendencies](https://www.sharpfootballanalysis.com/stats-nfl/nfl-offensive-tendencies-stats/).
+- **Defensive Base & Tendencies:** Nominal front **4-3** (PFR season classification checked October 2; not snap usage). Sharp Weeks 1–3 blitz **25.2%**, man **41.7%**, zone **54.7%**. FTN four-man rush **75.32%** (119/158 usable charted defensive dropbacks; 4/4 games; 1 uncharted/zero-rusher rows excluded). [FTN](https://github.com/nflverse/nflverse-data/releases/tag/ftn_charting); [coverage](https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/).
+
+### 2. Offensive Profile (Efficiency & Vectors)
+
+- **Cumulative Team Efficiency:** EPA/play **-0.07 (T-18/32)** | EPA/pass **+0.03 (14/32)** | EPA/rush **-0.19 (28/32)** | Provider success **40.61% (23/32)**; Weeks 1–4. [Sumer offense](https://sumersports.com/teams/offensive/).
+- **Passing Vector:** Deshaun Watson: **+0.02 EPA/QB play**, 157 cumulative QB plays, completion 69.57%, aDOT 6.61 yd, TTT 2.66 s, scramble 9.35%. Listed in descending Week 4 passer-use order; cumulative player exposure differs by player. [Sumer QB](https://sumersports.com/players/quarterback/). Historical Sharp Weeks 1–3 team pressure allowed **44.2%**, no-blitz pressure allowed **41.1%**; Week 4 pressure refresh UNVERIFIED.
+- **Rushing Vector:** Quinshon Judkins: 59 carries, -0.32 EPA/rush, 23.73% provider success; Raheim Sanders: 6 carries, -0.07 EPA/rush, 33.33% provider success. Cumulative player lines are historical; account for injuries and replacement roles. Sharp Weeks 1–3 stuff allowed **16.9%**, YBC created **0.9 yd/RB rush**. [Sumer RB](https://sumersports.com/players/running-back/).
+- **Structural Strength:** Pass is the stronger current EPA component at +0.03; an unadjusted four-game comparison, not an established identity.
+- **Structural Vulnerability:** Rush is the weaker component at -0.19. Historical pressure is context; new QB/line health may change this baseline.
+
+### 3. Defensive Profile (Efficiency & Funnels)
+
+- **Cumulative Defensive Allowed:** EPA/play **-0.02 (T-17/32)** | EPA/pass allowed **-0.02 (T-12/32)** | EPA/rush allowed **-0.02 (24/32)** | Provider success allowed **43.75% (18/32)**; Weeks 1–4. [Sumer defense](https://sumersports.com/teams/defensive/).
+- **Pass Defense & Pressure:** Historical Sharp Weeks 1–3 pressure generated **41.5%**, no-blitz pressure **36.4%**. Week 4 pressure rate and cumulative four-game sack conversion **UNVERIFIED**; sacks are not a pressure denominator. [Sharp DL](https://www.sharpfootballanalysis.com/stats-nfl/nfl-defensive-line-stats/).
+- **Run Defense:** Historical Sharp Weeks 1–3 stuff rate **20.8%**, YBC allowed **1.3 yd/RB rush**. Week 4 trench charting UNVERIFIED.
+- **Defensive Funnel Read:** Neither vector has the higher allowed EPA in this sample; pass -0.02, rush -0.02. Opponent and game-script adjustment remain UNVERIFIED.
+
+### 4. Key Personnel, Usage & Trench State
+
+- **Primary Weapons (Weeks 1–4 cumulative historical usage):** Sumer target share/YPRR retain provider definitions. Twenty-yard explosions are valid completed nflverse receptions of at least 20 yards. Player IDs and receiving totals are reconciled; exceptions remain visible. Route shares lack a compatible all-player routes numerator/denominator and stay UNVERIFIED. [Receiving evidence](sources/week5-refresh-evidence.json).
+
+| Player | Pos | Target Share | Route Share | YPRR | Explosive Receptions (20+) | Status / Role Note |
+|---|:---:|---:|---:|---:|---:|---|
+| Denzel Boston | WR | 19.13% | UNVERIFIED | 2.12 | 4 | 134 provider routes; Week 5 availability requires confirmation |
+| K.C. Concepcion | WR | 24.35% | UNVERIFIED | 1.22 | 3 | 118 provider routes; Week 5 availability requires confirmation |
+| Harold Fannin | TE | 20% | UNVERIFIED | 1.26 | 1 | 121 provider routes; Week 5 availability requires confirmation |
+| Quinshon Judkins | RB | 13.91% | UNVERIFIED | UNVERIFIED | 0 | routes UNVERIFIED; Week 5 availability requires confirmation |
+
+- **Team Dropback Denominator:** **140** (W1: 30, W2: 35, W3: 38, W4: 37); attempts excluding sack-coded attempts + sacks + scrambles, including spikes. Route-provider eligibility must match. [Definition](sources/WEEK5-VERIFICATION.md).
+- **Listed Offensive Line (October 6 depth-chart check):** LT Spencer Fano (no Week 4 report row; Week 5 availability UNVERIFIED); LG Zion Johnson (no Week 4 report row; Week 5 availability UNVERIFIED); C Elgton Jenkins (Week 4 OUT / DNP); RG Teven Jenkins (Week 4 OUT / LP); RT Tytus Howard (Week 4 no game designation / FP). Team-published unofficial listings, not confirmed Week 5 starters. [Depth chart](https://www.clevelandbrowns.com/team/depth-chart).
+- **Quarterback Availability:** Week 4 leading passer: Deshaun Watson. Week 5 starter and game-day status **UNVERIFIED**; verify the latest practice report and the personnel updates below.
+- **Trench & Injury Status (historical Week 4 report re-read October 6):** T Tytus Howard: no game designation / FP (injury not specified); C Elgton Jenkins: OUT / DNP (Concussion); G Teven Jenkins: OUT / LP (Back).
+- **Defense / Skill / Special Teams Report (historical Week 4):** CB Tyson Campbell: no game designation / FP (injury not specified); S Grant Delpit: no game designation / FP (injury not specified); WR Tylan Wallace: OUT / DNP (Knee). [NFL report](https://www.nfl.com/injuries/). These practice/game designations do not carry forward to Week 5.
+
+### 5. Upcoming Matchup Indicators & Falsifiers (Week 5)
+
+- **Primary Matchup Advantage (screening candidate):** Relative pass opportunity +0.04 EPA above compatible baselines: Cleveland Browns +0.03 EPA/pass (32-team mean +0.01); New York Jets allows +0.03 (mean +0.01). Compared before selection: pass +0.04 / rush -0.15. Unadjusted four-game Sumer rates with no football mechanism established: a screening candidate, not an efficiency or betting edge.
+- **Primary Matchup Risk (screening candidate):** New York Jets pass opportunity +0.09 EPA above compatible baselines: New York Jets +0.13 EPA/pass (mean +0.01); Cleveland Browns allows -0.02 (mean +0.01). Compared before selection: pass +0.09 / rush -0.06. Personnel, opponent adjustment and a named mechanism can overturn the pooled comparison.
+- **Active Falsifiers (pre-registered in [week5-hypotheses.json](sources/week5-hypotheses.json)):** In the next played game, the pass lever is contradicted if Cleveland Browns' nflverse EPA/dropback is at or below the Weeks 1–4 league baseline (+0.070) on at least 20 dropbacks; the pass exposure is downgraded if New York Jets' nflverse EPA/dropback is at or below the Weeks 1–4 league baseline (+0.070) on at least 20 dropbacks. Clearing a cutoff is directional support only; it neither confirms the mechanism nor calibrates a model. Definitions in sources/WEEK5-VERIFICATION.md.
+- **Current Availability Adjustment:** Own: Week 4 leading passer: Deshaun Watson. Week 5 starter and game-day status **UNVERIFIED**; verify the latest practice report and the personnel updates below. Opponent: Week 4 leading passer: Geno Smith. Week 5 starter and game-day status **UNVERIFIED**; verify the latest practice report and the personnel updates below. Read both teams’ Section 4 injury follow-up and personnel updates; adjust QB, receiver and trench priors before projection.
+- **Uncertainty & Gating Flags:** Four-game rates remain provisional and unadjusted. UNVERIFIED: route shares, flagged YPRR, Week 4 pressure/trench updates, remaining Week 5 practice and final actives, starter confirmation, market/devigged prices and weather. Monday estimates for Tampa Bay/Dallas are recorded where available. FTN coverage is incomplete for Atlanta/New Orleans. Use league priors and wider uncertainty for missing secondary inputs. Retrieve the executable market and game-day information during the matchup run; an actionable price comes only from track_a_evaluator.evaluate().

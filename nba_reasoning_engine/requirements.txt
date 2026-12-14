@@ -1,0 +1,10 @@
+# update_nba_data.py
+nba_api>=1.4
+tzdata>=2024.1   # zoneinfo has no system tz database on Windows
+
+# ../shared/prop_research.py (imports ../shared/track_a_evaluator.py and sim_toolkit.py)
+numpy
+scipy
+
+# tests
+pytest>=8

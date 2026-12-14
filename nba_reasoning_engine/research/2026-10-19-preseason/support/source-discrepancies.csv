@@ -1,0 +1,160 @@
+kind,team,player_id,player,field,dashboard_value,log_value,dashboard_gp,log_gp,current_roster,resolution
+player,DEN,203932,Aaron Gordon,PTS,14.8,15.75,4,4,True,UNRESOLVED; source-specific values retained
+player,DEN,203932,Aaron Gordon,FGA,8.0,8.75,4,4,True,UNRESOLVED; source-specific values retained
+player,DEN,203932,Aaron Gordon,FG3A,3.3,3.5,4,4,True,UNRESOLVED; source-specific values retained
+player,DEN,203932,Aaron Gordon,REB,4.8,5.25,4,4,True,UNRESOLVED; source-specific values retained
+player,UTA,1642846,Ace Bailey,REB,5.0,5.25,4,4,True,UNRESOLVED; source-specific values retained
+player,GSW,1642893,Alex Toohey,REB,0.5,0.75,4,4,False,UNRESOLVED; source-specific values retained
+player,GSW,1642893,Alex Toohey,AST,0.8,1.0,4,4,False,UNRESOLVED; source-specific values retained
+player,BOS,1642873,Amari Williams,REB,2.0,2.3333333333333335,3,3,True,UNRESOLVED; source-specific values retained
+player,MIA,1643016,Bez Mbeng,FGA,5.3,5.666666666666667,3,3,False,UNRESOLVED; source-specific values retained
+player,POR,1642382,Branden Carlson,FGA,2.0,2.25,4,4,True,UNRESOLVED; source-specific values retained
+player,POR,1642382,Branden Carlson,FG3A,0.5,0.75,4,4,True,UNRESOLVED; source-specific values retained
+player,POR,1642382,Branden Carlson,REB,2.3,2.5,4,4,True,UNRESOLVED; source-specific values retained
+player,PHX,1643047,CJ Huntley,PTS,2.0,4.0,1,1,True,UNRESOLVED; source-specific values retained
+player,PHX,1643047,CJ Huntley,FGA,3.0,6.0,1,1,True,UNRESOLVED; source-specific values retained
+player,PHX,1643047,CJ Huntley,REB,1.0,2.0,1,1,True,UNRESOLVED; source-specific values retained
+player,PHI,1631126,Caleb Love,FGA,6.5,6.75,4,4,True,UNRESOLVED; source-specific values retained
+player,GSW,1629646,Charles Bassey,PTS,7.7,8.0,6,6,True,UNRESOLVED; source-specific values retained
+player,GSW,1629646,Charles Bassey,FGA,5.0,5.166666666666667,6,6,True,UNRESOLVED; source-specific values retained
+player,GSW,1629646,Charles Bassey,REB,6.2,6.5,6,6,True,UNRESOLVED; source-specific values retained
+player,DEN,1631128,Christian Braun,FGA,5.6,5.8,5,5,True,UNRESOLVED; source-specific values retained
+player,DEN,1631128,Christian Braun,FG3A,2.4,2.6,5,5,True,UNRESOLVED; source-specific values retained
+player,DEN,1631128,Christian Braun,REB,3.8,4.0,5,5,True,UNRESOLVED; source-specific values retained
+player,MIN,1642262,Cody Williams,FGA,5.5,5.666666666666667,6,6,True,UNRESOLVED; source-specific values retained
+player,GSW,1631207,Dalen Terry,PTS,6.0,6.4,5,5,False,UNRESOLVED; source-specific values retained
+player,GSW,1631207,Dalen Terry,FGA,4.4,5.0,5,5,False,UNRESOLVED; source-specific values retained
+player,GSW,1631207,Dalen Terry,REB,3.2,3.4,5,5,False,UNRESOLVED; source-specific values retained
+player,GSW,1631207,Dalen Terry,AST,2.4,2.6,5,5,False,UNRESOLVED; source-specific values retained
+player,UTA,1643408,Darryn Peterson,PTS,13.0,13.25,4,4,True,UNRESOLVED; source-specific values retained
+player,PHI,1641794,Dillon Jones,FGA,3.8,4.0,4,4,False,UNRESOLVED; source-specific values retained
+player,PHI,1641794,Dillon Jones,REB,2.3,2.5,4,4,False,UNRESOLVED; source-specific values retained
+player,GSW,1643633,Graham Ike,PTS,5.8,7.0,5,5,True,UNRESOLVED; source-specific values retained
+player,GSW,1643633,Graham Ike,FGA,4.4,5.0,5,5,True,UNRESOLVED; source-specific values retained
+player,GSW,1643633,Graham Ike,FG3A,0.6,1.2,5,5,True,UNRESOLVED; source-specific values retained
+player,GSW,1643633,Graham Ike,FG3M,0.0,0.4,5,5,True,UNRESOLVED; source-specific values retained
+player,BOS,1643060,Hayden Gray,FGA,3.5,4.0,2,2,False,UNRESOLVED; source-specific values retained
+player,UTA,1642268,Isaiah Collier,PTS,6.3,7.0,4,4,True,UNRESOLVED; source-specific values retained
+player,UTA,1642268,Isaiah Collier,FGA,4.8,5.0,4,4,True,UNRESOLVED; source-specific values retained
+player,UTA,1642268,Isaiah Collier,FG3A,1.5,1.75,4,4,True,UNRESOLVED; source-specific values retained
+player,UTA,1642268,Isaiah Collier,FG3M,0.5,0.75,4,4,True,UNRESOLVED; source-specific values retained
+player,UTA,1642268,Isaiah Collier,AST,3.5,4.0,4,4,True,UNRESOLVED; source-specific values retained
+player,MIN,1642912,Isaiah Evans,FGA,6.6,6.8,5,5,True,UNRESOLVED; source-specific values retained
+player,MIN,1642912,Isaiah Evans,FG3A,4.6,4.8,5,5,True,UNRESOLVED; source-specific values retained
+player,MIN,1642912,Isaiah Evans,REB,1.8,2.0,5,5,True,UNRESOLVED; source-specific values retained
+player,CHI,1641779,Jalen Bridges,FGA,2.5,2.25,4,4,False,UNRESOLVED; source-specific values retained
+player,CHI,1641779,Jalen Bridges,FG3A,2.0,1.75,4,4,False,UNRESOLVED; source-specific values retained
+player,IND,1641771,Jalen Slawson,FG3A,2.3,2.5,4,4,True,UNRESOLVED; source-specific values retained
+player,PHI,1642392,Jameer Nelson Jr.,PTS,6.5,7.25,4,4,False,UNRESOLVED; source-specific values retained
+player,PHI,1642392,Jameer Nelson Jr.,FGA,3.3,3.5,4,4,False,UNRESOLVED; source-specific values retained
+player,PHI,1642392,Jameer Nelson Jr.,FG3A,0.8,1.0,4,4,False,UNRESOLVED; source-specific values retained
+player,PHI,1642392,Jameer Nelson Jr.,FG3M,0.0,0.25,4,4,False,UNRESOLVED; source-specific values retained
+player,UTA,1628991,Jaren Jackson Jr.,PTS,10.8,12.0,4,4,True,UNRESOLVED; source-specific values retained
+player,UTA,1628991,Jaren Jackson Jr.,FGA,6.5,7.0,4,4,True,UNRESOLVED; source-specific values retained
+player,UTA,1628991,Jaren Jackson Jr.,REB,2.5,2.75,4,4,True,UNRESOLVED; source-specific values retained
+player,MIN,1641740,Jaylen Clark,PTS,5.0,5.333333333333333,6,6,True,UNRESOLVED; source-specific values retained
+player,MIN,1641740,Jaylen Clark,FGA,3.8,4.166666666666667,6,6,True,UNRESOLVED; source-specific values retained
+player,MIN,1641740,Jaylen Clark,FG3A,2.3,2.5,6,6,True,UNRESOLVED; source-specific values retained
+player,MIN,1641740,Jaylen Clark,REB,2.0,2.1666666666666665,6,6,True,UNRESOLVED; source-specific values retained
+player,BOS,1628369,Jayson Tatum,AST,5.0,5.5,2,2,True,UNRESOLVED; source-specific values retained
+player,POR,1631110,Jeremy Sochan,FGA,3.8,4.0,4,4,False,UNRESOLVED; source-specific values retained
+player,POR,201950,Jrue Holiday,PTS,5.7,7.333333333333333,3,3,True,UNRESOLVED; source-specific values retained
+player,POR,201950,Jrue Holiday,FGA,6.3,8.0,3,3,True,UNRESOLVED; source-specific values retained
+player,POR,201950,Jrue Holiday,FG3A,3.3,4.0,3,3,True,UNRESOLVED; source-specific values retained
+player,POR,201950,Jrue Holiday,FG3M,0.7,1.0,3,3,True,UNRESOLVED; source-specific values retained
+player,POR,201950,Jrue Holiday,REB,4.3,5.666666666666667,3,3,True,UNRESOLVED; source-specific values retained
+player,PHI,1642348,Justin Edwards,REB,4.0,4.25,4,4,True,UNRESOLVED; source-specific values retained
+player,MIN,1630231,KJ Martin,PTS,5.8,6.6,5,5,False,UNRESOLVED; source-specific values retained
+player,MIN,1630231,KJ Martin,FGA,3.4,3.8,5,5,False,UNRESOLVED; source-specific values retained
+player,MIN,1630231,KJ Martin,FG3A,0.4,0.6,5,5,False,UNRESOLVED; source-specific values retained
+player,MIN,1630231,KJ Martin,REB,1.2,1.4,5,5,False,UNRESOLVED; source-specific values retained
+player,UTA,1641718,Keyonte George,FGA,6.3,6.5,4,4,True,UNRESOLVED; source-specific values retained
+player,UTA,1641718,Keyonte George,FG3A,1.5,1.75,4,4,True,UNRESOLVED; source-specific values retained
+player,GSW,1643018,LJ Cryer,FGA,3.2,3.3333333333333335,6,6,True,UNRESOLVED; source-specific values retained
+player,GSW,1643018,LJ Cryer,FG3A,2.2,2.3333333333333335,6,6,True,UNRESOLVED; source-specific values retained
+player,PHI,1642889,Labaron Philon,FGA,9.5,9.75,4,4,True,UNRESOLVED; source-specific values retained
+player,PHI,1642889,Labaron Philon,FG3A,4.3,4.5,4,4,True,UNRESOLVED; source-specific values retained
+player,UTA,1628374,Lauri Markkanen,PTS,12.7,15.666666666666666,3,3,True,UNRESOLVED; source-specific values retained
+player,UTA,1628374,Lauri Markkanen,FGA,9.3,10.333333333333334,3,3,True,UNRESOLVED; source-specific values retained
+player,UTA,1628374,Lauri Markkanen,FG3A,4.7,5.333333333333333,3,3,True,UNRESOLVED; source-specific values retained
+player,UTA,1628374,Lauri Markkanen,FG3M,2.0,2.3333333333333335,3,3,True,UNRESOLVED; source-specific values retained
+player,GSW,1642502,Malevy Leons,FGA,3.7,4.166666666666667,6,6,True,UNRESOLVED; source-specific values retained
+player,GSW,1642502,Malevy Leons,FG3A,1.5,1.6666666666666667,6,6,True,UNRESOLVED; source-specific values retained
+player,GSW,1642502,Malevy Leons,REB,1.0,1.5,6,6,True,UNRESOLVED; source-specific values retained
+player,POR,1630695,Micah Potter,PTS,6.7,7.333333333333333,3,3,True,UNRESOLVED; source-specific values retained
+player,POR,1630695,Micah Potter,FGA,5.0,5.666666666666667,3,3,True,UNRESOLVED; source-specific values retained
+player,POR,1630695,Micah Potter,FG3A,2.0,2.6666666666666665,3,3,True,UNRESOLVED; source-specific values retained
+player,POR,1630695,Micah Potter,REB,3.0,3.6666666666666665,3,3,True,UNRESOLVED; source-specific values retained
+player,GSW,1642939,Miles Kelly,PTS,8.7,10.666666666666666,3,3,False,UNRESOLVED; source-specific values retained
+player,GSW,1642939,Miles Kelly,FGA,6.3,7.333333333333333,3,3,False,UNRESOLVED; source-specific values retained
+player,GSW,1642939,Miles Kelly,FG3A,4.0,5.0,3,3,False,UNRESOLVED; source-specific values retained
+player,GSW,1642939,Miles Kelly,FG3M,2.0,2.6666666666666665,3,3,False,UNRESOLVED; source-specific values retained
+player,GSW,1642939,Miles Kelly,REB,2.0,2.3333333333333335,3,3,False,UNRESOLVED; source-specific values retained
+player,BOS,1642870,Milos Uzan,PTS,7.3,8.0,3,3,False,UNRESOLVED; source-specific values retained
+player,BOS,1642870,Milos Uzan,FGA,5.3,5.666666666666667,3,3,False,UNRESOLVED; source-specific values retained
+player,BOS,1642870,Milos Uzan,REB,1.3,1.6666666666666667,3,3,False,UNRESOLVED; source-specific values retained
+player,MIA,1642066,Myron Gardner,PTS,6.2,7.4,5,5,True,UNRESOLVED; source-specific values retained
+player,MIA,1642066,Myron Gardner,FGA,6.6,7.0,5,5,True,UNRESOLVED; source-specific values retained
+player,MIA,1642066,Myron Gardner,FG3A,4.0,4.2,5,5,True,UNRESOLVED; source-specific values retained
+player,MIA,1642066,Myron Gardner,FG3M,1.4,1.6,5,5,True,UNRESOLVED; source-specific values retained
+player,MIA,1642066,Myron Gardner,REB,3.0,3.8,5,5,True,UNRESOLVED; source-specific values retained
+player,MIA,1630208,Nick Richards,PTS,5.6,6.4,5,5,True,UNRESOLVED; source-specific values retained
+player,MIA,1630208,Nick Richards,FGA,2.4,2.6,5,5,True,UNRESOLVED; source-specific values retained
+player,MIA,1630208,Nick Richards,REB,8.2,8.4,5,5,True,UNRESOLVED; source-specific values retained
+player,DEN,203999,Nikola Jokić,PTS,10.0,10.6,5,5,True,UNRESOLVED; source-specific values retained
+player,DEN,203999,Nikola Jokić,FGA,6.0,6.2,5,5,True,UNRESOLVED; source-specific values retained
+player,DEN,203999,Nikola Jokić,AST,7.2,7.4,5,5,True,UNRESOLVED; source-specific values retained
+player,MIA,1631107,Nikola Jović,PTS,10.0,10.4,5,5,True,UNRESOLVED; source-specific values retained
+player,MIA,1631107,Nikola Jović,FGA,7.2,7.6,5,5,True,UNRESOLVED; source-specific values retained
+player,CHI,1631115,Orlando Robinson,FGA,3.7,4.0,3,3,False,UNRESOLVED; source-specific values retained
+player,CHI,1631115,Orlando Robinson,FG3A,0.3,0.6666666666666666,3,3,False,UNRESOLVED; source-specific values retained
+player,BOS,1630202,Payton Pritchard,AST,9.0,8.5,2,2,True,UNRESOLVED; source-specific values retained
+player,MIA,1641796,Pelle Larsson,AST,3.0,3.5,2,2,True,UNRESOLVED; source-specific values retained
+player,POR,1629057,Robert Williams III,PTS,7.5,8.5,2,2,True,UNRESOLVED; source-specific values retained
+player,POR,1629057,Robert Williams III,FGA,4.5,5.5,2,2,True,UNRESOLVED; source-specific values retained
+player,POR,1629057,Robert Williams III,FG3A,0.0,0.5,2,2,True,UNRESOLVED; source-specific values retained
+player,POR,1629057,Robert Williams III,REB,6.0,6.5,2,2,True,UNRESOLVED; source-specific values retained
+player,MIN,1642911,Rocco Zikarsky,FGA,1.0,2.0,2,2,True,UNRESOLVED; source-specific values retained
+player,MIN,1642911,Rocco Zikarsky,FG3A,0.5,1.0,2,2,True,UNRESOLVED; source-specific values retained
+player,MIN,1642911,Rocco Zikarsky,REB,1.5,2.0,2,2,True,UNRESOLVED; source-specific values retained
+player,BOS,1631199,Ron Harper Jr.,PTS,7.5,8.0,2,2,True,UNRESOLVED; source-specific values retained
+player,MIA,1643553,Ryan Conwell,PTS,12.0,13.0,5,5,True,UNRESOLVED; source-specific values retained
+player,MIA,1643553,Ryan Conwell,FGA,10.2,11.0,5,5,True,UNRESOLVED; source-specific values retained
+player,MIA,1643553,Ryan Conwell,FG3A,4.8,5.2,5,5,True,UNRESOLVED; source-specific values retained
+player,MIA,1643553,Ryan Conwell,FG3M,1.4,1.6,5,5,True,UNRESOLVED; source-specific values retained
+player,MIA,1643553,Ryan Conwell,REB,1.6,1.8,5,5,True,UNRESOLVED; source-specific values retained
+player,POR,1630703,Scoot Henderson,PTS,11.8,12.25,4,4,True,UNRESOLVED; source-specific values retained
+player,POR,1630703,Scoot Henderson,FGA,9.0,10.0,4,4,True,UNRESOLVED; source-specific values retained
+player,POR,1630703,Scoot Henderson,FG3A,5.0,5.25,4,4,True,UNRESOLVED; source-specific values retained
+player,POR,1630703,Scoot Henderson,REB,0.8,1.25,4,4,True,UNRESOLVED; source-specific values retained
+player,POR,1631321,Sidy Cissoko,AST,1.3,1.5,4,4,True,UNRESOLVED; source-specific values retained
+player,MIA,1631323,Simone Fontecchio,PTS,8.2,8.6,5,5,True,UNRESOLVED; source-specific values retained
+player,MIA,1631323,Simone Fontecchio,FGA,7.2,7.6,5,5,True,UNRESOLVED; source-specific values retained
+player,MIA,1631323,Simone Fontecchio,FG3A,4.6,4.8,5,5,True,UNRESOLVED; source-specific values retained
+player,MIA,1631323,Simone Fontecchio,REB,1.6,1.8,5,5,True,UNRESOLVED; source-specific values retained
+player,MIN,1630545,Terrence Shannon Jr,PTS,8.2,9.0,5,5,True,UNRESOLVED; source-specific values retained
+player,MIN,1630545,Terrence Shannon Jr,FGA,5.8,6.8,5,5,True,UNRESOLVED; source-specific values retained
+player,MIN,1630545,Terrence Shannon Jr,FG3A,2.0,2.4,5,5,True,UNRESOLVED; source-specific values retained
+player,MIN,1630545,Terrence Shannon Jr,REB,1.2,1.8,5,5,True,UNRESOLVED; source-specific values retained
+player,MIN,1630545,Terrence Shannon Jr,AST,2.8,3.0,5,5,True,UNRESOLVED; source-specific values retained
+player,ORL,1641783,Tristan da Silva,AST,2.8,2.5,4,4,True,UNRESOLVED; source-specific values retained
+player,DEN,1626145,Tyus Jones,PTS,2.2,2.8,5,5,True,UNRESOLVED; source-specific values retained
+player,DEN,1626145,Tyus Jones,FGA,2.6,2.8,5,5,True,UNRESOLVED; source-specific values retained
+player,DEN,1626145,Tyus Jones,FG3A,1.2,1.4,5,5,True,UNRESOLVED; source-specific values retained
+player,DEN,1626145,Tyus Jones,FG3M,0.2,0.4,5,5,True,UNRESOLVED; source-specific values retained
+player,DEN,1626145,Tyus Jones,AST,5.6,5.8,5,5,True,UNRESOLVED; source-specific values retained
+player,MIA,1642884,Vladislav Goldin,FGA,5.7,6.0,3,3,True,UNRESOLVED; source-specific values retained
+player,MIA,1642884,Vladislav Goldin,FG3A,0.7,1.0,3,3,True,UNRESOLVED; source-specific values retained
+player,MIA,1642884,Vladislav Goldin,REB,2.7,3.0,3,3,True,UNRESOLVED; source-specific values retained
+player,GSW,1642954,Will Richard,PTS,6.3,6.666666666666667,6,6,True,UNRESOLVED; source-specific values retained
+player,GSW,1642954,Will Richard,FGA,4.2,4.333333333333333,6,6,True,UNRESOLVED; source-specific values retained
+player,MIN,1642389,Zyon Pullin,PTS,10.2,10.833333333333334,6,6,True,UNRESOLVED; source-specific values retained
+player,MIN,1642389,Zyon Pullin,FGA,5.7,6.0,6,6,True,UNRESOLVED; source-specific values retained
+player,MIN,1642389,Zyon Pullin,FG3A,1.2,1.3333333333333333,6,6,True,UNRESOLVED; source-specific values retained
+player,MIN,1642389,Zyon Pullin,REB,2.5,2.6666666666666665,6,6,True,UNRESOLVED; source-specific values retained
+team,UTA,,,EFG_PCT,0.534,0.5359195402298851,,,,UNRESOLVED; dashboard rank remains source-specific
+team,GSW,,,EFG_PCT,0.539,0.538160469667319,,,,UNRESOLVED; dashboard rank remains source-specific
+team,MIA,,,EFG_PCT,0.565,0.5639412997903563,,,,UNRESOLVED; dashboard rank remains source-specific
+team,MIN,,,EFG_PCT,0.543,0.537,,,,UNRESOLVED; dashboard rank remains source-specific
+team,PHI,,,EFG_PCT,0.499,0.49707602339181284,,,,UNRESOLVED; dashboard rank remains source-specific
+team,POR,,,EFG_PCT,0.588,0.5730659025787965,,,,UNRESOLVED; dashboard rank remains source-specific

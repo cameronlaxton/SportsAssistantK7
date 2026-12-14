@@ -1,0 +1,279 @@
+[
+  {
+    "key": "nflverse-pbp",
+    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+    "batch": "20261019T161225Z",
+    "final_url": "https://release-assets.githubusercontent.com/github-production-release-asset/452908115/4de7d7a1-f52e-4b4e-b976-196064e51148?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-10-19T16%3A50%3A16Z&rscd=attachment%3B+filename%3Dplay_by_play_2026.csv.gz&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-10-19T15%3A49%3A29Z&ske=2026-10-19T16%3A50%3A16Z&sks=b&skv=2018-11-09&sig=LiiJgFOWx%2F5x7PcwM136st2FzvqFzKR%2FvayXVSTt584%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5MjQyNjY0NiwibmJmIjoxNzkyNDI2MzQ2LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.POTQSx0OPUCwbvjlPP0Tx5W-XiH0QSEQRR8mSDxUzYk&response-content-disposition=attachment%3B%20filename%3Dplay_by_play_2026.csv.gz&response-content-type=application%2Foctet-stream",
+    "retrieved_at": "2026-10-19T16:12:26.745463+00:00",
+    "bytes": 6370287,
+    "sha256": "be65623c6898746a35c49da1aced55460a7c472cfdde250976bf02e6d3d37054",
+    "file": "nflverse-pbp-2026-10-19.csv.gz"
+  },
+  {
+    "key": "ftn-charting",
+    "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.csv",
+    "batch": "20261019T161225Z",
+    "final_url": "https://release-assets.githubusercontent.com/github-production-release-asset/452908115/281800b3-6a30-41da-a2d7-31fc1cea7be6?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-10-19T16%3A45%3A54Z&rscd=attachment%3B+filename%3Dftn_charting_2026.csv&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-10-19T15%3A45%3A31Z&ske=2026-10-19T16%3A45%3A54Z&sks=b&skv=2018-11-09&sig=Jtc%2FN3%2FMQQgEWiswf9U9sv23V6byVw9l3XtED90L35g%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5MjQyNjY0NiwibmJmIjoxNzkyNDI2MzQ2LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.POTQSx0OPUCwbvjlPP0Tx5W-XiH0QSEQRR8mSDxUzYk&response-content-disposition=attachment%3B%20filename%3Dftn_charting_2026.csv&response-content-type=application%2Foctet-stream",
+    "retrieved_at": "2026-10-19T16:12:26.912149+00:00",
+    "bytes": 2333920,
+    "sha256": "f6b81c2a5721b7219ee9542dd58065dfea1cce35a116bc345e5362336aa5c16a",
+    "file": "ftn-charting-2026-10-19.csv"
+  },
+  {
+    "key": "nflverse-games",
+    "url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+    "batch": "20261019T161225Z",
+    "final_url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+    "retrieved_at": "2026-10-19T16:12:26.675042+00:00",
+    "bytes": 2185304,
+    "sha256": "22cd4f2a93c08eb860a85efc1fdc9b296579088b927e4209125d6b8d965ace38",
+    "file": "nflverse-games-2026-10-19.csv"
+  },
+  {
+    "key": "sumer-defense",
+    "url": "https://sumersports.com/teams/defensive/",
+    "batch": "20261019T161225Z",
+    "final_url": "https://sumersports.com/teams/defensive/",
+    "retrieved_at": "2026-10-19T16:12:28.205486+00:00",
+    "bytes": 802206,
+    "sha256": "096d7dd8cd45a4b42bed7922c3ec6af2400eb50d0767e5f07571b9e6b9d0a0a7",
+    "file": "sumer-defense-2026-10-19.html"
+  },
+  {
+    "key": "sumer-personnel",
+    "url": "https://sumersports.com/teams/offensive/personnel-tendency/",
+    "batch": "20261019T161225Z",
+    "final_url": "https://sumersports.com/teams/offensive/personnel-tendency/",
+    "retrieved_at": "2026-10-19T16:12:27.332014+00:00",
+    "bytes": 3197909,
+    "sha256": "c87bfe667eef86379659b7071b806797c81d2d0c7d7c65babd6863aeaf39d752",
+    "file": "sumer-personnel-2026-10-19.html"
+  },
+  {
+    "key": "sumer-qb",
+    "url": "https://sumersports.com/players/quarterback/",
+    "batch": "20261019T161225Z",
+    "final_url": "https://sumersports.com/players/quarterback/",
+    "retrieved_at": "2026-10-19T16:12:26.919929+00:00",
+    "bytes": 759040,
+    "sha256": "d36b2801bcbbc20d925bfd54c6172f22915660027236f6c3f1f765596c19b97c",
+    "file": "sumer-qb-2026-10-19.html"
+  },
+  {
+    "key": "sumer-rb",
+    "url": "https://sumersports.com/players/running-back/",
+    "batch": "20261019T161225Z",
+    "final_url": "https://sumersports.com/players/running-back/",
+    "retrieved_at": "2026-10-19T16:12:27.056379+00:00",
+    "bytes": 765447,
+    "sha256": "6a1e4c71aba0348ba488052578cffe69e5b68ec7da11b0cce704d7c2d74bdf4f",
+    "file": "sumer-rb-2026-10-19.html"
+  },
+  {
+    "key": "sumer-te",
+    "url": "https://sumersports.com/players/tight-end/",
+    "batch": "20261019T161225Z",
+    "final_url": "https://sumersports.com/players/tight-end/",
+    "retrieved_at": "2026-10-19T16:12:27.479413+00:00",
+    "bytes": 743110,
+    "sha256": "2d0e6ceb7b0ad90cd9d767789cb37bca3ce4edc0ca9f8afb8ce15b26f884a6e3",
+    "file": "sumer-te-2026-10-19.html"
+  },
+  {
+    "key": "sharp-offensive-line",
+    "url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-offensive-line-stats/",
+    "batch": "20261019T161225Z",
+    "final_url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-offensive-line-stats/",
+    "retrieved_at": "2026-10-19T16:12:27.367090+00:00",
+    "bytes": 165746,
+    "sha256": "add768b7250c284bbd16bfc6e67204bb239c29e0a5c93a6a6b351959aef489d2",
+    "file": "sharp-offensive-line-2026-10-19.html"
+  },
+  {
+    "key": "sharp-defensive-line",
+    "url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-defensive-line-stats/",
+    "batch": "20261019T161225Z",
+    "final_url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-defensive-line-stats/",
+    "retrieved_at": "2026-10-19T16:12:27.380841+00:00",
+    "bytes": 163168,
+    "sha256": "5c1f46e8a23f9f84b8f0361852929023628c064ca2cf5c9edce95d22c25d3e50",
+    "file": "sharp-defensive-line-2026-10-19.html"
+  },
+  {
+    "key": "sharp-offensive-tendencies",
+    "url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-offensive-tendencies-stats/",
+    "batch": "20261019T161225Z",
+    "final_url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-offensive-tendencies-stats/",
+    "retrieved_at": "2026-10-19T16:12:27.572748+00:00",
+    "bytes": 165625,
+    "sha256": "f18382734f52ea6b480e7101fb411d43922f7511d7fb9f438a3b56e60a8145ee",
+    "file": "sharp-offensive-tendencies-2026-10-19.html"
+  },
+  {
+    "key": "sharp-defensive-tendencies",
+    "url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-defensive-tendencies/",
+    "batch": "20261019T161225Z",
+    "final_url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-defensive-tendencies/",
+    "retrieved_at": "2026-10-19T16:12:27.622717+00:00",
+    "bytes": 163055,
+    "sha256": "71cda072c5a6482e86dc72cfeb73a25261f6c2fd26664de76382c54197c0f736",
+    "file": "sharp-defensive-tendencies-2026-10-19.html"
+  },
+  {
+    "key": "sharp-coverage",
+    "url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+    "batch": "20261019T161225Z",
+    "final_url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+    "retrieved_at": "2026-10-19T16:12:27.865791+00:00",
+    "bytes": 162994,
+    "sha256": "701dffda7165bb0b4a03d6253e3cc527d5bf81ea75287e95af0de57bef0ebe81",
+    "file": "sharp-coverage-2026-10-19.html"
+  },
+  {
+    "key": "sharp-pace",
+    "url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-team-pace-stats/",
+    "batch": "20261019T161225Z",
+    "final_url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-team-pace-stats/",
+    "retrieved_at": "2026-10-19T16:12:27.879765+00:00",
+    "bytes": 157552,
+    "sha256": "ea97737053fc8306c37a39240736c1e54b8c8d123c6fbc8883819067da8f86e4",
+    "file": "sharp-pace-2026-10-19.html"
+  },
+  {
+    "key": "nfl-injuries",
+    "url": "https://www.nfl.com/injuries/",
+    "batch": "20261019T161225Z",
+    "final_url": "https://www.nfl.com/injuries/",
+    "retrieved_at": "2026-10-19T16:12:27.566779+00:00",
+    "bytes": 403960,
+    "sha256": "f6884f46ba9307d777cb526284f05786e2d620d2c2d6682b7ee1c71499318d40",
+    "file": "nfl-injuries-2026-10-19.html"
+  },
+  {
+    "key": "nfl-week5",
+    "url": "https://www.nfl.com/schedules/2026/by-week/week-5",
+    "batch": "20261019T161225Z",
+    "final_url": "https://www.nfl.com/schedules/2026/by-week/week-5",
+    "retrieved_at": "2026-10-19T16:12:27.759281+00:00",
+    "bytes": 2395926,
+    "sha256": "ae00b6e320092eb9386b1f4d5cd31aed6212ba3cb6507b5855680bd4f1846536",
+    "file": "nfl-week5-2026-10-19.html"
+  },
+  {
+    "key": "nfl-week6",
+    "url": "https://www.nfl.com/schedules/2026/by-week/week-6",
+    "batch": "20261019T161225Z",
+    "final_url": "https://www.nfl.com/schedules/2026/by-week/week-6",
+    "retrieved_at": "2026-10-19T16:12:27.851912+00:00",
+    "bytes": 2385870,
+    "sha256": "7f937382022883fb60ab153cef5fd21a8d65d405c9f9b17de32e18cc190fcf1a",
+    "file": "nfl-week6-2026-10-19.html"
+  },
+  {
+    "key": "official-was-week6-injury",
+    "url": "https://www.commanders.com/news/commanders-vs-49ers-week-6-injury-report-2026",
+    "batch": "20261019T161225Z",
+    "final_url": "https://www.commanders.com/news/commanders-vs-49ers-week-6-injury-report-2026",
+    "retrieved_at": "2026-10-19T16:12:27.803594+00:00",
+    "bytes": 312577,
+    "sha256": "7ac88b6e34475b62e138d75624533c236a91a1278ea5739112f4af35b24d8fc7",
+    "file": "official-was-week6-injury-2026-10-19.html"
+  },
+  {
+    "key": "official-was-week6-status",
+    "url": "https://www.commanders.com/news/game-status-commanders-49ers-week-6",
+    "batch": "20261019T161225Z",
+    "final_url": "https://www.commanders.com/news/game-status-commanders-49ers-week-6",
+    "retrieved_at": "2026-10-19T16:12:27.858910+00:00",
+    "bytes": 319273,
+    "sha256": "ee54c0955722ce785681a6989ffc5fd9509e9b169e2a37e7f31e94c7a09e529e",
+    "file": "official-was-week6-status-2026-10-19.html"
+  },
+  {
+    "key": "official-sf-depth",
+    "url": "https://www.49ers.com/team/depth-chart",
+    "batch": "20261019T161225Z",
+    "final_url": "https://www.49ers.com/team/depth-chart",
+    "retrieved_at": "2026-10-19T16:12:28.029261+00:00",
+    "bytes": 273029,
+    "sha256": "890e5ebc4b573661a3cabcb8de29087e37e81803eb45b060e011a8d9674ab952",
+    "file": "official-sf-depth-2026-10-19.html"
+  },
+  {
+    "key": "official-sf-injuries",
+    "url": "https://www.49ers.com/team/injury-report/",
+    "batch": "20261019T161225Z",
+    "final_url": "https://www.49ers.com/team/injury-report/",
+    "retrieved_at": "2026-10-19T16:12:28.032691+00:00",
+    "bytes": 393892,
+    "sha256": "39bc4f7517d051085bcdab5d83528323ea0b963bdad83386f570ed7cadce3a89",
+    "file": "official-sf-injuries-2026-10-19.html"
+  },
+  {
+    "key": "official-sf-coaches",
+    "url": "https://www.49ers.com/team/coaches-roster/",
+    "batch": "20261019T161225Z",
+    "final_url": "https://www.49ers.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-19T16:12:28.256153+00:00",
+    "bytes": 333794,
+    "sha256": "3e461af88582b2a88e0c152df4629a2425088831d48312e5c662c15023981d3f",
+    "file": "official-sf-coaches-2026-10-19.html"
+  },
+  {
+    "key": "official-was-depth",
+    "url": "https://www.commanders.com/team/depth-chart",
+    "batch": "20261019T161225Z",
+    "final_url": "https://www.commanders.com/team/depth-chart",
+    "retrieved_at": "2026-10-19T16:12:28.163537+00:00",
+    "bytes": 286007,
+    "sha256": "3caaafa35456c4b258a1b1f9122e339d0735ff19ccf1de973e47aad1dc89ab7f",
+    "file": "official-was-depth-2026-10-19.html"
+  },
+  {
+    "key": "official-was-injuries",
+    "url": "https://www.commanders.com/team/injury-report/",
+    "batch": "20261019T161225Z",
+    "final_url": "https://www.commanders.com/team/injury-report/",
+    "retrieved_at": "2026-10-19T16:12:28.094449+00:00",
+    "bytes": 348320,
+    "sha256": "2569a8fae257261a5c31630307dfcb9423827b1d957dc0f74f4f214cdc23e13c",
+    "file": "official-was-injuries-2026-10-19.html"
+  },
+  {
+    "key": "official-was-coaches",
+    "url": "https://www.commanders.com/team/coaches-roster/",
+    "batch": "20261019T161225Z",
+    "final_url": "https://www.commanders.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-19T16:12:28.262375+00:00",
+    "bytes": 330984,
+    "sha256": "3204c010a85f3582d6f8954bfe9222cc302bca0a60ffc957a79c2870d67dc500",
+    "file": "official-was-coaches-2026-10-19.html"
+  },
+  {
+    "key": "sumer-offense",
+    "url": "https://sumersports.com/teams/offensive/",
+    "batch": "20261019T161239Z",
+    "final_url": "https://sumersports.com/teams/offensive/",
+    "retrieved_at": "2026-10-19T16:12:40.878815+00:00",
+    "bytes": 813551,
+    "sha256": "199e102187ea326afc24e26b379b7ec89b45a98ff98a26060384921b52b00f23",
+    "file": "sumer-offense-2026-10-19.html"
+  },
+  {
+    "key": "sumer-wr",
+    "url": "https://sumersports.com/players/wide-receiver/",
+    "batch": "20261019T161239Z",
+    "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+    "retrieved_at": "2026-10-19T16:12:39.584494+00:00",
+    "last_known_good": {
+      "key": "sumer-wr",
+      "url": "https://sumersports.com/players/wide-receiver/",
+      "batch": "20261019T161225Z",
+      "final_url": "https://sumersports.com/players/wide-receiver/",
+      "retrieved_at": "2026-10-19T16:12:27.126948+00:00",
+      "bytes": 743830,
+      "sha256": "def9421407feb36935368bf10602d995b8ed35e42bc13475550fb5b514c956a4",
+      "file": "sumer-wr-2026-10-19.html"
+    }
+  }
+]

@@ -1,0 +1,766 @@
+[
+ {
+  "label": "Hali AST 8.5 @30m",
+  "book": "DK",
+  "proj": 8.24,
+  "sd": 2.96,
+  "dist": "negbin",
+  "mins": 30,
+  "p_over": 0.44,
+  "fair_over": 0.507,
+  "gap": 0.067,
+  "side": "under",
+  "edge": 0.0235,
+  "ev": -0.022,
+  "lean": "under",
+  "warn": [
+   "all games are from 2024-25, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Hali AST 8.5 @26m",
+  "book": "DK",
+  "proj": 7.14,
+  "sd": 3.09,
+  "dist": "negbin",
+  "mins": 26,
+  "p_over": 0.304,
+  "fair_over": 0.507,
+  "gap": 0.203,
+  "side": "under",
+  "edge": 0.071,
+  "ev": 0.068,
+  "lean": "under",
+  "warn": [
+   "all games are from 2024-25, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Hali AST 8.5 @33m",
+  "book": "DK",
+  "proj": 9.06,
+  "sd": 3.12,
+  "dist": "negbin",
+  "mins": 33,
+  "p_over": 0.548,
+  "fair_over": 0.507,
+  "gap": 0.041,
+  "side": "over",
+  "edge": 0.0143,
+  "ev": -0.037,
+  "lean": "slight over",
+  "warn": [
+   "all games are from 2024-25, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Hali PTS 19.5 @30m",
+  "book": "DK",
+  "proj": 16.64,
+  "sd": 6.41,
+  "dist": "normal",
+  "mins": 30,
+  "p_over": 0.328,
+  "fair_over": 0.484,
+  "gap": 0.156,
+  "side": "under",
+  "edge": 0.0548,
+  "ev": 0.046,
+  "lean": "under",
+  "warn": [
+   "all games are from 2024-25, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Hali PTS 18.5 FD @30m",
+  "book": "FD",
+  "proj": 16.64,
+  "sd": 6.41,
+  "dist": "normal",
+  "mins": 30,
+  "p_over": 0.386,
+  "fair_over": 0.511,
+  "gap": 0.125,
+  "side": "under",
+  "edge": 0.0439,
+  "ev": 0.017,
+  "lean": "under",
+  "warn": [
+   "all games are from 2024-25, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Hali 3PM 2.5 @30m",
+  "book": "DK",
+  "proj": 2.67,
+  "sd": 1.56,
+  "dist": "poisson",
+  "mins": 30,
+  "p_over": 0.499,
+  "fair_over": 0.581,
+  "gap": 0.082,
+  "side": "under",
+  "edge": 0.0287,
+  "ev": -0.019,
+  "lean": "under",
+  "warn": [
+   "all games are from 2024-25, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Hali PRA 31.5 @30m",
+  "book": "DK",
+  "proj": 28.03,
+  "sd": 7.72,
+  "dist": "normal",
+  "mins": 30,
+  "p_over": 0.327,
+  "fair_over": 0.51,
+  "gap": 0.183,
+  "side": "under",
+  "edge": 0.0642,
+  "ev": 0.058,
+  "lean": "under",
+  "warn": [
+   "all games are from 2024-25, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Hali PRA 31.5 @26m",
+  "book": "DK",
+  "proj": 24.3,
+  "sd": 7.13,
+  "dist": "normal",
+  "mins": 26,
+  "p_over": 0.156,
+  "fair_over": 0.51,
+  "gap": 0.354,
+  "side": "under",
+  "edge": 0.1239,
+  "ev": 0.172,
+  "lean": "under",
+  "warn": [
+   "all games are from 2024-25, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Siakam PTS 20.5 raw",
+  "book": "DK",
+  "proj": 22.77,
+  "sd": 6.48,
+  "dist": "normal",
+  "mins": 31.5,
+  "p_over": 0.637,
+  "fair_over": 0.486,
+  "gap": 0.15,
+  "side": "over",
+  "edge": 0.0526,
+  "ev": 0.043,
+  "lean": "over",
+  "warn": [
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Siakam PTS 20.5 role",
+  "book": "DK",
+  "proj": 19.53,
+  "sd": 6.0,
+  "dist": "normal",
+  "mins": 31.5,
+  "p_over": 0.436,
+  "fair_over": 0.486,
+  "gap": 0.05,
+  "side": "under",
+  "edge": 0.0176,
+  "ev": -0.022,
+  "lean": "slight under",
+  "warn": [
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Siakam PTS 20.5 half",
+  "book": "DK",
+  "proj": 21.17,
+  "sd": 6.25,
+  "dist": "normal",
+  "mins": 31.5,
+  "p_over": 0.543,
+  "fair_over": 0.486,
+  "gap": 0.056,
+  "side": "over",
+  "edge": 0.0198,
+  "ev": -0.021,
+  "lean": "slight over",
+  "warn": [
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Siakam REB 6.5 role",
+  "book": "DK",
+  "proj": 6.69,
+  "sd": 2.41,
+  "dist": "poisson",
+  "mins": 31.5,
+  "p_over": 0.503,
+  "fair_over": 0.442,
+  "gap": 0.061,
+  "side": "over",
+  "edge": 0.0214,
+  "ev": -0.031,
+  "lean": "over",
+  "warn": [
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Siakam PRA 30.5 role",
+  "book": "DK",
+  "proj": 29.42,
+  "sd": 7.44,
+  "dist": "normal",
+  "mins": 31.5,
+  "p_over": 0.442,
+  "fair_over": 0.49,
+  "gap": 0.048,
+  "side": "under",
+  "edge": 0.0167,
+  "ev": -0.03,
+  "lean": "slight under",
+  "warn": [
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Nembhard AST 6.5 raw",
+  "book": "DK",
+  "proj": 7.43,
+  "sd": 3.33,
+  "dist": "negbin",
+  "mins": 30.3,
+  "p_over": 0.573,
+  "fair_over": 0.425,
+  "gap": 0.148,
+  "side": "over",
+  "edge": 0.0519,
+  "ev": 0.034,
+  "lean": "over",
+  "warn": [
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Nembhard AST 6.5 role",
+  "book": "DK",
+  "proj": 5.26,
+  "sd": 2.8,
+  "dist": "negbin",
+  "mins": 30.3,
+  "p_over": 0.295,
+  "fair_over": 0.425,
+  "gap": 0.13,
+  "side": "under",
+  "edge": 0.0455,
+  "ev": 0.024,
+  "lean": "under",
+  "warn": [
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Nembhard AST 6.5 mid",
+  "book": "DK",
+  "proj": 6.31,
+  "sd": 3.07,
+  "dist": "negbin",
+  "mins": 30.3,
+  "p_over": 0.433,
+  "fair_over": 0.425,
+  "gap": 0.008,
+  "side": "over",
+  "edge": 0.0028,
+  "ev": -0.072,
+  "lean": "none",
+  "warn": [
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Nembhard PTS 13.5 role",
+  "book": "DK",
+  "proj": 10.54,
+  "sd": 5.41,
+  "dist": "normal",
+  "mins": 30.3,
+  "p_over": 0.292,
+  "fair_over": 0.518,
+  "gap": 0.226,
+  "side": "under",
+  "edge": 0.0792,
+  "ev": 0.1,
+  "lean": "under",
+  "warn": [
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Nembhard PTS 13.5 mid",
+  "book": "DK",
+  "proj": 13.46,
+  "sd": 6.11,
+  "dist": "normal",
+  "mins": 30.3,
+  "p_over": 0.498,
+  "fair_over": 0.518,
+  "gap": 0.021,
+  "side": "under",
+  "edge": 0.0073,
+  "ev": -0.041,
+  "lean": "none",
+  "warn": [
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Zubac REB 10.5",
+  "book": "DK",
+  "proj": 9.72,
+  "sd": 3.85,
+  "dist": "negbin",
+  "mins": 27.6,
+  "p_over": 0.387,
+  "fair_over": 0.549,
+  "gap": 0.161,
+  "side": "under",
+  "edge": 0.0565,
+  "ev": 0.041,
+  "lean": "under",
+  "warn": [
+   "minutes trend: last 10 26.0 vs season 30.1; check whether the role cha",
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Zubac REB 11.5 FD",
+  "book": "FD",
+  "proj": 9.72,
+  "sd": 3.85,
+  "dist": "negbin",
+  "mins": 27.6,
+  "p_over": 0.297,
+  "fair_over": 0.456,
+  "gap": 0.158,
+  "side": "under",
+  "edge": 0.0553,
+  "ev": 0.041,
+  "lean": "under",
+  "warn": [
+   "minutes trend: last 10 26.0 vs season 30.1; check whether the role cha",
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Zubac REB 10.5 ctx",
+  "book": "DK",
+  "proj": 10.21,
+  "sd": 3.94,
+  "dist": "negbin",
+  "mins": 27.6,
+  "p_over": 0.436,
+  "fair_over": 0.549,
+  "gap": 0.112,
+  "side": "under",
+  "edge": 0.0392,
+  "ev": 0.006,
+  "lean": "under",
+  "warn": [
+   "minutes trend: last 10 26.0 vs season 30.1; check whether the role cha",
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Zubac PTS 14.5",
+  "book": "DK",
+  "proj": 12.93,
+  "sd": 6.35,
+  "dist": "normal",
+  "mins": 27.6,
+  "p_over": 0.403,
+  "fair_over": 0.509,
+  "gap": 0.107,
+  "side": "under",
+  "edge": 0.0373,
+  "ev": 0.013,
+  "lean": "under",
+  "warn": [
+   "minutes trend: last 10 26.0 vs season 30.1; check whether the role cha",
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Oubre PTS 12.5",
+  "book": "DK",
+  "proj": 13.23,
+  "sd": 6.23,
+  "dist": "normal",
+  "mins": 29.5,
+  "p_over": 0.547,
+  "fair_over": 0.488,
+  "gap": 0.059,
+  "side": "over",
+  "edge": 0.0207,
+  "ev": -0.025,
+  "lean": "over",
+  "warn": [
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Walker PTS 9.5",
+  "book": "DK",
+  "proj": 13.25,
+  "sd": 4.18,
+  "dist": "normal",
+  "mins": 29.4,
+  "p_over": 0.816,
+  "fair_over": 0.493,
+  "gap": 0.322,
+  "side": "over",
+  "edge": 0.1128,
+  "ev": 0.157,
+  "lean": "over",
+  "warn": [
+   "minutes trend: last 10 31.6 vs season 26.0; check whether the role cha",
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Toppin PTS 10.5",
+  "book": "DK",
+  "proj": 12.15,
+  "sd": 5.06,
+  "dist": "normal",
+  "mins": 18.5,
+  "p_over": 0.628,
+  "fair_over": 0.529,
+  "gap": 0.098,
+  "side": "over",
+  "edge": 0.0344,
+  "ev": 0.008,
+  "lean": "over",
+  "warn": [
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Zion PTS 21.5",
+  "book": "DK",
+  "proj": 21.1,
+  "sd": 5.07,
+  "dist": "normal",
+  "mins": 29.8,
+  "p_over": 0.469,
+  "fair_over": 0.485,
+  "gap": 0.016,
+  "side": "under",
+  "edge": 0.0057,
+  "ev": -0.038,
+  "lean": "none",
+  "warn": [
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Zion PTS 20.5 FD",
+  "book": "FD",
+  "proj": 21.1,
+  "sd": 5.07,
+  "dist": "normal",
+  "mins": 29.8,
+  "p_over": 0.547,
+  "fair_over": 0.527,
+  "gap": 0.021,
+  "side": "over",
+  "edge": 0.0072,
+  "ev": -0.049,
+  "lean": "none",
+  "warn": [
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Zion REB 5.5",
+  "book": "DK",
+  "proj": 5.72,
+  "sd": 2.5,
+  "dist": "negbin",
+  "mins": 29.8,
+  "p_over": 0.503,
+  "fair_over": 0.525,
+  "gap": 0.021,
+  "side": "under",
+  "edge": 0.0074,
+  "ev": -0.057,
+  "lean": "none",
+  "warn": [
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Murphy PTS 19.5",
+  "book": "DK",
+  "proj": 21.37,
+  "sd": 8.09,
+  "dist": "normal",
+  "mins": 35.2,
+  "p_over": 0.591,
+  "fair_over": 0.499,
+  "gap": 0.093,
+  "side": "over",
+  "edge": 0.0324,
+  "ev": 0.001,
+  "lean": "over",
+  "warn": [
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Murphy 3PM 2.5",
+  "book": "DK",
+  "proj": 3.22,
+  "sd": 2.09,
+  "dist": "negbin",
+  "mins": 35.2,
+  "p_over": 0.586,
+  "fair_over": 0.592,
+  "gap": 0.006,
+  "side": "under",
+  "edge": 0.002,
+  "ev": -0.078,
+  "lean": "none",
+  "warn": [
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Murray PTS 16.5 @26",
+  "book": "DK",
+  "proj": 15.62,
+  "sd": 6.93,
+  "dist": "normal",
+  "mins": 26,
+  "p_over": 0.45,
+  "fair_over": 0.491,
+  "gap": 0.041,
+  "side": "under",
+  "edge": 0.0144,
+  "ev": -0.029,
+  "lean": "slight under",
+  "warn": [
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Murray AST 6.5 @26",
+  "book": "DK",
+  "proj": 5.94,
+  "sd": 2.9,
+  "dist": "negbin",
+  "mins": 26,
+  "p_over": 0.384,
+  "fair_over": 0.512,
+  "gap": 0.128,
+  "side": "under",
+  "edge": 0.0448,
+  "ev": 0.012,
+  "lean": "under",
+  "warn": [
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Murray AST 6.5 @30",
+  "book": "DK",
+  "proj": 6.86,
+  "sd": 3.19,
+  "dist": "negbin",
+  "mins": 30,
+  "p_over": 0.503,
+  "fair_over": 0.512,
+  "gap": 0.009,
+  "side": "under",
+  "edge": 0.0031,
+  "ev": -0.067,
+  "lean": "none",
+  "warn": [
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Murray REB 5.5 @26",
+  "book": "DK",
+  "proj": 5.01,
+  "sd": 1.96,
+  "dist": "poisson",
+  "mins": 26,
+  "p_over": 0.385,
+  "fair_over": 0.553,
+  "gap": 0.167,
+  "side": "under",
+  "edge": 0.0586,
+  "ev": 0.047,
+  "lean": "under",
+  "warn": [
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Missi REB 7.5",
+  "book": "DK",
+  "proj": 6.68,
+  "sd": 2.46,
+  "dist": "poisson",
+  "mins": 22.3,
+  "p_over": 0.354,
+  "fair_over": 0.457,
+  "gap": 0.104,
+  "side": "under",
+  "edge": 0.0363,
+  "ev": 0.011,
+  "lean": "under",
+  "warn": [
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Missi REB 7.5 @26",
+  "book": "DK",
+  "proj": 7.79,
+  "sd": 2.84,
+  "dist": "negbin",
+  "mins": 26,
+  "p_over": 0.515,
+  "fair_over": 0.457,
+  "gap": 0.057,
+  "side": "over",
+  "edge": 0.0201,
+  "ev": -0.026,
+  "lean": "over",
+  "warn": [
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "HJones PTS 8.5",
+  "book": "DK",
+  "proj": 8.35,
+  "sd": 4.46,
+  "dist": "normal",
+  "mins": 26.8,
+  "p_over": 0.487,
+  "fair_over": 0.472,
+  "gap": 0.015,
+  "side": "over",
+  "edge": 0.0053,
+  "ev": -0.051,
+  "lean": "none",
+  "warn": [
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Fears PTS 11.5",
+  "book": "DK",
+  "proj": 16.33,
+  "sd": 6.49,
+  "dist": "normal",
+  "mins": 29.5,
+  "p_over": 0.772,
+  "fair_over": 0.478,
+  "gap": 0.293,
+  "side": "over",
+  "edge": 0.1026,
+  "ev": 0.14,
+  "lean": "over",
+  "warn": [
+   "minutes trend: last 10 32.0 vs season 25.8; check whether the role cha",
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Fears PTS 11.5 @25",
+  "book": "DK",
+  "proj": 13.84,
+  "sd": 6.11,
+  "dist": "normal",
+  "mins": 25,
+  "p_over": 0.649,
+  "fair_over": 0.478,
+  "gap": 0.171,
+  "side": "over",
+  "edge": 0.0597,
+  "ev": 0.056,
+  "lean": "over",
+  "warn": [
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Mathurin PTS 13.5",
+  "book": "DK",
+  "proj": 16.94,
+  "sd": 7.74,
+  "dist": "normal",
+  "mins": 28.8,
+  "p_over": 0.672,
+  "fair_over": 0.486,
+  "gap": 0.185,
+  "side": "over",
+  "edge": 0.0649,
+  "ev": 0.066,
+  "lean": "over",
+  "warn": [
+   "all games are from 2025-26, not the current season: rates and minutes "
+  ]
+ },
+ {
+  "label": "Mathurin PTS 13.5 @21",
+  "book": "DK",
+  "proj": 12.34,
+  "sd": 5.97,
+  "dist": "normal",
+  "mins": 21,
+  "p_over": 0.423,
+  "fair_over": 0.486,
+  "gap": 0.063,
+  "side": "under",
+  "edge": 0.0222,
+  "ev": -0.014,
+  "lean": "under",
+  "warn": [
+   "all games are from 2025-26, not the current season: rates and minutes ",
+   "SD is a KB prior, not this player's log"
+  ]
+ },
+ {
+  "label": "Bey PTS 10.5 HR @20",
+  "book": "HardRock",
+  "proj": 11.32,
+  "sd": 5.72,
+  "dist": "normal",
+  "mins": 20,
+  "p_over": 0.557,
+  "fair_over": 0.5,
+  "gap": 0.057,
+  "side": "over",
+  "edge": 0.02,
+  "ev": -0.028,
+  "lean": "slight over",
+  "warn": [
+   "all games are from 2025-26, not the current season: rates and minutes ",
+   "SD is a KB prior, not this player's log"
+  ]
+ }
+]

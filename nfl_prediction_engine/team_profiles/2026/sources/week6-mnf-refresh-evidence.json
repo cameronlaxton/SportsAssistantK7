@@ -1,0 +1,3280 @@
+{
+  "san-francisco-49ers": {
+    "team": "San Francisco 49ers",
+    "code": "SF",
+    "games": [
+      "2026_01_SF_LA",
+      "2026_02_MIA_SF",
+      "2026_03_ARI_SF",
+      "2026_04_DEN_SF",
+      "2026_05_SF_SEA"
+    ],
+    "results": [
+      {
+        "game_id": "2026_01_SF_LA",
+        "home": "LA",
+        "away": "SF",
+        "home_score": 7,
+        "away_score": 27
+      },
+      {
+        "game_id": "2026_02_MIA_SF",
+        "home": "SF",
+        "away": "MIA",
+        "home_score": 35,
+        "away_score": 13
+      },
+      {
+        "game_id": "2026_03_ARI_SF",
+        "home": "SF",
+        "away": "ARI",
+        "home_score": 36,
+        "away_score": 30
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "home": "SF",
+        "away": "DEN",
+        "home_score": 24,
+        "away_score": 14
+      },
+      {
+        "game_id": "2026_05_SF_SEA",
+        "home": "SEA",
+        "away": "SF",
+        "home_score": 29,
+        "away_score": 32
+      }
+    ],
+    "record": "5-0",
+    "offense": {
+      "epa_play": {
+        "value": "0.16",
+        "rank": "T-2/32"
+      },
+      "epa_pass": {
+        "value": "0.36",
+        "rank": "1/32"
+      },
+      "epa_rush": {
+        "value": "-0.05",
+        "rank": "T-12/32"
+      },
+      "success": {
+        "value": "51.76%",
+        "rank": "1/32"
+      }
+    },
+    "defense": {
+      "epa_play": {
+        "value": "-0.10",
+        "rank": "T-6/32"
+      },
+      "epa_pass": {
+        "value": "-0.06",
+        "rank": "T-12/32"
+      },
+      "epa_rush": {
+        "value": "-0.16",
+        "rank": "T-6/32"
+      },
+      "success": {
+        "value": "41.07%",
+        "rank": "8/32"
+      }
+    },
+    "personnel": {
+      "11": "33.80%",
+      "21": "32.75%",
+      "12": "20.07%",
+      "13": "6.34%"
+    },
+    "personnel_plays": 284,
+    "personnel_issues": [],
+    "league_sumer_means": {
+      "offense": {
+        "pass": -0.004687499999999998,
+        "rush": -0.0859375
+      },
+      "defense": {
+        "pass": -0.006562500000000001,
+        "rush": -0.0853125
+      }
+    },
+    "prev_game_id": "2026_05_SF_SEA",
+    "prev_result": {
+      "game_id": "2026_05_SF_SEA",
+      "home": "SEA",
+      "away": "SF",
+      "home_score": 29,
+      "away_score": 32
+    },
+    "prev_opponent": "SEA",
+    "week4": {
+      "epa_play": -0.13961393687434365,
+      "success": 44.44444444444444,
+      "pass_epa": -0.13616484450864447,
+      "pass_n": 34,
+      "run_epa": -0.14547739389603226,
+      "run_n": 20,
+      "plays": 54,
+      "turnovers": 2
+    },
+    "prev_game": {
+      "epa_play": -0.13961393687434365,
+      "success": 44.44444444444444,
+      "pass_epa": -0.13616484450864447,
+      "pass_n": 34,
+      "run_epa": -0.14547739389603226,
+      "run_n": 20,
+      "plays": 54,
+      "turnovers": 2
+    },
+    "opponent_prev_game": {
+      "epa_play": -0.4252197511971037,
+      "success": 30.0,
+      "pass_epa": -0.29958766596583397,
+      "pass_n": 35,
+      "run_epa": -0.6011046705208813,
+      "run_n": 25,
+      "plays": 60,
+      "turnovers": 4
+    },
+    "prior_hypotheses": {
+      "team": "San Francisco 49ers",
+      "code": "SF",
+      "registered_at": "2026-10-07T12:54:16.895639+00:00",
+      "game": {
+        "id": "aa94c647-4feb-11f1-abca-2c54536568a9",
+        "home": "Seattle Seahawks",
+        "away": "San Francisco 49ers",
+        "time_utc": "2026-10-11T20:25:00Z"
+      },
+      "advantage": {
+        "kind": "advantage",
+        "vector": "pass",
+        "offense": "San Francisco 49ers",
+        "defense": "Seattle Seahawks",
+        "status": "screening candidate; football mechanism not established",
+        "screening_scores": {
+          "pass": 0.31031250000000005,
+          "rush": -0.029999999999999985
+        },
+        "sumer_league_baselines": {
+          "offense": 0.009062500000000001,
+          "defense_allowed": 0.010625
+        },
+        "observable": "San Francisco 49ers nflverse EPA/dropback in the next played game",
+        "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+        "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+        "threshold": 0.07025622231180692,
+        "minimum_sample": 20,
+        "sample_unit": "dropbacks",
+        "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+      },
+      "risk": {
+        "kind": "risk",
+        "vector": "pass",
+        "offense": "Seattle Seahawks",
+        "defense": "San Francisco 49ers",
+        "status": "screening candidate; football mechanism not established",
+        "screening_scores": {
+          "pass": 0.12031249999999999,
+          "rush": -0.11000000000000001
+        },
+        "sumer_league_baselines": {
+          "offense": 0.009062500000000001,
+          "defense_allowed": 0.010625
+        },
+        "observable": "Seattle Seahawks nflverse EPA/dropback in the next played game",
+        "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+        "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+        "threshold": 0.07025622231180692,
+        "minimum_sample": 20,
+        "sample_unit": "dropbacks",
+        "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+      }
+    },
+    "proe": 2.952052525285148,
+    "proe_n": 276,
+    "tempo": 33.267857142857146,
+    "tempo_n": 112,
+    "tempo_intervals": [
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "164",
+        "next_play_id": "186",
+        "seconds": 29.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "186",
+        "next_play_id": "221",
+        "seconds": 6.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "221",
+        "next_play_id": "246",
+        "seconds": 34.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "246",
+        "next_play_id": "271",
+        "seconds": 39.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "271",
+        "next_play_id": "305",
+        "seconds": 33.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "305",
+        "next_play_id": "327",
+        "seconds": 37.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "327",
+        "next_play_id": "352",
+        "seconds": 42.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "352",
+        "next_play_id": "377",
+        "seconds": 41.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "377",
+        "next_play_id": "400",
+        "seconds": 6.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "400",
+        "next_play_id": "425",
+        "seconds": 42.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "425",
+        "next_play_id": "450",
+        "seconds": 35.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "450",
+        "next_play_id": "475",
+        "seconds": 40.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "475",
+        "next_play_id": "500",
+        "seconds": 42.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "731",
+        "next_play_id": "763",
+        "seconds": 31.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "763",
+        "next_play_id": "785",
+        "seconds": 41.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "1003",
+        "next_play_id": "1026",
+        "seconds": 4.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "1026",
+        "next_play_id": "1051",
+        "seconds": 33.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "1051",
+        "next_play_id": "1073",
+        "seconds": 37.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "1101",
+        "next_play_id": "1130",
+        "seconds": 37.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "1334",
+        "next_play_id": "1363",
+        "seconds": 38.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "1363",
+        "next_play_id": "1385",
+        "seconds": 40.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "1385",
+        "next_play_id": "1413",
+        "seconds": 33.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "1413",
+        "next_play_id": "1443",
+        "seconds": 6.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "1443",
+        "next_play_id": "1468",
+        "seconds": 39.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "1468",
+        "next_play_id": "1495",
+        "seconds": 29.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "1495",
+        "next_play_id": "1517",
+        "seconds": 37.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "1517",
+        "next_play_id": "1539",
+        "seconds": 35.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "2015",
+        "next_play_id": "2042",
+        "seconds": 33.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "2042",
+        "next_play_id": "2064",
+        "seconds": 38.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "2064",
+        "next_play_id": "2086",
+        "seconds": 44.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "2086",
+        "next_play_id": "2116",
+        "seconds": 37.0
+      },
+      {
+        "game_id": "2026_01_SF_LA",
+        "play_id": "2138",
+        "next_play_id": "2170",
+        "seconds": 37.0
+      },
+      {
+        "game_id": "2026_02_MIA_SF",
+        "play_id": "318",
+        "next_play_id": "343",
+        "seconds": 42.0
+      },
+      {
+        "game_id": "2026_02_MIA_SF",
+        "play_id": "343",
+        "next_play_id": "373",
+        "seconds": 26.0
+      },
+      {
+        "game_id": "2026_02_MIA_SF",
+        "play_id": "373",
+        "next_play_id": "396",
+        "seconds": 1.0
+      },
+      {
+        "game_id": "2026_02_MIA_SF",
+        "play_id": "396",
+        "next_play_id": "426",
+        "seconds": 36.0
+      },
+      {
+        "game_id": "2026_02_MIA_SF",
+        "play_id": "426",
+        "next_play_id": "448",
+        "seconds": 36.0
+      },
+      {
+        "game_id": "2026_02_MIA_SF",
+        "play_id": "448",
+        "next_play_id": "470",
+        "seconds": 45.0
+      },
+      {
+        "game_id": "2026_02_MIA_SF",
+        "play_id": "470",
+        "next_play_id": "500",
+        "seconds": 32.0
+      },
+      {
+        "game_id": "2026_02_MIA_SF",
+        "play_id": "500",
+        "next_play_id": "522",
+        "seconds": 38.0
+      },
+      {
+        "game_id": "2026_02_MIA_SF",
+        "play_id": "522",
+        "next_play_id": "544",
+        "seconds": 39.0
+      },
+      {
+        "game_id": "2026_02_MIA_SF",
+        "play_id": "544",
+        "next_play_id": "569",
+        "seconds": 38.0
+      },
+      {
+        "game_id": "2026_02_MIA_SF",
+        "play_id": "569",
+        "next_play_id": "591",
+        "seconds": 35.0
+      },
+      {
+        "game_id": "2026_02_MIA_SF",
+        "play_id": "1183",
+        "next_play_id": "1205",
+        "seconds": 40.0
+      },
+      {
+        "game_id": "2026_02_MIA_SF",
+        "play_id": "1205",
+        "next_play_id": "1227",
+        "seconds": 42.0
+      },
+      {
+        "game_id": "2026_02_MIA_SF",
+        "play_id": "1227",
+        "next_play_id": "1252",
+        "seconds": 39.0
+      },
+      {
+        "game_id": "2026_02_MIA_SF",
+        "play_id": "1252",
+        "next_play_id": "1290",
+        "seconds": 22.0
+      },
+      {
+        "game_id": "2026_02_MIA_SF",
+        "play_id": "1312",
+        "next_play_id": "1351",
+        "seconds": 41.0
+      },
+      {
+        "game_id": "2026_02_MIA_SF",
+        "play_id": "1351",
+        "next_play_id": "1373",
+        "seconds": 36.0
+      },
+      {
+        "game_id": "2026_02_MIA_SF",
+        "play_id": "1906",
+        "next_play_id": "1941",
+        "seconds": 37.0
+      },
+      {
+        "game_id": "2026_02_MIA_SF",
+        "play_id": "1941",
+        "next_play_id": "1963",
+        "seconds": 34.0
+      },
+      {
+        "game_id": "2026_02_MIA_SF",
+        "play_id": "1963",
+        "next_play_id": "1988",
+        "seconds": 36.0
+      },
+      {
+        "game_id": "2026_03_ARI_SF",
+        "play_id": "458",
+        "next_play_id": "481",
+        "seconds": 3.0
+      },
+      {
+        "game_id": "2026_03_ARI_SF",
+        "play_id": "481",
+        "next_play_id": "503",
+        "seconds": 35.0
+      },
+      {
+        "game_id": "2026_03_ARI_SF",
+        "play_id": "795",
+        "next_play_id": "824",
+        "seconds": 40.0
+      },
+      {
+        "game_id": "2026_03_ARI_SF",
+        "play_id": "824",
+        "next_play_id": "846",
+        "seconds": 39.0
+      },
+      {
+        "game_id": "2026_03_ARI_SF",
+        "play_id": "846",
+        "next_play_id": "869",
+        "seconds": 9.0
+      },
+      {
+        "game_id": "2026_03_ARI_SF",
+        "play_id": "891",
+        "next_play_id": "923",
+        "seconds": 42.0
+      },
+      {
+        "game_id": "2026_03_ARI_SF",
+        "play_id": "923",
+        "next_play_id": "953",
+        "seconds": 8.0
+      },
+      {
+        "game_id": "2026_03_ARI_SF",
+        "play_id": "953",
+        "next_play_id": "975",
+        "seconds": 39.0
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "play_id": "153",
+        "next_play_id": "175",
+        "seconds": 36.0
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "play_id": "175",
+        "next_play_id": "197",
+        "seconds": 39.0
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "play_id": "197",
+        "next_play_id": "222",
+        "seconds": 37.0
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "play_id": "222",
+        "next_play_id": "264",
+        "seconds": 38.0
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "play_id": "264",
+        "next_play_id": "286",
+        "seconds": 35.0
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "play_id": "286",
+        "next_play_id": "308",
+        "seconds": 41.0
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "play_id": "308",
+        "next_play_id": "344",
+        "seconds": 40.0
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "play_id": "826",
+        "next_play_id": "853",
+        "seconds": 30.0
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "play_id": "853",
+        "next_play_id": "875",
+        "seconds": 33.0
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "play_id": "920",
+        "next_play_id": "942",
+        "seconds": 30.0
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "play_id": "1084",
+        "next_play_id": "1116",
+        "seconds": 43.0
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "play_id": "1116",
+        "next_play_id": "1138",
+        "seconds": 35.0
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "play_id": "1488",
+        "next_play_id": "1520",
+        "seconds": 43.0
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "play_id": "1520",
+        "next_play_id": "1542",
+        "seconds": 37.0
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "play_id": "1542",
+        "next_play_id": "1569",
+        "seconds": 37.0
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "play_id": "1569",
+        "next_play_id": "1596",
+        "seconds": 43.0
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "play_id": "1596",
+        "next_play_id": "1619",
+        "seconds": 6.0
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "play_id": "2333",
+        "next_play_id": "2355",
+        "seconds": 40.0
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "play_id": "2355",
+        "next_play_id": "2389",
+        "seconds": 6.0
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "play_id": "2642",
+        "next_play_id": "2672",
+        "seconds": 4.0
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "play_id": "2672",
+        "next_play_id": "2694",
+        "seconds": 41.0
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "play_id": "2759",
+        "next_play_id": "2781",
+        "seconds": 44.0
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "play_id": "2781",
+        "next_play_id": "2806",
+        "seconds": 46.0
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "play_id": "2806",
+        "next_play_id": "2828",
+        "seconds": 46.0
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "play_id": "2828",
+        "next_play_id": "2852",
+        "seconds": 34.0
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "play_id": "2852",
+        "next_play_id": "2874",
+        "seconds": 38.0
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "play_id": "2874",
+        "next_play_id": "2901",
+        "seconds": 32.0
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "play_id": "2901",
+        "next_play_id": "2926",
+        "seconds": 39.0
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "play_id": "2926",
+        "next_play_id": "2957",
+        "seconds": 39.0
+      },
+      {
+        "game_id": "2026_05_SF_SEA",
+        "play_id": "62",
+        "next_play_id": "84",
+        "seconds": 38.0
+      },
+      {
+        "game_id": "2026_05_SF_SEA",
+        "play_id": "84",
+        "next_play_id": "107",
+        "seconds": 5.0
+      },
+      {
+        "game_id": "2026_05_SF_SEA",
+        "play_id": "232",
+        "next_play_id": "254",
+        "seconds": 42.0
+      },
+      {
+        "game_id": "2026_05_SF_SEA",
+        "play_id": "254",
+        "next_play_id": "283",
+        "seconds": 7.0
+      },
+      {
+        "game_id": "2026_05_SF_SEA",
+        "play_id": "283",
+        "next_play_id": "318",
+        "seconds": 31.0
+      },
+      {
+        "game_id": "2026_05_SF_SEA",
+        "play_id": "730",
+        "next_play_id": "753",
+        "seconds": 5.0
+      },
+      {
+        "game_id": "2026_05_SF_SEA",
+        "play_id": "753",
+        "next_play_id": "775",
+        "seconds": 40.0
+      },
+      {
+        "game_id": "2026_05_SF_SEA",
+        "play_id": "976",
+        "next_play_id": "1001",
+        "seconds": 42.0
+      },
+      {
+        "game_id": "2026_05_SF_SEA",
+        "play_id": "1274",
+        "next_play_id": "1299",
+        "seconds": 36.0
+      },
+      {
+        "game_id": "2026_05_SF_SEA",
+        "play_id": "1299",
+        "next_play_id": "1321",
+        "seconds": 47.0
+      },
+      {
+        "game_id": "2026_05_SF_SEA",
+        "play_id": "1321",
+        "next_play_id": "1343",
+        "seconds": 38.0
+      },
+      {
+        "game_id": "2026_05_SF_SEA",
+        "play_id": "1343",
+        "next_play_id": "1365",
+        "seconds": 42.0
+      },
+      {
+        "game_id": "2026_05_SF_SEA",
+        "play_id": "1365",
+        "next_play_id": "1390",
+        "seconds": 34.0
+      },
+      {
+        "game_id": "2026_05_SF_SEA",
+        "play_id": "1390",
+        "next_play_id": "1410",
+        "seconds": 39.0
+      },
+      {
+        "game_id": "2026_05_SF_SEA",
+        "play_id": "1410",
+        "next_play_id": "1433",
+        "seconds": 4.0
+      },
+      {
+        "game_id": "2026_05_SF_SEA",
+        "play_id": "2388",
+        "next_play_id": "2411",
+        "seconds": 10.0
+      },
+      {
+        "game_id": "2026_05_SF_SEA",
+        "play_id": "2411",
+        "next_play_id": "2433",
+        "seconds": 40.0
+      },
+      {
+        "game_id": "2026_05_SF_SEA",
+        "play_id": "2698",
+        "next_play_id": "2720",
+        "seconds": 41.0
+      },
+      {
+        "game_id": "2026_05_SF_SEA",
+        "play_id": "2720",
+        "next_play_id": "2745",
+        "seconds": 44.0
+      },
+      {
+        "game_id": "2026_05_SF_SEA",
+        "play_id": "2892",
+        "next_play_id": "2917",
+        "seconds": 40.0
+      },
+      {
+        "game_id": "2026_05_SF_SEA",
+        "play_id": "3175",
+        "next_play_id": "3207",
+        "seconds": 34.0
+      },
+      {
+        "game_id": "2026_05_SF_SEA",
+        "play_id": "3207",
+        "next_play_id": "3229",
+        "seconds": 45.0
+      },
+      {
+        "game_id": "2026_05_SF_SEA",
+        "play_id": "3229",
+        "next_play_id": "3256",
+        "seconds": 45.0
+      }
+    ],
+    "dropbacks_by_game": [
+      {
+        "game_id": "2026_01_SF_LA",
+        "attempts": 34,
+        "sacks": 0,
+        "scrambles": 2,
+        "spikes": 0,
+        "dropbacks": 36
+      },
+      {
+        "game_id": "2026_02_MIA_SF",
+        "attempts": 22,
+        "sacks": 0,
+        "scrambles": 3,
+        "spikes": 0,
+        "dropbacks": 25
+      },
+      {
+        "game_id": "2026_03_ARI_SF",
+        "attempts": 27,
+        "sacks": 0,
+        "scrambles": 1,
+        "spikes": 0,
+        "dropbacks": 28
+      },
+      {
+        "game_id": "2026_04_DEN_SF",
+        "attempts": 30,
+        "sacks": 0,
+        "scrambles": 4,
+        "spikes": 1,
+        "dropbacks": 34
+      },
+      {
+        "game_id": "2026_05_SF_SEA",
+        "attempts": 29,
+        "sacks": 3,
+        "scrambles": 2,
+        "spikes": 0,
+        "dropbacks": 34
+      }
+    ],
+    "dropbacks": 157,
+    "four_man": {
+      "n": 129,
+      "denominator": 189,
+      "defensive_dropbacks": 189,
+      "joined": 189,
+      "games": [
+        "2026_01_SF_LA",
+        "2026_02_MIA_SF",
+        "2026_03_ARI_SF",
+        "2026_04_DEN_SF",
+        "2026_05_SF_SEA"
+      ],
+      "excluded": 0,
+      "rate": 68.25396825396825
+    },
+    "usage": {
+      "team_targets": 137,
+      "team_air_yards": 1087.0,
+      "receivers": [
+        {
+          "id": "00-0031408",
+          "pbp_name": "M.Evans",
+          "targets": 34,
+          "receptions": 24,
+          "yards": 326.0,
+          "air_yards": 472.0,
+          "explosive": 6,
+          "epa": 34.14556143799809,
+          "games": 5,
+          "td": 4,
+          "target_share": 24.817518248175183,
+          "air_share": 43.42226310947562
+        },
+        {
+          "id": "00-0033288",
+          "pbp_name": "G.Kittle",
+          "targets": 28,
+          "receptions": 21,
+          "yards": 268.0,
+          "air_yards": 213.0,
+          "explosive": 4,
+          "epa": 12.605978332634566,
+          "games": 5,
+          "td": 4,
+          "target_share": 20.437956204379564,
+          "air_share": 19.595216191352346
+        },
+        {
+          "id": "00-0033280",
+          "pbp_name": "C.McCaffrey",
+          "targets": 25,
+          "receptions": 19,
+          "yards": 137.0,
+          "air_yards": 50.0,
+          "explosive": 0,
+          "epa": 2.9392680594635867,
+          "games": 5,
+          "td": 0,
+          "target_share": 18.248175182481752,
+          "air_share": 4.599816007359705
+        },
+        {
+          "id": "00-0035719",
+          "pbp_name": "D.Samuel",
+          "targets": 20,
+          "receptions": 16,
+          "yards": 126.0,
+          "air_yards": 51.0,
+          "explosive": 1,
+          "epa": 7.878654706582895,
+          "games": 4,
+          "td": 2,
+          "target_share": 14.598540145985401,
+          "air_share": 4.6918123275068995
+        },
+        {
+          "id": "00-0032775",
+          "pbp_name": "D.Robinson",
+          "targets": 6,
+          "receptions": 5,
+          "yards": 84.0,
+          "air_yards": 72.0,
+          "explosive": 1,
+          "epa": 6.313831538564315,
+          "games": 2,
+          "td": 1,
+          "target_share": 4.37956204379562,
+          "air_share": 6.623735050597976
+        },
+        {
+          "id": "00-0029892",
+          "pbp_name": "K.Juszczyk",
+          "targets": 6,
+          "receptions": 4,
+          "yards": 55.0,
+          "air_yards": 50.0,
+          "explosive": 1,
+          "epa": 4.604472992534274,
+          "games": 3,
+          "td": 1,
+          "target_share": 4.37956204379562,
+          "air_share": 4.599816007359705
+        },
+        {
+          "id": "00-0039365",
+          "pbp_name": "J.Cowing",
+          "targets": 5,
+          "receptions": 1,
+          "yards": 9.0,
+          "air_yards": 74.0,
+          "explosive": 0,
+          "epa": -5.463335542563388,
+          "games": 3,
+          "td": 0,
+          "target_share": 3.6496350364963503,
+          "air_share": 6.8077276908923645
+        },
+        {
+          "id": "00-0036887",
+          "pbp_name": "L.Farrell",
+          "targets": 4,
+          "receptions": 2,
+          "yards": 19.0,
+          "air_yards": 35.0,
+          "explosive": 0,
+          "epa": 0.23847758170450095,
+          "games": 3,
+          "td": 0,
+          "target_share": 2.9197080291970803,
+          "air_share": 3.219871205151794
+        },
+        {
+          "id": "00-0031236",
+          "pbp_name": "B.Cooks",
+          "targets": 3,
+          "receptions": 1,
+          "yards": 7.0,
+          "air_yards": 33.0,
+          "explosive": 0,
+          "epa": -0.19593926862580968,
+          "games": 2,
+          "td": 1,
+          "target_share": 2.18978102189781,
+          "air_share": 3.0358785648574056
+        },
+        {
+          "id": "00-0041052",
+          "pbp_name": "K.Black",
+          "targets": 2,
+          "receptions": 1,
+          "yards": 5.0,
+          "air_yards": -10.0,
+          "explosive": 0,
+          "epa": -0.33869619667530104,
+          "games": 2,
+          "td": 0,
+          "target_share": 1.4598540145985401,
+          "air_share": -0.9199632014719411
+        },
+        {
+          "id": "00-0040172",
+          "pbp_name": "J.Watkins",
+          "targets": 2,
+          "receptions": 2,
+          "yards": 60.0,
+          "air_yards": 33.0,
+          "explosive": 2,
+          "epa": 4.4307923965971,
+          "games": 1,
+          "td": 0,
+          "target_share": 1.4598540145985401,
+          "air_share": 3.0358785648574056
+        },
+        {
+          "id": "00-0032701",
+          "pbp_name": "J.Brendel",
+          "targets": 1,
+          "receptions": 1,
+          "yards": 2.0,
+          "air_yards": -1.0,
+          "explosive": 0,
+          "epa": -0.444575506495312,
+          "games": 1,
+          "td": 0,
+          "target_share": 0.7299270072992701,
+          "air_share": -0.09199632014719411
+        },
+        {
+          "id": "00-0034854",
+          "pbp_name": "K.Hodge",
+          "targets": 1,
+          "receptions": 1,
+          "yards": 18.0,
+          "air_yards": 15.0,
+          "explosive": 0,
+          "epa": 1.03852834762074,
+          "games": 1,
+          "td": 0,
+          "target_share": 0.7299270072992701,
+          "air_share": 1.3799448022079117
+        }
+      ],
+      "rushers": [
+        {
+          "id": "00-0033280",
+          "pbp_name": "C.McCaffrey",
+          "carries": 61,
+          "yards": 286.0,
+          "epa": 3.2545257972669783,
+          "success": 29,
+          "games": 5,
+          "td": 5,
+          "epa_per_carry": 0.05335288192240948,
+          "success_rate": 47.540983606557376
+        },
+        {
+          "id": "00-0041052",
+          "pbp_name": "K.Black",
+          "carries": 37,
+          "yards": 136.0,
+          "epa": -3.8406947630726185,
+          "success": 16,
+          "games": 5,
+          "td": 0,
+          "epa_per_carry": -0.10380256116412483,
+          "success_rate": 43.24324324324324
+        },
+        {
+          "id": "00-0037834",
+          "pbp_name": "B.Purdy",
+          "carries": 20,
+          "yards": 133.0,
+          "epa": 6.2564356913790125,
+          "success": 14,
+          "games": 5,
+          "td": 1,
+          "epa_per_carry": 0.3128217845689506,
+          "success_rate": 70.0
+        },
+        {
+          "id": "00-0035719",
+          "pbp_name": "D.Samuel",
+          "carries": 9,
+          "yards": 78.0,
+          "epa": -2.689250242023261,
+          "success": 4,
+          "games": 5,
+          "td": 0,
+          "epa_per_carry": -0.298805582447029,
+          "success_rate": 44.44444444444444
+        },
+        {
+          "id": "00-0040177",
+          "pbp_name": "J.James",
+          "carries": 4,
+          "yards": 15.0,
+          "epa": -2.14314701629337,
+          "success": 1,
+          "games": 1,
+          "td": 0,
+          "epa_per_carry": -0.5357867540733425,
+          "success_rate": 25.0
+        },
+        {
+          "id": "00-0039365",
+          "pbp_name": "J.Cowing",
+          "carries": 1,
+          "yards": 2.0,
+          "epa": 0.0161936450749636,
+          "success": 1,
+          "games": 1,
+          "td": 0,
+          "epa_per_carry": 0.0161936450749636,
+          "success_rate": 100.0
+        }
+      ]
+    },
+    "quarterbacks": [
+      {
+        "id": "00-0037834",
+        "pbp_name": "B.Purdy",
+        "dropbacks": 156,
+        "qb_plays": 164,
+        "epa_per_qb_play": 0.3803481203227591,
+        "epa_per_dropback": 0.41300078625430636,
+        "attempts": 141,
+        "completion": 69.50354609929079,
+        "adot": 7.829787234042553,
+        "sacks": 3,
+        "scrambles": 12,
+        "scramble_rate": 7.6923076923076925,
+        "games": [
+          "2026_01_SF_LA",
+          "2026_02_MIA_SF",
+          "2026_03_ARI_SF",
+          "2026_04_DEN_SF",
+          "2026_05_SF_SEA"
+        ],
+        "cpoe": 4.689676048111742
+      }
+    ],
+    "depth": [
+      [
+        "WR",
+        "Mike Evans",
+        "Jacob Cowing"
+      ],
+      [
+        "LT",
+        "Trent Williams",
+        "Vederian Lowe",
+        "Enrique Cruz Jr."
+      ],
+      [
+        "LG",
+        "Connor Colby",
+        "Carver Willis"
+      ],
+      [
+        "C",
+        "Jake Brendel",
+        "Jarrett Patterson"
+      ],
+      [
+        "RG",
+        "Dominick Puni"
+      ],
+      [
+        "RT",
+        "Colton McKivitz"
+      ],
+      [
+        "TE",
+        "George Kittle",
+        "Luke Farrell",
+        "Brayden Willis"
+      ],
+      [
+        "WR",
+        "Deebo Samuel Sr.",
+        "Jordan Watkins",
+        "Brandin Cooks"
+      ],
+      [
+        "RB",
+        "Christian McCaffrey",
+        "Kaelon Black",
+        "Jordan James"
+      ],
+      [
+        "FB",
+        "Kyle Juszczyk"
+      ],
+      [
+        "QB",
+        "Brock Purdy",
+        "Mac Jones",
+        "Kurtis Rourke"
+      ],
+      [
+        "LDE",
+        "Keion White",
+        "Mykel Williams",
+        "Khalid Kareem"
+      ],
+      [
+        "LDT",
+        "Gracen Halton",
+        "Naquan Jones"
+      ],
+      [
+        "RDT",
+        "Osa Odighizuwa",
+        "James Thompson Jr.",
+        "Sebastian Valdez"
+      ],
+      [
+        "RDE",
+        "Nick Bosa",
+        "Romello Height"
+      ],
+      [
+        "SAM",
+        "Jaden Dugger",
+        "Luke Gifford"
+      ],
+      [
+        "MIKE",
+        "Fred Warner",
+        "Tatum Bethune"
+      ],
+      [
+        "WILL",
+        "Dre Greenlaw",
+        "Garret Wallow"
+      ],
+      [
+        "LCB",
+        "Renardo Green",
+        "Jack Jones"
+      ],
+      [
+        "RCB",
+        "Deommodore Lenoir",
+        "Ephesians Prysock"
+      ],
+      [
+        "NB",
+        "Upton Stout"
+      ],
+      [
+        "FS",
+        "Ji'Ayir Brown",
+        "Siran Neal"
+      ],
+      [
+        "SS",
+        "Marques Sigle",
+        "Malik Mustapha",
+        "Ashtyn Davis"
+      ],
+      [
+        "P",
+        "Corliss Waitman"
+      ],
+      [
+        "K",
+        "Eddy Piñeiro"
+      ],
+      [
+        "H",
+        "Corliss Waitman"
+      ],
+      [
+        "PR",
+        "Jacob Cowing",
+        "Jordan Watkins"
+      ],
+      [
+        "KOR",
+        "Deebo Samuel Sr.",
+        "Jacob Cowing"
+      ],
+      [
+        "LS",
+        "Jon Weeks"
+      ]
+    ],
+    "injuries_week6": [
+      {
+        "name": "Nick Bosa",
+        "position": "DL",
+        "injury": "Knee, Calf",
+        "thu": "DNP",
+        "fri": "DNP",
+        "sat": "DNP",
+        "game_status": "OUT"
+      },
+      {
+        "name": "Jacob Cowing",
+        "position": "WR",
+        "injury": "Ankle",
+        "thu": "FP",
+        "fri": "FP",
+        "sat": "FP",
+        "game_status": "UNSPECIFIED"
+      },
+      {
+        "name": "Mike Evans",
+        "position": "WR",
+        "injury": "Ribs, Achilles",
+        "thu": "DNP",
+        "fri": "DNP",
+        "sat": "DNP",
+        "game_status": "QUESTIONABLE"
+      },
+      {
+        "name": "Gracen Halton",
+        "position": "DL",
+        "injury": "Quadricep",
+        "thu": "DNP",
+        "fri": "DNP",
+        "sat": "DNP",
+        "game_status": "QUESTIONABLE"
+      },
+      {
+        "name": "Romello Height",
+        "position": "DL",
+        "injury": "Hand",
+        "thu": "FP",
+        "fri": "DNP",
+        "sat": "DNP",
+        "game_status": "UNSPECIFIED"
+      },
+      {
+        "name": "Kyle Juszczyk",
+        "position": "FB",
+        "injury": "Knee",
+        "thu": "LP",
+        "fri": "FP",
+        "sat": "FP",
+        "game_status": "UNSPECIFIED"
+      },
+      {
+        "name": "Christian Kirk",
+        "position": "WR",
+        "injury": "Calf",
+        "thu": "LP",
+        "fri": "LP",
+        "sat": "LP",
+        "game_status": "QUESTIONABLE"
+      },
+      {
+        "name": "Christian McCaffrey",
+        "position": "RB",
+        "injury": "Not injury related, resting player",
+        "thu": "DNP",
+        "fri": "FP",
+        "sat": "FP",
+        "game_status": "UNSPECIFIED"
+      },
+      {
+        "name": "Colton McKivitz",
+        "position": "OL",
+        "injury": "Illness",
+        "thu": "LP",
+        "fri": "LP",
+        "sat": "LP",
+        "game_status": "UNSPECIFIED"
+      },
+      {
+        "name": "Siran Neal",
+        "position": "DB",
+        "injury": "Neck",
+        "thu": "LP",
+        "fri": "LP",
+        "sat": "LP",
+        "game_status": "QUESTIONABLE"
+      },
+      {
+        "name": "Deebo Samuel Sr.",
+        "position": "WR",
+        "injury": "Hamstring",
+        "thu": "DNP",
+        "fri": "DNP",
+        "sat": "DNP",
+        "game_status": "OUT"
+      },
+      {
+        "name": "Marques Sigle",
+        "position": "S",
+        "injury": "Ankle",
+        "thu": "DNP",
+        "fri": "DNP",
+        "sat": "DNP",
+        "game_status": "OUT"
+      },
+      {
+        "name": "Upton Stout",
+        "position": "CB",
+        "injury": "Shoulder",
+        "thu": "LP",
+        "fri": "LP",
+        "sat": "LP",
+        "game_status": "QUESTIONABLE"
+      },
+      {
+        "name": "James Thompson Jr.",
+        "position": "DL",
+        "injury": "Ankle",
+        "thu": "DNP",
+        "fri": "LP",
+        "sat": "LP",
+        "game_status": "UNSPECIFIED"
+      },
+      {
+        "name": "Garret Wallow",
+        "position": "LB",
+        "injury": "Hamstring",
+        "thu": "DNP",
+        "fri": "DNP",
+        "sat": "DNP",
+        "game_status": "OUT"
+      },
+      {
+        "name": "Mykel Williams",
+        "position": "DL",
+        "injury": "Knee",
+        "thu": "LP",
+        "fri": "LP",
+        "sat": "LP",
+        "game_status": "QUESTIONABLE"
+      },
+      {
+        "name": "Trent Williams",
+        "position": "T",
+        "injury": "Not injury related - resting player",
+        "thu": "DNP",
+        "fri": "FP",
+        "sat": "FP",
+        "game_status": "UNSPECIFIED"
+      },
+      {
+        "name": "Carver Willis",
+        "position": "OL",
+        "injury": "Toe",
+        "thu": "LP",
+        "fri": "FP",
+        "sat": "FP",
+        "game_status": "UNSPECIFIED"
+      }
+    ],
+    "injuries_published_status_article": "2026-10-17T17:04:41.368Z",
+    "sharp": {
+      "offensive-line": [
+        "32.7",
+        "33.1",
+        "3.1",
+        "1.7",
+        "12.9"
+      ],
+      "defensive-line": [
+        "36.5",
+        "35.2",
+        "1.5",
+        "16.7"
+      ],
+      "offensive-tendencies": [
+        "70.1",
+        "14.8",
+        "7.6",
+        "45.4",
+        "0.7"
+      ],
+      "defensive-tendencies": [
+        "25.9",
+        "43.1",
+        "28.3",
+        "60.0"
+      ],
+      "coverage": [
+        "11.9",
+        "84.3",
+        "53.4",
+        "43.9"
+      ]
+    },
+    "upcoming": {
+      "id": "aad58635-4feb-11f1-abca-2c54536568a9",
+      "home": "San Francisco 49ers",
+      "away": "Washington Commanders",
+      "time_utc": "2026-10-20T00:15:00Z",
+      "local_date": "2026-10-19",
+      "local_time": "8:15 PM",
+      "venue": {
+        "id": "00082099-57dc-7d8f-dbdb-9a693342cda6",
+        "name": "Levi's® Stadium",
+        "city": "Santa Clara",
+        "country": "USA"
+      },
+      "neutral_site": false,
+      "status": "SCHEDULED"
+    }
+  },
+  "washington-commanders": {
+    "team": "Washington Commanders",
+    "code": "WAS",
+    "games": [
+      "2026_01_WAS_PHI",
+      "2026_02_WAS_DAL",
+      "2026_03_SEA_WAS",
+      "2026_04_IND_WAS",
+      "2026_05_NYG_WAS"
+    ],
+    "results": [
+      {
+        "game_id": "2026_01_WAS_PHI",
+        "home": "PHI",
+        "away": "WAS",
+        "home_score": 24,
+        "away_score": 22
+      },
+      {
+        "game_id": "2026_02_WAS_DAL",
+        "home": "DAL",
+        "away": "WAS",
+        "home_score": 37,
+        "away_score": 20
+      },
+      {
+        "game_id": "2026_03_SEA_WAS",
+        "home": "WAS",
+        "away": "SEA",
+        "home_score": 33,
+        "away_score": 31
+      },
+      {
+        "game_id": "2026_04_IND_WAS",
+        "home": "WAS",
+        "away": "IND",
+        "home_score": 13,
+        "away_score": 30
+      },
+      {
+        "game_id": "2026_05_NYG_WAS",
+        "home": "WAS",
+        "away": "NYG",
+        "home_score": 27,
+        "away_score": 27
+      }
+    ],
+    "record": "1-3-1",
+    "offense": {
+      "epa_play": {
+        "value": "-0.07",
+        "rank": "T-19/32"
+      },
+      "epa_pass": {
+        "value": "-0.10",
+        "rank": "T-21/32"
+      },
+      "epa_rush": {
+        "value": "-0.05",
+        "rank": "T-12/32"
+      },
+      "success": {
+        "value": "40.31%",
+        "rank": "23/32"
+      }
+    },
+    "defense": {
+      "epa_play": {
+        "value": "0",
+        "rank": "T-22/32"
+      },
+      "epa_pass": {
+        "value": "0.05",
+        "rank": "T-23/32"
+      },
+      "epa_rush": {
+        "value": "-0.07",
+        "rank": "T-17/32"
+      },
+      "success": {
+        "value": "46.73%",
+        "rank": "28/32"
+      }
+    },
+    "personnel": {
+      "11": "62.50%",
+      "12": "21.56%",
+      "13": "11.25%",
+      "21": "0.94%"
+    },
+    "personnel_plays": 320,
+    "personnel_issues": [],
+    "league_sumer_means": {
+      "offense": {
+        "pass": -0.004687499999999998,
+        "rush": -0.0859375
+      },
+      "defense": {
+        "pass": -0.006562500000000001,
+        "rush": -0.0853125
+      }
+    },
+    "prev_game_id": "2026_05_NYG_WAS",
+    "prev_result": {
+      "game_id": "2026_05_NYG_WAS",
+      "home": "WAS",
+      "away": "NYG",
+      "home_score": 27,
+      "away_score": 27
+    },
+    "prev_opponent": "NYG",
+    "week4": {
+      "epa_play": 0.09502817029669954,
+      "success": 44.06779661016949,
+      "pass_epa": 0.18235308492637844,
+      "pass_n": 37,
+      "run_epa": -0.05183645885321501,
+      "run_n": 22,
+      "plays": 59,
+      "turnovers": 0
+    },
+    "prev_game": {
+      "epa_play": 0.09502817029669954,
+      "success": 44.06779661016949,
+      "pass_epa": 0.18235308492637844,
+      "pass_n": 37,
+      "run_epa": -0.05183645885321501,
+      "run_n": 22,
+      "plays": 59,
+      "turnovers": 0
+    },
+    "opponent_prev_game": {
+      "epa_play": 0.0649779283579662,
+      "success": 48.19277108433735,
+      "pass_epa": 0.24429314780175165,
+      "pass_n": 60,
+      "run_epa": -0.40280090497364796,
+      "run_n": 23,
+      "plays": 83,
+      "turnovers": 2
+    },
+    "prior_hypotheses": {
+      "team": "Washington Commanders",
+      "code": "WAS",
+      "registered_at": "2026-10-07T12:54:16.895639+00:00",
+      "game": {
+        "id": "aa94b906-4feb-11f1-abca-2c54536568a9",
+        "home": "Washington Commanders",
+        "away": "New York Giants",
+        "time_utc": "2026-10-11T17:00:00Z"
+      },
+      "advantage": {
+        "kind": "advantage",
+        "vector": "rush",
+        "offense": "Washington Commanders",
+        "defense": "New York Giants",
+        "status": "screening candidate; football mechanism not established",
+        "screening_scores": {
+          "pass": -0.1196875,
+          "rush": -0.009999999999999995
+        },
+        "sumer_league_baselines": {
+          "offense": -0.0815625,
+          "defense_allowed": -0.07843750000000001
+        },
+        "observable": "Washington Commanders nflverse EPA/designed run in the next played game",
+        "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+        "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+        "threshold": -0.07448121569641826,
+        "minimum_sample": 15,
+        "sample_unit": "designed runs",
+        "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+      },
+      "risk": {
+        "kind": "risk",
+        "vector": "pass",
+        "offense": "New York Giants",
+        "defense": "Washington Commanders",
+        "status": "screening candidate; football mechanism not established",
+        "screening_scores": {
+          "pass": -0.019687500000000004,
+          "rush": -0.06999999999999999
+        },
+        "sumer_league_baselines": {
+          "offense": 0.009062500000000001,
+          "defense_allowed": 0.010625
+        },
+        "observable": "New York Giants nflverse EPA/dropback in the next played game",
+        "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+        "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+        "threshold": 0.07025622231180692,
+        "minimum_sample": 20,
+        "sample_unit": "dropbacks",
+        "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+      }
+    },
+    "proe": -3.2514765694126333,
+    "proe_n": 317,
+    "tempo": 31.84158415841584,
+    "tempo_n": 101,
+    "tempo_intervals": [
+      {
+        "game_id": "2026_01_WAS_PHI",
+        "play_id": "62",
+        "next_play_id": "84",
+        "seconds": 42.0
+      },
+      {
+        "game_id": "2026_01_WAS_PHI",
+        "play_id": "84",
+        "next_play_id": "106",
+        "seconds": 43.0
+      },
+      {
+        "game_id": "2026_01_WAS_PHI",
+        "play_id": "106",
+        "next_play_id": "131",
+        "seconds": 3.0
+      },
+      {
+        "game_id": "2026_01_WAS_PHI",
+        "play_id": "131",
+        "next_play_id": "180",
+        "seconds": 26.0
+      },
+      {
+        "game_id": "2026_01_WAS_PHI",
+        "play_id": "180",
+        "next_play_id": "203",
+        "seconds": 8.0
+      },
+      {
+        "game_id": "2026_01_WAS_PHI",
+        "play_id": "203",
+        "next_play_id": "225",
+        "seconds": 43.0
+      },
+      {
+        "game_id": "2026_01_WAS_PHI",
+        "play_id": "452",
+        "next_play_id": "474",
+        "seconds": 40.0
+      },
+      {
+        "game_id": "2026_01_WAS_PHI",
+        "play_id": "474",
+        "next_play_id": "497",
+        "seconds": 5.0
+      },
+      {
+        "game_id": "2026_01_WAS_PHI",
+        "play_id": "675",
+        "next_play_id": "697",
+        "seconds": 42.0
+      },
+      {
+        "game_id": "2026_01_WAS_PHI",
+        "play_id": "697",
+        "next_play_id": "722",
+        "seconds": 44.0
+      },
+      {
+        "game_id": "2026_01_WAS_PHI",
+        "play_id": "1001",
+        "next_play_id": "1026",
+        "seconds": 43.0
+      },
+      {
+        "game_id": "2026_01_WAS_PHI",
+        "play_id": "1026",
+        "next_play_id": "1049",
+        "seconds": 5.0
+      },
+      {
+        "game_id": "2026_01_WAS_PHI",
+        "play_id": "1222",
+        "next_play_id": "1256",
+        "seconds": 37.0
+      },
+      {
+        "game_id": "2026_01_WAS_PHI",
+        "play_id": "1311",
+        "next_play_id": "1334",
+        "seconds": 4.0
+      },
+      {
+        "game_id": "2026_01_WAS_PHI",
+        "play_id": "1334",
+        "next_play_id": "1359",
+        "seconds": 42.0
+      },
+      {
+        "game_id": "2026_01_WAS_PHI",
+        "play_id": "2269",
+        "next_play_id": "2298",
+        "seconds": 40.0
+      },
+      {
+        "game_id": "2026_01_WAS_PHI",
+        "play_id": "2298",
+        "next_play_id": "2321",
+        "seconds": 6.0
+      },
+      {
+        "game_id": "2026_01_WAS_PHI",
+        "play_id": "2503",
+        "next_play_id": "2525",
+        "seconds": 34.0
+      },
+      {
+        "game_id": "2026_01_WAS_PHI",
+        "play_id": "2525",
+        "next_play_id": "2550",
+        "seconds": 42.0
+      },
+      {
+        "game_id": "2026_01_WAS_PHI",
+        "play_id": "2606",
+        "next_play_id": "2628",
+        "seconds": 41.0
+      },
+      {
+        "game_id": "2026_01_WAS_PHI",
+        "play_id": "2628",
+        "next_play_id": "2651",
+        "seconds": 3.0
+      },
+      {
+        "game_id": "2026_01_WAS_PHI",
+        "play_id": "2817",
+        "next_play_id": "2846",
+        "seconds": 32.0
+      },
+      {
+        "game_id": "2026_02_WAS_DAL",
+        "play_id": "351",
+        "next_play_id": "376",
+        "seconds": 32.0
+      },
+      {
+        "game_id": "2026_02_WAS_DAL",
+        "play_id": "376",
+        "next_play_id": "398",
+        "seconds": 38.0
+      },
+      {
+        "game_id": "2026_02_WAS_DAL",
+        "play_id": "1813",
+        "next_play_id": "1845",
+        "seconds": 41.0
+      },
+      {
+        "game_id": "2026_02_WAS_DAL",
+        "play_id": "1845",
+        "next_play_id": "1868",
+        "seconds": 7.0
+      },
+      {
+        "game_id": "2026_02_WAS_DAL",
+        "play_id": "1868",
+        "next_play_id": "1890",
+        "seconds": 40.0
+      },
+      {
+        "game_id": "2026_02_WAS_DAL",
+        "play_id": "1890",
+        "next_play_id": "1912",
+        "seconds": 42.0
+      },
+      {
+        "game_id": "2026_02_WAS_DAL",
+        "play_id": "1912",
+        "next_play_id": "1934",
+        "seconds": 47.0
+      },
+      {
+        "game_id": "2026_02_WAS_DAL",
+        "play_id": "2284",
+        "next_play_id": "2318",
+        "seconds": 33.0
+      },
+      {
+        "game_id": "2026_02_WAS_DAL",
+        "play_id": "2318",
+        "next_play_id": "2352",
+        "seconds": 39.0
+      },
+      {
+        "game_id": "2026_03_SEA_WAS",
+        "play_id": "212",
+        "next_play_id": "244",
+        "seconds": 36.0
+      },
+      {
+        "game_id": "2026_03_SEA_WAS",
+        "play_id": "244",
+        "next_play_id": "266",
+        "seconds": 32.0
+      },
+      {
+        "game_id": "2026_03_SEA_WAS",
+        "play_id": "373",
+        "next_play_id": "401",
+        "seconds": 34.0
+      },
+      {
+        "game_id": "2026_03_SEA_WAS",
+        "play_id": "401",
+        "next_play_id": "423",
+        "seconds": 36.0
+      },
+      {
+        "game_id": "2026_03_SEA_WAS",
+        "play_id": "423",
+        "next_play_id": "445",
+        "seconds": 36.0
+      },
+      {
+        "game_id": "2026_03_SEA_WAS",
+        "play_id": "599",
+        "next_play_id": "629",
+        "seconds": 3.0
+      },
+      {
+        "game_id": "2026_03_SEA_WAS",
+        "play_id": "629",
+        "next_play_id": "651",
+        "seconds": 30.0
+      },
+      {
+        "game_id": "2026_03_SEA_WAS",
+        "play_id": "822",
+        "next_play_id": "857",
+        "seconds": 5.0
+      },
+      {
+        "game_id": "2026_03_SEA_WAS",
+        "play_id": "1283",
+        "next_play_id": "1305",
+        "seconds": 42.0
+      },
+      {
+        "game_id": "2026_03_SEA_WAS",
+        "play_id": "1476",
+        "next_play_id": "1498",
+        "seconds": 29.0
+      },
+      {
+        "game_id": "2026_03_SEA_WAS",
+        "play_id": "1498",
+        "next_play_id": "1523",
+        "seconds": 37.0
+      },
+      {
+        "game_id": "2026_03_SEA_WAS",
+        "play_id": "1523",
+        "next_play_id": "1548",
+        "seconds": 37.0
+      },
+      {
+        "game_id": "2026_03_SEA_WAS",
+        "play_id": "1575",
+        "next_play_id": "1605",
+        "seconds": 3.0
+      },
+      {
+        "game_id": "2026_03_SEA_WAS",
+        "play_id": "1605",
+        "next_play_id": "1635",
+        "seconds": 32.0
+      },
+      {
+        "game_id": "2026_03_SEA_WAS",
+        "play_id": "1635",
+        "next_play_id": "1657",
+        "seconds": 40.0
+      },
+      {
+        "game_id": "2026_03_SEA_WAS",
+        "play_id": "2510",
+        "next_play_id": "2535",
+        "seconds": 38.0
+      },
+      {
+        "game_id": "2026_03_SEA_WAS",
+        "play_id": "2535",
+        "next_play_id": "2557",
+        "seconds": 39.0
+      },
+      {
+        "game_id": "2026_03_SEA_WAS",
+        "play_id": "2689",
+        "next_play_id": "2714",
+        "seconds": 35.0
+      },
+      {
+        "game_id": "2026_03_SEA_WAS",
+        "play_id": "2714",
+        "next_play_id": "2739",
+        "seconds": 37.0
+      },
+      {
+        "game_id": "2026_03_SEA_WAS",
+        "play_id": "3072",
+        "next_play_id": "3110",
+        "seconds": 4.0
+      },
+      {
+        "game_id": "2026_03_SEA_WAS",
+        "play_id": "3110",
+        "next_play_id": "3132",
+        "seconds": 39.0
+      },
+      {
+        "game_id": "2026_03_SEA_WAS",
+        "play_id": "3310",
+        "next_play_id": "3340",
+        "seconds": 36.0
+      },
+      {
+        "game_id": "2026_03_SEA_WAS",
+        "play_id": "3340",
+        "next_play_id": "3362",
+        "seconds": 42.0
+      },
+      {
+        "game_id": "2026_03_SEA_WAS",
+        "play_id": "3431",
+        "next_play_id": "3453",
+        "seconds": 40.0
+      },
+      {
+        "game_id": "2026_04_IND_WAS",
+        "play_id": "115",
+        "next_play_id": "137",
+        "seconds": 21.0
+      },
+      {
+        "game_id": "2026_04_IND_WAS",
+        "play_id": "137",
+        "next_play_id": "159",
+        "seconds": 41.0
+      },
+      {
+        "game_id": "2026_04_IND_WAS",
+        "play_id": "339",
+        "next_play_id": "368",
+        "seconds": 47.0
+      },
+      {
+        "game_id": "2026_04_IND_WAS",
+        "play_id": "368",
+        "next_play_id": "390",
+        "seconds": 40.0
+      },
+      {
+        "game_id": "2026_04_IND_WAS",
+        "play_id": "390",
+        "next_play_id": "420",
+        "seconds": 44.0
+      },
+      {
+        "game_id": "2026_04_IND_WAS",
+        "play_id": "420",
+        "next_play_id": "450",
+        "seconds": 31.0
+      },
+      {
+        "game_id": "2026_04_IND_WAS",
+        "play_id": "450",
+        "next_play_id": "473",
+        "seconds": 8.0
+      },
+      {
+        "game_id": "2026_04_IND_WAS",
+        "play_id": "473",
+        "next_play_id": "495",
+        "seconds": 44.0
+      },
+      {
+        "game_id": "2026_04_IND_WAS",
+        "play_id": "705",
+        "next_play_id": "734",
+        "seconds": 40.0
+      },
+      {
+        "game_id": "2026_04_IND_WAS",
+        "play_id": "734",
+        "next_play_id": "761",
+        "seconds": 33.0
+      },
+      {
+        "game_id": "2026_04_IND_WAS",
+        "play_id": "761",
+        "next_play_id": "786",
+        "seconds": 39.0
+      },
+      {
+        "game_id": "2026_04_IND_WAS",
+        "play_id": "786",
+        "next_play_id": "809",
+        "seconds": 4.0
+      },
+      {
+        "game_id": "2026_04_IND_WAS",
+        "play_id": "1067",
+        "next_play_id": "1089",
+        "seconds": 41.0
+      },
+      {
+        "game_id": "2026_04_IND_WAS",
+        "play_id": "1089",
+        "next_play_id": "1114",
+        "seconds": 43.0
+      },
+      {
+        "game_id": "2026_04_IND_WAS",
+        "play_id": "1114",
+        "next_play_id": "1136",
+        "seconds": 42.0
+      },
+      {
+        "game_id": "2026_04_IND_WAS",
+        "play_id": "1136",
+        "next_play_id": "1159",
+        "seconds": 6.0
+      },
+      {
+        "game_id": "2026_04_IND_WAS",
+        "play_id": "1398",
+        "next_play_id": "1420",
+        "seconds": 40.0
+      },
+      {
+        "game_id": "2026_04_IND_WAS",
+        "play_id": "1420",
+        "next_play_id": "1443",
+        "seconds": 4.0
+      },
+      {
+        "game_id": "2026_04_IND_WAS",
+        "play_id": "1443",
+        "next_play_id": "1473",
+        "seconds": 35.0
+      },
+      {
+        "game_id": "2026_04_IND_WAS",
+        "play_id": "1775",
+        "next_play_id": "1800",
+        "seconds": 38.0
+      },
+      {
+        "game_id": "2026_04_IND_WAS",
+        "play_id": "2188",
+        "next_play_id": "2210",
+        "seconds": 37.0
+      },
+      {
+        "game_id": "2026_04_IND_WAS",
+        "play_id": "2856",
+        "next_play_id": "2881",
+        "seconds": 38.0
+      },
+      {
+        "game_id": "2026_04_IND_WAS",
+        "play_id": "2881",
+        "next_play_id": "2903",
+        "seconds": 39.0
+      },
+      {
+        "game_id": "2026_04_IND_WAS",
+        "play_id": "2903",
+        "next_play_id": "2926",
+        "seconds": 4.0
+      },
+      {
+        "game_id": "2026_04_IND_WAS",
+        "play_id": "3097",
+        "next_play_id": "3124",
+        "seconds": 40.0
+      },
+      {
+        "game_id": "2026_05_NYG_WAS",
+        "play_id": "63",
+        "next_play_id": "93",
+        "seconds": 25.0
+      },
+      {
+        "game_id": "2026_05_NYG_WAS",
+        "play_id": "93",
+        "next_play_id": "115",
+        "seconds": 42.0
+      },
+      {
+        "game_id": "2026_05_NYG_WAS",
+        "play_id": "115",
+        "next_play_id": "140",
+        "seconds": 40.0
+      },
+      {
+        "game_id": "2026_05_NYG_WAS",
+        "play_id": "535",
+        "next_play_id": "570",
+        "seconds": 22.0
+      },
+      {
+        "game_id": "2026_05_NYG_WAS",
+        "play_id": "570",
+        "next_play_id": "590",
+        "seconds": 44.0
+      },
+      {
+        "game_id": "2026_05_NYG_WAS",
+        "play_id": "746",
+        "next_play_id": "776",
+        "seconds": 3.0
+      },
+      {
+        "game_id": "2026_05_NYG_WAS",
+        "play_id": "776",
+        "next_play_id": "799",
+        "seconds": 5.0
+      },
+      {
+        "game_id": "2026_05_NYG_WAS",
+        "play_id": "993",
+        "next_play_id": "1015",
+        "seconds": 34.0
+      },
+      {
+        "game_id": "2026_05_NYG_WAS",
+        "play_id": "1057",
+        "next_play_id": "1079",
+        "seconds": 37.0
+      },
+      {
+        "game_id": "2026_05_NYG_WAS",
+        "play_id": "1079",
+        "next_play_id": "1101",
+        "seconds": 34.0
+      },
+      {
+        "game_id": "2026_05_NYG_WAS",
+        "play_id": "1101",
+        "next_play_id": "1131",
+        "seconds": 33.0
+      },
+      {
+        "game_id": "2026_05_NYG_WAS",
+        "play_id": "1131",
+        "next_play_id": "1153",
+        "seconds": 42.0
+      },
+      {
+        "game_id": "2026_05_NYG_WAS",
+        "play_id": "1153",
+        "next_play_id": "1178",
+        "seconds": 39.0
+      },
+      {
+        "game_id": "2026_05_NYG_WAS",
+        "play_id": "1178",
+        "next_play_id": "1200",
+        "seconds": 37.0
+      },
+      {
+        "game_id": "2026_05_NYG_WAS",
+        "play_id": "1200",
+        "next_play_id": "1222",
+        "seconds": 40.0
+      },
+      {
+        "game_id": "2026_05_NYG_WAS",
+        "play_id": "1222",
+        "next_play_id": "1244",
+        "seconds": 47.0
+      },
+      {
+        "game_id": "2026_05_NYG_WAS",
+        "play_id": "1315",
+        "next_play_id": "1340",
+        "seconds": 41.0
+      },
+      {
+        "game_id": "2026_05_NYG_WAS",
+        "play_id": "1614",
+        "next_play_id": "1643",
+        "seconds": 42.0
+      },
+      {
+        "game_id": "2026_05_NYG_WAS",
+        "play_id": "2488",
+        "next_play_id": "2513",
+        "seconds": 41.0
+      },
+      {
+        "game_id": "2026_05_NYG_WAS",
+        "play_id": "2513",
+        "next_play_id": "2535",
+        "seconds": 38.0
+      },
+      {
+        "game_id": "2026_05_NYG_WAS",
+        "play_id": "2591",
+        "next_play_id": "2613",
+        "seconds": 45.0
+      }
+    ],
+    "dropbacks_by_game": [
+      {
+        "game_id": "2026_01_WAS_PHI",
+        "attempts": 34,
+        "sacks": 1,
+        "scrambles": 3,
+        "spikes": 0,
+        "dropbacks": 38
+      },
+      {
+        "game_id": "2026_02_WAS_DAL",
+        "attempts": 35,
+        "sacks": 0,
+        "scrambles": 7,
+        "spikes": 0,
+        "dropbacks": 42
+      },
+      {
+        "game_id": "2026_03_SEA_WAS",
+        "attempts": 31,
+        "sacks": 2,
+        "scrambles": 2,
+        "spikes": 0,
+        "dropbacks": 35
+      },
+      {
+        "game_id": "2026_04_IND_WAS",
+        "attempts": 37,
+        "sacks": 2,
+        "scrambles": 2,
+        "spikes": 0,
+        "dropbacks": 41
+      },
+      {
+        "game_id": "2026_05_NYG_WAS",
+        "attempts": 25,
+        "sacks": 5,
+        "scrambles": 7,
+        "spikes": 0,
+        "dropbacks": 37
+      }
+    ],
+    "dropbacks": 193,
+    "four_man": {
+      "n": 110,
+      "denominator": 211,
+      "defensive_dropbacks": 212,
+      "joined": 212,
+      "games": [
+        "2026_01_WAS_PHI",
+        "2026_02_WAS_DAL",
+        "2026_03_SEA_WAS",
+        "2026_04_IND_WAS",
+        "2026_05_NYG_WAS"
+      ],
+      "excluded": 1,
+      "rate": 52.132701421800945
+    },
+    "usage": {
+      "team_targets": 152,
+      "team_air_yards": 1473.0,
+      "receivers": [
+        {
+          "id": "00-0031588",
+          "pbp_name": "S.Diggs",
+          "targets": 31,
+          "receptions": 18,
+          "yards": 170.0,
+          "air_yards": 280.0,
+          "explosive": 1,
+          "epa": 4.670694168371838,
+          "games": 4,
+          "td": 3,
+          "target_share": 20.394736842105264,
+          "air_share": 19.008825526137134
+        },
+        {
+          "id": "00-0035659",
+          "pbp_name": "T.McLaurin",
+          "targets": 26,
+          "receptions": 14,
+          "yards": 203.0,
+          "air_yards": 324.0,
+          "explosive": 4,
+          "epa": 11.155244669644167,
+          "games": 4,
+          "td": 1,
+          "target_share": 17.105263157894736,
+          "air_share": 21.9959266802444
+        },
+        {
+          "id": "00-0041040",
+          "pbp_name": "A.Williams",
+          "targets": 22,
+          "receptions": 15,
+          "yards": 155.0,
+          "air_yards": 239.0,
+          "explosive": 1,
+          "epa": 5.009497421211552,
+          "games": 5,
+          "td": 1,
+          "target_share": 14.473684210526315,
+          "air_share": 16.22539035980991
+        },
+        {
+          "id": "00-0036626",
+          "pbp_name": "D.Brown",
+          "targets": 15,
+          "receptions": 8,
+          "yards": 88.0,
+          "air_yards": 267.0,
+          "explosive": 1,
+          "epa": -4.013982845450022,
+          "games": 5,
+          "td": 0,
+          "target_share": 9.868421052631579,
+          "air_share": 18.126272912423627
+        },
+        {
+          "id": "00-0037809",
+          "pbp_name": "C.Okonkwo",
+          "targets": 13,
+          "receptions": 8,
+          "yards": 81.0,
+          "air_yards": 100.0,
+          "explosive": 2,
+          "epa": 1.8686358098639133,
+          "games": 3,
+          "td": 0,
+          "target_share": 8.552631578947368,
+          "air_share": 6.788866259334691
+        },
+        {
+          "id": "00-0037742",
+          "pbp_name": "T.Burks",
+          "targets": 11,
+          "receptions": 5,
+          "yards": 86.0,
+          "air_yards": 215.0,
+          "explosive": 1,
+          "epa": 2.129615230797742,
+          "games": 4,
+          "td": 2,
+          "target_share": 7.2368421052631575,
+          "air_share": 14.596062457569586
+        },
+        {
+          "id": "00-0037256",
+          "pbp_name": "R.White",
+          "targets": 10,
+          "receptions": 10,
+          "yards": 53.0,
+          "air_yards": 4.0,
+          "explosive": 0,
+          "epa": 0.3212409190803368,
+          "games": 4,
+          "td": 1,
+          "target_share": 6.578947368421052,
+          "air_share": 0.27155465037338766
+        },
+        {
+          "id": "00-0040242",
+          "pbp_name": "J.Croskey-Merritt",
+          "targets": 7,
+          "receptions": 5,
+          "yards": 40.0,
+          "air_yards": 4.0,
+          "explosive": 1,
+          "epa": -1.4285798734053998,
+          "games": 4,
+          "td": 0,
+          "target_share": 4.605263157894737,
+          "air_share": 0.27155465037338766
+        },
+        {
+          "id": "00-0036628",
+          "pbp_name": "J.Bates",
+          "targets": 5,
+          "receptions": 4,
+          "yards": 23.0,
+          "air_yards": 8.0,
+          "explosive": 0,
+          "epa": -0.6211978085921139,
+          "games": 3,
+          "td": 0,
+          "target_share": 3.289473684210526,
+          "air_share": 0.5431093007467753
+        },
+        {
+          "id": "00-0039686",
+          "pbp_name": "C.Yankoff",
+          "targets": 4,
+          "receptions": 2,
+          "yards": 16.0,
+          "air_yards": 21.0,
+          "explosive": 0,
+          "epa": -1.465071399346928,
+          "games": 3,
+          "td": 0,
+          "target_share": 2.6315789473684212,
+          "air_share": 1.4256619144602851
+        },
+        {
+          "id": "00-0033699",
+          "pbp_name": "A.Ekeler",
+          "targets": 3,
+          "receptions": 2,
+          "yards": 26.0,
+          "air_yards": -2.0,
+          "explosive": 0,
+          "epa": 2.312957441085019,
+          "games": 2,
+          "td": 0,
+          "target_share": 1.9736842105263157,
+          "air_share": -0.13577732518669383
+        },
+        {
+          "id": "00-0040164",
+          "pbp_name": "J.Lane",
+          "targets": 2,
+          "receptions": 2,
+          "yards": 25.0,
+          "air_yards": 2.0,
+          "explosive": 1,
+          "epa": 0.81670849001966,
+          "games": 2,
+          "td": 0,
+          "target_share": 1.3157894736842106,
+          "air_share": 0.13577732518669383
+        },
+        {
+          "id": "00-0039912",
+          "pbp_name": "B.Sinnott",
+          "targets": 2,
+          "receptions": 1,
+          "yards": 6.0,
+          "air_yards": 11.0,
+          "explosive": 0,
+          "epa": 0.053235139930620956,
+          "games": 2,
+          "td": 0,
+          "target_share": 1.3157894736842106,
+          "air_share": 0.7467752885268161
+        },
+        {
+          "id": "00-0039913",
+          "pbp_name": "B.Coleman",
+          "targets": 1,
+          "receptions": 1,
+          "yards": 13.0,
+          "air_yards": 0.0,
+          "explosive": 0,
+          "epa": 0.807865507318638,
+          "games": 1,
+          "td": 0,
+          "target_share": 0.6578947368421053,
+          "air_share": 0.0
+        }
+      ],
+      "rushers": [
+        {
+          "id": "00-0040242",
+          "pbp_name": "J.Croskey-Merritt",
+          "carries": 67,
+          "yards": 239.0,
+          "epa": -6.588708496361506,
+          "success": 24,
+          "games": 5,
+          "td": 2,
+          "epa_per_carry": -0.09833893278151502,
+          "success_rate": 35.82089552238806
+        },
+        {
+          "id": "00-0037256",
+          "pbp_name": "R.White",
+          "carries": 29,
+          "yards": 118.0,
+          "epa": -2.904552605965058,
+          "success": 12,
+          "games": 4,
+          "td": 0,
+          "epa_per_carry": -0.1001569864125882,
+          "success_rate": 41.37931034482759
+        },
+        {
+          "id": "00-0039910",
+          "pbp_name": "J.Daniels",
+          "carries": 20,
+          "yards": 204.0,
+          "epa": 13.632981076720167,
+          "success": 12,
+          "games": 3,
+          "td": 2,
+          "epa_per_carry": 0.6816490538360084,
+          "success_rate": 60.0
+        },
+        {
+          "id": "00-0041096",
+          "pbp_name": "K.Allen",
+          "carries": 12,
+          "yards": 41.0,
+          "epa": -3.8254563225782454,
+          "success": 6,
+          "games": 3,
+          "td": 0,
+          "epa_per_carry": -0.31878802688152047,
+          "success_rate": 50.0
+        },
+        {
+          "id": "00-0033699",
+          "pbp_name": "A.Ekeler",
+          "carries": 7,
+          "yards": 28.0,
+          "epa": -0.29869518056511923,
+          "success": 3,
+          "games": 2,
+          "td": 0,
+          "epa_per_carry": -0.042670740080731316,
+          "success_rate": 42.857142857142854
+        },
+        {
+          "id": "00-0032268",
+          "pbp_name": "M.Mariota",
+          "carries": 5,
+          "yards": 51.0,
+          "epa": 2.260187572719399,
+          "success": 2,
+          "games": 3,
+          "td": 0,
+          "epa_per_carry": 0.45203751454387986,
+          "success_rate": 40.0
+        },
+        {
+          "id": "00-0041117",
+          "pbp_name": "A.Kaliakmanis",
+          "carries": 3,
+          "yards": 16.0,
+          "epa": -1.302189531968906,
+          "success": 0,
+          "games": 1,
+          "td": 0,
+          "epa_per_carry": -0.4340631773229687,
+          "success_rate": 0.0
+        },
+        {
+          "id": "00-0035567",
+          "pbp_name": "C.Reynolds",
+          "carries": 2,
+          "yards": 4.0,
+          "epa": -3.030120067996908,
+          "success": 0,
+          "games": 1,
+          "td": 0,
+          "epa_per_carry": -1.515060033998454,
+          "success_rate": 0.0
+        }
+      ]
+    },
+    "quarterbacks": [
+      {
+        "id": "00-0039910",
+        "pbp_name": "J.Daniels",
+        "dropbacks": 98,
+        "qb_plays": 102,
+        "epa_per_qb_play": 0.14925153855864357,
+        "epa_per_dropback": 0.19225996686722946,
+        "attempts": 76,
+        "completion": 60.526315789473685,
+        "adot": 8.855263157894736,
+        "sacks": 6,
+        "scrambles": 16,
+        "scramble_rate": 16.3265306122449,
+        "games": [
+          "2026_01_WAS_PHI",
+          "2026_02_WAS_DAL",
+          "2026_05_NYG_WAS"
+        ],
+        "cpoe": 2.0846080473240707
+      },
+      {
+        "id": "00-0032268",
+        "pbp_name": "M.Mariota",
+        "dropbacks": 57,
+        "qb_plays": 59,
+        "epa_per_qb_play": 0.15143755238547998,
+        "epa_per_dropback": 0.09470256599213052,
+        "attempts": 51,
+        "completion": 64.70588235294117,
+        "adot": 8.862745098039216,
+        "sacks": 3,
+        "scrambles": 3,
+        "scramble_rate": 5.2631578947368425,
+        "games": [
+          "2026_02_WAS_DAL",
+          "2026_03_SEA_WAS",
+          "2026_04_IND_WAS"
+        ],
+        "cpoe": 3.260208904743196
+      },
+      {
+        "id": "00-0041117",
+        "pbp_name": "A.Kaliakmanis",
+        "dropbacks": 36,
+        "qb_plays": 37,
+        "epa_per_qb_play": -0.3108947935885429,
+        "epa_per_dropback": -0.2955728014252,
+        "attempts": 33,
+        "completion": 45.45454545454545,
+        "adot": 12.0,
+        "sacks": 1,
+        "scrambles": 2,
+        "scramble_rate": 5.555555555555555,
+        "games": [
+          "2026_04_IND_WAS"
+        ],
+        "cpoe": -11.845271149650216
+      },
+      {
+        "id": "00-0041040",
+        "pbp_name": "A.Williams",
+        "dropbacks": 1,
+        "qb_plays": 1,
+        "epa_per_qb_play": -0.581719929818064,
+        "epa_per_dropback": -0.581719929818064,
+        "attempts": 1,
+        "completion": 0.0,
+        "adot": 23.0,
+        "sacks": 0,
+        "scrambles": 0,
+        "scramble_rate": 0.0,
+        "games": [
+          "2026_02_WAS_DAL"
+        ],
+        "cpoe": -30.8303147554398
+      },
+      {
+        "id": "00-0036626",
+        "pbp_name": "D.Brown",
+        "dropbacks": 1,
+        "qb_plays": 1,
+        "epa_per_qb_play": -0.464697045225403,
+        "epa_per_dropback": -0.464697045225403,
+        "attempts": 1,
+        "completion": 100.0,
+        "adot": -6.0,
+        "sacks": 0,
+        "scrambles": 0,
+        "scramble_rate": 0.0,
+        "games": [
+          "2026_02_WAS_DAL"
+        ],
+        "cpoe": 11.77077293396
+      }
+    ],
+    "depth": [
+      [
+        "WR",
+        "Terry McLaurin",
+        "Treylon Burks"
+      ],
+      [
+        "LT",
+        "Brandon Coleman",
+        "Andrew Wylie"
+      ],
+      [
+        "LG",
+        "Chris Paul",
+        "Tanoa Togiai"
+      ],
+      [
+        "C",
+        "Nick Allegretti",
+        "Matt Gulbin"
+      ],
+      [
+        "RG",
+        "Sam Cosmi",
+        "Tanoa Togiai"
+      ],
+      [
+        "RT",
+        "Josh Conerly Jr.",
+        "Andrew Wylie"
+      ],
+      [
+        "TE",
+        "Chig Okonkwo",
+        "Ben Sinnott"
+      ],
+      [
+        "TE",
+        "John Bates",
+        "Colson Yankoff"
+      ],
+      [
+        "WR",
+        "Stefon Diggs",
+        "Jaylin Lane"
+      ],
+      [
+        "WR",
+        "Dyami Brown",
+        "Antonio Williams",
+        "Luke McCaffrey"
+      ],
+      [
+        "QB",
+        "Jayden Daniels",
+        "Marcus Mariota",
+        "Athan Kaliakmanis"
+      ],
+      [
+        "RB",
+        "Jacory Croskey-Merritt",
+        "Rachaad White",
+        "Austin Ekeler"
+      ],
+      [
+        "DL",
+        "Daron Payne"
+      ],
+      [
+        "DL",
+        "Tim Settle",
+        "Shy Tuttle"
+      ],
+      [
+        "DL",
+        "Javon Kinlaw",
+        "Charles Omenihu"
+      ],
+      [
+        "OLB",
+        "Odafe Oweh",
+        "Joshua Josephs"
+      ],
+      [
+        "LB",
+        "Sonny Styles",
+        "Kain Medrano"
+      ],
+      [
+        "LB",
+        "Frankie Luvu",
+        "Kain Medrano"
+      ],
+      [
+        "OLB",
+        "K'Lavon Chaisson",
+        "Dorance Armstrong",
+        "Javontae Jean-Baptiste"
+      ],
+      [
+        "CB",
+        "Amik Robertson",
+        "Rasul Douglas"
+      ],
+      [
+        "CB",
+        "Mike Sainristil",
+        "Fabian Moreau"
+      ],
+      [
+        "SS",
+        "Nick Cross",
+        "Tyler Owens"
+      ],
+      [
+        "FS",
+        "Jeremy Reaves",
+        "Quan Martin",
+        "Percy Butler"
+      ],
+      [
+        "P",
+        "Tress Way"
+      ],
+      [
+        "K",
+        "Drew Stevens"
+      ],
+      [
+        "H",
+        "Tress Way"
+      ],
+      [
+        "LS",
+        "Tyler Ott"
+      ],
+      [
+        "KR",
+        "Luke McCaffrey",
+        "Jaylin Lane",
+        "Dyami Brown"
+      ],
+      [
+        "PR",
+        "Jaylin Lane",
+        "Luke McCaffrey",
+        "Treylon Burks"
+      ]
+    ],
+    "injuries_week6": [
+      {
+        "name": "Trey Amos",
+        "position": "CB",
+        "injury": "Ankle",
+        "thu": "FP",
+        "fri": "FP",
+        "sat": "FP",
+        "game_status": "QUESTIONABLE"
+      },
+      {
+        "name": "Treylon Burks",
+        "position": "WR",
+        "injury": "",
+        "thu": "LP",
+        "fri": "LP",
+        "sat": "LP",
+        "game_status": "UNSPECIFIED"
+      },
+      {
+        "name": "Percy Butler",
+        "position": "S",
+        "injury": "Hamstring",
+        "thu": "DNP",
+        "fri": "LP",
+        "sat": "LP",
+        "game_status": "QUESTIONABLE"
+      },
+      {
+        "name": "K'Lavon Chaisson",
+        "position": "OLB",
+        "injury": "",
+        "thu": "FP",
+        "fri": "DNP",
+        "sat": "FP",
+        "game_status": "UNSPECIFIED"
+      },
+      {
+        "name": "Jacory Croskey-Merritt",
+        "position": "RB",
+        "injury": "Groin",
+        "thu": "DNP",
+        "fri": "DNP",
+        "sat": "DNP",
+        "game_status": "OUT"
+      },
+      {
+        "name": "Nick Cross",
+        "position": "S",
+        "injury": "Illness",
+        "thu": "FP",
+        "fri": "FP",
+        "sat": "FP",
+        "game_status": "QUESTIONABLE"
+      },
+      {
+        "name": "Jayden Daniels",
+        "position": "QB",
+        "injury": "",
+        "thu": "FP",
+        "fri": "FP",
+        "sat": "FP",
+        "game_status": "UNSPECIFIED"
+      },
+      {
+        "name": "Stefon Diggs",
+        "position": "WR",
+        "injury": "Hamstring",
+        "thu": "DNP",
+        "fri": "LP",
+        "sat": "LP",
+        "game_status": "QUESTIONABLE"
+      },
+      {
+        "name": "Austin Ekeler",
+        "position": "RB",
+        "injury": "",
+        "thu": "LP",
+        "fri": "LP",
+        "sat": "LP",
+        "game_status": "UNSPECIFIED"
+      },
+      {
+        "name": "Javontae Jean-Baptiste",
+        "position": "OLB",
+        "injury": "Pectoral",
+        "thu": "DNP",
+        "fri": "DNP",
+        "sat": "DNP",
+        "game_status": "OUT"
+      },
+      {
+        "name": "Javon Kinlaw",
+        "position": "DT",
+        "injury": "Ankle, Knee",
+        "thu": "FP",
+        "fri": "DNP",
+        "sat": "LP",
+        "game_status": "QUESTIONABLE"
+      },
+      {
+        "name": "Jordan Magee",
+        "position": "LB",
+        "injury": "Hamstring",
+        "thu": "LP",
+        "fri": "LP",
+        "sat": "LP",
+        "game_status": "QUESTIONABLE"
+      },
+      {
+        "name": "Marcus Mariota",
+        "position": "QB",
+        "injury": "Knee",
+        "thu": "DNP",
+        "fri": "DNP",
+        "sat": "DNP",
+        "game_status": "OUT"
+      },
+      {
+        "name": "Quan Martin",
+        "position": "S",
+        "injury": "",
+        "thu": "LP",
+        "fri": "FP",
+        "sat": "FP",
+        "game_status": "UNSPECIFIED"
+      },
+      {
+        "name": "Terry McLaurin",
+        "position": "WR",
+        "injury": "",
+        "thu": "LP",
+        "fri": "DNP",
+        "sat": "LP",
+        "game_status": "UNSPECIFIED"
+      },
+      {
+        "name": "Jeremy McNichols",
+        "position": "RB",
+        "injury": "Quadricep",
+        "thu": "FP",
+        "fri": "FP",
+        "sat": "FP",
+        "game_status": "QUESTIONABLE"
+      },
+      {
+        "name": "Fabian Moreau",
+        "position": "CB",
+        "injury": "",
+        "thu": "LP",
+        "fri": "LP",
+        "sat": "LP",
+        "game_status": "UNSPECIFIED"
+      },
+      {
+        "name": "Charles Omenihu",
+        "position": "DE",
+        "injury": "Groin, Ankle",
+        "thu": "DNP",
+        "fri": "DNP",
+        "sat": "DNP",
+        "game_status": "OUT"
+      },
+      {
+        "name": "Tyler Owens",
+        "position": "S",
+        "injury": "Hamstring",
+        "thu": "DNP",
+        "fri": "LP",
+        "sat": "LP",
+        "game_status": "QUESTIONABLE"
+      },
+      {
+        "name": "Lucas Patrick",
+        "position": "G",
+        "injury": "Illness",
+        "thu": "",
+        "fri": "LP",
+        "sat": "FP",
+        "game_status": "QUESTIONABLE"
+      },
+      {
+        "name": "Jeremy Reaves",
+        "position": "S",
+        "injury": "",
+        "thu": "LP",
+        "fri": "LP",
+        "sat": "LP",
+        "game_status": "UNSPECIFIED"
+      },
+      {
+        "name": "Rachaad White",
+        "position": "RB",
+        "injury": "",
+        "thu": "FP",
+        "fri": "LP",
+        "sat": "LP",
+        "game_status": "UNSPECIFIED"
+      }
+    ],
+    "injuries_published_status_article": "2026-10-17T17:04:41.368Z",
+    "sharp": {
+      "offensive-line": [
+        "38.3",
+        "34.8",
+        "3.1",
+        "1.0",
+        "16.6"
+      ],
+      "defensive-line": [
+        "33.5",
+        "28.7",
+        "0.7",
+        "22.2"
+      ],
+      "offensive-tendencies": [
+        "44.4",
+        "15.3",
+        "9.2",
+        "70.3",
+        "8.1"
+      ],
+      "defensive-tendencies": [
+        "43.2",
+        "40.2",
+        "22.1",
+        "55.0"
+      ],
+      "coverage": [
+        "14.6",
+        "76.0",
+        "28.6",
+        "64.3"
+      ]
+    },
+    "upcoming": {
+      "id": "aad58635-4feb-11f1-abca-2c54536568a9",
+      "home": "San Francisco 49ers",
+      "away": "Washington Commanders",
+      "time_utc": "2026-10-20T00:15:00Z",
+      "local_date": "2026-10-19",
+      "local_time": "8:15 PM",
+      "venue": {
+        "id": "00082099-57dc-7d8f-dbdb-9a693342cda6",
+        "name": "Levi's® Stadium",
+        "city": "Santa Clara",
+        "country": "USA"
+      },
+      "neutral_site": false,
+      "status": "SCHEDULED"
+    }
+  },
+  "_meta": {
+    "built_at": "2026-10-19T16:18:07.443036+00:00",
+    "source_manifest": "week6-mnf-source-manifest.json",
+    "sumer_team_label": "10-19-2026 09:23 AM EST",
+    "completed_games_by_week": {
+      "01": 16,
+      "02": 16,
+      "03": 16,
+      "04": 16,
+      "05": 15,
+      "06": 13
+    },
+    "league_nflverse_weeks_1_5": {
+      "epa_play": 0.007189515773696063,
+      "success": 43.54938910747567,
+      "pass_epa": 0.06450700014600354,
+      "pass_n": 5874,
+      "run_epa": -0.08196355898604403,
+      "run_n": 3785,
+      "plays": 9658,
+      "turnovers": 188
+    },
+    "league_nflverse_all_completed": {
+      "epa_play": -0.001849409545800362,
+      "success": 43.21292943566193,
+      "pass_epa": 0.05191221591699716,
+      "pass_n": 6933,
+      "run_epa": -0.08690561432169147,
+      "run_n": 4391,
+      "plays": 11323,
+      "turnovers": 219
+    },
+    "personnel_issues": []
+  }
+}

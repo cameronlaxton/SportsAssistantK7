@@ -1,0 +1,9 @@
+{
+  "key": "nfl-standings",
+  "url": "https://www.nfl.com/standings/",
+  "file": "nfl-standings-2026-10-06.html",
+  "final_url": "https://www.nfl.com/standings/",
+  "retrieved_at": "2026-10-06T14:42:17.629968+00:00",
+  "bytes": 230170,
+  "sha256": "a77eb8e3834c63bebf28b94d6c07b839835410a5c8a06fe20deda14effe0f434"
+}

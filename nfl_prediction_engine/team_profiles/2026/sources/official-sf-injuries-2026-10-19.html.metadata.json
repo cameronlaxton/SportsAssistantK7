@@ -1,0 +1,10 @@
+{
+  "key": "official-sf-injuries",
+  "url": "https://www.49ers.com/team/injury-report/",
+  "batch": "20261019T161225Z",
+  "final_url": "https://www.49ers.com/team/injury-report/",
+  "retrieved_at": "2026-10-19T16:12:28.032691+00:00",
+  "bytes": 393892,
+  "sha256": "39bc4f7517d051085bcdab5d83528323ea0b963bdad83386f570ed7cadce3a89",
+  "file": "official-sf-injuries-2026-10-19.html"
+}

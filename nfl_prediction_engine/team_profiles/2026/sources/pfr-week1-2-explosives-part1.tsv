@@ -1,0 +1,47 @@
+week	date	game_id	player_id	player	yards	raw_detail
+1	2026-09-09	202609090sea	/players/S/SmitJa06.htm	Jaxon Smith-Njigba	21	Drew Lock pass complete deep middle to Jaxon Smith-Njigba for 21 yards (tackle by Craig Woodson)
+1	2026-09-09	202609090sea	/players/K/KuppCo00.htm	Cooper Kupp	24	Drew Lock pass complete deep right to Cooper Kupp for 24 yards (tackle by Marcus Jones)
+1	2026-09-09	202609090sea	/players/S/SmitJa06.htm	Jaxon Smith-Njigba	45	Drew Lock pass complete short left to Jaxon Smith-Njigba for 45 yards, touchdown
+1	2026-09-10	202609100ram	/players/N/NacuPu00.htm	Puka Nacua	41	Matthew Stafford pass complete deep right to Puka Nacua for 41 yards (tackle by Marques Sigle and Renardo Green)
+1	2026-09-10	202609100ram	/players/R/RobiDe01.htm	Demarcus Robinson	39	Brock Purdy pass complete deep middle to Demarcus Robinson for 39 yards, touchdown
+1	2026-09-10	202609100ram	/players/N/NacuPu00.htm	Puka Nacua	23	Matthew Stafford pass complete deep middle to Puka Nacua for 23 yards (tackle by Deommodore Lenoir and Marques Sigle)
+1	2026-09-13	202609130oti	/players/C/CoopOm00.htm	Omar Cooper	30	Geno Smith pass complete short left to Omar Cooper for 30 yards (tackle by Alontae Taylor and Jermaine Johnson)
+1	2026-09-13	202609130oti	/players/W/WilsGa00.htm	Garrett Wilson	31	Geno Smith pass complete deep right to Garrett Wilson for 31 yards (tackle by Alontae Taylor)
+1	2026-09-13	202609130oti	/players/M/MitcAd00.htm	Adonai Mitchell	40	Geno Smith pass complete deep right to Adonai Mitchell for 40 yards (tackle by Amani Hooker)
+1	2026-09-13	202609130oti	/players/W/WilsGa00.htm	Garrett Wilson	22	Geno Smith pass complete deep left to Garrett Wilson for 22 yards (tackle by Cordale Flott)
+1	2026-09-13	202609130htx	/players/C/CollNi00.htm	Nico Collins	25	C.J. Stroud pass complete deep right to Nico Collins for 25 yards (tackle by C.J. Gardner-Johnson)
+1	2026-09-13	202609130htx	/players/K/KincDa00.htm	Dalton Kincaid	38	Josh Allen pass complete deep right to Dalton Kincaid for 38 yards (tackle by Derek Stingley)
+1	2026-09-13	202609130htx	/players/M/MoorD.00.htm	D.J. Moore	43	Josh Allen pass complete deep right to D.J. Moore for 43 yards, touchdown
+1	2026-09-13	202609130htx	/players/N/NoelJa00.htm	Jaylin Noel	35	C.J. Stroud pass complete short middle to Jaylin Noel for 35 yards (tackle by C.J. Gardner-Johnson)
+1	2026-09-13	202609130htx	/players/B/BoutKa00.htm	Kayshon Boutte	21	C.J. Stroud pass complete short middle to Kayshon Boutte for 21 yards (tackle by C.J. Gardner-Johnson)
+1	2026-09-13	202609130htx	/players/K/KincDa00.htm	Dalton Kincaid	40	Josh Allen pass complete deep right to Dalton Kincaid for 40 yards (tackle by Calen Bullock)
+1	2026-09-13	202609130htx	/players/H/HutcXa00.htm	Xavier Hutchinson	20	C.J. Stroud pass complete short middle to Xavier Hutchinson for 20 yards (tackle by Maxwell Hairston)
+1	2026-09-13	202609130htx	/players/K/KincDa00.htm	Dalton Kincaid	35	Josh Allen pass complete short right to Dalton Kincaid for 35 yards (tackle by Jalen Pitre)
+1	2026-09-13	202609130htx	/players/P/PalmJo00.htm	Josh Palmer	34	Josh Allen pass complete deep middle to Josh Palmer for 34 yards, touchdown
+1	2026-09-13	202609130clt	/players/D/DownJo00.htm	Josh Downs	25	Daniel Jones pass complete short middle to Josh Downs for 25 yards (tackle by Kyle Hamilton)
+1	2026-09-13	202609130clt	/players/F/FlowZa00.htm	Zay Flowers	49	Lamar Jackson pass complete deep left to Zay Flowers for 49 yards (tackle by Justin Walley)
+1	2026-09-13	202609130clt	/players/F/FlowZa00.htm	Zay Flowers	54	Lamar Jackson pass complete short middle to Zay Flowers for 54 yards, touchdown
+1	2026-09-13	202609130clt	/players/M/MoorCh00.htm	Chris Moore	53	Lamar Jackson pass complete deep left to Chris Moore for 53 yards (tackle by Camryn Bynum)
+1	2026-09-13	202609130clt	/players/P/PierAl00.htm	Alec Pierce	23	Daniel Jones pass complete deep middle to Alec Pierce for 23 yards (tackle by Roquan Smith and Malaki Starks)
+1	2026-09-13	202609130pit	/players/P/PittMi01.htm	Michael Pittman	21	Aaron Rodgers pass complete short left to Michael Pittman for 21 yards (tackle by Kendal Daniels and AJ Terrell)
+1	2026-09-13	202609130pit	/players/R/RobiBi01.htm	Bijan Robinson	23	Cooper Rush pass complete short right to Bijan Robinson for 23 yards, touchdown
+1	2026-09-13	202609130pit	/players/W/WilsRo02.htm	Roman Wilson	20	Aaron Rodgers pass complete deep middle to Roman Wilson for 20 yards (tackle by Divine Deablo)
+1	2026-09-13	202609130pit	/players/L/LondDr00.htm	Drake London	21	Cooper Rush pass complete deep left to Drake London for 21 yards. Penalty on Asante Samuel: Unnecessary Roughness / Defense, 15 yards (accepted) (tackle by Asante Samuel)
+1	2026-09-13	202609130pit	/players/P/PittMi01.htm	Michael Pittman	28	Aaron Rodgers pass complete deep left to Michael Pittman for 28 yards (tackle by C.J. Henderson)
+1	2026-09-13	202609130pit	/players/R/RobiBi01.htm	Bijan Robinson	24	Cooper Rush pass complete short left to Bijan Robinson for 24 yards. Bijan Robinson fumbles (forced by Jalen Ramsey), recovered by Jahan Dotson at PIT-28 (tackle by Jalen Ramsey)
+1	2026-09-13	202609130car	/players/C/CokeJa01.htm	Jalen Coker	26	Bryce Young pass complete deep right to Jalen Coker for 26 yards. Penalty on Dayo Odeyingbo: Roughing the Passer, 1 yard (accepted)
+1	2026-09-13	202609130car	/players/O/OdunRo00.htm	Rome Odunze	47	Caleb Williams pass complete deep right to Rome Odunze for 47 yards (tackle by Will Lee)
+1	2026-09-13	202609130car	/players/K/KmetCo00.htm	Cole Kmet	22	Caleb Williams pass complete deep left to Cole Kmet for 22 yards, touchdown
+1	2026-09-13	202609130car	/players/C/CokeJa01.htm	Jalen Coker	51	Bryce Young pass complete deep left to Jalen Coker for 51 yards, touchdown
+1	2026-09-13	202609130car	/players/B/BrooJo02.htm	Jonathon Brooks	48	Bryce Young pass complete deep right to Jonathon Brooks for 48 yards (tackle by Jaylon Johnson)
+1	2026-09-13	202609130car	/players/R/RaymKa00.htm	Kalif Raymond	28	Caleb Williams pass complete deep left to Kalif Raymond for 28 yards (tackle by Nick Scott)
+1	2026-09-13	202609130car	/players/B/BurdLu00.htm	Luther Burden	24	Caleb Williams pass complete deep left to Luther Burden for 24 yards (tackle by Lathan Ransom)
+1	2026-09-13	202609130car	/players/M/McMiTe00.htm	Tetairoa McMillan	21	Bryce Young pass complete short left to Tetairoa McMillan for 21 yards. Tetairoa McMillan fumbles, recovered by Devin Bush at CHI-39 Replay Assistant challenged the fumble ruling, and the play was upheld. (tackle by Dillon Thieneman)
+1	2026-09-13	202609130car	/players/H/HubbCh01.htm	Chuba Hubbard	29	Bryce Young pass complete short middle to Chuba Hubbard for 29 yards (tackle by Tyrique Stevenson)
+1	2026-09-13	202609130det	/players/O/OlavCh00.htm	Chris Olave	22	Tyler Shough pass complete short middle to Chris Olave for 22 yards (tackle by Thomas Harper)
+1	2026-09-13	202609130det	/players/O/OlavCh00.htm	Chris Olave	47	Tyler Shough pass complete deep right to Chris Olave for 47 yards (tackle by D.J. Reed)
+1	2026-09-13	202609130det	/players/V/VeleDe00.htm	Devaughn Vele	31	Tyler Shough pass complete deep right to Devaughn Vele for 31 yards (tackle by Thomas Harper)
+1	2026-09-13	202609130det	/players/O/OlavCh00.htm	Chris Olave	42	Tyler Shough pass complete deep middle to Chris Olave for 42 yards. Penalty on D.J. Reed: Defensive Pass Interference, 15 yards (declined) (tackle by D.J. Reed)
+1	2026-09-13	202609130det	/players/W/WillJa11.htm	Jameson Williams	22	Jared Goff pass complete deep left to Jameson Williams for 22 yards
+1	2026-09-13	202609130det	/players/O/OlavCh00.htm	Chris Olave	20	Tyler Shough pass complete deep right to Chris Olave for 20 yards (tackle by Avonte Maddox)
+1	2026-09-13	202609130det	/players/J/JohnJu02.htm	Juwan Johnson	27	Tyler Shough pass complete deep right to Juwan Johnson for 27 yards (tackle by Thomas Harper)

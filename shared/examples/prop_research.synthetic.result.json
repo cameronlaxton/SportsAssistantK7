@@ -1,0 +1,1944 @@
+{
+  "report_version": "2.0.0",
+  "reports": [
+    {
+      "report_version": "2.0.0",
+      "player": "FICTIONAL possession receiver \u2014 demonstration only",
+      "stat": "receptions",
+      "season": 2026,
+      "current_role": "starting slot with QB1",
+      "as_of": "2026-10-11T11:00:00-04:00",
+      "value_check": false,
+      "analyst_view": {
+        "selection": "Over 3.5 receptions, conditional on the starting role and the price",
+        "stance": "solid",
+        "reason": "Illustration: the four starts in the current role have 3\u20136 catches on 6\u20138 targets, and the one prior game against this opponent in that role was 6 catches.",
+        "counterargument": "Four comparable games are a small sample; the 2025 prime-time game against this opponent came in a different role with a backup QB.",
+        "falsifier": "The receiver rotates out of the slot or expected pass volume drops (a lead-protecting script).",
+        "evidence": [
+          {
+            "ref": "Fictional game-log fixture above",
+            "kind": "observed",
+            "as_of": "2026-10-11T10:30:00-04:00",
+            "note": ""
+          }
+        ],
+        "conditions": [
+          "Demonstration only. A real call requires current role, availability and actual price checks."
+        ],
+        "context": [
+          "Fictional opponent plays heavy zone coverage that concedes short middle targets.",
+          "As an underdog, the offense is expected to throw more late."
+        ]
+      },
+      "forecast": null,
+      "projection": {
+        "volume_stat": "targets",
+        "projected_volume": 5.52,
+        "volume_basis": "0.6 x last 6 (5.33) + 0.4 x season (5.80 over 5 games)",
+        "rate": 0.6206896551724138,
+        "rate_basis": "season: receptions per targets over 5 games",
+        "context": 1.0,
+        "context_why": "none",
+        "mean": 3.426206896551724,
+        "warnings": [],
+        "error": null
+      },
+      "window_labels": {
+        "last_5": "Last 5",
+        "last_10": "Last 10",
+        "season": "Season",
+        "current_role": "Current role",
+        "situation:vs FIC": "vs FIC",
+        "situation:Prime time": "Prime time",
+        "situation:As underdog": "As underdog"
+      },
+      "windows": {
+        "last_5": {
+          "games": 5,
+          "observed": 5,
+          "missing": 0,
+          "values": [
+            4,
+            5,
+            3,
+            6,
+            0
+          ],
+          "game_ids": [
+            "fictional-w5",
+            "fictional-w4",
+            "fictional-w3",
+            "fictional-w2",
+            "fictional-w1"
+          ],
+          "seasons": [
+            2026
+          ],
+          "mean": 3.6,
+          "median": 4.0,
+          "historical_p20": 0,
+          "historical_p80": 5,
+          "minimum": 0,
+          "maximum": 6,
+          "zeros": 1
+        },
+        "last_10": {
+          "games": 6,
+          "observed": 6,
+          "missing": 0,
+          "values": [
+            4,
+            5,
+            3,
+            6,
+            0,
+            2
+          ],
+          "game_ids": [
+            "fictional-w5",
+            "fictional-w4",
+            "fictional-w3",
+            "fictional-w2",
+            "fictional-w1",
+            "fictional-2025-w14"
+          ],
+          "seasons": [
+            2025,
+            2026
+          ],
+          "mean": 3.3333333333333335,
+          "median": 3.5,
+          "historical_p20": 2,
+          "historical_p80": 5,
+          "minimum": 0,
+          "maximum": 6,
+          "zeros": 1
+        },
+        "season": {
+          "games": 5,
+          "observed": 5,
+          "missing": 0,
+          "values": [
+            4,
+            5,
+            3,
+            6,
+            0
+          ],
+          "game_ids": [
+            "fictional-w5",
+            "fictional-w4",
+            "fictional-w3",
+            "fictional-w2",
+            "fictional-w1"
+          ],
+          "seasons": [
+            2026
+          ],
+          "mean": 3.6,
+          "median": 4.0,
+          "historical_p20": 0,
+          "historical_p80": 5,
+          "minimum": 0,
+          "maximum": 6,
+          "zeros": 1
+        },
+        "current_role": {
+          "games": 4,
+          "observed": 4,
+          "missing": 0,
+          "values": [
+            4,
+            5,
+            3,
+            6
+          ],
+          "game_ids": [
+            "fictional-w5",
+            "fictional-w4",
+            "fictional-w3",
+            "fictional-w2"
+          ],
+          "seasons": [
+            2026
+          ],
+          "mean": 4.5,
+          "median": 4.5,
+          "historical_p20": 3,
+          "historical_p80": 5,
+          "minimum": 3,
+          "maximum": 6,
+          "zeros": 0
+        },
+        "situation:vs FIC": {
+          "games": 2,
+          "observed": 2,
+          "missing": 0,
+          "values": [
+            6,
+            2
+          ],
+          "game_ids": [
+            "fictional-w2",
+            "fictional-2025-w14"
+          ],
+          "seasons": [
+            2025,
+            2026
+          ],
+          "mean": 4.0,
+          "median": 4.0,
+          "historical_p20": 2,
+          "historical_p80": 2,
+          "minimum": 2,
+          "maximum": 6,
+          "zeros": 0
+        },
+        "situation:Prime time": {
+          "games": 2,
+          "observed": 2,
+          "missing": 0,
+          "values": [
+            5,
+            2
+          ],
+          "game_ids": [
+            "fictional-w4",
+            "fictional-2025-w14"
+          ],
+          "seasons": [
+            2025,
+            2026
+          ],
+          "mean": 3.5,
+          "median": 3.5,
+          "historical_p20": 2,
+          "historical_p80": 2,
+          "minimum": 2,
+          "maximum": 5,
+          "zeros": 0
+        },
+        "situation:As underdog": {
+          "games": 3,
+          "observed": 3,
+          "missing": 0,
+          "values": [
+            5,
+            6,
+            2
+          ],
+          "game_ids": [
+            "fictional-w4",
+            "fictional-w2",
+            "fictional-2025-w14"
+          ],
+          "seasons": [
+            2025,
+            2026
+          ],
+          "mean": 4.333333333333333,
+          "median": 5.0,
+          "historical_p20": 2,
+          "historical_p80": 5,
+          "minimum": 2,
+          "maximum": 6,
+          "zeros": 0
+        }
+      },
+      "situations": [
+        {
+          "key": "situation:vs FIC",
+          "tag": "opponent",
+          "kind": "equals",
+          "value": "FIC",
+          "label": "vs FIC",
+          "untagged": 0,
+          "games": [
+            {
+              "game_id": "fictional-w2",
+              "date": "2026-09-13",
+              "season": 2026,
+              "role": "starting slot with QB1",
+              "opponent": "FIC",
+              "value": 6
+            },
+            {
+              "game_id": "fictional-2025-w14",
+              "date": "2025-12-08",
+              "season": 2025,
+              "role": "rotational slot with QB2",
+              "opponent": "FIC",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "key": "situation:Prime time",
+          "tag": "prime_time",
+          "kind": "equals",
+          "value": true,
+          "label": "Prime time",
+          "untagged": 0,
+          "games": [
+            {
+              "game_id": "fictional-w4",
+              "date": "2026-09-29",
+              "season": 2026,
+              "role": "starting slot with QB1",
+              "opponent": "BBB",
+              "value": 5
+            },
+            {
+              "game_id": "fictional-2025-w14",
+              "date": "2025-12-08",
+              "season": 2025,
+              "role": "rotational slot with QB2",
+              "opponent": "FIC",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "key": "situation:As underdog",
+          "tag": "spread_role",
+          "kind": "equals",
+          "value": "underdog",
+          "label": "As underdog",
+          "untagged": 0,
+          "games": [
+            {
+              "game_id": "fictional-w4",
+              "date": "2026-09-29",
+              "season": 2026,
+              "role": "starting slot with QB1",
+              "opponent": "BBB",
+              "value": 5
+            },
+            {
+              "game_id": "fictional-w2",
+              "date": "2026-09-13",
+              "season": 2026,
+              "role": "starting slot with QB1",
+              "opponent": "FIC",
+              "value": 6
+            },
+            {
+              "game_id": "fictional-2025-w14",
+              "date": "2025-12-08",
+              "season": 2025,
+              "role": "rotational slot with QB2",
+              "opponent": "FIC",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "line_comparison": [
+        {
+          "line": 2.5,
+          "labels": [
+            "over -160, Fictional book"
+          ],
+          "windows": {
+            "last_5": {
+              "games": 5,
+              "observed": 5,
+              "missing": 0,
+              "over": 4,
+              "push": 0,
+              "under": 1,
+              "mean": 3.6,
+              "median": 4.0,
+              "minimum": 0,
+              "maximum": 6,
+              "mean_minus_line": 1.1,
+              "median_minus_line": 1.5
+            },
+            "last_10": {
+              "games": 6,
+              "observed": 6,
+              "missing": 0,
+              "over": 4,
+              "push": 0,
+              "under": 2,
+              "mean": 3.3333333333333335,
+              "median": 3.5,
+              "minimum": 0,
+              "maximum": 6,
+              "mean_minus_line": 0.8333333333333335,
+              "median_minus_line": 1.0
+            },
+            "season": {
+              "games": 5,
+              "observed": 5,
+              "missing": 0,
+              "over": 4,
+              "push": 0,
+              "under": 1,
+              "mean": 3.6,
+              "median": 4.0,
+              "minimum": 0,
+              "maximum": 6,
+              "mean_minus_line": 1.1,
+              "median_minus_line": 1.5
+            },
+            "current_role": {
+              "games": 4,
+              "observed": 4,
+              "missing": 0,
+              "over": 4,
+              "push": 0,
+              "under": 0,
+              "mean": 4.5,
+              "median": 4.5,
+              "minimum": 3,
+              "maximum": 6,
+              "mean_minus_line": 2.0,
+              "median_minus_line": 2.0
+            },
+            "situation:vs FIC": {
+              "games": 2,
+              "observed": 2,
+              "missing": 0,
+              "over": 1,
+              "push": 0,
+              "under": 1,
+              "mean": 4.0,
+              "median": 4.0,
+              "minimum": 2,
+              "maximum": 6,
+              "mean_minus_line": 1.5,
+              "median_minus_line": 1.5
+            },
+            "situation:Prime time": {
+              "games": 2,
+              "observed": 2,
+              "missing": 0,
+              "over": 1,
+              "push": 0,
+              "under": 1,
+              "mean": 3.5,
+              "median": 3.5,
+              "minimum": 2,
+              "maximum": 5,
+              "mean_minus_line": 1.0,
+              "median_minus_line": 1.0
+            },
+            "situation:As underdog": {
+              "games": 3,
+              "observed": 3,
+              "missing": 0,
+              "over": 2,
+              "push": 0,
+              "under": 1,
+              "mean": 4.333333333333333,
+              "median": 5.0,
+              "minimum": 2,
+              "maximum": 6,
+              "mean_minus_line": 1.833333333333333,
+              "median_minus_line": 2.5
+            }
+          },
+          "lenses": {
+            "windows_compared": 7,
+            "median": {
+              "above": 7,
+              "at": 0,
+              "below": 0
+            },
+            "mean": {
+              "above": 7,
+              "at": 0,
+              "below": 0
+            }
+          },
+          "projection_minus_line": 0.9262068965517241
+        },
+        {
+          "line": 3.5,
+          "labels": [
+            "over -110 / under -110, Fictional book"
+          ],
+          "windows": {
+            "last_5": {
+              "games": 5,
+              "observed": 5,
+              "missing": 0,
+              "over": 3,
+              "push": 0,
+              "under": 2,
+              "mean": 3.6,
+              "median": 4.0,
+              "minimum": 0,
+              "maximum": 6,
+              "mean_minus_line": 0.10000000000000009,
+              "median_minus_line": 0.5
+            },
+            "last_10": {
+              "games": 6,
+              "observed": 6,
+              "missing": 0,
+              "over": 3,
+              "push": 0,
+              "under": 3,
+              "mean": 3.3333333333333335,
+              "median": 3.5,
+              "minimum": 0,
+              "maximum": 6,
+              "mean_minus_line": -0.16666666666666652,
+              "median_minus_line": 0.0
+            },
+            "season": {
+              "games": 5,
+              "observed": 5,
+              "missing": 0,
+              "over": 3,
+              "push": 0,
+              "under": 2,
+              "mean": 3.6,
+              "median": 4.0,
+              "minimum": 0,
+              "maximum": 6,
+              "mean_minus_line": 0.10000000000000009,
+              "median_minus_line": 0.5
+            },
+            "current_role": {
+              "games": 4,
+              "observed": 4,
+              "missing": 0,
+              "over": 3,
+              "push": 0,
+              "under": 1,
+              "mean": 4.5,
+              "median": 4.5,
+              "minimum": 3,
+              "maximum": 6,
+              "mean_minus_line": 1.0,
+              "median_minus_line": 1.0
+            },
+            "situation:vs FIC": {
+              "games": 2,
+              "observed": 2,
+              "missing": 0,
+              "over": 1,
+              "push": 0,
+              "under": 1,
+              "mean": 4.0,
+              "median": 4.0,
+              "minimum": 2,
+              "maximum": 6,
+              "mean_minus_line": 0.5,
+              "median_minus_line": 0.5
+            },
+            "situation:Prime time": {
+              "games": 2,
+              "observed": 2,
+              "missing": 0,
+              "over": 1,
+              "push": 0,
+              "under": 1,
+              "mean": 3.5,
+              "median": 3.5,
+              "minimum": 2,
+              "maximum": 5,
+              "mean_minus_line": 0.0,
+              "median_minus_line": 0.0
+            },
+            "situation:As underdog": {
+              "games": 3,
+              "observed": 3,
+              "missing": 0,
+              "over": 2,
+              "push": 0,
+              "under": 1,
+              "mean": 4.333333333333333,
+              "median": 5.0,
+              "minimum": 2,
+              "maximum": 6,
+              "mean_minus_line": 0.833333333333333,
+              "median_minus_line": 1.5
+            }
+          },
+          "lenses": {
+            "windows_compared": 7,
+            "median": {
+              "above": 5,
+              "at": 2,
+              "below": 0
+            },
+            "mean": {
+              "above": 5,
+              "at": 1,
+              "below": 1
+            }
+          },
+          "projection_minus_line": -0.07379310344827594
+        }
+      ],
+      "reference_lines": [],
+      "thresholds": [
+        {
+          "at_least": 3,
+          "windows": {
+            "last_5": {
+              "hits": 4,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.8
+            },
+            "last_10": {
+              "hits": 4,
+              "observed": 6,
+              "missing": 0,
+              "historical_hit_rate": 0.6666666666666666
+            },
+            "season": {
+              "hits": 4,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.8
+            },
+            "current_role": {
+              "hits": 4,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 1.0
+            },
+            "situation:vs FIC": {
+              "hits": 1,
+              "observed": 2,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            },
+            "situation:Prime time": {
+              "hits": 1,
+              "observed": 2,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            },
+            "situation:As underdog": {
+              "hits": 2,
+              "observed": 3,
+              "missing": 0,
+              "historical_hit_rate": 0.6666666666666666
+            }
+          }
+        },
+        {
+          "at_least": 4,
+          "windows": {
+            "last_5": {
+              "hits": 3,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.6
+            },
+            "last_10": {
+              "hits": 3,
+              "observed": 6,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            },
+            "season": {
+              "hits": 3,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.6
+            },
+            "current_role": {
+              "hits": 3,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 0.75
+            },
+            "situation:vs FIC": {
+              "hits": 1,
+              "observed": 2,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            },
+            "situation:Prime time": {
+              "hits": 1,
+              "observed": 2,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            },
+            "situation:As underdog": {
+              "hits": 2,
+              "observed": 3,
+              "missing": 0,
+              "historical_hit_rate": 0.6666666666666666
+            }
+          }
+        },
+        {
+          "at_least": 5,
+          "windows": {
+            "last_5": {
+              "hits": 2,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.4
+            },
+            "last_10": {
+              "hits": 2,
+              "observed": 6,
+              "missing": 0,
+              "historical_hit_rate": 0.3333333333333333
+            },
+            "season": {
+              "hits": 2,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.4
+            },
+            "current_role": {
+              "hits": 2,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            },
+            "situation:vs FIC": {
+              "hits": 1,
+              "observed": 2,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            },
+            "situation:Prime time": {
+              "hits": 1,
+              "observed": 2,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            },
+            "situation:As underdog": {
+              "hits": 2,
+              "observed": 3,
+              "missing": 0,
+              "historical_hit_rate": 0.6666666666666666
+            }
+          }
+        }
+      ],
+      "opportunity": {
+        "targets": {
+          "last_5": {
+            "games": 5,
+            "observed": 5,
+            "missing": 0,
+            "values": [
+              6,
+              7,
+              6,
+              8,
+              2
+            ],
+            "game_ids": [
+              "fictional-w5",
+              "fictional-w4",
+              "fictional-w3",
+              "fictional-w2",
+              "fictional-w1"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 5.8,
+            "median": 6.0,
+            "historical_p20": 2,
+            "historical_p80": 7,
+            "minimum": 2,
+            "maximum": 8,
+            "zeros": 0
+          },
+          "last_10": {
+            "games": 6,
+            "observed": 6,
+            "missing": 0,
+            "values": [
+              6,
+              7,
+              6,
+              8,
+              2,
+              3
+            ],
+            "game_ids": [
+              "fictional-w5",
+              "fictional-w4",
+              "fictional-w3",
+              "fictional-w2",
+              "fictional-w1",
+              "fictional-2025-w14"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 5.333333333333333,
+            "median": 6.0,
+            "historical_p20": 3,
+            "historical_p80": 7,
+            "minimum": 2,
+            "maximum": 8,
+            "zeros": 0
+          },
+          "season": {
+            "games": 5,
+            "observed": 5,
+            "missing": 0,
+            "values": [
+              6,
+              7,
+              6,
+              8,
+              2
+            ],
+            "game_ids": [
+              "fictional-w5",
+              "fictional-w4",
+              "fictional-w3",
+              "fictional-w2",
+              "fictional-w1"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 5.8,
+            "median": 6.0,
+            "historical_p20": 2,
+            "historical_p80": 7,
+            "minimum": 2,
+            "maximum": 8,
+            "zeros": 0
+          },
+          "current_role": {
+            "games": 4,
+            "observed": 4,
+            "missing": 0,
+            "values": [
+              6,
+              7,
+              6,
+              8
+            ],
+            "game_ids": [
+              "fictional-w5",
+              "fictional-w4",
+              "fictional-w3",
+              "fictional-w2"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 6.75,
+            "median": 6.5,
+            "historical_p20": 6,
+            "historical_p80": 7,
+            "minimum": 6,
+            "maximum": 8,
+            "zeros": 0
+          },
+          "situation:vs FIC": {
+            "games": 2,
+            "observed": 2,
+            "missing": 0,
+            "values": [
+              8,
+              3
+            ],
+            "game_ids": [
+              "fictional-w2",
+              "fictional-2025-w14"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 5.5,
+            "median": 5.5,
+            "historical_p20": 3,
+            "historical_p80": 3,
+            "minimum": 3,
+            "maximum": 8,
+            "zeros": 0
+          },
+          "situation:Prime time": {
+            "games": 2,
+            "observed": 2,
+            "missing": 0,
+            "values": [
+              7,
+              3
+            ],
+            "game_ids": [
+              "fictional-w4",
+              "fictional-2025-w14"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 5.0,
+            "median": 5.0,
+            "historical_p20": 3,
+            "historical_p80": 3,
+            "minimum": 3,
+            "maximum": 7,
+            "zeros": 0
+          },
+          "situation:As underdog": {
+            "games": 3,
+            "observed": 3,
+            "missing": 0,
+            "values": [
+              7,
+              8,
+              3
+            ],
+            "game_ids": [
+              "fictional-w4",
+              "fictional-w2",
+              "fictional-2025-w14"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 6.0,
+            "median": 7.0,
+            "historical_p20": 3,
+            "historical_p80": 7,
+            "minimum": 3,
+            "maximum": 8,
+            "zeros": 0
+          }
+        },
+        "routes": {
+          "last_5": {
+            "games": 5,
+            "observed": 5,
+            "missing": 0,
+            "values": [
+              27,
+              30,
+              28,
+              31,
+              12
+            ],
+            "game_ids": [
+              "fictional-w5",
+              "fictional-w4",
+              "fictional-w3",
+              "fictional-w2",
+              "fictional-w1"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 25.6,
+            "median": 28.0,
+            "historical_p20": 12,
+            "historical_p80": 30,
+            "minimum": 12,
+            "maximum": 31,
+            "zeros": 0
+          },
+          "last_10": {
+            "games": 6,
+            "observed": 6,
+            "missing": 0,
+            "values": [
+              27,
+              30,
+              28,
+              31,
+              12,
+              15
+            ],
+            "game_ids": [
+              "fictional-w5",
+              "fictional-w4",
+              "fictional-w3",
+              "fictional-w2",
+              "fictional-w1",
+              "fictional-2025-w14"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 23.833333333333332,
+            "median": 27.5,
+            "historical_p20": 15,
+            "historical_p80": 30,
+            "minimum": 12,
+            "maximum": 31,
+            "zeros": 0
+          },
+          "season": {
+            "games": 5,
+            "observed": 5,
+            "missing": 0,
+            "values": [
+              27,
+              30,
+              28,
+              31,
+              12
+            ],
+            "game_ids": [
+              "fictional-w5",
+              "fictional-w4",
+              "fictional-w3",
+              "fictional-w2",
+              "fictional-w1"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 25.6,
+            "median": 28.0,
+            "historical_p20": 12,
+            "historical_p80": 30,
+            "minimum": 12,
+            "maximum": 31,
+            "zeros": 0
+          },
+          "current_role": {
+            "games": 4,
+            "observed": 4,
+            "missing": 0,
+            "values": [
+              27,
+              30,
+              28,
+              31
+            ],
+            "game_ids": [
+              "fictional-w5",
+              "fictional-w4",
+              "fictional-w3",
+              "fictional-w2"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 29.0,
+            "median": 29.0,
+            "historical_p20": 27,
+            "historical_p80": 30,
+            "minimum": 27,
+            "maximum": 31,
+            "zeros": 0
+          },
+          "situation:vs FIC": {
+            "games": 2,
+            "observed": 2,
+            "missing": 0,
+            "values": [
+              31,
+              15
+            ],
+            "game_ids": [
+              "fictional-w2",
+              "fictional-2025-w14"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 23.0,
+            "median": 23.0,
+            "historical_p20": 15,
+            "historical_p80": 15,
+            "minimum": 15,
+            "maximum": 31,
+            "zeros": 0
+          },
+          "situation:Prime time": {
+            "games": 2,
+            "observed": 2,
+            "missing": 0,
+            "values": [
+              30,
+              15
+            ],
+            "game_ids": [
+              "fictional-w4",
+              "fictional-2025-w14"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 22.5,
+            "median": 22.5,
+            "historical_p20": 15,
+            "historical_p80": 15,
+            "minimum": 15,
+            "maximum": 30,
+            "zeros": 0
+          },
+          "situation:As underdog": {
+            "games": 3,
+            "observed": 3,
+            "missing": 0,
+            "values": [
+              30,
+              31,
+              15
+            ],
+            "game_ids": [
+              "fictional-w4",
+              "fictional-w2",
+              "fictional-2025-w14"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 25.333333333333332,
+            "median": 30.0,
+            "historical_p20": 15,
+            "historical_p80": 30,
+            "minimum": 15,
+            "maximum": 31,
+            "zeros": 0
+          }
+        }
+      },
+      "offers": [
+        {
+          "side": "over",
+          "line": 2.5,
+          "odds": -160,
+          "book": "Fictional book",
+          "game_id": "fictional-next",
+          "evidence": {
+            "ref": "Fictional one-sided alternate quote",
+            "kind": "observed",
+            "as_of": "2026-10-11T10:55:00-04:00",
+            "note": ""
+          },
+          "other_side_odds": null,
+          "break_even": 0.6153846153846154,
+          "historical": {
+            "last_5": {
+              "wins": 4,
+              "pushes": 0,
+              "losses": 1,
+              "observed": 5,
+              "missing": 0
+            },
+            "last_10": {
+              "wins": 4,
+              "pushes": 0,
+              "losses": 2,
+              "observed": 6,
+              "missing": 0
+            },
+            "season": {
+              "wins": 4,
+              "pushes": 0,
+              "losses": 1,
+              "observed": 5,
+              "missing": 0
+            },
+            "current_role": {
+              "wins": 4,
+              "pushes": 0,
+              "losses": 0,
+              "observed": 4,
+              "missing": 0
+            },
+            "situation:vs FIC": {
+              "wins": 1,
+              "pushes": 0,
+              "losses": 1,
+              "observed": 2,
+              "missing": 0
+            },
+            "situation:Prime time": {
+              "wins": 1,
+              "pushes": 0,
+              "losses": 1,
+              "observed": 2,
+              "missing": 0
+            },
+            "situation:As underdog": {
+              "wins": 2,
+              "pushes": 0,
+              "losses": 1,
+              "observed": 3,
+              "missing": 0
+            }
+          },
+          "forecast_settlement": null,
+          "model_evaluation": null,
+          "unresolved": []
+        },
+        {
+          "side": "over",
+          "line": 3.5,
+          "odds": -110,
+          "book": "Fictional book",
+          "game_id": "fictional-next",
+          "evidence": {
+            "ref": "Fictional paired quote",
+            "kind": "observed",
+            "as_of": "2026-10-11T10:55:00-04:00",
+            "note": ""
+          },
+          "other_side_odds": -110,
+          "break_even": 0.5238095238095238,
+          "historical": {
+            "last_5": {
+              "wins": 3,
+              "pushes": 0,
+              "losses": 2,
+              "observed": 5,
+              "missing": 0
+            },
+            "last_10": {
+              "wins": 3,
+              "pushes": 0,
+              "losses": 3,
+              "observed": 6,
+              "missing": 0
+            },
+            "season": {
+              "wins": 3,
+              "pushes": 0,
+              "losses": 2,
+              "observed": 5,
+              "missing": 0
+            },
+            "current_role": {
+              "wins": 3,
+              "pushes": 0,
+              "losses": 1,
+              "observed": 4,
+              "missing": 0
+            },
+            "situation:vs FIC": {
+              "wins": 1,
+              "pushes": 0,
+              "losses": 1,
+              "observed": 2,
+              "missing": 0
+            },
+            "situation:Prime time": {
+              "wins": 1,
+              "pushes": 0,
+              "losses": 1,
+              "observed": 2,
+              "missing": 0
+            },
+            "situation:As underdog": {
+              "wins": 2,
+              "pushes": 0,
+              "losses": 1,
+              "observed": 3,
+              "missing": 0
+            }
+          },
+          "forecast_settlement": null,
+          "model_evaluation": null,
+          "unresolved": []
+        }
+      ],
+      "critical_inputs": [
+        {
+          "name": "Fictional QB and receiver role",
+          "status": "confirmed",
+          "detail": "Synthetic fixture only",
+          "evidence": {
+            "ref": "Fictional availability fixture",
+            "kind": "observed",
+            "as_of": "2026-10-11T10:00:00-04:00",
+            "note": ""
+          }
+        }
+      ],
+      "excluded": [],
+      "sources": [
+        {
+          "game_id": "fictional-w5",
+          "completed_at": "2026-10-04T20:30:00-04:00",
+          "season": 2026,
+          "role": "starting slot with QB1",
+          "context": {
+            "opponent": "AAA",
+            "venue": "home",
+            "prime_time": false,
+            "spread_role": "favorite"
+          },
+          "evidence": {
+            "ref": "Fictional completed-game fixture; not real sports data",
+            "kind": "observed",
+            "as_of": "2026-10-04T22:00:00-04:00",
+            "note": ""
+          }
+        },
+        {
+          "game_id": "fictional-w4",
+          "completed_at": "2026-09-29T23:30:00-04:00",
+          "season": 2026,
+          "role": "starting slot with QB1",
+          "context": {
+            "opponent": "BBB",
+            "venue": "away",
+            "prime_time": true,
+            "spread_role": "underdog"
+          },
+          "evidence": {
+            "ref": "Fictional completed-game fixture; not real sports data",
+            "kind": "observed",
+            "as_of": "2026-09-30T01:00:00-04:00",
+            "note": ""
+          }
+        },
+        {
+          "game_id": "fictional-w3",
+          "completed_at": "2026-09-20T16:30:00-04:00",
+          "season": 2026,
+          "role": "starting slot with QB1",
+          "context": {
+            "opponent": "CCC",
+            "venue": "home",
+            "prime_time": false,
+            "spread_role": "favorite"
+          },
+          "evidence": {
+            "ref": "Fictional completed-game fixture; not real sports data",
+            "kind": "observed",
+            "as_of": "2026-09-20T18:00:00-04:00",
+            "note": ""
+          }
+        },
+        {
+          "game_id": "fictional-w2",
+          "completed_at": "2026-09-13T16:30:00-04:00",
+          "season": 2026,
+          "role": "starting slot with QB1",
+          "context": {
+            "opponent": "FIC",
+            "venue": "away",
+            "prime_time": false,
+            "spread_role": "underdog"
+          },
+          "evidence": {
+            "ref": "Fictional completed-game fixture; not real sports data",
+            "kind": "observed",
+            "as_of": "2026-09-13T18:00:00-04:00",
+            "note": ""
+          }
+        },
+        {
+          "game_id": "fictional-w1",
+          "completed_at": "2026-09-06T16:30:00-04:00",
+          "season": 2026,
+          "role": "rotational slot with QB1",
+          "context": {
+            "opponent": "DDD",
+            "venue": "home",
+            "prime_time": false,
+            "spread_role": "favorite"
+          },
+          "evidence": {
+            "ref": "Fictional completed-game fixture; not real sports data",
+            "kind": "observed",
+            "as_of": "2026-09-06T18:00:00-04:00",
+            "note": ""
+          }
+        },
+        {
+          "game_id": "fictional-2025-w14",
+          "completed_at": "2025-12-08T23:30:00-05:00",
+          "season": 2025,
+          "role": "rotational slot with QB2",
+          "context": {
+            "opponent": "FIC",
+            "venue": "home",
+            "prime_time": true,
+            "spread_role": "underdog"
+          },
+          "evidence": {
+            "ref": "Fictional completed-game fixture; not real sports data",
+            "kind": "observed",
+            "as_of": "2025-12-09T01:00:00-05:00",
+            "note": ""
+          }
+        }
+      ],
+      "notes": [
+        "Historical counts and percentiles describe this sample; they are not forecast probabilities or guaranteed minimums.",
+        "Candidates are retained regardless of sample size, stance or price.",
+        "Fewer than five comparable-role appearances: discuss the small sample and use sourced longer-term context.",
+        "Situational windows span every supplied season; check the seasons, roles and opponents in the per-game detail. Small splits support or temper the read; they do not decide it alone."
+      ]
+    },
+    {
+      "report_version": "2.0.0",
+      "player": "FICTIONAL NBA scorer \u2014 demonstration only",
+      "stat": "points",
+      "season": "2026-27",
+      "current_role": "IND starter",
+      "as_of": "2026-12-01T12:00:00-05:00",
+      "value_check": false,
+      "analyst_view": {
+        "selection": "Watch: over 22.5 points if the fictional star sits",
+        "stance": "watch",
+        "reason": "Illustration of the shared tool on NBA-style records: both games without the star cleared the line on 36+ minutes.",
+        "counterargument": "Two games without the star is a tiny split, and back-to-back minutes can be trimmed.",
+        "falsifier": "The star is confirmed active, or a minutes limit is reported.",
+        "evidence": [
+          {
+            "ref": "Fictional NBA fixture above",
+            "kind": "observed",
+            "as_of": "2026-12-01T11:00:00-05:00",
+            "note": ""
+          }
+        ],
+        "conditions": [
+          "Demonstration only; no price was checked, so this stays on the watchlist."
+        ],
+        "context": [
+          "Usage concentrates on the scorer when the primary creator sits."
+        ]
+      },
+      "forecast": null,
+      "projection": {
+        "volume_stat": "minutes",
+        "projected_volume": 34.5,
+        "volume_basis": "0.6 x last 5 (34.50) + 0.4 x season (34.50 over 5 games)",
+        "rate": 0.7478260869565218,
+        "rate_basis": "season: points per minutes over 5 games",
+        "context": 1.0,
+        "context_why": "none",
+        "mean": 25.8,
+        "warnings": [],
+        "error": null
+      },
+      "window_labels": {
+        "last_5": "Last 5",
+        "last_10": "Last 10",
+        "season": "Season",
+        "current_role": "Current role",
+        "situation:Away games": "Away games",
+        "situation:Back-to-back": "Back-to-back",
+        "situation:Without Fictional Star": "Without Fictional Star"
+      },
+      "windows": {
+        "last_5": {
+          "games": 5,
+          "observed": 5,
+          "missing": 0,
+          "values": [
+            27,
+            31,
+            19,
+            24,
+            28
+          ],
+          "game_ids": [
+            "fic-nba-5",
+            "fic-nba-4",
+            "fic-nba-3",
+            "fic-nba-2",
+            "fic-nba-1"
+          ],
+          "seasons": [
+            "2026-27"
+          ],
+          "mean": 25.8,
+          "median": 27.0,
+          "historical_p20": 19,
+          "historical_p80": 28,
+          "minimum": 19,
+          "maximum": 31,
+          "zeros": 0
+        },
+        "last_10": {
+          "games": 5,
+          "observed": 5,
+          "missing": 0,
+          "values": [
+            27,
+            31,
+            19,
+            24,
+            28
+          ],
+          "game_ids": [
+            "fic-nba-5",
+            "fic-nba-4",
+            "fic-nba-3",
+            "fic-nba-2",
+            "fic-nba-1"
+          ],
+          "seasons": [
+            "2026-27"
+          ],
+          "mean": 25.8,
+          "median": 27.0,
+          "historical_p20": 19,
+          "historical_p80": 28,
+          "minimum": 19,
+          "maximum": 31,
+          "zeros": 0
+        },
+        "season": {
+          "games": 5,
+          "observed": 5,
+          "missing": 0,
+          "values": [
+            27,
+            31,
+            19,
+            24,
+            28
+          ],
+          "game_ids": [
+            "fic-nba-5",
+            "fic-nba-4",
+            "fic-nba-3",
+            "fic-nba-2",
+            "fic-nba-1"
+          ],
+          "seasons": [
+            "2026-27"
+          ],
+          "mean": 25.8,
+          "median": 27.0,
+          "historical_p20": 19,
+          "historical_p80": 28,
+          "minimum": 19,
+          "maximum": 31,
+          "zeros": 0
+        },
+        "current_role": {
+          "games": 5,
+          "observed": 5,
+          "missing": 0,
+          "values": [
+            27,
+            31,
+            19,
+            24,
+            28
+          ],
+          "game_ids": [
+            "fic-nba-5",
+            "fic-nba-4",
+            "fic-nba-3",
+            "fic-nba-2",
+            "fic-nba-1"
+          ],
+          "seasons": [
+            "2026-27"
+          ],
+          "mean": 25.8,
+          "median": 27.0,
+          "historical_p20": 19,
+          "historical_p80": 28,
+          "minimum": 19,
+          "maximum": 31,
+          "zeros": 0
+        },
+        "situation:Away games": {
+          "games": 3,
+          "observed": 3,
+          "missing": 0,
+          "values": [
+            27,
+            31,
+            28
+          ],
+          "game_ids": [
+            "fic-nba-5",
+            "fic-nba-4",
+            "fic-nba-1"
+          ],
+          "seasons": [
+            "2026-27"
+          ],
+          "mean": 28.666666666666668,
+          "median": 28.0,
+          "historical_p20": 27,
+          "historical_p80": 28,
+          "minimum": 27,
+          "maximum": 31,
+          "zeros": 0
+        },
+        "situation:Back-to-back": {
+          "games": 2,
+          "observed": 2,
+          "missing": 0,
+          "values": [
+            31,
+            28
+          ],
+          "game_ids": [
+            "fic-nba-4",
+            "fic-nba-1"
+          ],
+          "seasons": [
+            "2026-27"
+          ],
+          "mean": 29.5,
+          "median": 29.5,
+          "historical_p20": 28,
+          "historical_p80": 28,
+          "minimum": 28,
+          "maximum": 31,
+          "zeros": 0
+        },
+        "situation:Without Fictional Star": {
+          "games": 2,
+          "observed": 2,
+          "missing": 0,
+          "values": [
+            31,
+            28
+          ],
+          "game_ids": [
+            "fic-nba-4",
+            "fic-nba-1"
+          ],
+          "seasons": [
+            "2026-27"
+          ],
+          "mean": 29.5,
+          "median": 29.5,
+          "historical_p20": 28,
+          "historical_p80": 28,
+          "minimum": 28,
+          "maximum": 31,
+          "zeros": 0
+        }
+      },
+      "situations": [
+        {
+          "key": "situation:Away games",
+          "tag": "venue",
+          "kind": "equals",
+          "value": "away",
+          "label": "Away games",
+          "untagged": 0,
+          "games": [
+            {
+              "game_id": "fic-nba-5",
+              "date": "2026-11-29",
+              "season": "2026-27",
+              "role": "IND starter",
+              "opponent": "BOS",
+              "value": 27
+            },
+            {
+              "game_id": "fic-nba-4",
+              "date": "2026-11-27",
+              "season": "2026-27",
+              "role": "IND starter",
+              "opponent": "NYK",
+              "value": 31
+            },
+            {
+              "game_id": "fic-nba-1",
+              "date": "2026-11-21",
+              "season": "2026-27",
+              "role": "IND starter",
+              "opponent": "ATL",
+              "value": 28
+            }
+          ]
+        },
+        {
+          "key": "situation:Back-to-back",
+          "tag": "back_to_back",
+          "kind": "equals",
+          "value": true,
+          "label": "Back-to-back",
+          "untagged": 0,
+          "games": [
+            {
+              "game_id": "fic-nba-4",
+              "date": "2026-11-27",
+              "season": "2026-27",
+              "role": "IND starter",
+              "opponent": "NYK",
+              "value": 31
+            },
+            {
+              "game_id": "fic-nba-1",
+              "date": "2026-11-21",
+              "season": "2026-27",
+              "role": "IND starter",
+              "opponent": "ATL",
+              "value": 28
+            }
+          ]
+        },
+        {
+          "key": "situation:Without Fictional Star",
+          "tag": "with:Fictional Star",
+          "kind": "equals",
+          "value": false,
+          "label": "Without Fictional Star",
+          "untagged": 0,
+          "games": [
+            {
+              "game_id": "fic-nba-4",
+              "date": "2026-11-27",
+              "season": "2026-27",
+              "role": "IND starter",
+              "opponent": "NYK",
+              "value": 31
+            },
+            {
+              "game_id": "fic-nba-1",
+              "date": "2026-11-21",
+              "season": "2026-27",
+              "role": "IND starter",
+              "opponent": "ATL",
+              "value": 28
+            }
+          ]
+        }
+      ],
+      "line_comparison": [
+        {
+          "line": 22.5,
+          "labels": [
+            "Fictional book line seen without a price (demonstration)"
+          ],
+          "windows": {
+            "last_5": {
+              "games": 5,
+              "observed": 5,
+              "missing": 0,
+              "over": 4,
+              "push": 0,
+              "under": 1,
+              "mean": 25.8,
+              "median": 27.0,
+              "minimum": 19,
+              "maximum": 31,
+              "mean_minus_line": 3.3000000000000007,
+              "median_minus_line": 4.5
+            },
+            "last_10": {
+              "games": 5,
+              "observed": 5,
+              "missing": 0,
+              "over": 4,
+              "push": 0,
+              "under": 1,
+              "mean": 25.8,
+              "median": 27.0,
+              "minimum": 19,
+              "maximum": 31,
+              "mean_minus_line": 3.3000000000000007,
+              "median_minus_line": 4.5
+            },
+            "season": {
+              "games": 5,
+              "observed": 5,
+              "missing": 0,
+              "over": 4,
+              "push": 0,
+              "under": 1,
+              "mean": 25.8,
+              "median": 27.0,
+              "minimum": 19,
+              "maximum": 31,
+              "mean_minus_line": 3.3000000000000007,
+              "median_minus_line": 4.5
+            },
+            "current_role": {
+              "games": 5,
+              "observed": 5,
+              "missing": 0,
+              "over": 4,
+              "push": 0,
+              "under": 1,
+              "mean": 25.8,
+              "median": 27.0,
+              "minimum": 19,
+              "maximum": 31,
+              "mean_minus_line": 3.3000000000000007,
+              "median_minus_line": 4.5
+            },
+            "situation:Away games": {
+              "games": 3,
+              "observed": 3,
+              "missing": 0,
+              "over": 3,
+              "push": 0,
+              "under": 0,
+              "mean": 28.666666666666668,
+              "median": 28.0,
+              "minimum": 27,
+              "maximum": 31,
+              "mean_minus_line": 6.166666666666668,
+              "median_minus_line": 5.5
+            },
+            "situation:Back-to-back": {
+              "games": 2,
+              "observed": 2,
+              "missing": 0,
+              "over": 2,
+              "push": 0,
+              "under": 0,
+              "mean": 29.5,
+              "median": 29.5,
+              "minimum": 28,
+              "maximum": 31,
+              "mean_minus_line": 7.0,
+              "median_minus_line": 7.0
+            },
+            "situation:Without Fictional Star": {
+              "games": 2,
+              "observed": 2,
+              "missing": 0,
+              "over": 2,
+              "push": 0,
+              "under": 0,
+              "mean": 29.5,
+              "median": 29.5,
+              "minimum": 28,
+              "maximum": 31,
+              "mean_minus_line": 7.0,
+              "median_minus_line": 7.0
+            }
+          },
+          "lenses": {
+            "windows_compared": 7,
+            "median": {
+              "above": 7,
+              "at": 0,
+              "below": 0
+            },
+            "mean": {
+              "above": 7,
+              "at": 0,
+              "below": 0
+            }
+          },
+          "projection_minus_line": 3.3000000000000007
+        }
+      ],
+      "reference_lines": [
+        {
+          "label": "Fictional book line seen without a price",
+          "line": 22.5,
+          "source": "demonstration"
+        }
+      ],
+      "thresholds": [],
+      "opportunity": {},
+      "offers": [],
+      "critical_inputs": [],
+      "excluded": [],
+      "sources": [
+        {
+          "game_id": "fic-nba-5",
+          "completed_at": "2026-11-29T22:30:00-05:00",
+          "season": "2026-27",
+          "role": "IND starter",
+          "context": {
+            "opponent": "BOS",
+            "venue": "away",
+            "back_to_back": false,
+            "with:Fictional Star": true
+          },
+          "evidence": {
+            "ref": "Fictional NBA fixture; not real data",
+            "kind": "observed",
+            "as_of": "2026-11-30T06:00:00-05:00",
+            "note": ""
+          }
+        },
+        {
+          "game_id": "fic-nba-4",
+          "completed_at": "2026-11-27T22:30:00-05:00",
+          "season": "2026-27",
+          "role": "IND starter",
+          "context": {
+            "opponent": "NYK",
+            "venue": "away",
+            "back_to_back": true,
+            "with:Fictional Star": false
+          },
+          "evidence": {
+            "ref": "Fictional NBA fixture; not real data",
+            "kind": "observed",
+            "as_of": "2026-11-28T06:00:00-05:00",
+            "note": ""
+          }
+        },
+        {
+          "game_id": "fic-nba-3",
+          "completed_at": "2026-11-26T21:30:00-05:00",
+          "season": "2026-27",
+          "role": "IND starter",
+          "context": {
+            "opponent": "MIA",
+            "venue": "home",
+            "back_to_back": false,
+            "with:Fictional Star": true
+          },
+          "evidence": {
+            "ref": "Fictional NBA fixture; not real data",
+            "kind": "observed",
+            "as_of": "2026-11-27T06:00:00-05:00",
+            "note": ""
+          }
+        },
+        {
+          "game_id": "fic-nba-2",
+          "completed_at": "2026-11-23T21:30:00-05:00",
+          "season": "2026-27",
+          "role": "IND starter",
+          "context": {
+            "opponent": "CHI",
+            "venue": "home",
+            "back_to_back": false,
+            "with:Fictional Star": true
+          },
+          "evidence": {
+            "ref": "Fictional NBA fixture; not real data",
+            "kind": "observed",
+            "as_of": "2026-11-24T06:00:00-05:00",
+            "note": ""
+          }
+        },
+        {
+          "game_id": "fic-nba-1",
+          "completed_at": "2026-11-21T22:30:00-05:00",
+          "season": "2026-27",
+          "role": "IND starter",
+          "context": {
+            "opponent": "ATL",
+            "venue": "away",
+            "back_to_back": true,
+            "with:Fictional Star": false
+          },
+          "evidence": {
+            "ref": "Fictional NBA fixture; not real data",
+            "kind": "observed",
+            "as_of": "2026-11-22T06:00:00-05:00",
+            "note": ""
+          }
+        }
+      ],
+      "notes": [
+        "Historical counts and percentiles describe this sample; they are not forecast probabilities or guaranteed minimums.",
+        "Candidates are retained regardless of sample size, stance or price.",
+        "Situational windows span every supplied season; check the seasons, roles and opponents in the per-game detail. Small splits support or temper the read; they do not decide it alone.",
+        "Only reference lines were supplied: compare freely, but a pick needs the actual line and price at a book."
+      ]
+    }
+  ]
+}

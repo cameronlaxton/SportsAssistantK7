@@ -1,0 +1,70 @@
+[
+  {
+    "team": "Buffalo Bills",
+    "name": "Khalil Shakir",
+    "previous_name": "Khalil Shakir",
+    "pfr": {
+      "name": "Khalil Shakir",
+      "rec": 8,
+      "yards": 94,
+      "explosive": 0,
+      "weeks": [
+        1,
+        2,
+        3
+      ]
+    },
+    "nflverse": {
+      "rec": 8,
+      "yards": 84.0,
+      "explosive": 0,
+      "ids": [
+        "00-0037261"
+      ],
+      "plays": [
+        {
+          "game_id": "2026_01_BUF_HOU",
+          "play_id": "839",
+          "yards": 19.0
+        },
+        {
+          "game_id": "2026_01_BUF_HOU",
+          "play_id": "952",
+          "yards": 16.0
+        },
+        {
+          "game_id": "2026_01_BUF_HOU",
+          "play_id": "2431",
+          "yards": 3.0
+        },
+        {
+          "game_id": "2026_01_BUF_HOU",
+          "play_id": "2874",
+          "yards": 2.0
+        },
+        {
+          "game_id": "2026_02_DET_BUF",
+          "play_id": "74",
+          "yards": 9.0
+        },
+        {
+          "game_id": "2026_02_DET_BUF",
+          "play_id": "243",
+          "yards": 13.0
+        },
+        {
+          "game_id": "2026_02_DET_BUF",
+          "play_id": "4014",
+          "yards": 16.0
+        },
+        {
+          "game_id": "2026_03_LAC_BUF",
+          "play_id": "3385",
+          "yards": 6.0
+        }
+      ]
+    },
+    "verified_explosive": 0,
+    "box_match": false
+  }
+]

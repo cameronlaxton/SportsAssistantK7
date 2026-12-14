@@ -1,0 +1,179 @@
+{
+  "SF -7.5": {
+    "status": "PASS",
+    "pass_reasons": [
+      "critical input unconfirmed: SF WR1 Mike Evans (24.8% target share) (QUESTIONABLE, DNP all week)",
+      "independent projection fails the market anchor (margin differs from market by +4.1 (tolerance 2.0)): fix the inputs and re-project; blending toward the market does not resolve it",
+      "model/market disagreement 13.0% exceeds 8%: model-qualified BET needs an evidence-backed DisagreementReview",
+      "decision flips under scenario 'WAS Week 4 offense excluded (Daniels starts)'"
+    ],
+    "diagnostic": [],
+    "errors": [],
+    "p_model": 0.618089507772507,
+    "p_fair": 0.4883955455017877,
+    "p_shrunk": 0.5208190360694676,
+    "edge": 0.03242349056767985,
+    "ev": 0.016837165659436604,
+    "scenarios": [
+      {
+        "label": "ratings as published (WAS Week 4 backup-QB plays included)",
+        "settlement": {
+          "p_win": 0.618089507772507,
+          "p_push": 0.0,
+          "p_loss": 0.38191049222749296
+        },
+        "p_shrunk_given_settled": 0.5208190360694676,
+        "edge": 0.03242349056767985,
+        "ev_per_unit": 0.016837165659436604,
+        "qualifies": true
+      },
+      {
+        "label": "WAS Week 4 offense excluded (Daniels starts)",
+        "settlement": {
+          "p_win": 0.5821541509475909,
+          "p_push": 0.0,
+          "p_loss": 0.41784584905240907
+        },
+        "p_shrunk_given_settled": 0.5118351968632385,
+        "edge": 0.02343965136145082,
+        "ev_per_unit": -0.000702710886058111,
+        "qualifies": false
+      }
+    ]
+  },
+  "WAS +7.5": {
+    "status": "PASS",
+    "pass_reasons": [
+      "critical input unconfirmed: SF WR1 Mike Evans (24.8% target share) (QUESTIONABLE, DNP all week)",
+      "independent projection fails the market anchor (margin differs from market by +4.1 (tolerance 2.0)): fix the inputs and re-project; blending toward the market does not resolve it",
+      "model/market disagreement 13.0% exceeds 8%: model-qualified BET needs an evidence-backed DisagreementReview",
+      "post-shrink edge -3.24% is below 2%",
+      "EV at the offered price is -0.1041 per unit (not positive)"
+    ],
+    "diagnostic": [],
+    "errors": [],
+    "p_model": 0.38191049222749296,
+    "p_fair": 0.5116044544982117,
+    "p_shrunk": 0.479180963930532,
+    "edge": -0.03242349056767968,
+    "ev": -0.10413993699944024,
+    "scenarios": [
+      {
+        "label": "ratings as published (WAS Week 4 backup-QB plays included)",
+        "settlement": {
+          "p_win": 0.38191049222749296,
+          "p_push": 0.0,
+          "p_loss": 0.618089507772507
+        },
+        "p_shrunk_given_settled": 0.479180963930532,
+        "edge": -0.03242349056767968,
+        "ev_per_unit": -0.10413993699944024,
+        "qualifies": false
+      },
+      {
+        "label": "WAS Week 4 offense excluded (Daniels starts)",
+        "settlement": {
+          "p_win": 0.41784584905240907,
+          "p_push": 0.0,
+          "p_loss": 0.5821541509475909
+        },
+        "p_shrunk_given_settled": 0.488164803136761,
+        "edge": -0.023439651361450653,
+        "ev_per_unit": -0.08734406370083814,
+        "qualifies": false
+      }
+    ]
+  },
+  "Over 51.5": {
+    "status": "PASS",
+    "pass_reasons": [
+      "independent projection fails the market anchor (margin differs from market by +4.1 (tolerance 2.0)): fix the inputs and re-project; blending toward the market does not resolve it",
+      "post-shrink edge +0.51% is below 2%",
+      "EV at the offered price is -0.0350 per unit (not positive)"
+    ],
+    "diagnostic": [],
+    "errors": [],
+    "p_model": 0.5252198848258728,
+    "p_fair": 0.50464065788844,
+    "p_shrunk": 0.5097854646227983,
+    "edge": 0.005144806734358243,
+    "ev": -0.035048941963989,
+    "scenarios": [
+      {
+        "label": "published ratings",
+        "settlement": {
+          "p_win": 0.5252198848258728,
+          "p_push": 0,
+          "p_loss": 0.4747801151741272
+        },
+        "p_shrunk_given_settled": 0.5097854646227983,
+        "edge": 0.005144806734358243,
+        "ev_per_unit": -0.035048941963989,
+        "qualifies": false
+      },
+      {
+        "label": "WAS Week 4 offense excluded",
+        "settlement": {
+          "p_win": 0.5605567602843919,
+          "p_push": 0,
+          "p_loss": 0.43944323971560806
+        },
+        "p_shrunk_given_settled": 0.518619683487428,
+        "edge": 0.013979025598988004,
+        "ev_per_unit": -0.01832702768451122,
+        "qualifies": false
+      }
+    ]
+  },
+  "Under 51.5": {
+    "status": "PASS",
+    "pass_reasons": [
+      "independent projection fails the market anchor (margin differs from market by +4.1 (tolerance 2.0)): fix the inputs and re-project; blending toward the market does not resolve it",
+      "post-shrink edge -0.51% is below 2%",
+      "EV at the offered price is -0.0559 per unit (not positive)"
+    ],
+    "diagnostic": [],
+    "errors": [],
+    "p_model": 0.4747801151741272,
+    "p_fair": 0.4953593421115591,
+    "p_shrunk": 0.49021453537720105,
+    "edge": -0.005144806734358021,
+    "ev": -0.05588311705131643,
+    "scenarios": [
+      {
+        "label": "published ratings",
+        "settlement": {
+          "p_win": 0.4747801151741272,
+          "p_push": 0,
+          "p_loss": 0.5252198848258728
+        },
+        "p_shrunk_given_settled": 0.49021453537720105,
+        "edge": -0.005144806734358021,
+        "ev_per_unit": -0.05588311705131643,
+        "qualifies": false
+      },
+      {
+        "label": "WAS Week 4 offense excluded",
+        "settlement": {
+          "p_win": 0.43944323971560806,
+          "p_push": 0,
+          "p_loss": 0.5605567602843919
+        },
+        "p_shrunk_given_settled": 0.4813803165125713,
+        "edge": -0.013979025598987782,
+        "ev_per_unit": -0.07289716819801079,
+        "qualifies": false
+      }
+    ]
+  },
+  "projection": {
+    "margin_home": 11.556304144425745,
+    "total": 52.164219938472876,
+    "points_home": 31.86026204144931,
+    "points_away": 20.303957897023565
+  },
+  "moneyline_reference": {
+    "model_p_sf": 0.8040073410279427,
+    "fair_p_sf": 0.7878674406937661
+  }
+}

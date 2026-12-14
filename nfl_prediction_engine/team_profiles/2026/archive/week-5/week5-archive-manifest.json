@@ -1,0 +1,28 @@
+{
+  "files": [
+    {
+      "file": "san-francisco-49ers.md",
+      "sha256": "b42bf94b8904af0f3fd54ed47041e02f13acb3decb82a02e13250a6e1d11057b",
+      "archived_at": "2026-10-19T16:20:08.766909+00:00",
+      "reason": "scoped Week 6 MNF refresh (WAS @ SF)"
+    },
+    {
+      "file": "san-francisco-49ers.json",
+      "sha256": "9824663f6dabbd74e182e13b7c424386f089a66b71664249623d02c6ac61c48b",
+      "archived_at": "2026-10-19T16:20:08.767021+00:00",
+      "reason": "scoped Week 6 MNF refresh (WAS @ SF)"
+    },
+    {
+      "file": "washington-commanders.md",
+      "sha256": "4d09c2bc79956c93acab0c9d6e60a3dfdd5ed2609316ca237a4b64eebf17248c",
+      "archived_at": "2026-10-19T16:20:08.767052+00:00",
+      "reason": "scoped Week 6 MNF refresh (WAS @ SF)"
+    },
+    {
+      "file": "washington-commanders.json",
+      "sha256": "ef9045a529c4918ac77c8be40b43cefe607e954a183c5a59f6610b97825be974",
+      "archived_at": "2026-10-19T16:20:08.767129+00:00",
+      "reason": "scoped Week 6 MNF refresh (WAS @ SF)"
+    }
+  ]
+}

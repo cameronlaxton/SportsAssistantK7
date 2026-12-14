@@ -1,0 +1,112 @@
+{
+  "san-francisco-49ers": {
+    "team": "San Francisco 49ers",
+    "code": "SF",
+    "registered_at": "2026-10-19T16:28:10.605329+00:00",
+    "game": {
+      "id": "aad58635-4feb-11f1-abca-2c54536568a9",
+      "home": "San Francisco 49ers",
+      "away": "Washington Commanders",
+      "time_utc": "2026-10-20T00:15:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "pass",
+      "offense": "San Francisco 49ers",
+      "defense": "Washington Commanders",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.42125,
+        "rush": 0.05124999999999999
+      },
+      "sumer_league_baselines": {
+        "offense": -0.004687499999999998,
+        "defense_allowed": -0.006562500000000001
+      },
+      "observable": "San Francisco 49ers nflverse EPA/dropback in the next played game",
+      "definition": "nflverse EPA definitions in sources/WEEK6-MNF-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0519 (nflverse 2026 play-weighted league mean, all completed games in the capture, 6933 plays)",
+      "threshold": 0.05191221591699716,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "rush",
+      "offense": "Washington Commanders",
+      "defense": "San Francisco 49ers",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.14875,
+        "rush": -0.03875000000000001
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0859375,
+        "defense_allowed": -0.0853125
+      },
+      "observable": "Washington Commanders nflverse EPA/designed run in the next played game",
+      "definition": "nflverse EPA definitions in sources/WEEK6-MNF-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0869 (nflverse 2026 play-weighted league mean, all completed games in the capture, 4391 plays)",
+      "threshold": -0.08690561432169147,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "washington-commanders": {
+    "team": "Washington Commanders",
+    "code": "WAS",
+    "registered_at": "2026-10-19T16:28:10.605329+00:00",
+    "game": {
+      "id": "aad58635-4feb-11f1-abca-2c54536568a9",
+      "home": "San Francisco 49ers",
+      "away": "Washington Commanders",
+      "time_utc": "2026-10-20T00:15:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "rush",
+      "offense": "Washington Commanders",
+      "defense": "San Francisco 49ers",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.14875,
+        "rush": -0.03875000000000001
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0859375,
+        "defense_allowed": -0.0853125
+      },
+      "observable": "Washington Commanders nflverse EPA/designed run in the next played game",
+      "definition": "nflverse EPA definitions in sources/WEEK6-MNF-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0869 (nflverse 2026 play-weighted league mean, all completed games in the capture, 4391 plays)",
+      "threshold": -0.08690561432169147,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "pass",
+      "offense": "San Francisco 49ers",
+      "defense": "Washington Commanders",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.42125,
+        "rush": 0.05124999999999999
+      },
+      "sumer_league_baselines": {
+        "offense": -0.004687499999999998,
+        "defense_allowed": -0.006562500000000001
+      },
+      "observable": "San Francisco 49ers nflverse EPA/dropback in the next played game",
+      "definition": "nflverse EPA definitions in sources/WEEK6-MNF-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0519 (nflverse 2026 play-weighted league mean, all completed games in the capture, 6933 plays)",
+      "threshold": 0.05191221591699716,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  }
+}

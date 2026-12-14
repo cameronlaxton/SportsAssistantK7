@@ -1,0 +1,289 @@
+{
+  "generator": "apply_week5_refresh.py",
+  "evidence_sha256": "be7655c0ae00092c4710513d4a8cd4fd8a7e427b24789323901cc89343005c43",
+  "source_manifest_sha256": "e47a4fce6007dd502bd574ec949a1798e80677e78ccfeb6bec26db27fe84ae73",
+  "released_at": "2026-10-07T12:54:19.137197+00:00",
+  "files": [
+    {
+      "file": "2026/arizona-cardinals.json",
+      "sha256": "861c3a3e1da02a2518900711f04a6d60cdfe83277b993a7e078ae099c5b1cc44"
+    },
+    {
+      "file": "2026/arizona-cardinals.md",
+      "sha256": "ac3cb63b80a75b768e13c3ec5c072d3c20a91417937eef4a484171ba7640b66e"
+    },
+    {
+      "file": "2026/atlanta-falcons.json",
+      "sha256": "581983f4229790a8b8916db57b513778b68b444f6ccdc5e9d3cdd9ae02ba1c75"
+    },
+    {
+      "file": "2026/atlanta-falcons.md",
+      "sha256": "5ef99ce627366d4e446b13675f6d5009878b3a0a4aaabb2182b903c37029fec5"
+    },
+    {
+      "file": "2026/baltimore-ravens.json",
+      "sha256": "3264ddafa8762fc371c6bfe2f68ee923c7c512e913b338f6e35e581c5f4a8efc"
+    },
+    {
+      "file": "2026/baltimore-ravens.md",
+      "sha256": "76dee37dec0815b59d01ed892ccb3623deaf67b68551279a7a302e733054a74e"
+    },
+    {
+      "file": "2026/buffalo-bills.json",
+      "sha256": "86e2b6394fcc7eece016576fac2208a60697853b6a1bbfa2945fca8f02c9d3ff"
+    },
+    {
+      "file": "2026/buffalo-bills.md",
+      "sha256": "f3d0e2c18569abf2c13bff24db3bb3f9996bb7d63fb1e78b7085ea9723e837b3"
+    },
+    {
+      "file": "2026/carolina-panthers.json",
+      "sha256": "a219e2fa5b7054070c2bb54d141542c971b16664fede0a8c53973e5dcb780a84"
+    },
+    {
+      "file": "2026/carolina-panthers.md",
+      "sha256": "e35c3052268aaa8182a8c349536ce9f417c96f803629ab368f7d9ad1ffb5fe41"
+    },
+    {
+      "file": "2026/chicago-bears.json",
+      "sha256": "109d4c253902de0d560b39eb0ce5f96b5b3e64e0ee5cf5b08fcf2ab649518e72"
+    },
+    {
+      "file": "2026/chicago-bears.md",
+      "sha256": "678f0a5c7cb7de1266a549839b13caea6a37f590f27257c770ee1cbf367f8e0c"
+    },
+    {
+      "file": "2026/cincinnati-bengals.json",
+      "sha256": "da5c8744ada405cecfbc9749e786afe50bed74d4d7baa46df0364d5387fac932"
+    },
+    {
+      "file": "2026/cincinnati-bengals.md",
+      "sha256": "ff05181c53f95ecc79aedbe873b68995c0573f0d99d16e60101e66c2df3be655"
+    },
+    {
+      "file": "2026/cleveland-browns.json",
+      "sha256": "3dddddb81b2d02e7d0160036bcafb108ef0514e558e7029f69c9c1b1dbdb65b6"
+    },
+    {
+      "file": "2026/cleveland-browns.md",
+      "sha256": "98a4c8b00a607b52dcb5eb909f26b89ac9a99165c1ab77a5e6c14f7bf099c0c3"
+    },
+    {
+      "file": "2026/dallas-cowboys.json",
+      "sha256": "a3dce77835ff44c2baa844ad7a9dcdb7aafdc837dfc1fcef91a232b748b1e1e0"
+    },
+    {
+      "file": "2026/dallas-cowboys.md",
+      "sha256": "11ab4f233fe8580c728907d80a5a6ac8320d79db28f5c4eefdea8e6bfff99576"
+    },
+    {
+      "file": "2026/denver-broncos.json",
+      "sha256": "c20470a85b77154146a8c6723d9c5504b5b32f0ce944fcdd706679baa46606ee"
+    },
+    {
+      "file": "2026/denver-broncos.md",
+      "sha256": "4971b5ad9008e534b626e63702812590e9cc157eaa2457acb9fb49f5c00a64db"
+    },
+    {
+      "file": "2026/detroit-lions.json",
+      "sha256": "476ce378f7456e55d12beb0cff10ffbdb7b3d768b34258e3b85aa0e1971676a5"
+    },
+    {
+      "file": "2026/detroit-lions.md",
+      "sha256": "0273f1731c02cd75a4364509d6ec8650bd30a8fbe893404e1fe3c4f2046acf5c"
+    },
+    {
+      "file": "2026/green-bay-packers.json",
+      "sha256": "17442f7c686e056f36ba6c562cf1059927473010bf4409a87d9da36f687f759f"
+    },
+    {
+      "file": "2026/green-bay-packers.md",
+      "sha256": "b209de0964ccbc107f296c13e8193099a635a1b1b022d362ab64a627c4662f0e"
+    },
+    {
+      "file": "2026/houston-texans.json",
+      "sha256": "32af523444f351acd228c14fd35464a0b366f88109ccfb92a602c98915d6316e"
+    },
+    {
+      "file": "2026/houston-texans.md",
+      "sha256": "15e7f612ed76cfc27c157accc3ef9a738a2f3008315ba4ebb697eea31d5cef5a"
+    },
+    {
+      "file": "2026/indianapolis-colts.json",
+      "sha256": "715ff01f3bce01c5dd9d47786c280f1626910cc6690ee6386840914a581d87d7"
+    },
+    {
+      "file": "2026/indianapolis-colts.md",
+      "sha256": "5b4b5789a5f1b979d643a72ba81fb135fd36e48482157c7c3ea68d77f81df613"
+    },
+    {
+      "file": "2026/jacksonville-jaguars.json",
+      "sha256": "62b735e1f8d6593f2ed1af52753c5e4ff1d4ed0c3d385c08ed5a93bd608415f1"
+    },
+    {
+      "file": "2026/jacksonville-jaguars.md",
+      "sha256": "11bec3d340ead41bf242b500ff7543c6b308e09293c439986c97fc3401486b97"
+    },
+    {
+      "file": "2026/kansas-city-chiefs.json",
+      "sha256": "bcc16f429e835421d2769c3f0c308346e8ecc3a3e748028653b987f1f689f653"
+    },
+    {
+      "file": "2026/kansas-city-chiefs.md",
+      "sha256": "445b99f6041662dde60651ebfba6c04ac5c6a54c2e5205898d73e93bbe32d3d6"
+    },
+    {
+      "file": "2026/las-vegas-raiders.json",
+      "sha256": "a8e878bc071b4d9eb361888715b06e2c78f9063da7b22e5e3fb63696eb32e8a2"
+    },
+    {
+      "file": "2026/las-vegas-raiders.md",
+      "sha256": "35026d2e37f7f4d1fbb375203562986c7b4358b4dd4cc070f874c2143e805809"
+    },
+    {
+      "file": "2026/los-angeles-chargers.json",
+      "sha256": "6757679bcf74375bd9e4050103f0deb1cf314bedfa9641a5095aa911bf110c7d"
+    },
+    {
+      "file": "2026/los-angeles-chargers.md",
+      "sha256": "5859b74c311c5643d8567ee3bbac6a13292de4f9b89f3e79ba73231f40cb2972"
+    },
+    {
+      "file": "2026/los-angeles-rams.json",
+      "sha256": "baf8d8d71237ca887246e3e6202c605a0d5b38891a371819be0853455652d10c"
+    },
+    {
+      "file": "2026/los-angeles-rams.md",
+      "sha256": "2aa174dbeb386fd5effc7d43aef3c566723cfdf9775a75abdcc02b03b30fbda5"
+    },
+    {
+      "file": "2026/miami-dolphins.json",
+      "sha256": "653a9caaae7efaddb21b3d921d277cf07bf3d2e182bcffa4b4dae83b94f02afe"
+    },
+    {
+      "file": "2026/miami-dolphins.md",
+      "sha256": "8803b17e58862a61d36b40030ddc0616e701d5624f8517767dad0c7e62697ae4"
+    },
+    {
+      "file": "2026/minnesota-vikings.json",
+      "sha256": "0e8e191a1e1c50452591e15b1bf1f7835b3aa780427f205459328961f3643e57"
+    },
+    {
+      "file": "2026/minnesota-vikings.md",
+      "sha256": "e12b00c5c2dcca2236c44a9ba418f7478a7c243123f6d7aa5d5e41059850e23e"
+    },
+    {
+      "file": "2026/new-england-patriots.json",
+      "sha256": "cabbadabdb385e3e4f25d97e5fd504c2dce4cc689293edf3a805236f161f0db1"
+    },
+    {
+      "file": "2026/new-england-patriots.md",
+      "sha256": "3d257d47b9c998690bb20422480ff0f8f7956bfb47c45d91c2ae93925d91b493"
+    },
+    {
+      "file": "2026/new-orleans-saints.json",
+      "sha256": "2119b98062522fad8b23bc94fb754d8ae0ae69ab21aac7fb5f9e97b189eca368"
+    },
+    {
+      "file": "2026/new-orleans-saints.md",
+      "sha256": "15f3912a203a9d35fab73caa104328570b5bf4f7b9f54006ab2b33ba7aadf8e5"
+    },
+    {
+      "file": "2026/new-york-giants.json",
+      "sha256": "6ac0821d2a65fdac13be6d95a980706a4e0a6da67ca635a3e215cc20835737a5"
+    },
+    {
+      "file": "2026/new-york-giants.md",
+      "sha256": "b0b10a465a87427c8a6a9cc267784f68853947a7897086779b97454472bb17d5"
+    },
+    {
+      "file": "2026/new-york-jets.json",
+      "sha256": "dc2593cebe7549be202341d1b9e8cd17f09b6a083f0aa890c03723a290848306"
+    },
+    {
+      "file": "2026/new-york-jets.md",
+      "sha256": "fc58d332f6b07ceb799d30764f3b276d09f12f4b8d69badf4a5dd24560a2f79d"
+    },
+    {
+      "file": "2026/philadelphia-eagles.json",
+      "sha256": "34c4447dd59893a7ab4fa971dda4af8424f0fbf245e1ba60dae76d96b8a1ad3d"
+    },
+    {
+      "file": "2026/philadelphia-eagles.md",
+      "sha256": "da8cb2a04c2511a2ee82feec8949bd343851ffcff321adb4f8b009cc0136ad76"
+    },
+    {
+      "file": "2026/pittsburgh-steelers.json",
+      "sha256": "92d6e0c65003d4813a774d2b80b366b43beb9131043a131bab01dc21152a37c8"
+    },
+    {
+      "file": "2026/pittsburgh-steelers.md",
+      "sha256": "013ed2a2dfbd1c85a2c279fddd35384ca9443fef94b42cdc4912a03f7f718ee0"
+    },
+    {
+      "file": "2026/san-francisco-49ers.json",
+      "sha256": "c0659987a7d6510131b4061a6b12d651508e0a50dc05d691bab8d2455a958a9d"
+    },
+    {
+      "file": "2026/san-francisco-49ers.md",
+      "sha256": "82bf7ffff678fb8f6db70f2566a9b9bcb87827eb6bddc8a9c98778d1e915c5a2"
+    },
+    {
+      "file": "2026/seattle-seahawks.json",
+      "sha256": "43ac5efaa1d34268b0730f060d192c6ff6beddea52e9679586e653ee5d6e66b3"
+    },
+    {
+      "file": "2026/seattle-seahawks.md",
+      "sha256": "9bd0ba9a454cfcd0a8f171bfce0b078d61b26c515bf81140ac7ff60694927f54"
+    },
+    {
+      "file": "2026/sources/week5-hypotheses.json",
+      "sha256": "58b80ec6f83f4a2b668e49480e58628fe1ece94fc7696fd5cf414d9de4868820"
+    },
+    {
+      "file": "2026/tampa-bay-buccaneers.json",
+      "sha256": "e34ace0c0373a6dd43db6b614f5d6fd2e232d5f382ad5342fa8b21f996647541"
+    },
+    {
+      "file": "2026/tampa-bay-buccaneers.md",
+      "sha256": "e251a8dcf3b7d1cbbf7a7ade85757b2df9828c677f13b9dab44ef30071f69834"
+    },
+    {
+      "file": "2026/tennessee-titans.json",
+      "sha256": "0e7b6faf71f0c8bff1d083b5e9dd628e81f71f8668d712574aef52f579812373"
+    },
+    {
+      "file": "2026/tennessee-titans.md",
+      "sha256": "4f14067ec40d62d6337364f3654fc972a761d1f5f022e42b599ad180c3150bb6"
+    },
+    {
+      "file": "2026/washington-commanders.json",
+      "sha256": "4e482b2dcbd1ad8639cbf42c17b5a9bcd86971e243979bb65233514697e4ccb7"
+    },
+    {
+      "file": "2026/washington-commanders.md",
+      "sha256": "eb669c0a97fa2277b1d1edcc643b51be93f74f8618c6a90ec49e82fd8d7c855a"
+    },
+    {
+      "file": "README.md",
+      "sha256": "d0171e2bb63d83bdd73c90a9ca5c455ee0b1da2b48b1fb2992af998cbc6a5874"
+    }
+  ],
+  "supplements": [
+    {
+      "generator": "apply_week6_mnf_refresh.py",
+      "released_at": "2026-10-19T16:28:10.605329+00:00",
+      "scope": "San Francisco 49ers and Washington Commanders (Week 6 Monday night)",
+      "files": [
+        "2026/san-francisco-49ers.md",
+        "2026/san-francisco-49ers.json",
+        "2026/washington-commanders.md",
+        "2026/washington-commanders.json",
+        "2026/sources/week6-mnf-hypotheses.json"
+      ],
+      "evidence_sha256": "d2e906bf966ae2dc53e15b4e0afc00a561615405fe19c697e242564cb1fbcfa8",
+      "source_manifest_sha256": "00a00552f8d4908a6a825a5f4477d2b590ce2e12cae37aa6a0b753e6ff8d03fb",
+      "hypotheses_sha256": "d3fb179ed6ab5693e6162a5300769ad82e153456b5b9dd8611f8a458bded17c1"
+    }
+  ]
+}

@@ -1,0 +1,1762 @@
+{
+  "arizona-cardinals": {
+    "team": "Arizona Cardinals",
+    "code": "ARI",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa94bfce-4feb-11f1-abca-2c54536568a9",
+      "home": "Arizona Cardinals",
+      "away": "Detroit Lions",
+      "time_utc": "2026-10-11T20:25:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "rush",
+      "offense": "Arizona Cardinals",
+      "defense": "Detroit Lions",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.11031250000000001,
+        "rush": 0.15000000000000002
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "Arizona Cardinals nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "pass",
+      "offense": "Detroit Lions",
+      "defense": "Arizona Cardinals",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.5103125,
+        "rush": -0.15
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "Detroit Lions nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "atlanta-falcons": {
+    "team": "Atlanta Falcons",
+    "code": "ATL",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa94c94d-4feb-11f1-abca-2c54536568a9",
+      "home": "Atlanta Falcons",
+      "away": "Baltimore Ravens",
+      "time_utc": "2026-10-12T00:20:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "rush",
+      "offense": "Atlanta Falcons",
+      "defense": "Baltimore Ravens",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.3196875,
+        "rush": 0.16
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "Atlanta Falcons nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "pass",
+      "offense": "Baltimore Ravens",
+      "defense": "Atlanta Falcons",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.24031250000000004,
+        "rush": -0.11000000000000004
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "Baltimore Ravens nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "baltimore-ravens": {
+    "team": "Baltimore Ravens",
+    "code": "BAL",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa94c94d-4feb-11f1-abca-2c54536568a9",
+      "home": "Atlanta Falcons",
+      "away": "Baltimore Ravens",
+      "time_utc": "2026-10-12T00:20:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "pass",
+      "offense": "Baltimore Ravens",
+      "defense": "Atlanta Falcons",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.24031250000000004,
+        "rush": -0.11000000000000004
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "Baltimore Ravens nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "rush",
+      "offense": "Atlanta Falcons",
+      "defense": "Baltimore Ravens",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.3196875,
+        "rush": 0.16
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "Atlanta Falcons nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "buffalo-bills": {
+    "team": "Buffalo Bills",
+    "code": "BUF",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa94ccd3-4feb-11f1-abca-2c54536568a9",
+      "home": "Los Angeles Rams",
+      "away": "Buffalo Bills",
+      "time_utc": "2026-10-13T00:15:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "rush",
+      "offense": "Buffalo Bills",
+      "defense": "Los Angeles Rams",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.059687500000000004,
+        "rush": 0.15000000000000002
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "Buffalo Bills nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "pass",
+      "offense": "Los Angeles Rams",
+      "defense": "Buffalo Bills",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.0903125,
+        "rush": 0.05
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "Los Angeles Rams nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "carolina-panthers": {
+    "team": "Carolina Panthers",
+    "code": "CAR",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aab588fe-4feb-11f1-abca-2c54536568a9",
+      "home": "Philadelphia Eagles",
+      "away": "Carolina Panthers",
+      "time_utc": "2026-10-18T17:00:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "pass",
+      "offense": "Carolina Panthers",
+      "defense": "Philadelphia Eagles",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.18031250000000001,
+        "rush": -0.039999999999999994
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "Carolina Panthers nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "rush",
+      "offense": "Philadelphia Eagles",
+      "defense": "Carolina Panthers",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.2596875,
+        "rush": 0.08
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "Philadelphia Eagles nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "chicago-bears": {
+    "team": "Chicago Bears",
+    "code": "CHI",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa94c2ef-4feb-11f1-abca-2c54536568a9",
+      "home": "Green Bay Packers",
+      "away": "Chicago Bears",
+      "time_utc": "2026-10-11T17:00:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "pass",
+      "offense": "Chicago Bears",
+      "defense": "Green Bay Packers",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.12031250000000002,
+        "rush": 0.1
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "Chicago Bears nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "rush",
+      "offense": "Green Bay Packers",
+      "defense": "Chicago Bears",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.2696875,
+        "rush": -0.19
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "Green Bay Packers nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "cincinnati-bengals": {
+    "team": "Cincinnati Bengals",
+    "code": "CIN",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa6b5f66-4feb-11f1-abca-2c54536568a9",
+      "home": "Miami Dolphins",
+      "away": "Cincinnati Bengals",
+      "time_utc": "2026-10-11T17:00:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "pass",
+      "offense": "Cincinnati Bengals",
+      "defense": "Miami Dolphins",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.3903125,
+        "rush": -0.18000000000000002
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "Cincinnati Bengals nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "rush",
+      "offense": "Miami Dolphins",
+      "defense": "Cincinnati Bengals",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.2596875,
+        "rush": -0.04999999999999999
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "Miami Dolphins nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "cleveland-browns": {
+    "team": "Cleveland Browns",
+    "code": "CLE",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa6b69bb-4feb-11f1-abca-2c54536568a9",
+      "home": "New York Jets",
+      "away": "Cleveland Browns",
+      "time_utc": "2026-10-11T17:00:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "pass",
+      "offense": "Cleveland Browns",
+      "defense": "New York Jets",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.040312499999999994,
+        "rush": -0.15
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "Cleveland Browns nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "pass",
+      "offense": "New York Jets",
+      "defense": "Cleveland Browns",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.0903125,
+        "rush": -0.06000000000000001
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "New York Jets nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "dallas-cowboys": {
+    "team": "Dallas Cowboys",
+    "code": "DAL",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa6b58bf-4feb-11f1-abca-2c54536568a9",
+      "home": "Dallas Cowboys",
+      "away": "Tampa Bay Buccaneers",
+      "time_utc": "2026-10-09T00:15:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "pass",
+      "offense": "Dallas Cowboys",
+      "defense": "Tampa Bay Buccaneers",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.18031250000000001,
+        "rush": -0.14
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "Dallas Cowboys nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "pass",
+      "offense": "Tampa Bay Buccaneers",
+      "defense": "Dallas Cowboys",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.06031249999999999,
+        "rush": 0.060000000000000005
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "Tampa Bay Buccaneers nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "denver-broncos": {
+    "team": "Denver Broncos",
+    "code": "DEN",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa94bc51-4feb-11f1-abca-2c54536568a9",
+      "home": "Los Angeles Chargers",
+      "away": "Denver Broncos",
+      "time_utc": "2026-10-11T20:05:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "rush",
+      "offense": "Denver Broncos",
+      "defense": "Los Angeles Chargers",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.10968750000000001,
+        "rush": -0.07
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "Denver Broncos nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "rush",
+      "offense": "Los Angeles Chargers",
+      "defense": "Denver Broncos",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.2496875,
+        "rush": 0.049999999999999975
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "Los Angeles Chargers nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "detroit-lions": {
+    "team": "Detroit Lions",
+    "code": "DET",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa94bfce-4feb-11f1-abca-2c54536568a9",
+      "home": "Arizona Cardinals",
+      "away": "Detroit Lions",
+      "time_utc": "2026-10-11T20:25:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "pass",
+      "offense": "Detroit Lions",
+      "defense": "Arizona Cardinals",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.5103125,
+        "rush": -0.15
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "Detroit Lions nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "rush",
+      "offense": "Arizona Cardinals",
+      "defense": "Detroit Lions",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.11031250000000001,
+        "rush": 0.15000000000000002
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "Arizona Cardinals nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "green-bay-packers": {
+    "team": "Green Bay Packers",
+    "code": "GB",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa94c2ef-4feb-11f1-abca-2c54536568a9",
+      "home": "Green Bay Packers",
+      "away": "Chicago Bears",
+      "time_utc": "2026-10-11T17:00:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "rush",
+      "offense": "Green Bay Packers",
+      "defense": "Chicago Bears",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.2696875,
+        "rush": -0.19
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "Green Bay Packers nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "pass",
+      "offense": "Chicago Bears",
+      "defense": "Green Bay Packers",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.12031250000000002,
+        "rush": 0.1
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "Chicago Bears nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "houston-texans": {
+    "team": "Houston Texans",
+    "code": "HOU",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa94b527-4feb-11f1-abca-2c54536568a9",
+      "home": "Tennessee Titans",
+      "away": "Houston Texans",
+      "time_utc": "2026-10-11T17:00:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "pass",
+      "offense": "Houston Texans",
+      "defense": "Tennessee Titans",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.16031250000000002,
+        "rush": -0.05
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "Houston Texans nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "rush",
+      "offense": "Tennessee Titans",
+      "defense": "Houston Texans",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.1396875,
+        "rush": 0.03
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "Tennessee Titans nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "indianapolis-colts": {
+    "team": "Indianapolis Colts",
+    "code": "IND",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa94ac06-4feb-11f1-abca-2c54536568a9",
+      "home": "Pittsburgh Steelers",
+      "away": "Indianapolis Colts",
+      "time_utc": "2026-10-11T17:00:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "rush",
+      "offense": "Indianapolis Colts",
+      "defense": "Pittsburgh Steelers",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.2996875,
+        "rush": 0.21000000000000002
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "Indianapolis Colts nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "rush",
+      "offense": "Pittsburgh Steelers",
+      "defense": "Indianapolis Colts",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.19968750000000002,
+        "rush": 0.08
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "Pittsburgh Steelers nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "jacksonville-jaguars": {
+    "team": "Jacksonville Jaguars",
+    "code": "JAX",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa6b5c2b-4feb-11f1-abca-2c54536568a9",
+      "home": "Jacksonville Jaguars",
+      "away": "Philadelphia Eagles",
+      "time_utc": "2026-10-11T13:30:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "pass",
+      "offense": "Jacksonville Jaguars",
+      "defense": "Philadelphia Eagles",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.2703125,
+        "rush": 0.1
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "Jacksonville Jaguars nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "rush",
+      "offense": "Philadelphia Eagles",
+      "defense": "Jacksonville Jaguars",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.33968750000000003,
+        "rush": -0.039999999999999994
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "Philadelphia Eagles nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "kansas-city-chiefs": {
+    "team": "Kansas City Chiefs",
+    "code": "KC",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aab59281-4feb-11f1-abca-2c54536568a9",
+      "home": "Kansas City Chiefs",
+      "away": "Los Angeles Chargers",
+      "time_utc": "2026-10-18T20:25:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "pass",
+      "offense": "Kansas City Chiefs",
+      "defense": "Los Angeles Chargers",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.1303125,
+        "rush": 0.11
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "Kansas City Chiefs nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "rush",
+      "offense": "Los Angeles Chargers",
+      "defense": "Kansas City Chiefs",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.26968749999999997,
+        "rush": -0.12000000000000001
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "Los Angeles Chargers nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "las-vegas-raiders": {
+    "team": "Las Vegas Raiders",
+    "code": "LV",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa6b6286-4feb-11f1-abca-2c54536568a9",
+      "home": "New England Patriots",
+      "away": "Las Vegas Raiders",
+      "time_utc": "2026-10-11T17:00:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "pass",
+      "offense": "Las Vegas Raiders",
+      "defense": "New England Patriots",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.0403125,
+        "rush": -0.05
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "Las Vegas Raiders nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "rush",
+      "offense": "New England Patriots",
+      "defense": "Las Vegas Raiders",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.2896875,
+        "rush": 0.06999999999999999
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "New England Patriots nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "los-angeles-chargers": {
+    "team": "Los Angeles Chargers",
+    "code": "LAC",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa94bc51-4feb-11f1-abca-2c54536568a9",
+      "home": "Los Angeles Chargers",
+      "away": "Denver Broncos",
+      "time_utc": "2026-10-11T20:05:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "rush",
+      "offense": "Los Angeles Chargers",
+      "defense": "Denver Broncos",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.2496875,
+        "rush": 0.049999999999999975
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "Los Angeles Chargers nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "rush",
+      "offense": "Denver Broncos",
+      "defense": "Los Angeles Chargers",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.10968750000000001,
+        "rush": -0.07
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "Denver Broncos nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "los-angeles-rams": {
+    "team": "Los Angeles Rams",
+    "code": "LA",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa94ccd3-4feb-11f1-abca-2c54536568a9",
+      "home": "Los Angeles Rams",
+      "away": "Buffalo Bills",
+      "time_utc": "2026-10-13T00:15:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "pass",
+      "offense": "Los Angeles Rams",
+      "defense": "Buffalo Bills",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.0903125,
+        "rush": 0.05
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "Los Angeles Rams nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "rush",
+      "offense": "Buffalo Bills",
+      "defense": "Los Angeles Rams",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.059687500000000004,
+        "rush": 0.15000000000000002
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "Buffalo Bills nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "miami-dolphins": {
+    "team": "Miami Dolphins",
+    "code": "MIA",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa6b5f66-4feb-11f1-abca-2c54536568a9",
+      "home": "Miami Dolphins",
+      "away": "Cincinnati Bengals",
+      "time_utc": "2026-10-11T17:00:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "rush",
+      "offense": "Miami Dolphins",
+      "defense": "Cincinnati Bengals",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.2596875,
+        "rush": -0.04999999999999999
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "Miami Dolphins nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "pass",
+      "offense": "Cincinnati Bengals",
+      "defense": "Miami Dolphins",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.3903125,
+        "rush": -0.18000000000000002
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "Cincinnati Bengals nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "minnesota-vikings": {
+    "team": "Minnesota Vikings",
+    "code": "MIN",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa6b65b1-4feb-11f1-abca-2c54536568a9",
+      "home": "New Orleans Saints",
+      "away": "Minnesota Vikings",
+      "time_utc": "2026-10-11T17:00:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "rush",
+      "offense": "Minnesota Vikings",
+      "defense": "New Orleans Saints",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.009687499999999988,
+        "rush": 0.12000000000000001
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "Minnesota Vikings nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "rush",
+      "offense": "New Orleans Saints",
+      "defense": "Minnesota Vikings",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.2596875,
+        "rush": -0.05
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "New Orleans Saints nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "new-england-patriots": {
+    "team": "New England Patriots",
+    "code": "NE",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa6b6286-4feb-11f1-abca-2c54536568a9",
+      "home": "New England Patriots",
+      "away": "Las Vegas Raiders",
+      "time_utc": "2026-10-11T17:00:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "rush",
+      "offense": "New England Patriots",
+      "defense": "Las Vegas Raiders",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.2896875,
+        "rush": 0.06999999999999999
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "New England Patriots nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "pass",
+      "offense": "Las Vegas Raiders",
+      "defense": "New England Patriots",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.0403125,
+        "rush": -0.05
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "Las Vegas Raiders nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "new-orleans-saints": {
+    "team": "New Orleans Saints",
+    "code": "NO",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa6b65b1-4feb-11f1-abca-2c54536568a9",
+      "home": "New Orleans Saints",
+      "away": "Minnesota Vikings",
+      "time_utc": "2026-10-11T17:00:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "rush",
+      "offense": "New Orleans Saints",
+      "defense": "Minnesota Vikings",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.2596875,
+        "rush": -0.05
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "New Orleans Saints nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "rush",
+      "offense": "Minnesota Vikings",
+      "defense": "New Orleans Saints",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.009687499999999988,
+        "rush": 0.12000000000000001
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "Minnesota Vikings nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "new-york-giants": {
+    "team": "New York Giants",
+    "code": "NYG",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa94b906-4feb-11f1-abca-2c54536568a9",
+      "home": "Washington Commanders",
+      "away": "New York Giants",
+      "time_utc": "2026-10-11T17:00:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "pass",
+      "offense": "New York Giants",
+      "defense": "Washington Commanders",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.019687500000000004,
+        "rush": -0.06999999999999999
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "New York Giants nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "rush",
+      "offense": "Washington Commanders",
+      "defense": "New York Giants",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.1196875,
+        "rush": -0.009999999999999995
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "Washington Commanders nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "new-york-jets": {
+    "team": "New York Jets",
+    "code": "NYJ",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa6b69bb-4feb-11f1-abca-2c54536568a9",
+      "home": "New York Jets",
+      "away": "Cleveland Browns",
+      "time_utc": "2026-10-11T17:00:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "pass",
+      "offense": "New York Jets",
+      "defense": "Cleveland Browns",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.0903125,
+        "rush": -0.06000000000000001
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "New York Jets nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "pass",
+      "offense": "Cleveland Browns",
+      "defense": "New York Jets",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.040312499999999994,
+        "rush": -0.15
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "Cleveland Browns nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "philadelphia-eagles": {
+    "team": "Philadelphia Eagles",
+    "code": "PHI",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa6b5c2b-4feb-11f1-abca-2c54536568a9",
+      "home": "Jacksonville Jaguars",
+      "away": "Philadelphia Eagles",
+      "time_utc": "2026-10-11T13:30:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "rush",
+      "offense": "Philadelphia Eagles",
+      "defense": "Jacksonville Jaguars",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.33968750000000003,
+        "rush": -0.039999999999999994
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "Philadelphia Eagles nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "pass",
+      "offense": "Jacksonville Jaguars",
+      "defense": "Philadelphia Eagles",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.2703125,
+        "rush": 0.1
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "Jacksonville Jaguars nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "pittsburgh-steelers": {
+    "team": "Pittsburgh Steelers",
+    "code": "PIT",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa94ac06-4feb-11f1-abca-2c54536568a9",
+      "home": "Pittsburgh Steelers",
+      "away": "Indianapolis Colts",
+      "time_utc": "2026-10-11T17:00:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "rush",
+      "offense": "Pittsburgh Steelers",
+      "defense": "Indianapolis Colts",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.19968750000000002,
+        "rush": 0.08
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "Pittsburgh Steelers nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "rush",
+      "offense": "Indianapolis Colts",
+      "defense": "Pittsburgh Steelers",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.2996875,
+        "rush": 0.21000000000000002
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "Indianapolis Colts nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "san-francisco-49ers": {
+    "team": "San Francisco 49ers",
+    "code": "SF",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa94c647-4feb-11f1-abca-2c54536568a9",
+      "home": "Seattle Seahawks",
+      "away": "San Francisco 49ers",
+      "time_utc": "2026-10-11T20:25:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "pass",
+      "offense": "San Francisco 49ers",
+      "defense": "Seattle Seahawks",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.31031250000000005,
+        "rush": -0.029999999999999985
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "San Francisco 49ers nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "pass",
+      "offense": "Seattle Seahawks",
+      "defense": "San Francisco 49ers",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.12031249999999999,
+        "rush": -0.11000000000000001
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "Seattle Seahawks nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "seattle-seahawks": {
+    "team": "Seattle Seahawks",
+    "code": "SEA",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa94c647-4feb-11f1-abca-2c54536568a9",
+      "home": "Seattle Seahawks",
+      "away": "San Francisco 49ers",
+      "time_utc": "2026-10-11T20:25:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "pass",
+      "offense": "Seattle Seahawks",
+      "defense": "San Francisco 49ers",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.12031249999999999,
+        "rush": -0.11000000000000001
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "Seattle Seahawks nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "pass",
+      "offense": "San Francisco 49ers",
+      "defense": "Seattle Seahawks",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.31031250000000005,
+        "rush": -0.029999999999999985
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "San Francisco 49ers nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "tampa-bay-buccaneers": {
+    "team": "Tampa Bay Buccaneers",
+    "code": "TB",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa6b58bf-4feb-11f1-abca-2c54536568a9",
+      "home": "Dallas Cowboys",
+      "away": "Tampa Bay Buccaneers",
+      "time_utc": "2026-10-09T00:15:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "pass",
+      "offense": "Tampa Bay Buccaneers",
+      "defense": "Dallas Cowboys",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.06031249999999999,
+        "rush": 0.060000000000000005
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "Tampa Bay Buccaneers nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "pass",
+      "offense": "Dallas Cowboys",
+      "defense": "Tampa Bay Buccaneers",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.18031250000000001,
+        "rush": -0.14
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "Dallas Cowboys nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "tennessee-titans": {
+    "team": "Tennessee Titans",
+    "code": "TEN",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa94b527-4feb-11f1-abca-2c54536568a9",
+      "home": "Tennessee Titans",
+      "away": "Houston Texans",
+      "time_utc": "2026-10-11T17:00:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "rush",
+      "offense": "Tennessee Titans",
+      "defense": "Houston Texans",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.1396875,
+        "rush": 0.03
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "Tennessee Titans nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "pass",
+      "offense": "Houston Texans",
+      "defense": "Tennessee Titans",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": 0.16031250000000002,
+        "rush": -0.05
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "Houston Texans nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  },
+  "washington-commanders": {
+    "team": "Washington Commanders",
+    "code": "WAS",
+    "registered_at": "2026-10-07T12:54:16.895639+00:00",
+    "game": {
+      "id": "aa94b906-4feb-11f1-abca-2c54536568a9",
+      "home": "Washington Commanders",
+      "away": "New York Giants",
+      "time_utc": "2026-10-11T17:00:00Z"
+    },
+    "advantage": {
+      "kind": "advantage",
+      "vector": "rush",
+      "offense": "Washington Commanders",
+      "defense": "New York Giants",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.1196875,
+        "rush": -0.009999999999999995
+      },
+      "sumer_league_baselines": {
+        "offense": -0.0815625,
+        "defense_allowed": -0.07843750000000001
+      },
+      "observable": "Washington Commanders nflverse EPA/designed run in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below -0.0745 (nflverse Weeks 1-4 play-weighted league mean, 3071 plays)",
+      "threshold": -0.07448121569641826,
+      "minimum_sample": 15,
+      "sample_unit": "designed runs",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    },
+    "risk": {
+      "kind": "risk",
+      "vector": "pass",
+      "offense": "New York Giants",
+      "defense": "Washington Commanders",
+      "status": "screening candidate; football mechanism not established",
+      "screening_scores": {
+        "pass": -0.019687500000000004,
+        "rush": -0.06999999999999999
+      },
+      "sumer_league_baselines": {
+        "offense": 0.009062500000000001,
+        "defense_allowed": 0.010625
+      },
+      "observable": "New York Giants nflverse EPA/dropback in the next played game",
+      "definition": "Week 4 nflverse EPA definitions in sources/WEEK5-VERIFICATION.md",
+      "contradicted_if": "at or below +0.0703 (nflverse Weeks 1-4 play-weighted league mean, 4719 plays)",
+      "threshold": 0.07025622231180692,
+      "minimum_sample": 20,
+      "sample_unit": "dropbacks",
+      "note": "Clearing the threshold is directional support only; it neither confirms the mechanism nor calibrates a model."
+    }
+  }
+}

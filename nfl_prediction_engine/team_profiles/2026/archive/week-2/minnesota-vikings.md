@@ -1,0 +1,31 @@
+## Minnesota Vikings — Tactical & Metric Profile
+
+**Snapshot:** Updated September 21, 2026 (Week 2 review pass). **Sample:** 2026 regular season **Weeks 1–2** (beat Green Bay 39–22; beat Chicago 9–3, away at Soldier Field). Minnesota is **2–0**. SumerSports team/QB tables pulled this session show "last updated 09-21-2026 03:25–03:28 AM EST." Sharp's offense-stats table remains excluded league-wide this pull as internally implausible (see AFC East note); Sharp's other tables were not re-pulled this session — any Sharp figure below is a stale Week 1 read, explicitly flagged. Next opponent: **Tampa Bay Buccaneers, Week 3, Sunday September 27, 2026, 4:05 PM ET, away at Raymond James Stadium.** [ESPN final](https://www.espn.com/nfl/game/_/gameId/401872937); [CBS Week 3 schedule](https://www.cbssports.com/nfl/schedule/2026/regular/3/).
+
+**Week 2 result & matchup validation:** The Week 1 file's "Best Matchup Feature" flagged an elite Week 1 pass-rush rate (54.3% pressure generated, "first overall" per Sharp) against "a Bears offensive line that allowed 42.1% pressure in Week 1," calling it "a specific, named, cross-verified lever." **Verdict: strongly confirmed.** Chicago's Week-1-best-rated offense (per both providers) was held to 3 points, and this project's own `claude/chicago-bears.md` file independently confirms the mechanism: Chicago's 2-game cumulative offensive EPA/play collapsed from 0.37 to 0.11 specifically because of the Week 2 Minnesota game. The Week 1 "Worst Matchup Feature" — the Murray-to-Wentz downgrade at QB against a top offense, plus a leaky run game (both backs negative EPA/rush in Week 1) — did **not** cost Minnesota: the defense's dominance made the offensive downgrade a non-factor in a 9-3 win, though it remains an open risk against a more explosive opponent than a Week-2-regressed Chicago offense. Minnesota is the only team in this project's four-team NFC North batch to start 2-0, and its defense — not its QB situation — is the reason why.
+
+**Measurement rules:** Unchanged from the Week 1 file — SumerSports is canonical for EPA; lower allowed EPA is better defense; UNVERIFIED means unretrieved, never zero; no pricing follows from this snapshot alone.
+
+### 1. Identity & Scheme Baselines
+
+Kevin O'Connell (HC) / Wes Phillips (OC) / Brian Flores (DC) — unchanged from Week 1. Personnel-tendency figures were flagged as internally inconsistent across multiple table rows in the Week 1 file (see original reliability flag); not re-pulled this session, so still **UNVERIFIED** beyond the single retained 11-personnel figure (68%, 61-play denominator, Week 1 only).
+
+### 2. Offensive Profile (Efficiency & Vectors)
+
+SumerSports, 2-game cumulative: **EPA/play −0.09** (rank **19/32**, down from 18th on the Week 1-only read, though the Week 1 figure was itself only a 7-snap Murray sample blended with Wentz's relief stint), EPA/pass **−0.08**, EPA/rush **−0.10**, success **38.39%**. [SumerSports offense](https://sumersports.com/teams/offensive/). A 2-0 record built on defense and situational execution rather than offensive process — this cumulative read is still below-average by SumerSports' measure despite the record.
+
+QB (2-game): **Carson Wentz — EPA/play −0.03** over **53 plays**, completion **58.97%**, aDOT **7.97**, time-to-throw **2.44s**, scramble rate **4.26%**; **Kyler Murray — EPA/play −0.30** over **7 plays** (unchanged from Week 1; he has not played since the Week 1 concussion). [SumerSports QB](https://sumersports.com/players/quarterback/). Wentz's cumulative EPA/play (−0.03) is a meaningful step down from his own Week 1 relief-appearance read (0.10 over 27 plays), suggesting a full start was tougher than the sample of garbage-time-adjacent snaps behind Murray in Week 1 — worth continued monitoring given he is now the full-time starter with no confirmed Murray return timeline.
+
+### 3. Defensive Profile (Efficiency & Funnels)
+
+SumerSports, 2-game cumulative: allowed **EPA/play −0.17** (rank **7/32**, essentially matching the −0.18/rank-11 Week 1-only read), EPA/pass allowed **−0.11**, EPA/rush allowed **−0.26**, success allowed **37.23%**. [SumerSports defense](https://sumersports.com/teams/defensive/). This is now a two-game-confirmed elite defense against two different opponents and offensive styles (Green Bay's rush-heavy struggles, Chicago's top-ranked passing attack) — the strongest, most stable unit identified anywhere in this project's NFC North batch.
+
+### 4. Key Personnel & Star Baselines
+
+QB: see Section 2. Kyler Murray remains in an unresolved concussion-protocol/return-timeline situation — **not independently re-verified this session**; confirm before assuming either QB1 status for Week 3. WR/RB/TE usage was not re-pulled at the individual level this session; the Week 1 leader (Justin Jefferson, 39.13% target share, 3.07 YPRR) stands as the last-verified, QB-independent read, **not refreshed to 2-game cumulative this pass**. Injury report not re-pulled this session; confirm current status before pricing.
+
+### 5. Matchup Matrix & Betting Indicators
+
+**Hypotheses to test (Week 3 at Tampa Bay):** a two-game-confirmed elite defense (−0.17 EPA/play allowed, rank 7) travels against an offense whose full 2026 form is not yet cross-referenced in this project — verify Tampa Bay's own file before applying numerically. **Worst Matchup Feature carried forward:** Wentz's cumulative efficiency as a full-time starter (−0.03 EPA/play) is a real step down from his small-sample Week 1 relief read, and Murray's return timeline is unresolved — the offense remains the more fragile side of this team's ledger even at 2-0. **Falsifier:** Wentz's EPA/play trending back toward positive over a third start, which would suggest Week 2 was matchup-specific (Chicago's improved defense) rather than a true talent gap versus Murray.
+
+**Data gaps this pass:** Sharp's offensive-stats table excluded league-wide (implausible on sanity check, see AFC East note); Sharp defensive/OL/DL tables, personnel-tendency (already partly unusable per Week 1 flag), individual WR/RB/TE usage, and current injury/QB-status report were not re-verified for this team this session — carried forward from Week 1 where noted, not fabricated.

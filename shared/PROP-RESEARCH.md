@@ -1,0 +1,177 @@
+# Prop research: performance against the line (NFL and NBA)
+
+**Effective 2026-12-14.** Props are found and judged by how a player's production compares with
+the current line, recently and in situations like this game, plus the game plan and context. Expected
+value, devigging and model BET/PASS labels are not part of this workflow; they run only when the user
+asks for price math. The earlier model-value version of this guide is archived in
+`_archive/model-value-2026-12-14/`.
+
+The tools are the same for every sport:
+
+| Step | NFL | NBA |
+|---|---|---|
+| 1. Fresh data | nflverse captures in `nfl_prediction_engine/team_profiles/<season>/sources/` (play-by-play + `games.csv`) | `nba_reasoning_engine/update_nba_data.py` |
+| 2. Tagged game logs | `nfl_prediction_engine/nfl_game_logs.py` | `nba_reasoning_engine/nba_game_logs.py` |
+| 3. Performance vs the line | `shared/prop_research.py` | the same `shared/prop_research.py` |
+
+Both builders write the same JSON, so `prop_research.py` treats every sport alike. The `shared/`
+folder holds everything both sports use: this guide, `prop_research.py`, the optional price tools
+(`track_a_evaluator.py`, `sim_toolkit.py`) and their tests. Sport folders hold only what is
+specific to one sport (data, builders, profiles). A new tool for one sport needs a counterpart for
+the other, or belongs in `shared/`.
+
+## What the user should see
+
+Lead with the picks and any conditions. For each, connect:
+
+1. **The line:** market, line, side, book, price and time seen. The price is information (heavy
+   juice on an alternate matters), not a filter.
+2. **Recent form vs the line:** last 5, last 10, season and current role — games, average, median,
+   range, over / push / under at the line, and the average's distance from it.
+3. **Similar situations vs the line:** every split the data supports that fits this game, each with
+   its sample size (see the tag list below).
+4. **Opportunity:** targets, routes, carries, pass attempts, team dropbacks (NFL); minutes and
+   shot attempts (NBA). Is the volume stable, rising or falling?
+5. **Projection (optional, code-computed):** projected volume × production per unit × context,
+   and its distance from the line.
+6. **Context and game plan:** scheme, how the defense treats this role, injuries and usage
+   redistribution, spread/total script, weather, rest, pace.
+7. **The call:** strong, solid, lean, watch or pass (conditional when a key input is
+   unresolved), the strongest counterargument, and what would change the view.
+
+Rank picks by how consistently the windows clear the line and how well the context supports a
+repeat. Examine unders as hard as overs. There is no minimum sample, hit rate or candidate count;
+small samples lower confidence and are labeled. Missing prices produce watchlist ideas. Never
+invent evidence to fill a quota.
+
+## Step 2: build tagged game logs
+
+**NFL** (from the repository's `nfl_prediction_engine/` folder):
+
+```powershell
+python nfl_game_logs.py --pbp team_profiles/2026/sources/nflverse-pbp-2025-<date>.csv.gz team_profiles/2026/sources/nflverse-pbp-2026-<date>.csv.gz --games team_profiles/2026/sources/nflverse-games-<date>.csv --player G.Kittle --player "J.Daniels@WAS" --next 2026_15_WAS_SF --output review_artifacts/<slate>/game_logs.json
+```
+
+Player selectors are play-by-play names (`G.Kittle`), `NAME@TEAM` when a name is shared, or a gsis
+id. Add older play-by-play seasons for a longer same-opponent history. Refresh the captures first
+if they predate the latest completed games (free nflverse releases; KBA 10).
+
+**NBA** (from `nba_reasoning_engine/`, after `update_nba_data.py`):
+
+```powershell
+python nba_game_logs.py --player "Pascal Siakam" --teammate "Tyrese Haliburton" --next-date 2026-12-16 --output research/<slate>/nba_logs.json
+```
+
+`--teammate` adds a with/without tag. `--tag-dates LABEL=DATE,DATE` adds any sourced date list as a
+boolean tag (for example national-TV dates of a season whose schedule is not downloaded).
+
+**Context tags** written on every game (missing source values stay untagged, never false):
+
+| NFL (`nfl_game_logs.py`) | NBA (`nba_game_logs.py`) |
+|---|---|
+| `team`, `opponent`, `venue` (home/away/neutral), `division` | `team`, `opponent`, `venue` (home/away/neutral) |
+| `prime_time` (kickoff 7 pm ET or later), `slot` (e.g. "Monday night", "Sunday early"), `weekday`, `kickoff_et` | `national_tv`, `tip_et` (when the game is in a downloaded schedule), `weekday` |
+| `team_spread` (negative = favored), `spread_role`, `spread_band`, `total_line`, `implied_team_total` | — (use the line and spread from the book for context) |
+| `result_margin`, `team_points`, `opponent_points` | `result`, `result_margin`, `team_points`, `opponent_points` |
+| `rest_days`, `opponent_rest_days` | `rest_days`, `rest` (back-to-back / 1 day / 2+ days), `back_to_back` |
+| `qb`, `opponent_qb`, `coach`, `opponent_coach` | `with:<teammate>` for each `--teammate` |
+| `roof`, `surface`, `temp`, `wind` | any `--tag-dates` label |
+
+**Stats:** NFL — targets, receptions, receiving_yards, receiving_tds, longest_reception, air_yards,
+rushing_attempts, rushing_yards, rushing_tds, longest_rush, passing_attempts, passing_completions,
+passing_yards, passing_tds, interceptions, sacks_taken, scrambles, rushing_receiving_yards,
+passing_rushing_yards, anytime_tds, team_pass_attempts, team_dropbacks. NBA — points, rebounds,
+assists, threes, pra, pr, pa, ra, steals, blocks, stocks, turnovers, minutes, fgm, fga, fg3a, ftm,
+fta, oreb, dreb, plus_minus, double_double, triple_double.
+
+**Gaps:** a team game with no record for the player is listed under `gaps`, never added as a zero.
+NFL play-by-play cannot show a player who was active with no target or carry: confirm with snap
+counts or a box score, then add a zero game (active) or leave it out (inactive). NBA gaps are games
+the player did not play; props on a DNP are void.
+
+Each builder's `--next` / `--next-date` writes the upcoming game's tags as suggested `situations`.
+
+## Step 3: performance vs the line
+
+**Quick mode** (one player, one stat, straight from either builder's output). From
+`nfl_prediction_engine/`:
+
+```powershell
+python ../shared/prop_research.py --logs review_artifacts/<slate>/game_logs.json --player Kittle --stat receiving_yards --line 52.5 --line 45.5 --suggested --situation qb="Brock Purdy" --volume-stat targets
+```
+
+From `nba_reasoning_engine/`:
+
+```powershell
+python ../shared/prop_research.py --logs research/<slate>/nba_logs.json --player Siakam --stat points --line 21.5 --suggested --situation "with:Tyrese Haliburton=false" --volume-stat minutes
+```
+
+- `--suggested` applies the builder's next-game situations; `--situation TAG=VALUE` adds or
+  overrides one. Values: `true`/`false`, numbers, `A,B,C` lists (e.g. a named group of similar
+  defenses), or `LO..HI` ranges (e.g. `team_spread=-7..-3`).
+- `--volume-stat` adds the projection: `minutes` (NBA), `targets`, `rushing_attempts` or
+  `passing_attempts` (NFL). `--volume N --volume-why "..."` sets the volume from current reporting
+  (a minutes restriction, a new starter); `--context X --context-why "..."` scales for opponent, pace
+  or teammate effects. Every override needs its reason.
+- `--current-role` and `--season` default to the latest game's; `--threshold N` adds at-least counts.
+- `--markdown` / `--output` save the readable report and the JSON record.
+
+**Full mode** (a JSON board with the analyst's call, prices and context). From `shared/`:
+
+```powershell
+python prop_research.py examples/prop_research.synthetic.json --output examples/prop_research.synthetic.result.json --markdown examples/prop_research.synthetic.preview.md
+```
+
+The included fixture (one NFL-style and one NBA-style report) is entirely fictional, not picks. A board is `{ "reports": [ ... ] }`; each
+report contains:
+
+| Field | Meaning |
+|---|---|
+| `player`, `stat`, `season`, `current_role`, `as_of` | Identity, season (NFL year or NBA label like `"2026-27"`), explicit comparable role, timezone-aware analysis cutoff |
+| `games` | Game records from a builder (or sourced by hand): unique `game_id`, `completed_at`, `season`, `role`, `stats`, `context`, `evidence`, optional `participated` |
+| `situations` | Splits to build: `{"opponent": "DAL", "prime_time": true}` or a list of `{"tag": ..., "equals"/"in"/"min"/"max": ..., "label": ...}` |
+| `offers` | Quoted lines: `game_id`, `side`, `line`, `odds`, `book`, `evidence`, optional `other_side_odds` |
+| `reference_lines` | Lines to compare without a price: `{"label", "line", "source"}` (a book line seen without odds, a named third-party projection) |
+| `projection` | Optional `{"volume_stat", "volume", "volume_why", "context", "context_why"}` (see quick mode) |
+| `thresholds` | Optional whole-number at-least targets, e.g. 3+ receptions or 20+ points |
+| `analyst_view` | The call: `selection`, `stance` (strong/solid/lean/watch/pass), `reason`, `context` (game-plan points), `counterargument`, `falsifier`, `conditions`, `evidence` |
+| `critical_inputs` | Key availability facts with status confirmed / unconfirmed / unknown and evidence |
+| `forecast`, `value_check`, `disagreement_review`, `shrink_weight` | Optional price math, only when the user asks (`nfl_prediction_engine/NFL-MODELS.md`) |
+
+Evidence records contain `ref`, `kind`, `as_of` and an optional `note`; timestamps need a timezone.
+Games not completed by the cutoff, unavailable result evidence and inactive entries are listed as
+exclusions. Duplicate games or invalid results are errors, not opinions about the candidate.
+
+**The report shows**, for each line: a table of every window (last 5, last 10, season, current
+role, each situation) with games, average, median, range, over / push / under and average vs line;
+a lens summary (how many windows have their median and average above the line); the projection's
+distance from the line; the per-game detail of each situational split (date, opponent, result,
+season, role); at-least counts; recent results and opportunity; prices; key inputs; and notes.
+
+## Reading the numbers honestly
+
+- **Missing is not zero.** Last five means the last five appearances, including a missing result;
+  older results are never backfilled. Actual zero games stay in. Inactive games are excluded and
+  listed.
+- **Define the comparable role** explicitly (starting TE with the current QB; 30+ minute starter
+  since the trade), not just a position. If a role change justifies a narrower sample, show the
+  broader one too. Builders default the role to team + starting QB (NFL) or team (NBA); refine it.
+- **Situational windows span every supplied season.** Check the per-game detail for seasons, roles
+  and opponents. Two to six games is normal; such a split supports or tempers the read, it does not
+  decide it alone. An untagged game is excluded from that split and counted, not treated as a miss.
+- **Windows overlap** (last 5 sits inside last 10), so the lens count summarizes evidence; it does
+  not add independent votes.
+- **Median vs average:** when they diverge, one big game is driving the average.
+- **At-least vs over:** 3+ receptions means X ≥ 3; over 3 means X > 3 and exactly 3 pushes. The
+  report keeps at-least counts and exact-line over/push/under separate.
+- **Historical counts and percentiles describe the sample.** They are not forecast probabilities or
+  guaranteed minimums. The projection is a reference point computed in code, not a probability.
+- **Do not cherry-pick.** Never choose windows, exclude games or pick splits to force an answer.
+
+## Optional price math (only when the user asks)
+
+Setting `value_check: true` with a `forecast` and both sides' prices runs
+`track_a_evaluator.evaluate()` per offer (EV, devig, shrinkage, model verdict; see
+`nfl_prediction_engine/NFL-MODELS.md`, KBA 01 and KBA 05). It works for either sport.
+The result is shown beside the analyst's call and never rewrites it. Without `value_check`, no EV,
+edge or model verdict is computed or displayed.

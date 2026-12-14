@@ -1,0 +1,1429 @@
+{
+  "reports": [
+    {
+      "player": "Sam LaPorta",
+      "stat": "receptions",
+      "season": 2026,
+      "current_role": "2026 DET featured role; QB per game",
+      "as_of": "2026-10-11T20:18:17.215695+00:00",
+      "games": [
+        {
+          "game_id": "2025_01_DET_GB",
+          "completed_at": "2025-09-09T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 6,
+            "receiving_yards": 79.0,
+            "targets": 9,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_02_CHI_DET",
+          "completed_at": "2025-09-16T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 26.0,
+            "targets": 4,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_03_DET_BAL",
+          "completed_at": "2025-09-24T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 33.0,
+            "targets": 4,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_04_CLE_DET",
+          "completed_at": "2025-09-30T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 39.0,
+            "targets": 4,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_05_DET_CIN",
+          "completed_at": "2025-10-07T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 92.0,
+            "targets": 6,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_06_DET_KC",
+          "completed_at": "2025-10-14T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 55.0,
+            "targets": 6,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_07_TB_DET",
+          "completed_at": "2025-10-22T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 15.0,
+            "targets": 3,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_09_MIN_DET",
+          "completed_at": "2025-11-04T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 6,
+            "receiving_yards": 97.0,
+            "targets": 8,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_10_DET_WAS",
+          "completed_at": "2025-11-11T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 53.0,
+            "targets": 5,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2026_01_NO_DET",
+          "completed_at": "2026-09-15T00:00:00+00:00",
+          "season": 2026,
+          "role": "2026 DET featured role; QB per game",
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 48.0,
+            "targets": 8,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2026-10-06.csv",
+            "kind": "observed",
+            "as_of": "2026-10-06T14:42:17.583592+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2026_02_DET_BUF",
+          "completed_at": "2026-09-19T00:00:00+00:00",
+          "season": 2026,
+          "role": "2026 DET featured role; QB per game",
+          "stats": {
+            "receptions": 6,
+            "receiving_yards": 52.0,
+            "targets": 7,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2026-10-06.csv",
+            "kind": "observed",
+            "as_of": "2026-10-06T14:42:17.583592+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2026_03_NYJ_DET",
+          "completed_at": "2026-09-29T00:00:00+00:00",
+          "season": 2026,
+          "role": "2026 DET featured role; QB per game",
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 44.0,
+            "targets": 4,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2026-10-06.csv",
+            "kind": "observed",
+            "as_of": "2026-10-06T14:42:17.583592+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2026_04_DET_CAR",
+          "completed_at": "2026-10-06T00:00:00+00:00",
+          "season": 2026,
+          "role": "2026 DET featured role; QB per game",
+          "stats": {
+            "receptions": 8,
+            "receiving_yards": 84.0,
+            "targets": 13,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2026-10-06.csv",
+            "kind": "observed",
+            "as_of": "2026-10-06T14:42:17.583592+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        }
+      ],
+      "thresholds": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "offers": [
+        {
+          "game_id": "2026_05_DET_ARI",
+          "side": "over",
+          "line": 4.5,
+          "odds": -150,
+          "book": "BetMGM",
+          "evidence": {
+            "ref": "https://legionreport.com/lions-vs-cardinals-player-props/",
+            "kind": "observed",
+            "as_of": "2026-10-11T20:16:32.054535+00:00",
+            "note": "Public listed book quote; retrieval time, not guaranteed bookmaker tick time; direct account quote not verified."
+          }
+        }
+      ],
+      "analyst_view": {
+        "selection": "over 4.5 receptions",
+        "stance": "watch",
+        "reason": "20.13 percent team target share and favorable Arizona pass-defense matchup; five catches in three of four current-season games.",
+        "counterargument": "Current price needs 60 percent to break even; last week had 52 Goff attempts, and Amon-Ra and Gibbs compete for targets.",
+        "falsifier": "At the quoted -150 price, keep this below the first two props; a better price would merit reassessment.",
+        "evidence": [
+          {
+            "ref": "https://legionreport.com/lions-vs-cardinals-player-props/",
+            "kind": "observed",
+            "as_of": "2026-10-11T20:16:32.054535+00:00",
+            "note": "Public listed book quote; retrieval time, not guaranteed bookmaker tick time; direct account quote not verified."
+          }
+        ],
+        "conditions": [
+          "Prices are public-source snapshots. Historical hit rates are not forecast probabilities."
+        ]
+      }
+    },
+    {
+      "player": "Jaxon Smith-Njigba",
+      "stat": "receptions",
+      "season": 2026,
+      "current_role": "2026 SEA featured receiver with Darnold full start",
+      "as_of": "2026-10-11T20:18:17.215695+00:00",
+      "games": [
+        {
+          "game_id": "2025_01_SF_SEA",
+          "completed_at": "2025-09-09T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 9,
+            "receiving_yards": 124.0,
+            "targets": 13,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_02_SEA_PIT",
+          "completed_at": "2025-09-16T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 8,
+            "receiving_yards": 103.0,
+            "targets": 10,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_03_NO_SEA",
+          "completed_at": "2025-09-23T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 96.0,
+            "targets": 6,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_04_SEA_ARI",
+          "completed_at": "2025-09-27T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 79.0,
+            "targets": 5,
+            "rushing_attempts": 3,
+            "rushing_yards": 11.0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_05_TB_SEA",
+          "completed_at": "2025-10-07T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 8,
+            "receiving_yards": 132.0,
+            "targets": 9,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_06_SEA_JAX",
+          "completed_at": "2025-10-14T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 8,
+            "receiving_yards": 162.0,
+            "targets": 13,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_07_HOU_SEA",
+          "completed_at": "2025-10-22T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 8,
+            "receiving_yards": 123.0,
+            "targets": 14,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_09_SEA_WAS",
+          "completed_at": "2025-11-04T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 8,
+            "receiving_yards": 129.0,
+            "targets": 9,
+            "rushing_attempts": 1,
+            "rushing_yards": 11.0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_10_ARI_SEA",
+          "completed_at": "2025-11-11T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 93.0,
+            "targets": 6,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_11_SEA_LA",
+          "completed_at": "2025-11-18T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 9,
+            "receiving_yards": 105.0,
+            "targets": 12,
+            "rushing_attempts": 1,
+            "rushing_yards": 11.0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_12_SEA_TEN",
+          "completed_at": "2025-11-25T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 8,
+            "receiving_yards": 167.0,
+            "targets": 10,
+            "rushing_attempts": 1,
+            "rushing_yards": 4.0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_13_MIN_SEA",
+          "completed_at": "2025-12-02T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 23.0,
+            "targets": 4,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_14_SEA_ATL",
+          "completed_at": "2025-12-09T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 7,
+            "receiving_yards": 92.0,
+            "targets": 10,
+            "rushing_attempts": 1,
+            "rushing_yards": -1.0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_15_IND_SEA",
+          "completed_at": "2025-12-16T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 7,
+            "receiving_yards": 113.0,
+            "targets": 9,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_16_LA_SEA",
+          "completed_at": "2025-12-20T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 8,
+            "receiving_yards": 96.0,
+            "targets": 13,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_17_SEA_CAR",
+          "completed_at": "2025-12-30T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 9,
+            "receiving_yards": 72.0,
+            "targets": 12,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_18_SEA_SF",
+          "completed_at": "2026-01-05T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 6,
+            "receiving_yards": 84.0,
+            "targets": 8,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_20_SF_SEA",
+          "completed_at": "2026-01-19T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 19.0,
+            "targets": 4,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_21_LA_SEA",
+          "completed_at": "2026-01-27T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 10,
+            "receiving_yards": 153.0,
+            "targets": 12,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_22_SEA_NE",
+          "completed_at": "2026-02-10T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 27.0,
+            "targets": 10,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2026_01_NE_SEA",
+          "completed_at": "2026-09-11T00:00:00+00:00",
+          "season": 2026,
+          "role": "2026 SEA featured receiver; Lock or mixed QB",
+          "stats": {
+            "receptions": 8,
+            "receiving_yards": 122.0,
+            "targets": 11,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2026-10-06.csv",
+            "kind": "observed",
+            "as_of": "2026-10-06T14:42:17.583592+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2026_02_SEA_ARI",
+          "completed_at": "2026-09-22T00:00:00+00:00",
+          "season": 2026,
+          "role": "2026 SEA featured receiver; Lock or mixed QB",
+          "stats": {
+            "receptions": 9,
+            "receiving_yards": 155.0,
+            "targets": 11,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2026-10-06.csv",
+            "kind": "observed",
+            "as_of": "2026-10-06T14:42:17.583592+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2026_03_SEA_WAS",
+          "completed_at": "2026-09-29T00:00:00+00:00",
+          "season": 2026,
+          "role": "2026 SEA featured receiver with Darnold full start",
+          "stats": {
+            "receptions": 10,
+            "receiving_yards": 128.0,
+            "targets": 14,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 1,
+            "passing_completions": 1,
+            "passing_yards": 14.0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2026-10-06.csv",
+            "kind": "observed",
+            "as_of": "2026-10-06T14:42:17.583592+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2026_04_LAC_SEA",
+          "completed_at": "2026-10-06T00:00:00+00:00",
+          "season": 2026,
+          "role": "2026 SEA featured receiver with Darnold full start",
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 76.0,
+            "targets": 6,
+            "rushing_attempts": 0,
+            "rushing_yards": 0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2026-10-06.csv",
+            "kind": "observed",
+            "as_of": "2026-10-06T14:42:17.583592+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        }
+      ],
+      "thresholds": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "offers": [
+        {
+          "game_id": "2026_05_SF_SEA",
+          "side": "over",
+          "line": 7.5,
+          "odds": 125,
+          "book": "BetMGM",
+          "evidence": {
+            "ref": "https://legionreport.com/49ers-vs-seahawks-player-props/",
+            "kind": "observed",
+            "as_of": "2026-10-11T20:10:41.666083+00:00",
+            "note": "Public listed book quote; retrieval time, not guaranteed bookmaker tick time; direct account quote not verified."
+          }
+        }
+      ],
+      "analyst_view": {
+        "selection": "over 7.5 receptions",
+        "stance": "lean",
+        "reason": "36.52 percent team target share; SF has suppressed downfield completions, supporting receptions as a cleaner expression than 95.5 receiving yards.",
+        "counterargument": "Slow run-first Seattle and only six targets last game; with Darnold full starts the current sample is only two games and eight catches hit once.",
+        "falsifier": "A plan projecting fewer than roughly ten targets, role limitation, or a loss of the plus-money payout removes the appeal.",
+        "evidence": [
+          {
+            "ref": "https://legionreport.com/49ers-vs-seahawks-player-props/",
+            "kind": "observed",
+            "as_of": "2026-10-11T20:10:41.666083+00:00",
+            "note": "Public listed book quote; retrieval time, not guaranteed bookmaker tick time; direct account quote not verified."
+          }
+        ],
+        "conditions": [
+          "Prices are public-source snapshots. Historical hit rates are not forecast probabilities."
+        ]
+      }
+    },
+    {
+      "player": "Jahmyr Gibbs",
+      "stat": "rushing_yards",
+      "season": 2026,
+      "current_role": "2026 DET featured role; QB per game",
+      "as_of": "2026-10-11T20:18:17.215695+00:00",
+      "games": [
+        {
+          "game_id": "2025_01_DET_GB",
+          "completed_at": "2025-09-09T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 10,
+            "receiving_yards": 31.0,
+            "targets": 10,
+            "rushing_attempts": 9,
+            "rushing_yards": 19.0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_02_CHI_DET",
+          "completed_at": "2025-09-16T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 10.0,
+            "targets": 3,
+            "rushing_attempts": 12,
+            "rushing_yards": 94.0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_03_DET_BAL",
+          "completed_at": "2025-09-24T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 32.0,
+            "targets": 6,
+            "rushing_attempts": 22,
+            "rushing_yards": 67.0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_04_CLE_DET",
+          "completed_at": "2025-09-30T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 6.0,
+            "targets": 2,
+            "rushing_attempts": 15,
+            "rushing_yards": 91.0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_05_DET_CIN",
+          "completed_at": "2025-10-07T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 33.0,
+            "targets": 2,
+            "rushing_attempts": 12,
+            "rushing_yards": 54.0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_06_DET_KC",
+          "completed_at": "2025-10-14T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": -3.0,
+            "targets": 2,
+            "rushing_attempts": 17,
+            "rushing_yards": 65.0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_07_TB_DET",
+          "completed_at": "2025-10-22T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 82.0,
+            "targets": 3,
+            "rushing_attempts": 17,
+            "rushing_yards": 136.0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_09_MIN_DET",
+          "completed_at": "2025-11-04T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 3.0,
+            "targets": 3,
+            "rushing_attempts": 9,
+            "rushing_yards": 25.0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_10_DET_WAS",
+          "completed_at": "2025-11-11T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 30.0,
+            "targets": 4,
+            "rushing_attempts": 15,
+            "rushing_yards": 142.0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_11_DET_PHI",
+          "completed_at": "2025-11-18T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 107.0,
+            "targets": 8,
+            "rushing_attempts": 12,
+            "rushing_yards": 39.0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_12_NYG_DET",
+          "completed_at": "2025-11-25T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 11,
+            "receiving_yards": 45.0,
+            "targets": 12,
+            "rushing_attempts": 15,
+            "rushing_yards": 219.0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_13_GB_DET",
+          "completed_at": "2025-11-29T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 18.0,
+            "targets": 4,
+            "rushing_attempts": 20,
+            "rushing_yards": 68.0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_14_DAL_DET",
+          "completed_at": "2025-12-06T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 7,
+            "receiving_yards": 77.0,
+            "targets": 7,
+            "rushing_attempts": 12,
+            "rushing_yards": 43.0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_15_DET_LA",
+          "completed_at": "2025-12-16T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 20.0,
+            "targets": 7,
+            "rushing_attempts": 13,
+            "rushing_yards": 38.0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_16_PIT_DET",
+          "completed_at": "2025-12-23T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 10,
+            "receiving_yards": 66.0,
+            "targets": 13,
+            "rushing_attempts": 7,
+            "rushing_yards": 2.0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_17_DET_MIN",
+          "completed_at": "2025-12-27T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 23.0,
+            "targets": 3,
+            "rushing_attempts": 17,
+            "rushing_yards": 41.0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_18_DET_CHI",
+          "completed_at": "2026-01-06T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 33.0,
+            "targets": 5,
+            "rushing_attempts": 19,
+            "rushing_yards": 80.0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2026_01_NO_DET",
+          "completed_at": "2026-09-15T00:00:00+00:00",
+          "season": 2026,
+          "role": "2026 DET featured role; QB per game",
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 30.0,
+            "targets": 5,
+            "rushing_attempts": 29,
+            "rushing_yards": 156.0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2026-10-06.csv",
+            "kind": "observed",
+            "as_of": "2026-10-06T14:42:17.583592+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2026_02_DET_BUF",
+          "completed_at": "2026-09-19T00:00:00+00:00",
+          "season": 2026,
+          "role": "2026 DET featured role; QB per game",
+          "stats": {
+            "receptions": 6,
+            "receiving_yards": 61.0,
+            "targets": 8,
+            "rushing_attempts": 16,
+            "rushing_yards": 52.0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2026-10-06.csv",
+            "kind": "observed",
+            "as_of": "2026-10-06T14:42:17.583592+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2026_03_NYJ_DET",
+          "completed_at": "2026-09-29T00:00:00+00:00",
+          "season": 2026,
+          "role": "2026 DET featured role; QB per game",
+          "stats": {
+            "receptions": 7,
+            "receiving_yards": 65.0,
+            "targets": 8,
+            "rushing_attempts": 20,
+            "rushing_yards": 99.0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2026-10-06.csv",
+            "kind": "observed",
+            "as_of": "2026-10-06T14:42:17.583592+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2026_04_DET_CAR",
+          "completed_at": "2026-10-06T00:00:00+00:00",
+          "season": 2026,
+          "role": "2026 DET featured role; QB per game",
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 22.0,
+            "targets": 7,
+            "rushing_attempts": 15,
+            "rushing_yards": 46.0,
+            "passing_attempts": 0,
+            "passing_completions": 0,
+            "passing_yards": 0
+          },
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2026-10-06.csv",
+            "kind": "observed",
+            "as_of": "2026-10-06T14:42:17.583592+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        }
+      ],
+      "thresholds": [
+        70,
+        80,
+        90,
+        91,
+        100
+      ],
+      "offers": [
+        {
+          "game_id": "2026_05_DET_ARI",
+          "side": "under",
+          "line": 90.5,
+          "odds": -110,
+          "book": "DraftKings",
+          "evidence": {
+            "ref": "https://legionreport.com/lions-vs-cardinals-player-props/",
+            "kind": "observed",
+            "as_of": "2026-10-11T20:16:32.054535+00:00",
+            "note": "Public listed book quote; retrieval time, not guaranteed bookmaker tick time; direct account quote not verified."
+          }
+        }
+      ],
+      "analyst_view": {
+        "selection": "under 90.5 rushing_yards",
+        "stance": "recommend",
+        "reason": "Arizona rush defense EPA rank 3 versus pass defense rank 30 supports Detroit leaning into passing. Gibbs can be productive through receiving without clearing 90 rushing yards.",
+        "counterargument": "Current featured workload averages 20 carries and two of four 2026 games cleared this line; a lead and explosive rush can beat the under.",
+        "falsifier": "Credible workload news implying roughly 25-plus carries, or a materially lower line, weakens this view.",
+        "evidence": [
+          {
+            "ref": "https://legionreport.com/lions-vs-cardinals-player-props/",
+            "kind": "observed",
+            "as_of": "2026-10-11T20:16:32.054535+00:00",
+            "note": "Public listed book quote; retrieval time, not guaranteed bookmaker tick time; direct account quote not verified."
+          }
+        ],
+        "conditions": [
+          "Prices are public-source snapshots. Historical hit rates are not forecast probabilities."
+        ]
+      }
+    }
+  ]
+}

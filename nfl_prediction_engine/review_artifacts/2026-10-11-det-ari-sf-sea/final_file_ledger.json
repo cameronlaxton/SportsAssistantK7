@@ -1,0 +1,47 @@
+{
+  "released_at": "2026-10-07T12:54:19.137197+00:00",
+  "files": [
+    {
+      "path": "nfl_prediction_engine\\team_profiles\\2026\\arizona-cardinals.json",
+      "sha256": "861c3a3e1da02a2518900711f04a6d60cdfe83277b993a7e078ae099c5b1cc44",
+      "mtime": 1791377658.88696
+    },
+    {
+      "path": "nfl_prediction_engine\\team_profiles\\2026\\arizona-cardinals.md",
+      "sha256": "ac3cb63b80a75b768e13c3ec5c072d3c20a91417937eef4a484171ba7640b66e",
+      "mtime": 1791377657.705154
+    },
+    {
+      "path": "nfl_prediction_engine\\team_profiles\\2026\\detroit-lions.json",
+      "sha256": "476ce378f7456e55d12beb0cff10ffbdb7b3d768b34258e3b85aa0e1971676a5",
+      "mtime": 1791377658.9592588
+    },
+    {
+      "path": "nfl_prediction_engine\\team_profiles\\2026\\detroit-lions.md",
+      "sha256": "0273f1731c02cd75a4364509d6ec8650bd30a8fbe893404e1fe3c4f2046acf5c",
+      "mtime": 1791377657.7170336
+    },
+    {
+      "path": "nfl_prediction_engine\\team_profiles\\2026\\san-francisco-49ers.json",
+      "sha256": "9824663f6dabbd74e182e13b7c424386f089a66b71664249623d02c6ac61c48b",
+      "mtime": 1791377659.0829391
+    },
+    {
+      "path": "nfl_prediction_engine\\team_profiles\\2026\\san-francisco-49ers.md",
+      "sha256": "b42bf94b8904af0f3fd54ed47041e02f13acb3decb82a02e13250a6e1d11057b",
+      "mtime": 1791377657.7347634
+    },
+    {
+      "path": "nfl_prediction_engine\\team_profiles\\2026\\seattle-seahawks.json",
+      "sha256": "43ac5efaa1d34268b0730f060d192c6ff6beddea52e9679586e653ee5d6e66b3",
+      "mtime": 1791377659.0868816
+    },
+    {
+      "path": "nfl_prediction_engine\\team_profiles\\2026\\seattle-seahawks.md",
+      "sha256": "9bd0ba9a454cfcd0a8f171bfce0b078d61b26c515bf81140ac7ff60694927f54",
+      "mtime": 1791377657.7357628
+    }
+  ],
+  "final_checked_at": "2026-10-11T20:18:17.215695+00:00",
+  "ratings_sha256": "526a111e47117120ba0a31592c7baf09aae4c952669fc2ccb54401d5b6cc7158"
+}

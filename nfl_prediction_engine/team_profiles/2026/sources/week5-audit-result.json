@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "teams": 32,
+  "games": 64,
+  "team_games": 128,
+  "weapon_rows": 118,
+  "dropbacks": 4738,
+  "proe_plays": 7789,
+  "ftn_games": 63,
+  "ftn_missing_game": "2026_04_ATL_NO",
+  "byes": [
+    "Carolina Panthers",
+    "Kansas City Chiefs"
+  ],
+  "captured_sources": 148,
+  "required_captures_verified": 96,
+  "failed_optional_captures": [
+    {
+      "key": "nflverse-games",
+      "error": "<urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>"
+    }
+  ],
+  "archived_files": 33,
+  "week5_monday_practice_rows": 17,
+  "limits": [
+    "Sharp charting remains Weeks 1\u20133",
+    "Default practice/game-status tables remain Week 4; Week 5 Monday TB/DAL estimates added",
+    "Remaining Week 5 practice, final actives and starter confirmation pending",
+    "Route shares UNVERIFIED",
+    "Zay Flowers route exposure; Khalil Shakir and Deebo Samuel receiving conflicts remain flagged"
+  ]
+}

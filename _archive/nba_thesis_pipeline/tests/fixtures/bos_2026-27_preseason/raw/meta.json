@@ -1,0 +1,481 @@
+{
+ "generator_version": "2",
+ "team": {
+  "id": 1610612738,
+  "abbreviation": "BOS",
+  "full_name": "Boston Celtics"
+ },
+ "requested_season": "2026-27",
+ "stats_season": "2025-26",
+ "baseline_season": null,
+ "history_season": "2025-26",
+ "roster_season": "2026-27",
+ "roster_available": true,
+ "fallback_reason": "no 2026-27 regular-season games found for any team at 2026-10-06T12:03:59-04:00",
+ "fetched_at": "2026-10-06T12:03:59-04:00",
+ "status": "complete",
+ "warnings": [],
+ "calls": [
+  {
+   "endpoint": "team_stats",
+   "params": {
+    "season": "2026-27",
+    "measure_type_detailed_defense": "Base",
+    "per_mode_detailed": "PerGame",
+    "season_type_all_star": "Regular Season"
+   },
+   "at": "2026-10-06T12:03:59-04:00",
+   "status": "empty",
+   "rows": {
+    "league_base_2026-27": 0
+   }
+  },
+  {
+   "endpoint": "team_stats",
+   "params": {
+    "season": "2025-26",
+    "measure_type_detailed_defense": "Base",
+    "per_mode_detailed": "PerGame",
+    "season_type_all_star": "Regular Season"
+   },
+   "at": "2026-10-06T12:04:00-04:00",
+   "status": "ok",
+   "rows": {
+    "league_base_2025-26": 30
+   }
+  },
+  {
+   "endpoint": "team_stats",
+   "params": {
+    "season": "2025-26",
+    "measure_type_detailed_defense": "Advanced",
+    "per_mode_detailed": "PerGame",
+    "season_type_all_star": "Regular Season"
+   },
+   "at": "2026-10-06T12:04:00-04:00",
+   "status": "ok",
+   "rows": {
+    "league_advanced_2025-26": 30
+   }
+  },
+  {
+   "endpoint": "team_stats",
+   "params": {
+    "season": "2025-26",
+    "measure_type_detailed_defense": "Four Factors",
+    "per_mode_detailed": "PerGame",
+    "season_type_all_star": "Regular Season"
+   },
+   "at": "2026-10-06T12:04:01-04:00",
+   "status": "ok",
+   "rows": {
+    "league_four_factors_2025-26": 30
+   }
+  },
+  {
+   "endpoint": "team_stats",
+   "params": {
+    "season": "2025-26",
+    "measure_type_detailed_defense": "Opponent",
+    "per_mode_detailed": "PerGame",
+    "season_type_all_star": "Regular Season"
+   },
+   "at": "2026-10-06T12:04:02-04:00",
+   "status": "ok",
+   "rows": {
+    "league_opponent_2025-26": 30
+   }
+  },
+  {
+   "endpoint": "roster",
+   "params": {
+    "team_id": 1610612738,
+    "season": "2026-27"
+   },
+   "at": "2026-10-06T12:04:03-04:00",
+   "status": "ok",
+   "rows": {
+    "roster": 21,
+    "coaches": 7
+   }
+  },
+  {
+   "endpoint": "player_stats",
+   "params": {
+    "season": "2025-26",
+    "team_id_nullable": 1610612738,
+    "measure_type_detailed_defense": "Base",
+    "per_mode_detailed": "PerGame",
+    "season_type_all_star": "Regular Season"
+   },
+   "at": "2026-10-06T12:04:03-04:00",
+   "status": "ok",
+   "rows": {
+    "players_team_base_2025-26": 21
+   }
+  },
+  {
+   "endpoint": "player_stats",
+   "params": {
+    "season": "2025-26",
+    "measure_type_detailed_defense": "Base",
+    "per_mode_detailed": "PerGame",
+    "season_type_all_star": "Regular Season"
+   },
+   "at": "2026-10-06T12:04:04-04:00",
+   "status": "ok",
+   "rows": {
+    "players_league_base_2025-26": 582
+   }
+  },
+  {
+   "endpoint": "player_stats",
+   "params": {
+    "season": "2025-26",
+    "team_id_nullable": 1610612738,
+    "measure_type_detailed_defense": "Advanced",
+    "per_mode_detailed": "PerGame",
+    "season_type_all_star": "Regular Season"
+   },
+   "at": "2026-10-06T12:04:05-04:00",
+   "status": "ok",
+   "rows": {
+    "players_team_advanced_2025-26": 21
+   }
+  },
+  {
+   "endpoint": "player_stats",
+   "params": {
+    "season": "2025-26",
+    "measure_type_detailed_defense": "Advanced",
+    "per_mode_detailed": "PerGame",
+    "season_type_all_star": "Regular Season"
+   },
+   "at": "2026-10-06T12:04:06-04:00",
+   "status": "ok",
+   "rows": {
+    "players_league_advanced_2025-26": 582
+   }
+  },
+  {
+   "endpoint": "playtypes",
+   "params": {
+    "season": "2025-26",
+    "play_type_nullable": "Transition",
+    "type_grouping_nullable": "offensive",
+    "player_or_team_abbreviation": "T",
+    "per_mode_simple": "PerGame",
+    "season_type_all_star": "Regular Season"
+   },
+   "at": "2026-10-06T12:04:07-04:00",
+   "status": "ok",
+   "rows": {
+    "rows": 30
+   }
+  },
+  {
+   "endpoint": "playtypes",
+   "params": {
+    "season": "2025-26",
+    "play_type_nullable": "Isolation",
+    "type_grouping_nullable": "offensive",
+    "player_or_team_abbreviation": "T",
+    "per_mode_simple": "PerGame",
+    "season_type_all_star": "Regular Season"
+   },
+   "at": "2026-10-06T12:04:08-04:00",
+   "status": "ok",
+   "rows": {
+    "rows": 30
+   }
+  },
+  {
+   "endpoint": "playtypes",
+   "params": {
+    "season": "2025-26",
+    "play_type_nullable": "PRBallHandler",
+    "type_grouping_nullable": "offensive",
+    "player_or_team_abbreviation": "T",
+    "per_mode_simple": "PerGame",
+    "season_type_all_star": "Regular Season"
+   },
+   "at": "2026-10-06T12:04:09-04:00",
+   "status": "ok",
+   "rows": {
+    "rows": 30
+   }
+  },
+  {
+   "endpoint": "playtypes",
+   "params": {
+    "season": "2025-26",
+    "play_type_nullable": "PRRollman",
+    "type_grouping_nullable": "offensive",
+    "player_or_team_abbreviation": "T",
+    "per_mode_simple": "PerGame",
+    "season_type_all_star": "Regular Season"
+   },
+   "at": "2026-10-06T12:04:09-04:00",
+   "status": "ok",
+   "rows": {
+    "rows": 30
+   }
+  },
+  {
+   "endpoint": "playtypes",
+   "params": {
+    "season": "2025-26",
+    "play_type_nullable": "Postup",
+    "type_grouping_nullable": "offensive",
+    "player_or_team_abbreviation": "T",
+    "per_mode_simple": "PerGame",
+    "season_type_all_star": "Regular Season"
+   },
+   "at": "2026-10-06T12:04:10-04:00",
+   "status": "ok",
+   "rows": {
+    "rows": 30
+   }
+  },
+  {
+   "endpoint": "playtypes",
+   "params": {
+    "season": "2025-26",
+    "play_type_nullable": "Spotup",
+    "type_grouping_nullable": "offensive",
+    "player_or_team_abbreviation": "T",
+    "per_mode_simple": "PerGame",
+    "season_type_all_star": "Regular Season"
+   },
+   "at": "2026-10-06T12:04:11-04:00",
+   "status": "ok",
+   "rows": {
+    "rows": 30
+   }
+  },
+  {
+   "endpoint": "playtypes",
+   "params": {
+    "season": "2025-26",
+    "play_type_nullable": "Handoff",
+    "type_grouping_nullable": "offensive",
+    "player_or_team_abbreviation": "T",
+    "per_mode_simple": "PerGame",
+    "season_type_all_star": "Regular Season"
+   },
+   "at": "2026-10-06T12:04:12-04:00",
+   "status": "ok",
+   "rows": {
+    "rows": 30
+   }
+  },
+  {
+   "endpoint": "playtypes",
+   "params": {
+    "season": "2025-26",
+    "play_type_nullable": "Cut",
+    "type_grouping_nullable": "offensive",
+    "player_or_team_abbreviation": "T",
+    "per_mode_simple": "PerGame",
+    "season_type_all_star": "Regular Season"
+   },
+   "at": "2026-10-06T12:04:13-04:00",
+   "status": "ok",
+   "rows": {
+    "rows": 30
+   }
+  },
+  {
+   "endpoint": "playtypes",
+   "params": {
+    "season": "2025-26",
+    "play_type_nullable": "OffScreen",
+    "type_grouping_nullable": "offensive",
+    "player_or_team_abbreviation": "T",
+    "per_mode_simple": "PerGame",
+    "season_type_all_star": "Regular Season"
+   },
+   "at": "2026-10-06T12:04:13-04:00",
+   "status": "ok",
+   "rows": {
+    "rows": 30
+   }
+  },
+  {
+   "endpoint": "playtypes",
+   "params": {
+    "season": "2025-26",
+    "play_type_nullable": "OffRebound",
+    "type_grouping_nullable": "offensive",
+    "player_or_team_abbreviation": "T",
+    "per_mode_simple": "PerGame",
+    "season_type_all_star": "Regular Season"
+   },
+   "at": "2026-10-06T12:04:14-04:00",
+   "status": "ok",
+   "rows": {
+    "rows": 30
+   }
+  },
+  {
+   "endpoint": "playtypes",
+   "params": {
+    "season": "2025-26",
+    "play_type_nullable": "Transition",
+    "type_grouping_nullable": "defensive",
+    "player_or_team_abbreviation": "T",
+    "per_mode_simple": "PerGame",
+    "season_type_all_star": "Regular Season"
+   },
+   "at": "2026-10-06T12:04:15-04:00",
+   "status": "ok",
+   "rows": {
+    "rows": 30
+   }
+  },
+  {
+   "endpoint": "playtypes",
+   "params": {
+    "season": "2025-26",
+    "play_type_nullable": "Isolation",
+    "type_grouping_nullable": "defensive",
+    "player_or_team_abbreviation": "T",
+    "per_mode_simple": "PerGame",
+    "season_type_all_star": "Regular Season"
+   },
+   "at": "2026-10-06T12:04:16-04:00",
+   "status": "ok",
+   "rows": {
+    "rows": 30
+   }
+  },
+  {
+   "endpoint": "playtypes",
+   "params": {
+    "season": "2025-26",
+    "play_type_nullable": "PRBallHandler",
+    "type_grouping_nullable": "defensive",
+    "player_or_team_abbreviation": "T",
+    "per_mode_simple": "PerGame",
+    "season_type_all_star": "Regular Season"
+   },
+   "at": "2026-10-06T12:04:17-04:00",
+   "status": "ok",
+   "rows": {
+    "rows": 30
+   }
+  },
+  {
+   "endpoint": "playtypes",
+   "params": {
+    "season": "2025-26",
+    "play_type_nullable": "PRRollman",
+    "type_grouping_nullable": "defensive",
+    "player_or_team_abbreviation": "T",
+    "per_mode_simple": "PerGame",
+    "season_type_all_star": "Regular Season"
+   },
+   "at": "2026-10-06T12:04:17-04:00",
+   "status": "ok",
+   "rows": {
+    "rows": 30
+   }
+  },
+  {
+   "endpoint": "playtypes",
+   "params": {
+    "season": "2025-26",
+    "play_type_nullable": "Postup",
+    "type_grouping_nullable": "defensive",
+    "player_or_team_abbreviation": "T",
+    "per_mode_simple": "PerGame",
+    "season_type_all_star": "Regular Season"
+   },
+   "at": "2026-10-06T12:04:19-04:00",
+   "status": "ok",
+   "rows": {
+    "rows": 30
+   }
+  },
+  {
+   "endpoint": "playtypes",
+   "params": {
+    "season": "2025-26",
+    "play_type_nullable": "Spotup",
+    "type_grouping_nullable": "defensive",
+    "player_or_team_abbreviation": "T",
+    "per_mode_simple": "PerGame",
+    "season_type_all_star": "Regular Season"
+   },
+   "at": "2026-10-06T12:04:19-04:00",
+   "status": "ok",
+   "rows": {
+    "rows": 30
+   }
+  },
+  {
+   "endpoint": "playtypes",
+   "params": {
+    "season": "2025-26",
+    "play_type_nullable": "Handoff",
+    "type_grouping_nullable": "defensive",
+    "player_or_team_abbreviation": "T",
+    "per_mode_simple": "PerGame",
+    "season_type_all_star": "Regular Season"
+   },
+   "at": "2026-10-06T12:04:20-04:00",
+   "status": "ok",
+   "rows": {
+    "rows": 30
+   }
+  },
+  {
+   "endpoint": "playtypes",
+   "params": {
+    "season": "2025-26",
+    "play_type_nullable": "Cut",
+    "type_grouping_nullable": "defensive",
+    "player_or_team_abbreviation": "T",
+    "per_mode_simple": "PerGame",
+    "season_type_all_star": "Regular Season"
+   },
+   "at": "2026-10-06T12:04:22-04:00",
+   "status": "ok",
+   "rows": {
+    "rows": 30
+   }
+  },
+  {
+   "endpoint": "playtypes",
+   "params": {
+    "season": "2025-26",
+    "play_type_nullable": "OffScreen",
+    "type_grouping_nullable": "defensive",
+    "player_or_team_abbreviation": "T",
+    "per_mode_simple": "PerGame",
+    "season_type_all_star": "Regular Season"
+   },
+   "at": "2026-10-06T12:04:22-04:00",
+   "status": "ok",
+   "rows": {
+    "rows": 30
+   }
+  },
+  {
+   "endpoint": "playtypes",
+   "params": {
+    "season": "2025-26",
+    "play_type_nullable": "OffRebound",
+    "type_grouping_nullable": "defensive",
+    "player_or_team_abbreviation": "T",
+    "per_mode_simple": "PerGame",
+    "season_type_all_star": "Regular Season"
+   },
+   "at": "2026-10-06T12:04:23-04:00",
+   "status": "ok",
+   "rows": {
+    "rows": 30
+   }
+  }
+ ]
+}

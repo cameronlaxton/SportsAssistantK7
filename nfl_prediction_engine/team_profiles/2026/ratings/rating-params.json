@@ -1,0 +1,136 @@
+{
+  "model": "nfl_team_ratings_v1",
+  "fitted_at": "2026-10-11T16:52:07.664289+00:00",
+  "status": "fitted_2025_heldout_2026",
+  "method": "Ridge play-level EPA model (offense + defense + home edge) centred on each team's prior; prior = previous season's opponent-adjusted ratings regressed toward average by rho",
+  "play_filter": "regular season; pass or rush plays with EPA; QB kneels and spikes excluded; every play weighted equally",
+  "final_lam": 100.0,
+  "hyperparameters": {
+    "lam_off": 300,
+    "lam_def": 600,
+    "rho_off": 0.5,
+    "rho_def": 0.6
+  },
+  "mapping": {
+    "points_per_epa": 45.82034314914781,
+    "hfa": 2.1462530697301947,
+    "total_intercept": 46.03205869534383,
+    "total_per_epa": 36.05713182280509
+  },
+  "fit": {
+    "season": 2025,
+    "prior_season": 2024,
+    "objective": "walk-forward play-level EPA squared error",
+    "grid": {
+      "lam": [
+        150,
+        300,
+        600,
+        1200,
+        2400,
+        4800
+      ],
+      "rho": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0
+      ]
+    },
+    "best_sse": 65083.431881929406,
+    "sse_league_average_prior_best_lam": 65112.7613003575,
+    "sse_league_average_prior_lam_4800": 65234.65027673268,
+    "top": [
+      {
+        "sse": 65083.431881929406,
+        "lam_off": 300,
+        "lam_def": 600,
+        "rho_off": 0.5,
+        "rho_def": 0.6
+      },
+      {
+        "sse": 65083.71418361276,
+        "lam_off": 300,
+        "lam_def": 600,
+        "rho_off": 0.4,
+        "rho_def": 0.6
+      },
+      {
+        "sse": 65083.80317089327,
+        "lam_off": 300,
+        "lam_def": 600,
+        "rho_off": 0.5,
+        "rho_def": 0.5
+      },
+      {
+        "sse": 65083.96220044281,
+        "lam_off": 300,
+        "lam_def": 600,
+        "rho_off": 0.5,
+        "rho_def": 0.7
+      },
+      {
+        "sse": 65084.06795999422,
+        "lam_off": 300,
+        "lam_def": 600,
+        "rho_off": 0.4,
+        "rho_def": 0.5
+      },
+      {
+        "sse": 65084.262014708576,
+        "lam_off": 300,
+        "lam_def": 600,
+        "rho_off": 0.4,
+        "rho_def": 0.7
+      },
+      {
+        "sse": 65084.53666225188,
+        "lam_off": 300,
+        "lam_def": 600,
+        "rho_off": 0.6,
+        "rho_def": 0.6
+      },
+      {
+        "sse": 65084.925463798136,
+        "lam_off": 300,
+        "lam_def": 600,
+        "rho_off": 0.6,
+        "rho_def": 0.5
+      }
+    ],
+    "margin_fit": {
+      "games": 272,
+      "residual_sd": 13.09
+    }
+  },
+  "sources": [
+    {
+      "key": "nflverse-pbp-2024",
+      "manifest": "ratings-source-manifest.json",
+      "file": "nflverse-pbp-2024-2026-10-11.csv.gz",
+      "sha256": "23370d5d10f8104d80d46a1fc5e61f4f6f5a3263fe96fe2dd629913cfcb08c06",
+      "retrieved_at": "2026-10-11T16:46:41.777821+00:00"
+    },
+    {
+      "key": "nflverse-pbp-2025",
+      "manifest": "ratings-source-manifest.json",
+      "file": "nflverse-pbp-2025-2026-10-11.csv.gz",
+      "sha256": "2f135887790a013fd004e609e37096bb4816d5cc80b9f19122e1bad478961978",
+      "retrieved_at": "2026-10-11T16:46:41.794533+00:00"
+    },
+    {
+      "key": "nflverse-games",
+      "manifest": "ratings-source-manifest.json",
+      "file": "nflverse-games-2026-10-11.csv",
+      "sha256": "a40bb159d68a39449969d7d7e98faf0eafae2562ec96a4227e67f24e3fe1d65f",
+      "retrieved_at": "2026-10-11T16:46:37.368797+00:00"
+    }
+  ]
+}

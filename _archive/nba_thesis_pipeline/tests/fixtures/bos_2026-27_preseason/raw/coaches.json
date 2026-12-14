@@ -1,0 +1,86 @@
+[
+ {
+  "TEAM_ID": 1610612738,
+  "SEASON": "2026",
+  "COACH_ID": 1628210,
+  "FIRST_NAME": "Joe",
+  "LAST_NAME": "Mazzulla",
+  "COACH_NAME": "Joe Mazzulla",
+  "IS_ASSISTANT": 1,
+  "COACH_TYPE": "Head Coach",
+  "SORT_SEQUENCE": null,
+  "SUB_SORT_SEQUENCE": 1
+ },
+ {
+  "TEAM_ID": 1610612738,
+  "SEASON": "2026",
+  "COACH_ID": 1628518,
+  "FIRST_NAME": "Amile",
+  "LAST_NAME": "Jefferson",
+  "COACH_NAME": "Amile Jefferson",
+  "IS_ASSISTANT": 2,
+  "COACH_TYPE": "Assistant Coach",
+  "SORT_SEQUENCE": null,
+  "SUB_SORT_SEQUENCE": 5
+ },
+ {
+  "TEAM_ID": 1610612738,
+  "SEASON": "2026",
+  "COACH_ID": 1642082,
+  "FIRST_NAME": "D.J.",
+  "LAST_NAME": "MacLeay",
+  "COACH_NAME": "D.J. MacLeay",
+  "IS_ASSISTANT": 2,
+  "COACH_TYPE": "Assistant Coach",
+  "SORT_SEQUENCE": null,
+  "SUB_SORT_SEQUENCE": 5
+ },
+ {
+  "TEAM_ID": 1610612738,
+  "SEASON": "2026",
+  "COACH_ID": 1642083,
+  "FIRST_NAME": "Matt",
+  "LAST_NAME": "Reynolds",
+  "COACH_NAME": "Matt Reynolds",
+  "IS_ASSISTANT": 2,
+  "COACH_TYPE": "Assistant Coach",
+  "SORT_SEQUENCE": null,
+  "SUB_SORT_SEQUENCE": 5
+ },
+ {
+  "TEAM_ID": 1610612738,
+  "SEASON": "2026",
+  "COACH_ID": 200474,
+  "FIRST_NAME": "Tony",
+  "LAST_NAME": "Dobbins",
+  "COACH_NAME": "Tony Dobbins",
+  "IS_ASSISTANT": 2,
+  "COACH_TYPE": "Assistant Coach",
+  "SORT_SEQUENCE": null,
+  "SUB_SORT_SEQUENCE": 5
+ },
+ {
+  "TEAM_ID": 1610612738,
+  "SEASON": "2026",
+  "COACH_ID": 202108,
+  "FIRST_NAME": "Sam",
+  "LAST_NAME": "Cassell",
+  "COACH_NAME": "Sam Cassell",
+  "IS_ASSISTANT": 2,
+  "COACH_TYPE": "Assistant Coach",
+  "SORT_SEQUENCE": null,
+  "SUB_SORT_SEQUENCE": 5
+ },
+ {
+  "TEAM_ID": 1610612738,
+  "SEASON": "2026",
+  "COACH_ID": 1643346,
+  "FIRST_NAME": "Drew",
+  "LAST_NAME": "Moore",
+  "COACH_NAME": "Drew Moore",
+  "IS_ASSISTANT": 3,
+  "COACH_TYPE": "Trainer",
+  "SORT_SEQUENCE": null,
+  "SUB_SORT_SEQUENCE": 7
+ }
+]

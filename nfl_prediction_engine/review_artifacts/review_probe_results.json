@@ -1,0 +1,198 @@
+{
+  "negative_binomial_half_line": {
+    "actual": [
+      0.27933665893442217,
+      0.0,
+      0.7206633410655778
+    ],
+    "expected_over": 0.391489653506684,
+    "misallocated_mass_at_7": 0.11215299457226191,
+    "standalone_actual": [
+      0.27933665893442217,
+      0.0,
+      0.7206633410655778
+    ]
+  },
+  "normal_whole_line": {
+    "actual": [
+      0.4867043861829079,
+      0.0,
+      0.5132956138170921
+    ],
+    "continuous_over": 0.5,
+    "rounded_integer_push": 0.0265912276341842,
+    "rounded_integer_under": 0.4867043861829079
+  },
+  "nonfinite_anchor": {
+    "margin_diff": NaN,
+    "total_diff": NaN,
+    "flags": [],
+    "passed": true
+  },
+  "invalid_inputs": {
+    "shrink_weight_2": 1.1,
+    "kelly_probability_2": 0.02,
+    "normal_sd_zero": 13.5,
+    "additive_devig_negative": [
+      0.5522552255225522,
+      0.5522552255225522,
+      -0.1045104510451045
+    ]
+  },
+  "fair_complete_market": {
+    "error": "raw probabilities sum to 1.0000 <= 1: incomplete market, cannot devig"
+  },
+  "edge_vs_profit": {
+    "post_shrink_p": 0.52,
+    "market_fair": 0.5,
+    "edge": 0.02,
+    "ev_at_minus110": -0.0072727272727272085
+  },
+  "push_ev_composition": {
+    "win": 0.48,
+    "push": 0.1,
+    "loss": 0.42,
+    "binary_ev": -0.08363636363636362,
+    "correct_ev": 0.016363636363636358,
+    "conditional_kelly": 0.005000000000000001,
+    "unconditional_kelly": 0.0
+  },
+  "copula_nonunit_diagonal": {
+    "actual_joint": 0.440365,
+    "intended_independent_joint": 0.64
+  },
+  "drawdown_starting_zero": {
+    "final": [
+      -3.0,
+      -3.0
+    ],
+    "actual_drawdown": [
+      2.0,
+      2.0
+    ],
+    "expected_drawdown": [
+      3,
+      3
+    ]
+  },
+  "brier_broadcast": {
+    "actual": 0.41000000000000003,
+    "expected_aligned": 0.009999999999999998
+  },
+  "key_model_moments": [
+    {
+      "location_input": 0,
+      "sd_input": 13.5,
+      "mass": 1.0000000000000002,
+      "actual_mean": 1.1965609892867621e-30,
+      "actual_sd": 12.332289507532277
+    },
+    {
+      "location_input": 3,
+      "sd_input": 13.5,
+      "mass": 1.0,
+      "actual_mean": 2.5092458710423644,
+      "actual_sd": 12.383236477196444
+    },
+    {
+      "location_input": 7,
+      "sd_input": 13.5,
+      "mass": 1.0,
+      "actual_mean": 5.924925779428078,
+      "actual_sd": 12.59774216013475
+    },
+    {
+      "location_input": 14,
+      "sd_input": 13.5,
+      "mass": 1.0000000000000002,
+      "actual_mean": 12.31261097576244,
+      "actual_sd": 13.22915179995805
+    }
+  ],
+  "colts_weapons": [
+    {
+      "player": "Josh Downs",
+      "target_share_pct": 22.76,
+      "air_yard_share_pct": null,
+      "yprr": 1.55,
+      "routes": null,
+      "note": "UNVERIFIED"
+    },
+    {
+      "player": "Tyler Warren",
+      "target_share_pct": 21.95,
+      "air_yard_share_pct": null,
+      "yprr": 1.02,
+      "routes": null,
+      "note": "UNVERIFIED"
+    },
+    {
+      "player": "Alec Pierce",
+      "target_share_pct": 11.86,
+      "air_yard_share_pct": null,
+      "yprr": 2.48,
+      "routes": null,
+      "note": "UNVERIFIED"
+    }
+  ],
+  "colts_formations": [
+    {
+      "context": "Nominal front",
+      "raw": "4-3",
+      "value": 4.0,
+      "unit": "-3",
+      "kind": "number",
+      "rank": null,
+      "verified": true
+    }
+  ],
+  "colts_bundled_rank": [
+    {
+      "context": "EPA/play",
+      "raw": "-0.09 (T-21/32)",
+      "value": -0.09,
+      "unit": "(T-21/32)",
+      "kind": "number",
+      "rank": null,
+      "verified": true
+    },
+    {
+      "context": "02 (T-24/32) | EPA/pass allowed",
+      "raw": "+0.02 (T-21/32)",
+      "value": 0.02,
+      "unit": "(T-21/32)",
+      "kind": "number",
+      "rank": null,
+      "verified": true
+    }
+  ],
+  "unsourced_numeric_marked_verified": {
+    "label": "EPA",
+    "text": "**0.33** (UNVERIFIED estimate)",
+    "metrics": [
+      {
+        "context": "EPA",
+        "raw": "0.33",
+        "value": 0.33,
+        "unit": null,
+        "kind": "number",
+        "rank": null,
+        "verified": true
+      }
+    ],
+    "unverified": []
+  },
+  "route_share_as_count": [
+    {
+      "player": "Example",
+      "target_share_pct": null,
+      "air_yard_share_pct": null,
+      "yprr": 1.5,
+      "routes": 80,
+      "note": null
+    }
+  ],
+  "empty_profile_accepted": true,
+  "nan_metric_accepted": "nan",
+  "invalid_rank_accepted": "33/32"
+}

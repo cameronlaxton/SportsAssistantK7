@@ -1,0 +1,2235 @@
+{
+  "team": "San Francisco 49ers",
+  "season": 2026,
+  "source_file": "san-francisco-49ers.md",
+  "source_sha256": "b42bf94b8904af0f3fd54ed47041e02f13acb3decb82a02e13250a6e1d11057b",
+  "converter_version": "2.0.0",
+  "snapshot": {
+    "snapshot_line": "Updated 2026-10-07 12:54 UTC / 2026-10-07 08:54 AM EDT (Indianapolis EDT = UTC-4). Sample Window: 2026 Regular Season Weeks 1–4 (Record: 4-0). Four games remain a provisional, noise-dominated baseline; record is not a rating.",
+    "updated_at": "2026-10-07T12:54:00+00:00",
+    "sample_window": "2026 Regular Season Weeks 1–4",
+    "measurement_line": null,
+    "provider_timestamps_line": "Sumer team/personnel 2026-10-06 03:51 AM EST (provider label); QB/RB/WR/TE 2026-10-06 04:55 AM ET. Sources retrieved October 6 UTC; exact times and hashes in . Sharp tables still describe the September 29, Weeks 1–3 sample; NFL injury tables still show Week 4. New injury news has its own publication date below.",
+    "week": 5,
+    "opponent": "Seattle Seahawks",
+    "sample": "Week 5 at Seattle Seahawks",
+    "next_opponent_line": "Week 5 at Seattle Seahawks; 2026-10-11, 4:25 PM ET; Lumen Field, Seattle, USA. .",
+    "venue": "Lumen Field, Seattle, USA",
+    "is_home": false,
+    "neutral_site": false,
+    "is_bye": false,
+    "bye_week": null,
+    "header_sources": [
+      {
+        "label": "NFL schedule",
+        "target": "https://www.nfl.com/schedules/2026/by-week/week-5"
+      },
+      {
+        "label": "Sumer offense",
+        "target": "https://sumersports.com/teams/offensive/"
+      },
+      {
+        "label": "defense",
+        "target": "https://sumersports.com/teams/defensive/"
+      },
+      {
+        "label": "personnel",
+        "target": "https://sumersports.com/teams/offensive/personnel-tendency/"
+      },
+      {
+        "label": "nflverse PBP",
+        "target": "https://github.com/nflverse/nflverse-data/releases/tag/pbp"
+      },
+      {
+        "label": "FTN charting",
+        "target": "https://github.com/nflverse/nflverse-data/releases/tag/ftn_charting"
+      },
+      {
+        "label": "NFL injuries",
+        "target": "https://www.nfl.com/injuries/"
+      },
+      {
+        "label": "source manifest",
+        "target": "sources/week5-source-manifest.json"
+      },
+      {
+        "label": "Definitions, exceptions and checks",
+        "target": "sources/WEEK5-VERIFICATION.md"
+      },
+      {
+        "label": "machine-readable evidence",
+        "target": "sources/week5-refresh-evidence.json"
+      },
+      {
+        "label": "Week 4 archive",
+        "target": "archive/week-4/san-francisco-49ers.md"
+      }
+    ],
+    "evidence_file": "sources/week5-refresh-evidence.json"
+  },
+  "personnel_groupings": [
+    {
+      "package": "11",
+      "rate_pct": 31.58
+    },
+    {
+      "package": "12",
+      "rate_pct": 14.91
+    },
+    {
+      "package": "13",
+      "rate_pct": 3.95
+    }
+  ],
+  "personnel_play_denominator": 228,
+  "weapons": [
+    {
+      "player": "George Kittle",
+      "position": "TE",
+      "target_share_pct": 20.0,
+      "air_yard_share_pct": null,
+      "route_share_pct": null,
+      "route_count": 88,
+      "route_count_basis": "provider routes (status note)",
+      "yprr": 2.77,
+      "explosive_receptions": 4,
+      "receiving_yards": null,
+      "status_note": "88 provider routes; Week 5 availability requires confirmation",
+      "flags": [
+        "88 provider routes",
+        "Week 5 availability requires confirmation"
+      ],
+      "unverified_fields": [
+        "route_share_pct"
+      ],
+      "cell_notes": {},
+      "raw_row": {
+        "Player": "George Kittle",
+        "Pos": "TE",
+        "Target Share": "20%",
+        "Route Share": "UNVERIFIED",
+        "YPRR": "2.77",
+        "Explosive Receptions (20+)": "4",
+        "Status / Role Note": "88 provider routes; Week 5 availability requires confirmation"
+      },
+      "warnings": []
+    },
+    {
+      "player": "Christian McCaffrey",
+      "position": "RB",
+      "target_share_pct": 20.0,
+      "air_yard_share_pct": null,
+      "route_share_pct": null,
+      "route_count": null,
+      "route_count_basis": null,
+      "yprr": null,
+      "explosive_receptions": 0,
+      "receiving_yards": null,
+      "status_note": "routes UNVERIFIED; Week 5 availability requires confirmation",
+      "flags": [
+        "routes UNVERIFIED",
+        "Week 5 availability requires confirmation"
+      ],
+      "unverified_fields": [
+        "route_share_pct",
+        "yprr"
+      ],
+      "cell_notes": {},
+      "raw_row": {
+        "Player": "Christian McCaffrey",
+        "Pos": "RB",
+        "Target Share": "20%",
+        "Route Share": "UNVERIFIED",
+        "YPRR": "UNVERIFIED",
+        "Explosive Receptions (20+)": "0",
+        "Status / Role Note": "routes UNVERIFIED; Week 5 availability requires confirmation"
+      },
+      "warnings": []
+    },
+    {
+      "player": "Mike Evans",
+      "position": "WR",
+      "target_share_pct": 21.82,
+      "air_yard_share_pct": null,
+      "route_share_pct": null,
+      "route_count": 81,
+      "route_count_basis": "provider routes (status note)",
+      "yprr": 2.63,
+      "explosive_receptions": 3,
+      "receiving_yards": null,
+      "status_note": "81 provider routes; Week 5 availability requires confirmation",
+      "flags": [
+        "81 provider routes",
+        "Week 5 availability requires confirmation"
+      ],
+      "unverified_fields": [
+        "route_share_pct"
+      ],
+      "cell_notes": {},
+      "raw_row": {
+        "Player": "Mike Evans",
+        "Pos": "WR",
+        "Target Share": "21.82%",
+        "Route Share": "UNVERIFIED",
+        "YPRR": "2.63",
+        "Explosive Receptions (20+)": "3",
+        "Status / Role Note": "81 provider routes; Week 5 availability requires confirmation"
+      },
+      "warnings": []
+    },
+    {
+      "player": "Deebo Samuel",
+      "position": "WR",
+      "target_share_pct": 15.45,
+      "air_yard_share_pct": null,
+      "route_share_pct": null,
+      "route_count": 86,
+      "route_count_basis": "provider routes (status note)",
+      "yprr": null,
+      "explosive_receptions": 1,
+      "receiving_yards": null,
+      "status_note": "86 provider routes; Sumer and nflverse receiving totals differ; current depth-chart role UNVERIFIED; Week 5 availability requires confirmation",
+      "flags": [
+        "86 provider routes",
+        "Sumer and nflverse receiving totals differ",
+        "current depth-chart role UNVERIFIED",
+        "Week 5 availability requires confirmation"
+      ],
+      "unverified_fields": [
+        "route_share_pct",
+        "yprr"
+      ],
+      "cell_notes": {},
+      "raw_row": {
+        "Player": "Deebo Samuel",
+        "Pos": "WR",
+        "Target Share": "15.45%",
+        "Route Share": "UNVERIFIED",
+        "YPRR": "UNVERIFIED",
+        "Explosive Receptions (20+)": "1",
+        "Status / Role Note": "86 provider routes; Sumer and nflverse receiving totals differ; current depth-chart role UNVERIFIED; Week 5 availability requires confirmation"
+      },
+      "warnings": []
+    }
+  ],
+  "quarterback": {
+    "name": "Brock Purdy",
+    "epa_per_play": 0.45,
+    "qb_plays": 133,
+    "scramble_rate_pct": 8.13,
+    "completion_pct": 69.91,
+    "adot": 7.87,
+    "time_to_throw_seconds": 2.87,
+    "note": null,
+    "depth_chart": [
+      "Brock Purdy"
+    ],
+    "backups": [],
+    "availability": "Week 4 leading passer: Brock Purdy. Week 5 starter and game-day status **UNVERIFIED**; verify the latest practice report and the personnel updates below."
+  },
+  "sections": [
+    {
+      "number": 0,
+      "title": "Weekly Matchup & Falsifier Audit (Week 4)",
+      "bullets": [
+        {
+          "label": "Previous Matchup Result",
+          "text": "Denver Broncos 14 at San Francisco 49ers 24; record 4-0. NFL results. nflverse game: **+0.120 EPA/play**, 48.39% EPA-positive success, **+0.300 EPA/dropback** (33 plays), **-0.085 EPA/designed run** (29 plays), 0 turnover play(s). A win/loss does not confirm a mechanism. Game evidence.",
+          "raw": "**Previous Matchup Result:** Denver Broncos 14 at San Francisco 49ers 24; record 4-0. [NFL results](https://www.nfl.com/schedules/2026/by-week/week-4). nflverse game: **+0.120 EPA/play**, 48.39% EPA-positive success, **+0.300 EPA/dropback** (33 plays), **-0.085 EPA/designed run** (29 plays), 0 turnover play(s). A win/loss does not confirm a mechanism. [Game evidence](sources/week5-refresh-evidence.json).",
+          "sources": [
+            {
+              "label": "NFL results",
+              "target": "https://www.nfl.com/schedules/2026/by-week/week-4"
+            },
+            {
+              "label": "Game evidence",
+              "target": "sources/week5-refresh-evidence.json"
+            }
+          ],
+          "metrics": [
+            {
+              "context": "nflverse game",
+              "raw": "+0.120 EPA/play",
+              "key": "prev_game_epa_play",
+              "value": 0.12,
+              "unit": "EPA/play",
+              "kind": "epa",
+              "rank": null,
+              "category": null,
+              "status": "source_supported",
+              "qualifier": null,
+              "window": "Week 4",
+              "provider": "nflverse",
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [
+                "https://www.nfl.com/schedules/2026/by-week/week-4",
+                "sources/week5-refresh-evidence.json",
+                "sources/week5-refresh-evidence.json#week4/epa_play"
+              ],
+              "warnings": []
+            },
+            {
+              "context": "EPA/dropback",
+              "raw": "+0.300 EPA/dropback",
+              "key": "prev_game_epa_dropback",
+              "value": 0.3,
+              "unit": "EPA/dropback",
+              "kind": "epa",
+              "rank": null,
+              "category": null,
+              "status": "source_supported",
+              "qualifier": "(33 plays)",
+              "window": "Week 4",
+              "provider": "nflverse",
+              "sample_size": 33,
+              "sample_unit": "plays",
+              "source_refs": [
+                "https://www.nfl.com/schedules/2026/by-week/week-4",
+                "sources/week5-refresh-evidence.json",
+                "sources/week5-refresh-evidence.json#week4/pass_epa"
+              ],
+              "warnings": []
+            },
+            {
+              "context": "EPA/designed run",
+              "raw": "-0.085 EPA/designed run",
+              "key": "prev_game_epa_designed_run",
+              "value": -0.085,
+              "unit": "EPA/designed run",
+              "kind": "epa",
+              "rank": null,
+              "category": null,
+              "status": "source_supported",
+              "qualifier": "(29 plays)",
+              "window": "Week 4",
+              "provider": "nflverse",
+              "sample_size": 29,
+              "sample_unit": "plays",
+              "source_refs": [
+                "https://www.nfl.com/schedules/2026/by-week/week-4",
+                "sources/week5-refresh-evidence.json",
+                "sources/week5-refresh-evidence.json#week4/run_epa"
+              ],
+              "warnings": []
+            }
+          ],
+          "unverified": []
+        },
+        {
+          "label": "Best Feature Hypothesis",
+          "text": "Directional component **contradicted**; mechanism **Inconclusive**. Prior: San Francisco's +0.04 EPA/rush faces Denver's league-worst +0.13 EPA/rush allowed (32/32). Observed: Own EPA/designed run -0.085 on 29 plays (nflverse; expected positive; minimum 15). The sign tests one selected EPA component; charting, availability and causal attribution are not established, so it neither confirms nor falsifies the hypothesis.",
+          "raw": "**Best Feature Hypothesis:** Directional component **contradicted**; mechanism **Inconclusive**. Prior: San Francisco's +0.04 EPA/rush faces Denver's league-worst +0.13 EPA/rush allowed (32/32). Observed: Own EPA/designed run -0.085 on 29 plays (nflverse; expected positive; minimum 15). The sign tests one selected EPA component; charting, availability and causal attribution are not established, so it neither confirms nor falsifies the hypothesis.",
+          "sources": [],
+          "metrics": [],
+          "unverified": []
+        },
+        {
+          "label": "Worst Feature Hypothesis",
+          "text": "Directional component **not tested**; mechanism **Inconclusive**. Prior: Denver allows -0.13 EPA/pass and produces 40.0% pressure; Trent Williams returned to FP with no game designation listed, so the prior DNP-based concern is superseded while the opponent pressure test remains. Observed: fresh game-specific pressure charting is UNVERIFIED; sacks and EPA do not test a pressure mechanism.",
+          "raw": "**Worst Feature Hypothesis:** Directional component **not tested**; mechanism **Inconclusive**. Prior: Denver allows -0.13 EPA/pass and produces 40.0% pressure; Trent Williams returned to FP with no game designation listed, so the prior DNP-based concern is superseded while the opponent pressure test remains. Observed: fresh game-specific pressure charting is UNVERIFIED; sacks and EPA do not test a pressure mechanism.",
+          "sources": [],
+          "metrics": [],
+          "unverified": []
+        },
+        {
+          "label": "Falsifiers Triggered",
+          "text": "Primary directional cutoff: **Not triggered**; Own EPA/designed run -0.085, 29 plays, cutoff ≤-0.10, minimum 15. Literal Sumer EPA/pass or EPA/rush tests remain UNVERIFIED where the old wording named those series; nflverse dropbacks/designed runs are disclosed proxies. A triggered cutoff contradicts only the directional component; a cutoff not triggering does not confirm the hypothesis.",
+          "raw": "**Falsifiers Triggered:** Primary directional cutoff: **Not triggered**; Own EPA/designed run -0.085, 29 plays, cutoff ≤-0.10, minimum 15. Literal Sumer EPA/pass or EPA/rush tests remain UNVERIFIED where the old wording named those series; nflverse dropbacks/designed runs are disclosed proxies. A triggered cutoff contradicts only the directional component; a cutoff not triggering does not confirm the hypothesis.",
+          "sources": [],
+          "metrics": [],
+          "unverified": []
+        }
+      ]
+    },
+    {
+      "number": 1,
+      "title": "Identity & Scheme Baselines",
+      "bullets": [
+        {
+          "label": "Coaching Staff",
+          "text": "HC / OC / DC: Kyle Shanahan / Klay Kubiak / Raheem Morris. Rechecked October 6 against the official staff page.",
+          "raw": "**Coaching Staff:** HC / OC / DC: Kyle Shanahan / Klay Kubiak / Raheem Morris. Rechecked October 6 against the [official staff page](https://www.49ers.com/team/coaches-roster/).",
+          "sources": [
+            {
+              "label": "official staff page",
+              "target": "https://www.49ers.com/team/coaches-roster/"
+            }
+          ],
+          "metrics": [],
+          "unverified": []
+        },
+        {
+          "label": "Personnel Groupings (Sample: 228 charted plays)",
+          "text": "11: **31.58%** | 12: **14.91%** | 13: **3.95%**. Weeks 1–4, count/rate denominators reconciled. Sumer personnel.",
+          "raw": "**Personnel Groupings (Sample: 228 charted plays):** 11: **31.58%** | 12: **14.91%** | 13: **3.95%**. Weeks 1–4, count/rate denominators reconciled. [Sumer personnel](https://sumersports.com/teams/offensive/personnel-tendency/).",
+          "sources": [
+            {
+              "label": "Sumer personnel",
+              "target": "https://sumersports.com/teams/offensive/personnel-tendency/"
+            }
+          ],
+          "metrics": [
+            {
+              "context": "11",
+              "raw": "31.58%",
+              "key": "personnel_11",
+              "value": 31.58,
+              "unit": "%",
+              "kind": "percentage",
+              "rank": null,
+              "category": null,
+              "status": "source_supported",
+              "qualifier": null,
+              "window": "Weeks 1–4",
+              "provider": "Sumer",
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [
+                "https://sumersports.com/teams/offensive/personnel-tendency/",
+                "sources/week5-refresh-evidence.json#personnel/11"
+              ],
+              "warnings": []
+            },
+            {
+              "context": "12",
+              "raw": "14.91%",
+              "key": "personnel_12",
+              "value": 14.91,
+              "unit": "%",
+              "kind": "percentage",
+              "rank": null,
+              "category": null,
+              "status": "source_supported",
+              "qualifier": null,
+              "window": "Weeks 1–4",
+              "provider": "Sumer",
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [
+                "https://sumersports.com/teams/offensive/personnel-tendency/",
+                "sources/week5-refresh-evidence.json#personnel/12"
+              ],
+              "warnings": []
+            },
+            {
+              "context": "13",
+              "raw": "3.95%",
+              "key": "personnel_13",
+              "value": 3.95,
+              "unit": "%",
+              "kind": "percentage",
+              "rank": null,
+              "category": null,
+              "status": "source_supported",
+              "qualifier": null,
+              "window": "Weeks 1–4",
+              "provider": "Sumer",
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [
+                "https://sumersports.com/teams/offensive/personnel-tendency/",
+                "sources/week5-refresh-evidence.json#personnel/13"
+              ],
+              "warnings": []
+            }
+          ],
+          "unverified": []
+        },
+        {
+          "label": "Scheme Rates",
+          "text": "PROE **+3.11 percentage points** (nflfastR; 222 eligible plays); situation-neutral game-clock tempo **33.45 s** (89 intervals), Weeks 1–4. Sharp historical motion **72.4%** and play action **15.3%** remain Weeks 1–3. Definitions; Sharp tendencies.",
+          "raw": "**Scheme Rates:** PROE **+3.11 percentage points** (nflfastR; 222 eligible plays); situation-neutral game-clock tempo **33.45 s** (89 intervals), Weeks 1–4. Sharp historical motion **72.4%** and play action **15.3%** remain Weeks 1–3. [Definitions](sources/WEEK5-VERIFICATION.md); [Sharp tendencies](https://www.sharpfootballanalysis.com/stats-nfl/nfl-offensive-tendencies-stats/).",
+          "sources": [
+            {
+              "label": "Definitions",
+              "target": "sources/WEEK5-VERIFICATION.md"
+            },
+            {
+              "label": "Sharp tendencies",
+              "target": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-offensive-tendencies-stats/"
+            }
+          ],
+          "metrics": [
+            {
+              "context": "PROE",
+              "raw": "+3.11 percentage points",
+              "key": "proe_pct_points",
+              "value": 3.11,
+              "unit": "percentage points",
+              "kind": "number",
+              "rank": null,
+              "category": null,
+              "status": "source_supported",
+              "qualifier": "(nflfastR; 222 eligible plays)",
+              "window": "Weeks 1–4",
+              "provider": "nflverse (nflfastR)",
+              "sample_size": 222,
+              "sample_unit": "eligible plays",
+              "source_refs": [
+                "sources/WEEK5-VERIFICATION.md",
+                "https://www.sharpfootballanalysis.com/stats-nfl/nfl-offensive-tendencies-stats/",
+                "sources/week5-refresh-evidence.json#proe"
+              ],
+              "warnings": []
+            },
+            {
+              "context": "situation-neutral game-clock tempo",
+              "raw": "33.45 s",
+              "key": "neutral_tempo_seconds",
+              "value": 33.45,
+              "unit": "s",
+              "kind": "number",
+              "rank": null,
+              "category": null,
+              "status": "source_supported",
+              "qualifier": "(89 intervals)",
+              "window": "Weeks 1–4",
+              "provider": "nflverse (nflfastR)",
+              "sample_size": 89,
+              "sample_unit": "intervals",
+              "source_refs": [
+                "sources/WEEK5-VERIFICATION.md",
+                "https://www.sharpfootballanalysis.com/stats-nfl/nfl-offensive-tendencies-stats/",
+                "sources/week5-refresh-evidence.json#tempo"
+              ],
+              "warnings": []
+            },
+            {
+              "context": "Sharp historical motion",
+              "raw": "72.4%",
+              "key": "motion_rate",
+              "value": 72.4,
+              "unit": "%",
+              "kind": "percentage",
+              "rank": null,
+              "category": null,
+              "status": "source_supported",
+              "qualifier": null,
+              "window": "Weeks 1–3",
+              "provider": "Sharp",
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [
+                "sources/WEEK5-VERIFICATION.md",
+                "https://www.sharpfootballanalysis.com/stats-nfl/nfl-offensive-tendencies-stats/",
+                "sources/week5-refresh-evidence.json#sharp/offensive-tendencies/0"
+              ],
+              "warnings": []
+            },
+            {
+              "context": "play action",
+              "raw": "15.3%",
+              "key": "play_action_rate",
+              "value": 15.3,
+              "unit": "%",
+              "kind": "percentage",
+              "rank": null,
+              "category": null,
+              "status": "source_supported",
+              "qualifier": null,
+              "window": "Weeks 1–3",
+              "provider": "Sharp",
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [
+                "sources/WEEK5-VERIFICATION.md",
+                "https://www.sharpfootballanalysis.com/stats-nfl/nfl-offensive-tendencies-stats/",
+                "sources/week5-refresh-evidence.json#sharp/offensive-tendencies/1"
+              ],
+              "warnings": []
+            }
+          ],
+          "unverified": []
+        },
+        {
+          "label": "Defensive Base & Tendencies",
+          "text": "Nominal front **4-3** (PFR season classification checked October 2; not snap usage). Sharp Weeks 1–3 blitz **24.5%**, man **9.8%**, zone **84.5%**. FTN four-man rush **67.53%** (104/154 usable charted defensive dropbacks; 4/4 games; 0 uncharted/zero-rusher rows excluded). FTN; coverage.",
+          "raw": "**Defensive Base & Tendencies:** Nominal front **4-3** (PFR season classification checked October 2; not snap usage). Sharp Weeks 1–3 blitz **24.5%**, man **9.8%**, zone **84.5%**. FTN four-man rush **67.53%** (104/154 usable charted defensive dropbacks; 4/4 games; 0 uncharted/zero-rusher rows excluded). [FTN](https://github.com/nflverse/nflverse-data/releases/tag/ftn_charting); [coverage](https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/).",
+          "sources": [
+            {
+              "label": "FTN",
+              "target": "https://github.com/nflverse/nflverse-data/releases/tag/ftn_charting"
+            },
+            {
+              "label": "coverage",
+              "target": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/"
+            }
+          ],
+          "metrics": [
+            {
+              "context": "Nominal front",
+              "raw": "4-3",
+              "key": "defensive_front",
+              "value": null,
+              "unit": null,
+              "kind": "category",
+              "rank": null,
+              "category": "4-3",
+              "status": "parsed",
+              "qualifier": "(PFR season classification checked October 2; not snap usage)",
+              "window": null,
+              "provider": "PFR",
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [
+                "https://github.com/nflverse/nflverse-data/releases/tag/ftn_charting",
+                "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/"
+              ],
+              "warnings": []
+            },
+            {
+              "context": "Sharp Weeks 1–3 blitz",
+              "raw": "24.5%",
+              "key": "blitz_rate",
+              "value": 24.5,
+              "unit": "%",
+              "kind": "percentage",
+              "rank": null,
+              "category": null,
+              "status": "source_supported",
+              "qualifier": null,
+              "window": "Weeks 1–3",
+              "provider": "Sharp",
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [
+                "https://github.com/nflverse/nflverse-data/releases/tag/ftn_charting",
+                "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+                "sources/week5-refresh-evidence.json#sharp/defensive-tendencies/0"
+              ],
+              "warnings": []
+            },
+            {
+              "context": "man",
+              "raw": "9.8%",
+              "key": "man_rate",
+              "value": 9.8,
+              "unit": "%",
+              "kind": "percentage",
+              "rank": null,
+              "category": null,
+              "status": "source_supported",
+              "qualifier": null,
+              "window": "Weeks 1–3",
+              "provider": "Sharp",
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [
+                "https://github.com/nflverse/nflverse-data/releases/tag/ftn_charting",
+                "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+                "sources/week5-refresh-evidence.json#sharp/coverage/0"
+              ],
+              "warnings": []
+            },
+            {
+              "context": "zone",
+              "raw": "84.5%",
+              "key": "zone_rate",
+              "value": 84.5,
+              "unit": "%",
+              "kind": "percentage",
+              "rank": null,
+              "category": null,
+              "status": "source_supported",
+              "qualifier": null,
+              "window": "Weeks 1–3",
+              "provider": "Sharp",
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [
+                "https://github.com/nflverse/nflverse-data/releases/tag/ftn_charting",
+                "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+                "sources/week5-refresh-evidence.json#sharp/coverage/1"
+              ],
+              "warnings": []
+            },
+            {
+              "context": "FTN four-man rush",
+              "raw": "67.53%",
+              "key": "four_man_rush_rate",
+              "value": 67.53,
+              "unit": "%",
+              "kind": "percentage",
+              "rank": null,
+              "category": null,
+              "status": "source_supported",
+              "qualifier": "(104/154 usable charted defensive dropbacks; 4/4 games; 0 uncharted/zero-rusher rows excluded)",
+              "window": null,
+              "provider": "FTN",
+              "sample_size": 154,
+              "sample_unit": "usable charted defensive dropbacks",
+              "source_refs": [
+                "https://github.com/nflverse/nflverse-data/releases/tag/ftn_charting",
+                "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+                "sources/week5-refresh-evidence.json#four_man/rate"
+              ],
+              "warnings": []
+            }
+          ],
+          "unverified": []
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Offensive Profile (Efficiency & Vectors)",
+      "bullets": [
+        {
+          "label": "Cumulative Team Efficiency",
+          "text": "EPA/play **+0.25 (1/32)** | EPA/pass **+0.51 (1/32)** | EPA/rush **-0.01 (7/32)** | Provider success **53.07% (1/32)**; Weeks 1–4. Sumer offense.",
+          "raw": "**Cumulative Team Efficiency:** EPA/play **+0.25 (1/32)** | EPA/pass **+0.51 (1/32)** | EPA/rush **-0.01 (7/32)** | Provider success **53.07% (1/32)**; Weeks 1–4. [Sumer offense](https://sumersports.com/teams/offensive/).",
+          "sources": [
+            {
+              "label": "Sumer offense",
+              "target": "https://sumersports.com/teams/offensive/"
+            }
+          ],
+          "metrics": [
+            {
+              "context": "EPA/play",
+              "raw": "+0.25 (1/32)",
+              "key": "off_epa_play",
+              "value": 0.25,
+              "unit": null,
+              "kind": "epa",
+              "rank": "1/32",
+              "category": null,
+              "status": "source_supported",
+              "qualifier": null,
+              "window": "Weeks 1–4",
+              "provider": "Sumer",
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [
+                "https://sumersports.com/teams/offensive/",
+                "sources/week5-refresh-evidence.json#offense/epa_play"
+              ],
+              "warnings": []
+            },
+            {
+              "context": "EPA/pass",
+              "raw": "+0.51 (1/32)",
+              "key": "off_epa_pass",
+              "value": 0.51,
+              "unit": null,
+              "kind": "epa",
+              "rank": "1/32",
+              "category": null,
+              "status": "source_supported",
+              "qualifier": null,
+              "window": "Weeks 1–4",
+              "provider": "Sumer",
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [
+                "https://sumersports.com/teams/offensive/",
+                "sources/week5-refresh-evidence.json#offense/epa_pass"
+              ],
+              "warnings": []
+            },
+            {
+              "context": "EPA/rush",
+              "raw": "-0.01 (7/32)",
+              "key": "off_epa_rush",
+              "value": -0.01,
+              "unit": null,
+              "kind": "epa",
+              "rank": "7/32",
+              "category": null,
+              "status": "source_supported",
+              "qualifier": null,
+              "window": "Weeks 1–4",
+              "provider": "Sumer",
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [
+                "https://sumersports.com/teams/offensive/",
+                "sources/week5-refresh-evidence.json#offense/epa_rush"
+              ],
+              "warnings": []
+            },
+            {
+              "context": "Provider success",
+              "raw": "53.07% (1/32)",
+              "key": "off_success_rate",
+              "value": 53.07,
+              "unit": "%",
+              "kind": "percentage",
+              "rank": "1/32",
+              "category": null,
+              "status": "source_supported",
+              "qualifier": null,
+              "window": "Weeks 1–4",
+              "provider": "Sumer",
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [
+                "https://sumersports.com/teams/offensive/",
+                "sources/week5-refresh-evidence.json#offense/success"
+              ],
+              "warnings": []
+            }
+          ],
+          "unverified": []
+        },
+        {
+          "label": "Passing Vector",
+          "text": "Brock Purdy: **+0.45 EPA/QB play**, 133 cumulative QB plays, completion 69.91%, aDOT 7.87 yd, TTT 2.87 s, scramble 8.13%. Listed in descending Week 4 passer-use order; cumulative player exposure differs by player. Sumer QB. Historical Sharp Weeks 1–3 team pressure allowed **25.8%**, no-blitz pressure allowed **25.7%**; Week 4 pressure refresh UNVERIFIED.",
+          "raw": "**Passing Vector:** Brock Purdy: **+0.45 EPA/QB play**, 133 cumulative QB plays, completion 69.91%, aDOT 7.87 yd, TTT 2.87 s, scramble 8.13%. Listed in descending Week 4 passer-use order; cumulative player exposure differs by player. [Sumer QB](https://sumersports.com/players/quarterback/). Historical Sharp Weeks 1–3 team pressure allowed **25.8%**, no-blitz pressure allowed **25.7%**; Week 4 pressure refresh UNVERIFIED.",
+          "sources": [
+            {
+              "label": "Sumer QB",
+              "target": "https://sumersports.com/players/quarterback/"
+            }
+          ],
+          "metrics": [
+            {
+              "context": "Brock Purdy",
+              "raw": "+0.45 EPA/QB play",
+              "key": "qb_epa_per_play:brock-purdy",
+              "value": 0.45,
+              "unit": "EPA/QB play",
+              "kind": "epa",
+              "rank": null,
+              "category": null,
+              "status": "source_supported",
+              "qualifier": null,
+              "window": null,
+              "provider": "Sumer",
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [
+                "https://sumersports.com/players/quarterback/",
+                "sources/week5-refresh-evidence.json#quarterbacks/0/sumer/cells/3"
+              ],
+              "warnings": []
+            },
+            {
+              "context": "Historical Sharp Weeks 1–3 team pressure allowed",
+              "raw": "25.8%",
+              "key": "off_pressure_allowed",
+              "value": 25.8,
+              "unit": "%",
+              "kind": "percentage",
+              "rank": null,
+              "category": null,
+              "status": "source_supported",
+              "qualifier": null,
+              "window": "Weeks 1–3",
+              "provider": "Sharp",
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [
+                "https://sumersports.com/players/quarterback/",
+                "sources/week5-refresh-evidence.json#sharp/offensive-line/0"
+              ],
+              "warnings": []
+            },
+            {
+              "context": "no-blitz pressure allowed",
+              "raw": "25.7%",
+              "key": "off_no_blitz_pressure_allowed",
+              "value": 25.7,
+              "unit": "%",
+              "kind": "percentage",
+              "rank": null,
+              "category": null,
+              "status": "source_supported",
+              "qualifier": null,
+              "window": "Weeks 1–3",
+              "provider": "Sharp",
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [
+                "https://sumersports.com/players/quarterback/",
+                "sources/week5-refresh-evidence.json#sharp/offensive-line/1"
+              ],
+              "warnings": []
+            }
+          ],
+          "unverified": []
+        },
+        {
+          "label": "Rushing Vector",
+          "text": "Christian McCaffrey: 50 carries, -0.03 EPA/rush, 44% provider success; Kaelon Black: 31 carries, -0.07 EPA/rush, 38.71% provider success. Cumulative player lines are historical; account for injuries and replacement roles. Sharp Weeks 1–3 stuff allowed **9.1%**, YBC created **1.9 yd/RB rush**. Sumer RB.",
+          "raw": "**Rushing Vector:** Christian McCaffrey: 50 carries, -0.03 EPA/rush, 44% provider success; Kaelon Black: 31 carries, -0.07 EPA/rush, 38.71% provider success. Cumulative player lines are historical; account for injuries and replacement roles. Sharp Weeks 1–3 stuff allowed **9.1%**, YBC created **1.9 yd/RB rush**. [Sumer RB](https://sumersports.com/players/running-back/).",
+          "sources": [
+            {
+              "label": "Sumer RB",
+              "target": "https://sumersports.com/players/running-back/"
+            }
+          ],
+          "metrics": [
+            {
+              "context": "Sharp Weeks 1–3 stuff allowed",
+              "raw": "9.1%",
+              "key": "off_stuff_allowed",
+              "value": 9.1,
+              "unit": "%",
+              "kind": "percentage",
+              "rank": null,
+              "category": null,
+              "status": "source_supported",
+              "qualifier": null,
+              "window": "Weeks 1–3",
+              "provider": "Sharp",
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [
+                "https://sumersports.com/players/running-back/",
+                "sources/week5-refresh-evidence.json#sharp/offensive-line/4"
+              ],
+              "warnings": []
+            },
+            {
+              "context": "YBC created",
+              "raw": "1.9 yd/RB rush",
+              "key": "off_ybc_created",
+              "value": 1.9,
+              "unit": "yd/RB rush",
+              "kind": "number",
+              "rank": null,
+              "category": null,
+              "status": "source_supported",
+              "qualifier": null,
+              "window": "Weeks 1–3",
+              "provider": "Sharp",
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [
+                "https://sumersports.com/players/running-back/",
+                "sources/week5-refresh-evidence.json#sharp/offensive-line/3"
+              ],
+              "warnings": []
+            }
+          ],
+          "unverified": []
+        },
+        {
+          "label": "Structural Strength",
+          "text": "Pass is the stronger current EPA component at +0.51; an unadjusted four-game comparison, not an established identity.",
+          "raw": "**Structural Strength:** Pass is the stronger current EPA component at +0.51; an unadjusted four-game comparison, not an established identity.",
+          "sources": [],
+          "metrics": [],
+          "unverified": []
+        },
+        {
+          "label": "Structural Vulnerability",
+          "text": "Rush is the weaker component at -0.01. Historical pressure is context; new QB/line health may change this baseline.",
+          "raw": "**Structural Vulnerability:** Rush is the weaker component at -0.01. Historical pressure is context; new QB/line health may change this baseline.",
+          "sources": [],
+          "metrics": [],
+          "unverified": []
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Defensive Profile (Efficiency & Funnels)",
+      "bullets": [
+        {
+          "label": "Cumulative Defensive Allowed",
+          "text": "EPA/play **-0.02 (T-17/32)** | EPA/pass allowed **+0.02 (T-21/32)** | EPA/rush allowed **-0.07 (T-17/32)** | Provider success allowed **43.63% (17/32)**; Weeks 1–4. Sumer defense.",
+          "raw": "**Cumulative Defensive Allowed:** EPA/play **-0.02 (T-17/32)** | EPA/pass allowed **+0.02 (T-21/32)** | EPA/rush allowed **-0.07 (T-17/32)** | Provider success allowed **43.63% (17/32)**; Weeks 1–4. [Sumer defense](https://sumersports.com/teams/defensive/).",
+          "sources": [
+            {
+              "label": "Sumer defense",
+              "target": "https://sumersports.com/teams/defensive/"
+            }
+          ],
+          "metrics": [
+            {
+              "context": "EPA/play",
+              "raw": "-0.02 (T-17/32)",
+              "key": "def_epa_play_allowed",
+              "value": -0.02,
+              "unit": null,
+              "kind": "epa",
+              "rank": "T-17/32",
+              "category": null,
+              "status": "source_supported",
+              "qualifier": null,
+              "window": "Weeks 1–4",
+              "provider": "Sumer",
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [
+                "https://sumersports.com/teams/defensive/",
+                "sources/week5-refresh-evidence.json#defense/epa_play"
+              ],
+              "warnings": []
+            },
+            {
+              "context": "EPA/pass allowed",
+              "raw": "+0.02 (T-21/32)",
+              "key": "def_epa_pass_allowed",
+              "value": 0.02,
+              "unit": null,
+              "kind": "epa",
+              "rank": "T-21/32",
+              "category": null,
+              "status": "source_supported",
+              "qualifier": null,
+              "window": "Weeks 1–4",
+              "provider": "Sumer",
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [
+                "https://sumersports.com/teams/defensive/",
+                "sources/week5-refresh-evidence.json#defense/epa_pass"
+              ],
+              "warnings": []
+            },
+            {
+              "context": "EPA/rush allowed",
+              "raw": "-0.07 (T-17/32)",
+              "key": "def_epa_rush_allowed",
+              "value": -0.07,
+              "unit": null,
+              "kind": "epa",
+              "rank": "T-17/32",
+              "category": null,
+              "status": "source_supported",
+              "qualifier": null,
+              "window": "Weeks 1–4",
+              "provider": "Sumer",
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [
+                "https://sumersports.com/teams/defensive/",
+                "sources/week5-refresh-evidence.json#defense/epa_rush"
+              ],
+              "warnings": []
+            },
+            {
+              "context": "Provider success allowed",
+              "raw": "43.63% (17/32)",
+              "key": "def_success_rate_allowed",
+              "value": 43.63,
+              "unit": "%",
+              "kind": "percentage",
+              "rank": "17/32",
+              "category": null,
+              "status": "source_supported",
+              "qualifier": null,
+              "window": "Weeks 1–4",
+              "provider": "Sumer",
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [
+                "https://sumersports.com/teams/defensive/",
+                "sources/week5-refresh-evidence.json#defense/success"
+              ],
+              "warnings": []
+            }
+          ],
+          "unverified": []
+        },
+        {
+          "label": "Pass Defense & Pressure",
+          "text": "Historical Sharp Weeks 1–3 pressure generated **33.0%**, no-blitz pressure **33.3%**. Week 4 pressure rate and cumulative four-game sack conversion **UNVERIFIED**; sacks are not a pressure denominator. Sharp DL.",
+          "raw": "**Pass Defense & Pressure:** Historical Sharp Weeks 1–3 pressure generated **33.0%**, no-blitz pressure **33.3%**. Week 4 pressure rate and cumulative four-game sack conversion **UNVERIFIED**; sacks are not a pressure denominator. [Sharp DL](https://www.sharpfootballanalysis.com/stats-nfl/nfl-defensive-line-stats/).",
+          "sources": [
+            {
+              "label": "Sharp DL",
+              "target": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-defensive-line-stats/"
+            }
+          ],
+          "metrics": [
+            {
+              "context": "Historical Sharp Weeks 1–3 pressure generated",
+              "raw": "33.0%",
+              "key": "def_pressure_rate",
+              "value": 33.0,
+              "unit": "%",
+              "kind": "percentage",
+              "rank": null,
+              "category": null,
+              "status": "source_supported",
+              "qualifier": null,
+              "window": "Weeks 1–3",
+              "provider": "Sharp",
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [
+                "https://www.sharpfootballanalysis.com/stats-nfl/nfl-defensive-line-stats/",
+                "sources/week5-refresh-evidence.json#sharp/defensive-line/0"
+              ],
+              "warnings": []
+            },
+            {
+              "context": "no-blitz pressure",
+              "raw": "33.3%",
+              "key": "def_no_blitz_pressure_rate",
+              "value": 33.3,
+              "unit": "%",
+              "kind": "percentage",
+              "rank": null,
+              "category": null,
+              "status": "source_supported",
+              "qualifier": null,
+              "window": "Weeks 1–3",
+              "provider": "Sharp",
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [
+                "https://www.sharpfootballanalysis.com/stats-nfl/nfl-defensive-line-stats/",
+                "sources/week5-refresh-evidence.json#sharp/defensive-line/1"
+              ],
+              "warnings": []
+            },
+            {
+              "context": "Week 4 pressure rate and cumulative four-game sack conversion",
+              "raw": "UNVERIFIED",
+              "key": null,
+              "value": null,
+              "unit": null,
+              "kind": "unverified",
+              "rank": null,
+              "category": null,
+              "status": "unverified",
+              "qualifier": null,
+              "window": "Week 4",
+              "provider": "Sharp",
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [
+                "https://www.sharpfootballanalysis.com/stats-nfl/nfl-defensive-line-stats/"
+              ],
+              "warnings": []
+            }
+          ],
+          "unverified": [
+            {
+              "section": "Defensive Profile (Efficiency & Funnels)",
+              "field": "Week 4 pressure rate and cumulative four-game sack conversion",
+              "qualifier": null,
+              "raw": "UNVERIFIED"
+            }
+          ]
+        },
+        {
+          "label": "Run Defense",
+          "text": "Historical Sharp Weeks 1–3 stuff rate **19.0%**, YBC allowed **1.9 yd/RB rush**. Week 4 trench charting UNVERIFIED.",
+          "raw": "**Run Defense:** Historical Sharp Weeks 1–3 stuff rate **19.0%**, YBC allowed **1.9 yd/RB rush**. Week 4 trench charting UNVERIFIED.",
+          "sources": [],
+          "metrics": [
+            {
+              "context": "Historical Sharp Weeks 1–3 stuff rate",
+              "raw": "19.0%",
+              "key": "def_stuff_rate",
+              "value": 19.0,
+              "unit": "%",
+              "kind": "percentage",
+              "rank": null,
+              "category": null,
+              "status": "source_supported",
+              "qualifier": null,
+              "window": "Weeks 1–3",
+              "provider": "Sharp",
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [
+                "sources/week5-refresh-evidence.json#sharp/defensive-line/3"
+              ],
+              "warnings": []
+            },
+            {
+              "context": "YBC allowed",
+              "raw": "1.9 yd/RB rush",
+              "key": "def_ybc_allowed",
+              "value": 1.9,
+              "unit": "yd/RB rush",
+              "kind": "number",
+              "rank": null,
+              "category": null,
+              "status": "source_supported",
+              "qualifier": null,
+              "window": "Weeks 1–3",
+              "provider": "Sharp",
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [
+                "sources/week5-refresh-evidence.json#sharp/defensive-line/2"
+              ],
+              "warnings": []
+            }
+          ],
+          "unverified": []
+        },
+        {
+          "label": "Defensive Funnel Read",
+          "text": "Passing has the higher allowed EPA in this sample; pass +0.02, rush -0.07. Opponent and game-script adjustment remain UNVERIFIED.",
+          "raw": "**Defensive Funnel Read:** Passing has the higher allowed EPA in this sample; pass +0.02, rush -0.07. Opponent and game-script adjustment remain UNVERIFIED.",
+          "sources": [],
+          "metrics": [],
+          "unverified": []
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Key Personnel, Usage & Trench State",
+      "bullets": [
+        {
+          "label": "Primary Weapons (Weeks 1–4 cumulative historical usage)",
+          "text": "Sumer target share/YPRR retain provider definitions. Twenty-yard explosions are valid completed nflverse receptions of at least 20 yards. Player IDs and receiving totals are reconciled; exceptions remain visible. Route shares lack a compatible all-player routes numerator/denominator and stay UNVERIFIED. Receiving evidence.",
+          "raw": "**Primary Weapons (Weeks 1–4 cumulative historical usage):** Sumer target share/YPRR retain provider definitions. Twenty-yard explosions are valid completed nflverse receptions of at least 20 yards. Player IDs and receiving totals are reconciled; exceptions remain visible. Route shares lack a compatible all-player routes numerator/denominator and stay UNVERIFIED. [Receiving evidence](sources/week5-refresh-evidence.json).",
+          "sources": [
+            {
+              "label": "Receiving evidence",
+              "target": "sources/week5-refresh-evidence.json"
+            }
+          ],
+          "metrics": [],
+          "unverified": []
+        },
+        {
+          "label": "Team Dropback Denominator",
+          "text": "**123** (W1: 36, W2: 25, W3: 28, W4: 34); attempts excluding sack-coded attempts + sacks + scrambles, including spikes. Route-provider eligibility must match. Definition.",
+          "raw": "**Team Dropback Denominator:** **123** (W1: 36, W2: 25, W3: 28, W4: 34); attempts excluding sack-coded attempts + sacks + scrambles, including spikes. Route-provider eligibility must match. [Definition](sources/WEEK5-VERIFICATION.md).",
+          "sources": [
+            {
+              "label": "Definition",
+              "target": "sources/WEEK5-VERIFICATION.md"
+            }
+          ],
+          "metrics": [
+            {
+              "context": "Team Dropback Denominator",
+              "raw": "123",
+              "key": "team_dropbacks",
+              "value": 123.0,
+              "unit": null,
+              "kind": "number",
+              "rank": null,
+              "category": null,
+              "status": "source_supported",
+              "qualifier": "(W1: 36, W2: 25, W3: 28, W4: 34)",
+              "window": null,
+              "provider": null,
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [
+                "sources/WEEK5-VERIFICATION.md",
+                "sources/week5-refresh-evidence.json#dropbacks"
+              ],
+              "warnings": []
+            }
+          ],
+          "unverified": []
+        },
+        {
+          "label": "Listed Offensive Line (October 6 depth-chart check)",
+          "text": "LT Trent Williams (Week 4 no game designation / FP); LG Connor Colby (no Week 4 report row; Week 5 availability UNVERIFIED); C Jake Brendel (no Week 4 report row; Week 5 availability UNVERIFIED); RG Dominick Puni (no Week 4 report row; Week 5 availability UNVERIFIED); RT Colton McKivitz (no Week 4 report row; Week 5 availability UNVERIFIED). Team-published unofficial listings, not confirmed Week 5 starters. Depth chart.",
+          "raw": "**Listed Offensive Line (October 6 depth-chart check):** LT Trent Williams (Week 4 no game designation / FP); LG Connor Colby (no Week 4 report row; Week 5 availability UNVERIFIED); C Jake Brendel (no Week 4 report row; Week 5 availability UNVERIFIED); RG Dominick Puni (no Week 4 report row; Week 5 availability UNVERIFIED); RT Colton McKivitz (no Week 4 report row; Week 5 availability UNVERIFIED). Team-published unofficial listings, not confirmed Week 5 starters. [Depth chart](https://www.49ers.com/team/depth-chart).",
+          "sources": [
+            {
+              "label": "Depth chart",
+              "target": "https://www.49ers.com/team/depth-chart"
+            }
+          ],
+          "metrics": [],
+          "unverified": []
+        },
+        {
+          "label": "Quarterback Availability",
+          "text": "Week 4 leading passer: Brock Purdy. Week 5 starter and game-day status **UNVERIFIED**; verify the latest practice report and the personnel updates below.",
+          "raw": "**Quarterback Availability:** Week 4 leading passer: Brock Purdy. Week 5 starter and game-day status **UNVERIFIED**; verify the latest practice report and the personnel updates below.",
+          "sources": [],
+          "metrics": [
+            {
+              "context": "Week 5 starter and game-day status",
+              "raw": "UNVERIFIED",
+              "key": null,
+              "value": null,
+              "unit": null,
+              "kind": "unverified",
+              "rank": null,
+              "category": null,
+              "status": "unverified",
+              "qualifier": null,
+              "window": "Week 5",
+              "provider": null,
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [],
+              "warnings": []
+            }
+          ],
+          "unverified": [
+            {
+              "section": "Key Personnel, Usage & Trench State",
+              "field": "Week 5 starter and game-day status",
+              "qualifier": null,
+              "raw": "UNVERIFIED"
+            }
+          ]
+        },
+        {
+          "label": "Trench & Injury Status (historical Week 4 report re-read October 6)",
+          "text": "T Trent Williams: no game designation / FP (injury not specified).",
+          "raw": "**Trench & Injury Status (historical Week 4 report re-read October 6):** T Trent Williams: no game designation / FP (injury not specified).",
+          "sources": [],
+          "metrics": [],
+          "unverified": []
+        },
+        {
+          "label": "Defense / Skill / Special Teams Report (historical Week 4)",
+          "text": "DE Nick Bosa: OUT / DNP (Knee, Calf); LB Jaden Dugger: QUESTIONABLE / LP (Shoulder); WR Mike Evans: QUESTIONABLE / LP (Ribs); LB Dre Greenlaw: QUESTIONABLE / LP (Quadricep); DE Romello Height: no game designation / LP (injury not specified); WR KhaDarel Hodge: no game designation / DNP (injury not specified); RB Christian McCaffrey: no game designation / FP (injury not specified); DT James Thompson Jr.: OUT / DNP (Ankle); DE Keion White: QUESTIONABLE / LP (Hamstring); DE Mykel Williams: OUT / LP (Knee). NFL report. These practice/game designations do not carry forward to Week 5.",
+          "raw": "**Defense / Skill / Special Teams Report (historical Week 4):** DE Nick Bosa: OUT / DNP (Knee, Calf); LB Jaden Dugger: QUESTIONABLE / LP (Shoulder); WR Mike Evans: QUESTIONABLE / LP (Ribs); LB Dre Greenlaw: QUESTIONABLE / LP (Quadricep); DE Romello Height: no game designation / LP (injury not specified); WR KhaDarel Hodge: no game designation / DNP (injury not specified); RB Christian McCaffrey: no game designation / FP (injury not specified); DT James Thompson Jr.: OUT / DNP (Ankle); DE Keion White: QUESTIONABLE / LP (Hamstring); DE Mykel Williams: OUT / LP (Knee). [NFL report](https://www.nfl.com/injuries/). These practice/game designations do not carry forward to Week 5.",
+          "sources": [
+            {
+              "label": "NFL report",
+              "target": "https://www.nfl.com/injuries/"
+            }
+          ],
+          "metrics": [],
+          "unverified": []
+        },
+        {
+          "label": "Week 4 Game Injury Follow-up",
+          "text": "Kyle Juszczyk (knee), Upton Stout (shoulder). NFL October 4 report. Week 5 practice/designations are pending; these are completed-game observations.",
+          "raw": "**Week 4 Game Injury Follow-up:** Kyle Juszczyk (knee), Upton Stout (shoulder). [NFL October 4 report](https://www.nfl.com/news/notable-injuries-news-sunday-week-4-games). Week 5 practice/designations are pending; these are completed-game observations.",
+          "sources": [
+            {
+              "label": "NFL October 4 report",
+              "target": "https://www.nfl.com/news/notable-injuries-news-sunday-week-4-games"
+            }
+          ],
+          "metrics": [],
+          "unverified": []
+        },
+        {
+          "label": "Personnel Update (2026-09-25 ET)",
+          "text": "Nick Bosa was reported to miss multiple weeks with a calf injury on September 25; a return remains unconfirmed. NFL report.",
+          "raw": "**Personnel Update (2026-09-25 ET):** Nick Bosa was reported to miss multiple weeks with a calf injury on September 25; a return remains unconfirmed. [NFL report](https://www.nfl.com/news/nick-bosa-49ers-calf-injury-out-multiple-weeks).",
+          "sources": [
+            {
+              "label": "NFL report",
+              "target": "https://www.nfl.com/news/nick-bosa-49ers-calf-injury-out-multiple-weeks"
+            }
+          ],
+          "metrics": [],
+          "unverified": []
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Upcoming Matchup Indicators & Falsifiers (Week 5)",
+      "bullets": [
+        {
+          "label": "Primary Matchup Advantage (screening candidate)",
+          "text": "Relative pass opportunity +0.31 EPA above compatible baselines: San Francisco 49ers +0.51 EPA/pass (32-team mean +0.01); Seattle Seahawks allows -0.18 (mean +0.01). Compared before selection: pass +0.31 / rush -0.03. Unadjusted four-game Sumer rates with no football mechanism established: a screening candidate, not an efficiency or betting edge.",
+          "raw": "**Primary Matchup Advantage (screening candidate):** Relative pass opportunity +0.31 EPA above compatible baselines: San Francisco 49ers +0.51 EPA/pass (32-team mean +0.01); Seattle Seahawks allows -0.18 (mean +0.01). Compared before selection: pass +0.31 / rush -0.03. Unadjusted four-game Sumer rates with no football mechanism established: a screening candidate, not an efficiency or betting edge.",
+          "sources": [],
+          "metrics": [],
+          "unverified": []
+        },
+        {
+          "label": "Primary Matchup Risk (screening candidate)",
+          "text": "Seattle Seahawks pass opportunity +0.12 EPA above compatible baselines: Seattle Seahawks +0.12 EPA/pass (mean +0.01); San Francisco 49ers allows +0.02 (mean +0.01). Compared before selection: pass +0.12 / rush -0.11. Personnel, opponent adjustment and a named mechanism can overturn the pooled comparison.",
+          "raw": "**Primary Matchup Risk (screening candidate):** Seattle Seahawks pass opportunity +0.12 EPA above compatible baselines: Seattle Seahawks +0.12 EPA/pass (mean +0.01); San Francisco 49ers allows +0.02 (mean +0.01). Compared before selection: pass +0.12 / rush -0.11. Personnel, opponent adjustment and a named mechanism can overturn the pooled comparison.",
+          "sources": [],
+          "metrics": [],
+          "unverified": []
+        },
+        {
+          "label": "Active Falsifiers (pre-registered in [week5-hypotheses.json](sources/week5-hypotheses.json))",
+          "text": "In the next played game, the pass lever is contradicted if San Francisco 49ers' nflverse EPA/dropback is at or below the Weeks 1–4 league baseline (+0.070) on at least 20 dropbacks; the pass exposure is downgraded if Seattle Seahawks' nflverse EPA/dropback is at or below the Weeks 1–4 league baseline (+0.070) on at least 20 dropbacks. Clearing a cutoff is directional support only; it neither confirms the mechanism nor calibrates a model. Definitions in sources/WEEK5-VERIFICATION.md.",
+          "raw": "**Active Falsifiers (pre-registered in [week5-hypotheses.json](sources/week5-hypotheses.json)):** In the next played game, the pass lever is contradicted if San Francisco 49ers' nflverse EPA/dropback is at or below the Weeks 1–4 league baseline (+0.070) on at least 20 dropbacks; the pass exposure is downgraded if Seattle Seahawks' nflverse EPA/dropback is at or below the Weeks 1–4 league baseline (+0.070) on at least 20 dropbacks. Clearing a cutoff is directional support only; it neither confirms the mechanism nor calibrates a model. Definitions in sources/WEEK5-VERIFICATION.md.",
+          "sources": [],
+          "metrics": [],
+          "unverified": []
+        },
+        {
+          "label": "Current Availability Adjustment",
+          "text": "Own: Week 4 leading passer: Brock Purdy. Week 5 starter and game-day status **UNVERIFIED**; verify the latest practice report and the personnel updates below. Opponent: Week 4 leading passer: Sam Darnold. Week 5 starter and game-day status **UNVERIFIED**; verify the latest practice report and the personnel updates below. Read both teams’ Section 4 injury follow-up and personnel updates; adjust QB, receiver and trench priors before projection.",
+          "raw": "**Current Availability Adjustment:** Own: Week 4 leading passer: Brock Purdy. Week 5 starter and game-day status **UNVERIFIED**; verify the latest practice report and the personnel updates below. Opponent: Week 4 leading passer: Sam Darnold. Week 5 starter and game-day status **UNVERIFIED**; verify the latest practice report and the personnel updates below. Read both teams’ Section 4 injury follow-up and personnel updates; adjust QB, receiver and trench priors before projection.",
+          "sources": [],
+          "metrics": [
+            {
+              "context": "Week 5 starter and game-day status",
+              "raw": "UNVERIFIED",
+              "key": null,
+              "value": null,
+              "unit": null,
+              "kind": "unverified",
+              "rank": null,
+              "category": null,
+              "status": "unverified",
+              "qualifier": null,
+              "window": "Week 5",
+              "provider": null,
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [],
+              "warnings": []
+            },
+            {
+              "context": "Week 5 starter and game-day status",
+              "raw": "UNVERIFIED",
+              "key": null,
+              "value": null,
+              "unit": null,
+              "kind": "unverified",
+              "rank": null,
+              "category": null,
+              "status": "unverified",
+              "qualifier": null,
+              "window": "Week 5",
+              "provider": null,
+              "sample_size": null,
+              "sample_unit": null,
+              "source_refs": [],
+              "warnings": []
+            }
+          ],
+          "unverified": [
+            {
+              "section": "Upcoming Matchup Indicators & Falsifiers (Week 5)",
+              "field": "Week 5 starter and game-day status",
+              "qualifier": null,
+              "raw": "UNVERIFIED"
+            },
+            {
+              "section": "Upcoming Matchup Indicators & Falsifiers (Week 5)",
+              "field": "Week 5 starter and game-day status",
+              "qualifier": null,
+              "raw": "UNVERIFIED"
+            }
+          ]
+        },
+        {
+          "label": "Uncertainty & Gating Flags",
+          "text": "Four-game rates remain provisional and unadjusted. UNVERIFIED: route shares, flagged YPRR, Week 4 pressure/trench updates, remaining Week 5 practice and final actives, starter confirmation, market/devigged prices and weather. Monday estimates for Tampa Bay/Dallas are recorded where available. FTN coverage is incomplete for Atlanta/New Orleans. Use league priors and wider uncertainty for missing secondary inputs. Retrieve the executable market and game-day information during the matchup run; an actionable price comes only from track_a_evaluator.evaluate().",
+          "raw": "**Uncertainty & Gating Flags:** Four-game rates remain provisional and unadjusted. UNVERIFIED: route shares, flagged YPRR, Week 4 pressure/trench updates, remaining Week 5 practice and final actives, starter confirmation, market/devigged prices and weather. Monday estimates for Tampa Bay/Dallas are recorded where available. FTN coverage is incomplete for Atlanta/New Orleans. Use league priors and wider uncertainty for missing secondary inputs. Retrieve the executable market and game-day information during the matchup run; an actionable price comes only from track_a_evaluator.evaluate().",
+          "sources": [],
+          "metrics": [],
+          "unverified": []
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "context": "nflverse game",
+      "raw": "+0.120 EPA/play",
+      "key": "prev_game_epa_play",
+      "value": 0.12,
+      "unit": "EPA/play",
+      "kind": "epa",
+      "rank": null,
+      "category": null,
+      "status": "source_supported",
+      "qualifier": null,
+      "window": "Week 4",
+      "provider": "nflverse",
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [
+        "https://www.nfl.com/schedules/2026/by-week/week-4",
+        "sources/week5-refresh-evidence.json",
+        "sources/week5-refresh-evidence.json#week4/epa_play"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "EPA/dropback",
+      "raw": "+0.300 EPA/dropback",
+      "key": "prev_game_epa_dropback",
+      "value": 0.3,
+      "unit": "EPA/dropback",
+      "kind": "epa",
+      "rank": null,
+      "category": null,
+      "status": "source_supported",
+      "qualifier": "(33 plays)",
+      "window": "Week 4",
+      "provider": "nflverse",
+      "sample_size": 33,
+      "sample_unit": "plays",
+      "source_refs": [
+        "https://www.nfl.com/schedules/2026/by-week/week-4",
+        "sources/week5-refresh-evidence.json",
+        "sources/week5-refresh-evidence.json#week4/pass_epa"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "EPA/designed run",
+      "raw": "-0.085 EPA/designed run",
+      "key": "prev_game_epa_designed_run",
+      "value": -0.085,
+      "unit": "EPA/designed run",
+      "kind": "epa",
+      "rank": null,
+      "category": null,
+      "status": "source_supported",
+      "qualifier": "(29 plays)",
+      "window": "Week 4",
+      "provider": "nflverse",
+      "sample_size": 29,
+      "sample_unit": "plays",
+      "source_refs": [
+        "https://www.nfl.com/schedules/2026/by-week/week-4",
+        "sources/week5-refresh-evidence.json",
+        "sources/week5-refresh-evidence.json#week4/run_epa"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "11",
+      "raw": "31.58%",
+      "key": "personnel_11",
+      "value": 31.58,
+      "unit": "%",
+      "kind": "percentage",
+      "rank": null,
+      "category": null,
+      "status": "source_supported",
+      "qualifier": null,
+      "window": "Weeks 1–4",
+      "provider": "Sumer",
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [
+        "https://sumersports.com/teams/offensive/personnel-tendency/",
+        "sources/week5-refresh-evidence.json#personnel/11"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "12",
+      "raw": "14.91%",
+      "key": "personnel_12",
+      "value": 14.91,
+      "unit": "%",
+      "kind": "percentage",
+      "rank": null,
+      "category": null,
+      "status": "source_supported",
+      "qualifier": null,
+      "window": "Weeks 1–4",
+      "provider": "Sumer",
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [
+        "https://sumersports.com/teams/offensive/personnel-tendency/",
+        "sources/week5-refresh-evidence.json#personnel/12"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "13",
+      "raw": "3.95%",
+      "key": "personnel_13",
+      "value": 3.95,
+      "unit": "%",
+      "kind": "percentage",
+      "rank": null,
+      "category": null,
+      "status": "source_supported",
+      "qualifier": null,
+      "window": "Weeks 1–4",
+      "provider": "Sumer",
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [
+        "https://sumersports.com/teams/offensive/personnel-tendency/",
+        "sources/week5-refresh-evidence.json#personnel/13"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "PROE",
+      "raw": "+3.11 percentage points",
+      "key": "proe_pct_points",
+      "value": 3.11,
+      "unit": "percentage points",
+      "kind": "number",
+      "rank": null,
+      "category": null,
+      "status": "source_supported",
+      "qualifier": "(nflfastR; 222 eligible plays)",
+      "window": "Weeks 1–4",
+      "provider": "nflverse (nflfastR)",
+      "sample_size": 222,
+      "sample_unit": "eligible plays",
+      "source_refs": [
+        "sources/WEEK5-VERIFICATION.md",
+        "https://www.sharpfootballanalysis.com/stats-nfl/nfl-offensive-tendencies-stats/",
+        "sources/week5-refresh-evidence.json#proe"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "situation-neutral game-clock tempo",
+      "raw": "33.45 s",
+      "key": "neutral_tempo_seconds",
+      "value": 33.45,
+      "unit": "s",
+      "kind": "number",
+      "rank": null,
+      "category": null,
+      "status": "source_supported",
+      "qualifier": "(89 intervals)",
+      "window": "Weeks 1–4",
+      "provider": "nflverse (nflfastR)",
+      "sample_size": 89,
+      "sample_unit": "intervals",
+      "source_refs": [
+        "sources/WEEK5-VERIFICATION.md",
+        "https://www.sharpfootballanalysis.com/stats-nfl/nfl-offensive-tendencies-stats/",
+        "sources/week5-refresh-evidence.json#tempo"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "Sharp historical motion",
+      "raw": "72.4%",
+      "key": "motion_rate",
+      "value": 72.4,
+      "unit": "%",
+      "kind": "percentage",
+      "rank": null,
+      "category": null,
+      "status": "source_supported",
+      "qualifier": null,
+      "window": "Weeks 1–3",
+      "provider": "Sharp",
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [
+        "sources/WEEK5-VERIFICATION.md",
+        "https://www.sharpfootballanalysis.com/stats-nfl/nfl-offensive-tendencies-stats/",
+        "sources/week5-refresh-evidence.json#sharp/offensive-tendencies/0"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "play action",
+      "raw": "15.3%",
+      "key": "play_action_rate",
+      "value": 15.3,
+      "unit": "%",
+      "kind": "percentage",
+      "rank": null,
+      "category": null,
+      "status": "source_supported",
+      "qualifier": null,
+      "window": "Weeks 1–3",
+      "provider": "Sharp",
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [
+        "sources/WEEK5-VERIFICATION.md",
+        "https://www.sharpfootballanalysis.com/stats-nfl/nfl-offensive-tendencies-stats/",
+        "sources/week5-refresh-evidence.json#sharp/offensive-tendencies/1"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "Nominal front",
+      "raw": "4-3",
+      "key": "defensive_front",
+      "value": null,
+      "unit": null,
+      "kind": "category",
+      "rank": null,
+      "category": "4-3",
+      "status": "parsed",
+      "qualifier": "(PFR season classification checked October 2; not snap usage)",
+      "window": null,
+      "provider": "PFR",
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [
+        "https://github.com/nflverse/nflverse-data/releases/tag/ftn_charting",
+        "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "Sharp Weeks 1–3 blitz",
+      "raw": "24.5%",
+      "key": "blitz_rate",
+      "value": 24.5,
+      "unit": "%",
+      "kind": "percentage",
+      "rank": null,
+      "category": null,
+      "status": "source_supported",
+      "qualifier": null,
+      "window": "Weeks 1–3",
+      "provider": "Sharp",
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [
+        "https://github.com/nflverse/nflverse-data/releases/tag/ftn_charting",
+        "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "sources/week5-refresh-evidence.json#sharp/defensive-tendencies/0"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "man",
+      "raw": "9.8%",
+      "key": "man_rate",
+      "value": 9.8,
+      "unit": "%",
+      "kind": "percentage",
+      "rank": null,
+      "category": null,
+      "status": "source_supported",
+      "qualifier": null,
+      "window": "Weeks 1–3",
+      "provider": "Sharp",
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [
+        "https://github.com/nflverse/nflverse-data/releases/tag/ftn_charting",
+        "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "sources/week5-refresh-evidence.json#sharp/coverage/0"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "zone",
+      "raw": "84.5%",
+      "key": "zone_rate",
+      "value": 84.5,
+      "unit": "%",
+      "kind": "percentage",
+      "rank": null,
+      "category": null,
+      "status": "source_supported",
+      "qualifier": null,
+      "window": "Weeks 1–3",
+      "provider": "Sharp",
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [
+        "https://github.com/nflverse/nflverse-data/releases/tag/ftn_charting",
+        "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "sources/week5-refresh-evidence.json#sharp/coverage/1"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "FTN four-man rush",
+      "raw": "67.53%",
+      "key": "four_man_rush_rate",
+      "value": 67.53,
+      "unit": "%",
+      "kind": "percentage",
+      "rank": null,
+      "category": null,
+      "status": "source_supported",
+      "qualifier": "(104/154 usable charted defensive dropbacks; 4/4 games; 0 uncharted/zero-rusher rows excluded)",
+      "window": null,
+      "provider": "FTN",
+      "sample_size": 154,
+      "sample_unit": "usable charted defensive dropbacks",
+      "source_refs": [
+        "https://github.com/nflverse/nflverse-data/releases/tag/ftn_charting",
+        "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+        "sources/week5-refresh-evidence.json#four_man/rate"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "EPA/play",
+      "raw": "+0.25 (1/32)",
+      "key": "off_epa_play",
+      "value": 0.25,
+      "unit": null,
+      "kind": "epa",
+      "rank": "1/32",
+      "category": null,
+      "status": "source_supported",
+      "qualifier": null,
+      "window": "Weeks 1–4",
+      "provider": "Sumer",
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [
+        "https://sumersports.com/teams/offensive/",
+        "sources/week5-refresh-evidence.json#offense/epa_play"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "EPA/pass",
+      "raw": "+0.51 (1/32)",
+      "key": "off_epa_pass",
+      "value": 0.51,
+      "unit": null,
+      "kind": "epa",
+      "rank": "1/32",
+      "category": null,
+      "status": "source_supported",
+      "qualifier": null,
+      "window": "Weeks 1–4",
+      "provider": "Sumer",
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [
+        "https://sumersports.com/teams/offensive/",
+        "sources/week5-refresh-evidence.json#offense/epa_pass"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "EPA/rush",
+      "raw": "-0.01 (7/32)",
+      "key": "off_epa_rush",
+      "value": -0.01,
+      "unit": null,
+      "kind": "epa",
+      "rank": "7/32",
+      "category": null,
+      "status": "source_supported",
+      "qualifier": null,
+      "window": "Weeks 1–4",
+      "provider": "Sumer",
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [
+        "https://sumersports.com/teams/offensive/",
+        "sources/week5-refresh-evidence.json#offense/epa_rush"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "Provider success",
+      "raw": "53.07% (1/32)",
+      "key": "off_success_rate",
+      "value": 53.07,
+      "unit": "%",
+      "kind": "percentage",
+      "rank": "1/32",
+      "category": null,
+      "status": "source_supported",
+      "qualifier": null,
+      "window": "Weeks 1–4",
+      "provider": "Sumer",
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [
+        "https://sumersports.com/teams/offensive/",
+        "sources/week5-refresh-evidence.json#offense/success"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "Brock Purdy",
+      "raw": "+0.45 EPA/QB play",
+      "key": "qb_epa_per_play:brock-purdy",
+      "value": 0.45,
+      "unit": "EPA/QB play",
+      "kind": "epa",
+      "rank": null,
+      "category": null,
+      "status": "source_supported",
+      "qualifier": null,
+      "window": null,
+      "provider": "Sumer",
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [
+        "https://sumersports.com/players/quarterback/",
+        "sources/week5-refresh-evidence.json#quarterbacks/0/sumer/cells/3"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "Historical Sharp Weeks 1–3 team pressure allowed",
+      "raw": "25.8%",
+      "key": "off_pressure_allowed",
+      "value": 25.8,
+      "unit": "%",
+      "kind": "percentage",
+      "rank": null,
+      "category": null,
+      "status": "source_supported",
+      "qualifier": null,
+      "window": "Weeks 1–3",
+      "provider": "Sharp",
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [
+        "https://sumersports.com/players/quarterback/",
+        "sources/week5-refresh-evidence.json#sharp/offensive-line/0"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "no-blitz pressure allowed",
+      "raw": "25.7%",
+      "key": "off_no_blitz_pressure_allowed",
+      "value": 25.7,
+      "unit": "%",
+      "kind": "percentage",
+      "rank": null,
+      "category": null,
+      "status": "source_supported",
+      "qualifier": null,
+      "window": "Weeks 1–3",
+      "provider": "Sharp",
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [
+        "https://sumersports.com/players/quarterback/",
+        "sources/week5-refresh-evidence.json#sharp/offensive-line/1"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "Sharp Weeks 1–3 stuff allowed",
+      "raw": "9.1%",
+      "key": "off_stuff_allowed",
+      "value": 9.1,
+      "unit": "%",
+      "kind": "percentage",
+      "rank": null,
+      "category": null,
+      "status": "source_supported",
+      "qualifier": null,
+      "window": "Weeks 1–3",
+      "provider": "Sharp",
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [
+        "https://sumersports.com/players/running-back/",
+        "sources/week5-refresh-evidence.json#sharp/offensive-line/4"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "YBC created",
+      "raw": "1.9 yd/RB rush",
+      "key": "off_ybc_created",
+      "value": 1.9,
+      "unit": "yd/RB rush",
+      "kind": "number",
+      "rank": null,
+      "category": null,
+      "status": "source_supported",
+      "qualifier": null,
+      "window": "Weeks 1–3",
+      "provider": "Sharp",
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [
+        "https://sumersports.com/players/running-back/",
+        "sources/week5-refresh-evidence.json#sharp/offensive-line/3"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "EPA/play",
+      "raw": "-0.02 (T-17/32)",
+      "key": "def_epa_play_allowed",
+      "value": -0.02,
+      "unit": null,
+      "kind": "epa",
+      "rank": "T-17/32",
+      "category": null,
+      "status": "source_supported",
+      "qualifier": null,
+      "window": "Weeks 1–4",
+      "provider": "Sumer",
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [
+        "https://sumersports.com/teams/defensive/",
+        "sources/week5-refresh-evidence.json#defense/epa_play"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "EPA/pass allowed",
+      "raw": "+0.02 (T-21/32)",
+      "key": "def_epa_pass_allowed",
+      "value": 0.02,
+      "unit": null,
+      "kind": "epa",
+      "rank": "T-21/32",
+      "category": null,
+      "status": "source_supported",
+      "qualifier": null,
+      "window": "Weeks 1–4",
+      "provider": "Sumer",
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [
+        "https://sumersports.com/teams/defensive/",
+        "sources/week5-refresh-evidence.json#defense/epa_pass"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "EPA/rush allowed",
+      "raw": "-0.07 (T-17/32)",
+      "key": "def_epa_rush_allowed",
+      "value": -0.07,
+      "unit": null,
+      "kind": "epa",
+      "rank": "T-17/32",
+      "category": null,
+      "status": "source_supported",
+      "qualifier": null,
+      "window": "Weeks 1–4",
+      "provider": "Sumer",
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [
+        "https://sumersports.com/teams/defensive/",
+        "sources/week5-refresh-evidence.json#defense/epa_rush"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "Provider success allowed",
+      "raw": "43.63% (17/32)",
+      "key": "def_success_rate_allowed",
+      "value": 43.63,
+      "unit": "%",
+      "kind": "percentage",
+      "rank": "17/32",
+      "category": null,
+      "status": "source_supported",
+      "qualifier": null,
+      "window": "Weeks 1–4",
+      "provider": "Sumer",
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [
+        "https://sumersports.com/teams/defensive/",
+        "sources/week5-refresh-evidence.json#defense/success"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "Historical Sharp Weeks 1–3 pressure generated",
+      "raw": "33.0%",
+      "key": "def_pressure_rate",
+      "value": 33.0,
+      "unit": "%",
+      "kind": "percentage",
+      "rank": null,
+      "category": null,
+      "status": "source_supported",
+      "qualifier": null,
+      "window": "Weeks 1–3",
+      "provider": "Sharp",
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [
+        "https://www.sharpfootballanalysis.com/stats-nfl/nfl-defensive-line-stats/",
+        "sources/week5-refresh-evidence.json#sharp/defensive-line/0"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "no-blitz pressure",
+      "raw": "33.3%",
+      "key": "def_no_blitz_pressure_rate",
+      "value": 33.3,
+      "unit": "%",
+      "kind": "percentage",
+      "rank": null,
+      "category": null,
+      "status": "source_supported",
+      "qualifier": null,
+      "window": "Weeks 1–3",
+      "provider": "Sharp",
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [
+        "https://www.sharpfootballanalysis.com/stats-nfl/nfl-defensive-line-stats/",
+        "sources/week5-refresh-evidence.json#sharp/defensive-line/1"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "Week 4 pressure rate and cumulative four-game sack conversion",
+      "raw": "UNVERIFIED",
+      "key": null,
+      "value": null,
+      "unit": null,
+      "kind": "unverified",
+      "rank": null,
+      "category": null,
+      "status": "unverified",
+      "qualifier": null,
+      "window": "Week 4",
+      "provider": "Sharp",
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [
+        "https://www.sharpfootballanalysis.com/stats-nfl/nfl-defensive-line-stats/"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "Historical Sharp Weeks 1–3 stuff rate",
+      "raw": "19.0%",
+      "key": "def_stuff_rate",
+      "value": 19.0,
+      "unit": "%",
+      "kind": "percentage",
+      "rank": null,
+      "category": null,
+      "status": "source_supported",
+      "qualifier": null,
+      "window": "Weeks 1–3",
+      "provider": "Sharp",
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [
+        "sources/week5-refresh-evidence.json#sharp/defensive-line/3"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "YBC allowed",
+      "raw": "1.9 yd/RB rush",
+      "key": "def_ybc_allowed",
+      "value": 1.9,
+      "unit": "yd/RB rush",
+      "kind": "number",
+      "rank": null,
+      "category": null,
+      "status": "source_supported",
+      "qualifier": null,
+      "window": "Weeks 1–3",
+      "provider": "Sharp",
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [
+        "sources/week5-refresh-evidence.json#sharp/defensive-line/2"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "Team Dropback Denominator",
+      "raw": "123",
+      "key": "team_dropbacks",
+      "value": 123.0,
+      "unit": null,
+      "kind": "number",
+      "rank": null,
+      "category": null,
+      "status": "source_supported",
+      "qualifier": "(W1: 36, W2: 25, W3: 28, W4: 34)",
+      "window": null,
+      "provider": null,
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [
+        "sources/WEEK5-VERIFICATION.md",
+        "sources/week5-refresh-evidence.json#dropbacks"
+      ],
+      "warnings": []
+    },
+    {
+      "context": "Week 5 starter and game-day status",
+      "raw": "UNVERIFIED",
+      "key": null,
+      "value": null,
+      "unit": null,
+      "kind": "unverified",
+      "rank": null,
+      "category": null,
+      "status": "unverified",
+      "qualifier": null,
+      "window": "Week 5",
+      "provider": null,
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [],
+      "warnings": []
+    },
+    {
+      "context": "Week 5 starter and game-day status",
+      "raw": "UNVERIFIED",
+      "key": null,
+      "value": null,
+      "unit": null,
+      "kind": "unverified",
+      "rank": null,
+      "category": null,
+      "status": "unverified",
+      "qualifier": null,
+      "window": "Week 5",
+      "provider": null,
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [],
+      "warnings": []
+    },
+    {
+      "context": "Week 5 starter and game-day status",
+      "raw": "UNVERIFIED",
+      "key": null,
+      "value": null,
+      "unit": null,
+      "kind": "unverified",
+      "rank": null,
+      "category": null,
+      "status": "unverified",
+      "qualifier": null,
+      "window": "Week 5",
+      "provider": null,
+      "sample_size": null,
+      "sample_unit": null,
+      "source_refs": [],
+      "warnings": []
+    }
+  ],
+  "unverified": [
+    {
+      "section": "Defensive Profile (Efficiency & Funnels)",
+      "field": "Week 4 pressure rate and cumulative four-game sack conversion",
+      "qualifier": null,
+      "raw": "UNVERIFIED"
+    },
+    {
+      "section": "Key Personnel, Usage & Trench State",
+      "field": "Week 5 starter and game-day status",
+      "qualifier": null,
+      "raw": "UNVERIFIED"
+    },
+    {
+      "section": "Upcoming Matchup Indicators & Falsifiers (Week 5)",
+      "field": "Week 5 starter and game-day status",
+      "qualifier": null,
+      "raw": "UNVERIFIED"
+    },
+    {
+      "section": "Upcoming Matchup Indicators & Falsifiers (Week 5)",
+      "field": "Week 5 starter and game-day status",
+      "qualifier": null,
+      "raw": "UNVERIFIED"
+    }
+  ],
+  "counts": {
+    "sections": 6,
+    "bullets": 30,
+    "metrics": 37,
+    "metrics_keyed": 33,
+    "metric_warnings": 0,
+    "unverified": 4,
+    "personnel_groupings": 3,
+    "weapons": 4,
+    "metrics_parsed": 1,
+    "metrics_source_supported": 32,
+    "metrics_derived": 0,
+    "metrics_assumed": 0,
+    "metrics_unverified": 4
+  }
+}

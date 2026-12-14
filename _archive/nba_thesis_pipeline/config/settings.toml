@@ -1,0 +1,35 @@
+# NBA Matchup Thesis engine - Track B (Qualitative Reasoning) settings.
+# Relative paths resolve against the NBA project root.
+
+[paths]
+kb_root = "../_core_kb" # the shared, sport-agnostic betting-kb files
+data_dir = "data"
+
+[kb]
+# Shared guardrail files this track loads into every system prompt.
+# Track A (quantitative) files are refused by nba_thesis.kb - see TRACK_A_FILES there.
+files = [
+    "02-form-recency-and-stabilization.md",
+    "03-injury-lineup-and-situational-context.md",
+    "07-reasoning-discipline-and-guardrails.md",
+    "10-data-sources.md",
+]
+# The TRACK B + UNIVERSAL rule blocks are extracted from this file's custom-instructions fence.
+operating_guide = "11-llm-operating-guide.md"
+
+[llm]
+# Inactive provider placeholders: the design defaults to prompt export/response import.
+# No paid API calls or API key are required unless the operator changes that policy.
+model = "claude-opus-5-5"
+effort = "high"            # Opus 5.5 defaults to medium; reasoning quality is the product here
+red_team_effort = "high"
+max_tokens = 64000         # streamed, so no HTTP timeout pressure
+refusal_fallback = true    # server-side fallback on a policy decline
+
+[freshness]
+injury_report_max_age_hours = 6
+market_max_age_hours = 3
+profile_max_age_days = 7
+
+[policy]
+bet_min_confidence = "medium"   # a BET below this after red team + guardrails becomes PASS

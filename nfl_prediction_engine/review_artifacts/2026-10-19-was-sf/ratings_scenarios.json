@@ -1,0 +1,67 @@
+{
+  "source": {
+    "key": "nflverse-pbp-2026",
+    "manifest": "ratings-source-manifest.json",
+    "file": "nflverse-pbp-2026-2026-10-19.csv.gz",
+    "sha256": "be65623c6898746a35c49da1aced55460a7c472cfdde250976bf02e6d3d37054",
+    "retrieved_at": "2026-10-19T16:14:42.198303+00:00"
+  },
+  "base": {
+    "margin_home": 11.56,
+    "total": 52.16,
+    "SF": {
+      "off": 0.1236,
+      "def_": -0.0076
+    },
+    "WAS": {
+      "off": -0.0101,
+      "def_": 0.0641
+    }
+  },
+  "no_wk4_was": {
+    "margin_home": 10.3,
+    "total": 53.1,
+    "SF": {
+      "off": 0.123,
+      "def_": -0.0079
+    },
+    "WAS": {
+      "off": 0.0169,
+      "def_": 0.064
+    }
+  },
+  "thru_wk6": {
+    "margin_home": 11.63,
+    "total": 52.61,
+    "SF": {
+      "off": 0.1271,
+      "def_": -0.0052
+    },
+    "WAS": {
+      "off": -0.007,
+      "def_": 0.0677
+    }
+  },
+  "thru_wk6_no_wk4_was": {
+    "margin_home": 10.41,
+    "total": 53.53,
+    "SF": {
+      "off": 0.1265,
+      "def_": -0.0055
+    },
+    "WAS": {
+      "off": 0.0192,
+      "def_": 0.0675
+    }
+  },
+  "prior_only": {
+    "SF": {
+      "off": 0.047640285129684164,
+      "def_": 0.02722515452298863
+    },
+    "WAS": {
+      "off": 0.010524118796589878,
+      "def_": 0.07228744945062826
+    }
+  }
+}

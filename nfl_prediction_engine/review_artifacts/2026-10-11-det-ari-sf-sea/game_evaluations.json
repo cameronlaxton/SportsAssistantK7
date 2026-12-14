@@ -1,0 +1,351 @@
+[
+  {
+    "evaluator_version": "1.2.0",
+    "evaluated_at": "2026-10-11T20:18:17.215695+00:00",
+    "status": "PASS",
+    "actionable": false,
+    "pass_reasons": [
+      "critical input unconfirmed: Arizona OL injury effect on projection (Official reports establish injuries; their effect is not quantified in the released baseline.)",
+      "critical input unknown: Arizona stadium roof status (Not used to claim weather advantage.)",
+      "independent projection fails the market anchor (margin differs from market by +4.8 (tolerance 2.0); total differs from market by -4.6 (tolerance 3.0)): fix the inputs and re-project; blending toward the market does not resolve it"
+    ],
+    "diagnostic_reasons": [],
+    "errors": [],
+    "checks": [
+      {
+        "name": "quote_age",
+        "passed": true,
+        "detail": "0:18:17.215695 old (limit 1:00:00)"
+      },
+      {
+        "name": "critical_inputs",
+        "passed": false,
+        "detail": "0/2 confirmed"
+      },
+      {
+        "name": "anchor",
+        "passed": false,
+        "detail": "margin +4.79, total -4.56; margin differs from market by +4.8 (tolerance 2.0); total differs from market by -4.6 (tolerance 3.0)"
+      },
+      {
+        "name": "priced_mean",
+        "passed": true,
+        "detail": "priced mean 50.940 vs projection 50.940"
+      },
+      {
+        "name": "variance",
+        "passed": true,
+        "detail": "priced SD 10.500 vs empirical 10.5 (+0.0%)"
+      },
+      {
+        "name": "strength_prior",
+        "passed": true,
+        "detail": "2025 opponent-adjusted EPA/play regressed (rho_off 0.5, rho_def 0.6); shrink 300/600 plays (off/def)"
+      },
+      {
+        "name": "disagreement_review",
+        "passed": true,
+        "detail": "gap 16.3%; quote, inputs and distribution reviewed with evidence"
+      },
+      {
+        "name": "edge_and_ev",
+        "passed": true,
+        "detail": "edge +0.0408, EV +0.0325"
+      }
+    ],
+    "numbers": {
+      "model_settlement": {
+        "p_win": 0.667959511796729,
+        "p_push": 0.0,
+        "p_loss": 0.33204048820327103
+      },
+      "p_model_given_settled": 0.667959511796729,
+      "p_fair": 0.50464065788844,
+      "overround": 0.0475326560232221,
+      "shrink_weight": 0.25,
+      "p_shrunk_given_settled": 0.5454703713655122,
+      "shrunk_settlement": {
+        "p_win": 0.5454703713655122,
+        "p_push": 0.0,
+        "p_loss": 0.45452962863448776
+      },
+      "edge": 0.040829713477072205,
+      "break_even": 0.5283018867924528,
+      "margin_above_break_even": 0.017168484573059417,
+      "ev_per_unit": 0.032497488656148155,
+      "disagreement": 0.16331885390828893,
+      "break_even_decimal_odds": 1.833280142231435,
+      "break_even_american_odds": -120.00766000760645,
+      "kelly_reference": 0.009099296823721483
+    },
+    "scenarios": [],
+    "context": {
+      "critical_inputs": [
+        {
+          "name": "Arizona OL injury effect on projection",
+          "status": "unconfirmed",
+          "detail": "Official reports establish injuries; their effect is not quantified in the released baseline.",
+          "evidence": null
+        },
+        {
+          "name": "Arizona stadium roof status",
+          "status": "unknown",
+          "detail": "Not used to claim weather advantage.",
+          "evidence": null
+        }
+      ],
+      "disagreement_review": {
+        "explanation": "The baseline is below the market total, but the large discrepancy is not established edge; both pass defenses are weak and current OL news has not been re-projected.",
+        "quote_check": "Same-book DraftKings over -108 and under -112 at 55.5 from the 4 PM EDT snapshot.",
+        "input_check": "Weeks 1-4 and named 2025 strength prior remain intact; new Arizona OL situation remains a limitation.",
+        "distribution_check": "Default continuous normal at a half-point cannot push; the total and margin anchor fail. No variance or shrink weight was tuned.",
+        "evidence": [
+          {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\ratings\\projections-2026-week5.json",
+            "kind": "observed",
+            "as_of": "2026-10-11T17:00:11.971615+00:00",
+            "note": "Effective statistics: 2026 W1-4; mixed QB team ratings, not a Darnold-only or post-injury re-projection."
+          },
+          {
+            "ref": "https://agentbets.ai/odds/nfl/detroit-lions-vs-arizona-cardinals/",
+            "kind": "observed",
+            "as_of": "2026-10-11T20:00:00+00:00",
+            "note": "Public aggregator DraftKings snapshot; direct account execution not verified."
+          }
+        ]
+      },
+      "quote": {
+        "game_id": "2026_05_DET_ARI",
+        "market": "total",
+        "selection": "Under",
+        "line": 55.5,
+        "odds": -112,
+        "other_side_odds": -108,
+        "book": "DraftKings",
+        "evidence": {
+          "ref": "https://agentbets.ai/odds/nfl/detroit-lions-vs-arizona-cardinals/",
+          "kind": "observed",
+          "as_of": "2026-10-11T20:00:00+00:00",
+          "note": "Public aggregator DraftKings snapshot; direct account execution not verified."
+        }
+      },
+      "model": {
+        "model": "normal_continuous_v1",
+        "model_status": "baseline",
+        "method": "Unmodified released opponent-adjusted team ratings with default NFL total variance.",
+        "line": 55.5,
+        "priced_mean": 50.94,
+        "priced_sd": 10.5,
+        "integer_settled": true,
+        "inputs": [
+          {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\ratings\\projections-2026-week5.json",
+            "kind": "observed",
+            "as_of": "2026-10-11T17:00:11.971615+00:00",
+            "note": "Effective statistics: 2026 W1-4; mixed QB team ratings, not a Darnold-only or post-injury re-projection."
+          }
+        ]
+      },
+      "projection": {
+        "home": "ARI",
+        "away": "DET",
+        "margin": -0.71,
+        "total": 50.94,
+        "venue": "home",
+        "hfa": 2.1462530697301947,
+        "sample_window": "2026 weeks 1-4",
+        "opponent_adjusted": true,
+        "priors": [],
+        "strength_prior": "2025 opponent-adjusted EPA/play regressed (rho_off 0.5, rho_def 0.6); shrink 300/600 plays (off/def)"
+      },
+      "market_lines": {
+        "spread_home": 5.5,
+        "total": 55.5,
+        "evidence": {
+          "ref": "https://agentbets.ai/odds/nfl/detroit-lions-vs-arizona-cardinals/",
+          "kind": "observed",
+          "as_of": "2026-10-11T20:00:00+00:00",
+          "note": "Public aggregator DraftKings snapshot; direct account execution not verified."
+        }
+      }
+    }
+  },
+  {
+    "evaluator_version": "1.2.0",
+    "evaluated_at": "2026-10-11T20:18:17.215695+00:00",
+    "status": "DIAGNOSTIC",
+    "actionable": false,
+    "pass_reasons": [
+      "critical input unconfirmed: Darnold-specific projection reconciliation (Official preview names Darnold and PBP confirms W3-W4 starts; released ratings metadata incorrectly lists Lock and uses mixed-QB team production.)",
+      "critical input unconfirmed: Nick Bosa and Kyle Juszczyk absence adjustment (Absences confirmed by official inactive list; released rating effect not separately quantified.)",
+      "independent projection fails the market anchor (margin differs from market by -2.7 (tolerance 2.0)): fix the inputs and re-project; blending toward the market does not resolve it"
+    ],
+    "diagnostic_reasons": [
+      "model nfl_key_number_v1 is uncalibrated_heuristic; not eligible for staking until evaluated on held-out games"
+    ],
+    "errors": [],
+    "checks": [
+      {
+        "name": "quote_age",
+        "passed": true,
+        "detail": "0:18:17.215695 old (limit 1:00:00)"
+      },
+      {
+        "name": "critical_inputs",
+        "passed": false,
+        "detail": "0/2 confirmed"
+      },
+      {
+        "name": "push_modeled",
+        "passed": true,
+        "detail": "push probability 0.0702"
+      },
+      {
+        "name": "anchor",
+        "passed": false,
+        "detail": "margin -2.70, total +2.85; margin differs from market by -2.7 (tolerance 2.0)"
+      },
+      {
+        "name": "priced_mean",
+        "passed": true,
+        "detail": "priced mean 0.300 vs projection 0.300"
+      },
+      {
+        "name": "variance",
+        "passed": true,
+        "detail": "priced SD 13.500 vs empirical 13.5 (-0.0%)"
+      },
+      {
+        "name": "strength_prior",
+        "passed": true,
+        "detail": "2025 opponent-adjusted EPA/play regressed (rho_off 0.5, rho_def 0.6); shrink 300/600 plays (off/def)"
+      },
+      {
+        "name": "disagreement_review",
+        "passed": true,
+        "detail": "gap 9.7%; quote, inputs and distribution reviewed with evidence"
+      },
+      {
+        "name": "edge_and_ev",
+        "passed": true,
+        "detail": "edge +0.0243, EV +0.0009"
+      }
+    ],
+    "numbers": {
+      "model_settlement": {
+        "p_win": 0.5445359926407215,
+        "p_push": 0.07020722477814932,
+        "p_loss": 0.3852567825811293
+      },
+      "p_model_given_settled": 0.5856530693205203,
+      "p_fair": 0.4883955455017877,
+      "overround": 0.04707884288145214,
+      "shrink_weight": 0.25,
+      "p_shrunk_given_settled": 0.5127099264564708,
+      "shrunk_settlement": {
+        "p_win": 0.47671398540375304,
+        "p_push": 0.07020722477814932,
+        "p_loss": 0.45307878981809774
+      },
+      "edge": 0.024314380954683135,
+      "break_even": 0.5121951219512195,
+      "margin_above_break_even": 0.0005148045052513206,
+      "ev_per_unit": 0.0009345296140479964,
+      "disagreement": 0.0972575238187326,
+      "break_even_decimal_odds": 1.9504205953478846,
+      "break_even_american_odds": -105.21657515575698,
+      "kelly_reference": 0.0002638373089412935
+    },
+    "scenarios": [],
+    "context": {
+      "critical_inputs": [
+        {
+          "name": "Darnold-specific projection reconciliation",
+          "status": "unconfirmed",
+          "detail": "Official preview names Darnold and PBP confirms W3-W4 starts; released ratings metadata incorrectly lists Lock and uses mixed-QB team production.",
+          "evidence": null
+        },
+        {
+          "name": "Nick Bosa and Kyle Juszczyk absence adjustment",
+          "status": "unconfirmed",
+          "detail": "Absences confirmed by official inactive list; released rating effect not separately quantified.",
+          "evidence": null
+        }
+      ],
+      "disagreement_review": {
+        "explanation": "The ratings see a near-even game while the market favors Seattle. The QB metadata mismatch and key-number heuristic prevent treating the discrepancy as validated value.",
+        "quote_check": "Same Caesars +3 -105 and Seattle -3 -115 at 4 PM EDT.",
+        "input_check": "Darnold is the current starter; no ad hoc adjustment was applied to the mixed-QB baseline.",
+        "distribution_check": "Push probability is retained at three and distribution moments match the independent mean; calibration is not established.",
+        "evidence": [
+          {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\ratings\\projections-2026-week5.json",
+            "kind": "observed",
+            "as_of": "2026-10-11T17:00:11.971615+00:00",
+            "note": "Effective statistics: 2026 W1-4; mixed QB team ratings, not a Darnold-only or post-injury re-projection."
+          },
+          {
+            "ref": "https://agentbets.ai/odds/nfl/san-francisco-49ers-vs-seattle-seahawks/",
+            "kind": "observed",
+            "as_of": "2026-10-11T20:00:00+00:00",
+            "note": "Public aggregator Caesars snapshot; direct account execution not verified."
+          }
+        ]
+      },
+      "quote": {
+        "game_id": "2026_05_SF_SEA",
+        "market": "spread",
+        "selection": "San Francisco 49ers",
+        "line": 3,
+        "odds": -105,
+        "other_side_odds": -115,
+        "book": "Caesars",
+        "evidence": {
+          "ref": "https://agentbets.ai/odds/nfl/san-francisco-49ers-vs-seattle-seahawks/",
+          "kind": "observed",
+          "as_of": "2026-10-11T20:00:00+00:00",
+          "note": "Public aggregator Caesars snapshot; direct account execution not verified."
+        }
+      },
+      "model": {
+        "model": "nfl_key_number_v1",
+        "model_status": "uncalibrated_heuristic",
+        "method": "Unmodified team-rating mean; moment-matched key-number distribution, explicitly uncalibrated.",
+        "line": 3,
+        "priced_mean": 0.2999999999999994,
+        "priced_sd": 13.499999999999998,
+        "integer_settled": true,
+        "inputs": [
+          {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\ratings\\projections-2026-week5.json",
+            "kind": "observed",
+            "as_of": "2026-10-11T17:00:11.971615+00:00",
+            "note": "Effective statistics: 2026 W1-4; mixed QB team ratings, not a Darnold-only or post-injury re-projection."
+          }
+        ]
+      },
+      "projection": {
+        "home": "SEA",
+        "away": "SF",
+        "margin": 0.3,
+        "total": 49.35,
+        "venue": "home",
+        "hfa": 2.1462530697301947,
+        "sample_window": "2026 weeks 1-4",
+        "opponent_adjusted": true,
+        "priors": [],
+        "strength_prior": "2025 opponent-adjusted EPA/play regressed (rho_off 0.5, rho_def 0.6); shrink 300/600 plays (off/def)"
+      },
+      "market_lines": {
+        "spread_home": -3,
+        "total": 46.5,
+        "evidence": {
+          "ref": "https://agentbets.ai/odds/nfl/san-francisco-49ers-vs-seattle-seahawks/",
+          "kind": "observed",
+          "as_of": "2026-10-11T20:00:00+00:00",
+          "note": "Public aggregator Caesars snapshot; direct account execution not verified."
+        }
+      }
+    }
+  }
+]

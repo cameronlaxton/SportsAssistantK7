@@ -1,0 +1,1440 @@
+{
+  "verified_at": "2026-10-21T11:21:29.154632-04:00",
+  "evidence_cutoff": "2026-10-19; no October 21 availability/post-opening refresh",
+  "status": "artifact checks passed with unresolved upstream data warnings",
+  "counts": {
+    "assertions": 10289,
+    "count_rates_agree_within_rounding": 3309,
+    "player_dashboard_rows": 577,
+    "ranked_team_values": 210,
+    "displayed_player_rows": 309,
+    "no_appearance_roster_rows": 48,
+    "identities": 30,
+    "displayed_conflicted_cells": 71,
+    "unresolved_player_fields": 153,
+    "unresolved_team_efg_values": 6,
+    "local_links": 333
+  },
+  "failures": [],
+  "unresolved_source_warnings": [
+    {
+      "kind": "player",
+      "team": "DEN",
+      "player_id": 203932,
+      "player": "Aaron Gordon",
+      "field": "PTS",
+      "dashboard": 14.8,
+      "log_mean": 15.75
+    },
+    {
+      "kind": "player",
+      "team": "DEN",
+      "player_id": 203932,
+      "player": "Aaron Gordon",
+      "field": "FGA",
+      "dashboard": 8.0,
+      "log_mean": 8.75
+    },
+    {
+      "kind": "player",
+      "team": "DEN",
+      "player_id": 203932,
+      "player": "Aaron Gordon",
+      "field": "FG3A",
+      "dashboard": 3.3,
+      "log_mean": 3.5
+    },
+    {
+      "kind": "player",
+      "team": "DEN",
+      "player_id": 203932,
+      "player": "Aaron Gordon",
+      "field": "REB",
+      "dashboard": 4.8,
+      "log_mean": 5.25
+    },
+    {
+      "kind": "player",
+      "team": "UTA",
+      "player_id": 1642846,
+      "player": "Ace Bailey",
+      "field": "REB",
+      "dashboard": 5.0,
+      "log_mean": 5.25
+    },
+    {
+      "kind": "player",
+      "team": "GSW",
+      "player_id": 1642893,
+      "player": "Alex Toohey",
+      "field": "REB",
+      "dashboard": 0.5,
+      "log_mean": 0.75
+    },
+    {
+      "kind": "player",
+      "team": "GSW",
+      "player_id": 1642893,
+      "player": "Alex Toohey",
+      "field": "AST",
+      "dashboard": 0.8,
+      "log_mean": 1.0
+    },
+    {
+      "kind": "player",
+      "team": "BOS",
+      "player_id": 1642873,
+      "player": "Amari Williams",
+      "field": "REB",
+      "dashboard": 2.0,
+      "log_mean": 2.3333333333333335
+    },
+    {
+      "kind": "player",
+      "team": "MIA",
+      "player_id": 1643016,
+      "player": "Bez Mbeng",
+      "field": "FGA",
+      "dashboard": 5.3,
+      "log_mean": 5.666666666666667
+    },
+    {
+      "kind": "player",
+      "team": "POR",
+      "player_id": 1642382,
+      "player": "Branden Carlson",
+      "field": "FGA",
+      "dashboard": 2.0,
+      "log_mean": 2.25
+    },
+    {
+      "kind": "player",
+      "team": "POR",
+      "player_id": 1642382,
+      "player": "Branden Carlson",
+      "field": "FG3A",
+      "dashboard": 0.5,
+      "log_mean": 0.75
+    },
+    {
+      "kind": "player",
+      "team": "POR",
+      "player_id": 1642382,
+      "player": "Branden Carlson",
+      "field": "REB",
+      "dashboard": 2.3,
+      "log_mean": 2.5
+    },
+    {
+      "kind": "player",
+      "team": "PHX",
+      "player_id": 1643047,
+      "player": "CJ Huntley",
+      "field": "PTS",
+      "dashboard": 2.0,
+      "log_mean": 4.0
+    },
+    {
+      "kind": "player",
+      "team": "PHX",
+      "player_id": 1643047,
+      "player": "CJ Huntley",
+      "field": "FGA",
+      "dashboard": 3.0,
+      "log_mean": 6.0
+    },
+    {
+      "kind": "player",
+      "team": "PHX",
+      "player_id": 1643047,
+      "player": "CJ Huntley",
+      "field": "REB",
+      "dashboard": 1.0,
+      "log_mean": 2.0
+    },
+    {
+      "kind": "player",
+      "team": "PHI",
+      "player_id": 1631126,
+      "player": "Caleb Love",
+      "field": "FGA",
+      "dashboard": 6.5,
+      "log_mean": 6.75
+    },
+    {
+      "kind": "player",
+      "team": "GSW",
+      "player_id": 1629646,
+      "player": "Charles Bassey",
+      "field": "PTS",
+      "dashboard": 7.7,
+      "log_mean": 8.0
+    },
+    {
+      "kind": "player",
+      "team": "GSW",
+      "player_id": 1629646,
+      "player": "Charles Bassey",
+      "field": "FGA",
+      "dashboard": 5.0,
+      "log_mean": 5.166666666666667
+    },
+    {
+      "kind": "player",
+      "team": "GSW",
+      "player_id": 1629646,
+      "player": "Charles Bassey",
+      "field": "REB",
+      "dashboard": 6.2,
+      "log_mean": 6.5
+    },
+    {
+      "kind": "player",
+      "team": "DEN",
+      "player_id": 1631128,
+      "player": "Christian Braun",
+      "field": "FGA",
+      "dashboard": 5.6,
+      "log_mean": 5.8
+    },
+    {
+      "kind": "player",
+      "team": "DEN",
+      "player_id": 1631128,
+      "player": "Christian Braun",
+      "field": "FG3A",
+      "dashboard": 2.4,
+      "log_mean": 2.6
+    },
+    {
+      "kind": "player",
+      "team": "DEN",
+      "player_id": 1631128,
+      "player": "Christian Braun",
+      "field": "REB",
+      "dashboard": 3.8,
+      "log_mean": 4.0
+    },
+    {
+      "kind": "player",
+      "team": "MIN",
+      "player_id": 1642262,
+      "player": "Cody Williams",
+      "field": "FGA",
+      "dashboard": 5.5,
+      "log_mean": 5.666666666666667
+    },
+    {
+      "kind": "player",
+      "team": "GSW",
+      "player_id": 1631207,
+      "player": "Dalen Terry",
+      "field": "PTS",
+      "dashboard": 6.0,
+      "log_mean": 6.4
+    },
+    {
+      "kind": "player",
+      "team": "GSW",
+      "player_id": 1631207,
+      "player": "Dalen Terry",
+      "field": "FGA",
+      "dashboard": 4.4,
+      "log_mean": 5.0
+    },
+    {
+      "kind": "player",
+      "team": "GSW",
+      "player_id": 1631207,
+      "player": "Dalen Terry",
+      "field": "REB",
+      "dashboard": 3.2,
+      "log_mean": 3.4
+    },
+    {
+      "kind": "player",
+      "team": "GSW",
+      "player_id": 1631207,
+      "player": "Dalen Terry",
+      "field": "AST",
+      "dashboard": 2.4,
+      "log_mean": 2.6
+    },
+    {
+      "kind": "player",
+      "team": "UTA",
+      "player_id": 1643408,
+      "player": "Darryn Peterson",
+      "field": "PTS",
+      "dashboard": 13.0,
+      "log_mean": 13.25
+    },
+    {
+      "kind": "player",
+      "team": "PHI",
+      "player_id": 1641794,
+      "player": "Dillon Jones",
+      "field": "FGA",
+      "dashboard": 3.8,
+      "log_mean": 4.0
+    },
+    {
+      "kind": "player",
+      "team": "PHI",
+      "player_id": 1641794,
+      "player": "Dillon Jones",
+      "field": "REB",
+      "dashboard": 2.3,
+      "log_mean": 2.5
+    },
+    {
+      "kind": "player",
+      "team": "GSW",
+      "player_id": 1643633,
+      "player": "Graham Ike",
+      "field": "PTS",
+      "dashboard": 5.8,
+      "log_mean": 7.0
+    },
+    {
+      "kind": "player",
+      "team": "GSW",
+      "player_id": 1643633,
+      "player": "Graham Ike",
+      "field": "FGA",
+      "dashboard": 4.4,
+      "log_mean": 5.0
+    },
+    {
+      "kind": "player",
+      "team": "GSW",
+      "player_id": 1643633,
+      "player": "Graham Ike",
+      "field": "FG3A",
+      "dashboard": 0.6,
+      "log_mean": 1.2
+    },
+    {
+      "kind": "player",
+      "team": "GSW",
+      "player_id": 1643633,
+      "player": "Graham Ike",
+      "field": "FG3M",
+      "dashboard": 0.0,
+      "log_mean": 0.4
+    },
+    {
+      "kind": "player",
+      "team": "BOS",
+      "player_id": 1643060,
+      "player": "Hayden Gray",
+      "field": "FGA",
+      "dashboard": 3.5,
+      "log_mean": 4.0
+    },
+    {
+      "kind": "player",
+      "team": "UTA",
+      "player_id": 1642268,
+      "player": "Isaiah Collier",
+      "field": "PTS",
+      "dashboard": 6.3,
+      "log_mean": 7.0
+    },
+    {
+      "kind": "player",
+      "team": "UTA",
+      "player_id": 1642268,
+      "player": "Isaiah Collier",
+      "field": "FGA",
+      "dashboard": 4.8,
+      "log_mean": 5.0
+    },
+    {
+      "kind": "player",
+      "team": "UTA",
+      "player_id": 1642268,
+      "player": "Isaiah Collier",
+      "field": "FG3A",
+      "dashboard": 1.5,
+      "log_mean": 1.75
+    },
+    {
+      "kind": "player",
+      "team": "UTA",
+      "player_id": 1642268,
+      "player": "Isaiah Collier",
+      "field": "FG3M",
+      "dashboard": 0.5,
+      "log_mean": 0.75
+    },
+    {
+      "kind": "player",
+      "team": "UTA",
+      "player_id": 1642268,
+      "player": "Isaiah Collier",
+      "field": "AST",
+      "dashboard": 3.5,
+      "log_mean": 4.0
+    },
+    {
+      "kind": "player",
+      "team": "MIN",
+      "player_id": 1642912,
+      "player": "Isaiah Evans",
+      "field": "FGA",
+      "dashboard": 6.6,
+      "log_mean": 6.8
+    },
+    {
+      "kind": "player",
+      "team": "MIN",
+      "player_id": 1642912,
+      "player": "Isaiah Evans",
+      "field": "FG3A",
+      "dashboard": 4.6,
+      "log_mean": 4.8
+    },
+    {
+      "kind": "player",
+      "team": "MIN",
+      "player_id": 1642912,
+      "player": "Isaiah Evans",
+      "field": "REB",
+      "dashboard": 1.8,
+      "log_mean": 2.0
+    },
+    {
+      "kind": "player",
+      "team": "CHI",
+      "player_id": 1641779,
+      "player": "Jalen Bridges",
+      "field": "FGA",
+      "dashboard": 2.5,
+      "log_mean": 2.25
+    },
+    {
+      "kind": "player",
+      "team": "CHI",
+      "player_id": 1641779,
+      "player": "Jalen Bridges",
+      "field": "FG3A",
+      "dashboard": 2.0,
+      "log_mean": 1.75
+    },
+    {
+      "kind": "player",
+      "team": "IND",
+      "player_id": 1641771,
+      "player": "Jalen Slawson",
+      "field": "FG3A",
+      "dashboard": 2.3,
+      "log_mean": 2.5
+    },
+    {
+      "kind": "player",
+      "team": "PHI",
+      "player_id": 1642392,
+      "player": "Jameer Nelson Jr.",
+      "field": "PTS",
+      "dashboard": 6.5,
+      "log_mean": 7.25
+    },
+    {
+      "kind": "player",
+      "team": "PHI",
+      "player_id": 1642392,
+      "player": "Jameer Nelson Jr.",
+      "field": "FGA",
+      "dashboard": 3.3,
+      "log_mean": 3.5
+    },
+    {
+      "kind": "player",
+      "team": "PHI",
+      "player_id": 1642392,
+      "player": "Jameer Nelson Jr.",
+      "field": "FG3A",
+      "dashboard": 0.8,
+      "log_mean": 1.0
+    },
+    {
+      "kind": "player",
+      "team": "PHI",
+      "player_id": 1642392,
+      "player": "Jameer Nelson Jr.",
+      "field": "FG3M",
+      "dashboard": 0.0,
+      "log_mean": 0.25
+    },
+    {
+      "kind": "player",
+      "team": "UTA",
+      "player_id": 1628991,
+      "player": "Jaren Jackson Jr.",
+      "field": "PTS",
+      "dashboard": 10.8,
+      "log_mean": 12.0
+    },
+    {
+      "kind": "player",
+      "team": "UTA",
+      "player_id": 1628991,
+      "player": "Jaren Jackson Jr.",
+      "field": "FGA",
+      "dashboard": 6.5,
+      "log_mean": 7.0
+    },
+    {
+      "kind": "player",
+      "team": "UTA",
+      "player_id": 1628991,
+      "player": "Jaren Jackson Jr.",
+      "field": "REB",
+      "dashboard": 2.5,
+      "log_mean": 2.75
+    },
+    {
+      "kind": "player",
+      "team": "MIN",
+      "player_id": 1641740,
+      "player": "Jaylen Clark",
+      "field": "PTS",
+      "dashboard": 5.0,
+      "log_mean": 5.333333333333333
+    },
+    {
+      "kind": "player",
+      "team": "MIN",
+      "player_id": 1641740,
+      "player": "Jaylen Clark",
+      "field": "FGA",
+      "dashboard": 3.8,
+      "log_mean": 4.166666666666667
+    },
+    {
+      "kind": "player",
+      "team": "MIN",
+      "player_id": 1641740,
+      "player": "Jaylen Clark",
+      "field": "FG3A",
+      "dashboard": 2.3,
+      "log_mean": 2.5
+    },
+    {
+      "kind": "player",
+      "team": "MIN",
+      "player_id": 1641740,
+      "player": "Jaylen Clark",
+      "field": "REB",
+      "dashboard": 2.0,
+      "log_mean": 2.1666666666666665
+    },
+    {
+      "kind": "player",
+      "team": "BOS",
+      "player_id": 1628369,
+      "player": "Jayson Tatum",
+      "field": "AST",
+      "dashboard": 5.0,
+      "log_mean": 5.5
+    },
+    {
+      "kind": "player",
+      "team": "POR",
+      "player_id": 1631110,
+      "player": "Jeremy Sochan",
+      "field": "FGA",
+      "dashboard": 3.8,
+      "log_mean": 4.0
+    },
+    {
+      "kind": "player",
+      "team": "POR",
+      "player_id": 201950,
+      "player": "Jrue Holiday",
+      "field": "PTS",
+      "dashboard": 5.7,
+      "log_mean": 7.333333333333333
+    },
+    {
+      "kind": "player",
+      "team": "POR",
+      "player_id": 201950,
+      "player": "Jrue Holiday",
+      "field": "FGA",
+      "dashboard": 6.3,
+      "log_mean": 8.0
+    },
+    {
+      "kind": "player",
+      "team": "POR",
+      "player_id": 201950,
+      "player": "Jrue Holiday",
+      "field": "FG3A",
+      "dashboard": 3.3,
+      "log_mean": 4.0
+    },
+    {
+      "kind": "player",
+      "team": "POR",
+      "player_id": 201950,
+      "player": "Jrue Holiday",
+      "field": "FG3M",
+      "dashboard": 0.7,
+      "log_mean": 1.0
+    },
+    {
+      "kind": "player",
+      "team": "POR",
+      "player_id": 201950,
+      "player": "Jrue Holiday",
+      "field": "REB",
+      "dashboard": 4.3,
+      "log_mean": 5.666666666666667
+    },
+    {
+      "kind": "player",
+      "team": "PHI",
+      "player_id": 1642348,
+      "player": "Justin Edwards",
+      "field": "REB",
+      "dashboard": 4.0,
+      "log_mean": 4.25
+    },
+    {
+      "kind": "player",
+      "team": "MIN",
+      "player_id": 1630231,
+      "player": "KJ Martin",
+      "field": "PTS",
+      "dashboard": 5.8,
+      "log_mean": 6.6
+    },
+    {
+      "kind": "player",
+      "team": "MIN",
+      "player_id": 1630231,
+      "player": "KJ Martin",
+      "field": "FGA",
+      "dashboard": 3.4,
+      "log_mean": 3.8
+    },
+    {
+      "kind": "player",
+      "team": "MIN",
+      "player_id": 1630231,
+      "player": "KJ Martin",
+      "field": "FG3A",
+      "dashboard": 0.4,
+      "log_mean": 0.6
+    },
+    {
+      "kind": "player",
+      "team": "MIN",
+      "player_id": 1630231,
+      "player": "KJ Martin",
+      "field": "REB",
+      "dashboard": 1.2,
+      "log_mean": 1.4
+    },
+    {
+      "kind": "player",
+      "team": "UTA",
+      "player_id": 1641718,
+      "player": "Keyonte George",
+      "field": "FGA",
+      "dashboard": 6.3,
+      "log_mean": 6.5
+    },
+    {
+      "kind": "player",
+      "team": "UTA",
+      "player_id": 1641718,
+      "player": "Keyonte George",
+      "field": "FG3A",
+      "dashboard": 1.5,
+      "log_mean": 1.75
+    },
+    {
+      "kind": "player",
+      "team": "GSW",
+      "player_id": 1643018,
+      "player": "LJ Cryer",
+      "field": "FGA",
+      "dashboard": 3.2,
+      "log_mean": 3.3333333333333335
+    },
+    {
+      "kind": "player",
+      "team": "GSW",
+      "player_id": 1643018,
+      "player": "LJ Cryer",
+      "field": "FG3A",
+      "dashboard": 2.2,
+      "log_mean": 2.3333333333333335
+    },
+    {
+      "kind": "player",
+      "team": "PHI",
+      "player_id": 1642889,
+      "player": "Labaron Philon",
+      "field": "FGA",
+      "dashboard": 9.5,
+      "log_mean": 9.75
+    },
+    {
+      "kind": "player",
+      "team": "PHI",
+      "player_id": 1642889,
+      "player": "Labaron Philon",
+      "field": "FG3A",
+      "dashboard": 4.3,
+      "log_mean": 4.5
+    },
+    {
+      "kind": "player",
+      "team": "UTA",
+      "player_id": 1628374,
+      "player": "Lauri Markkanen",
+      "field": "PTS",
+      "dashboard": 12.7,
+      "log_mean": 15.666666666666666
+    },
+    {
+      "kind": "player",
+      "team": "UTA",
+      "player_id": 1628374,
+      "player": "Lauri Markkanen",
+      "field": "FGA",
+      "dashboard": 9.3,
+      "log_mean": 10.333333333333334
+    },
+    {
+      "kind": "player",
+      "team": "UTA",
+      "player_id": 1628374,
+      "player": "Lauri Markkanen",
+      "field": "FG3A",
+      "dashboard": 4.7,
+      "log_mean": 5.333333333333333
+    },
+    {
+      "kind": "player",
+      "team": "UTA",
+      "player_id": 1628374,
+      "player": "Lauri Markkanen",
+      "field": "FG3M",
+      "dashboard": 2.0,
+      "log_mean": 2.3333333333333335
+    },
+    {
+      "kind": "player",
+      "team": "GSW",
+      "player_id": 1642502,
+      "player": "Malevy Leons",
+      "field": "FGA",
+      "dashboard": 3.7,
+      "log_mean": 4.166666666666667
+    },
+    {
+      "kind": "player",
+      "team": "GSW",
+      "player_id": 1642502,
+      "player": "Malevy Leons",
+      "field": "FG3A",
+      "dashboard": 1.5,
+      "log_mean": 1.6666666666666667
+    },
+    {
+      "kind": "player",
+      "team": "GSW",
+      "player_id": 1642502,
+      "player": "Malevy Leons",
+      "field": "REB",
+      "dashboard": 1.0,
+      "log_mean": 1.5
+    },
+    {
+      "kind": "player",
+      "team": "POR",
+      "player_id": 1630695,
+      "player": "Micah Potter",
+      "field": "PTS",
+      "dashboard": 6.7,
+      "log_mean": 7.333333333333333
+    },
+    {
+      "kind": "player",
+      "team": "POR",
+      "player_id": 1630695,
+      "player": "Micah Potter",
+      "field": "FGA",
+      "dashboard": 5.0,
+      "log_mean": 5.666666666666667
+    },
+    {
+      "kind": "player",
+      "team": "POR",
+      "player_id": 1630695,
+      "player": "Micah Potter",
+      "field": "FG3A",
+      "dashboard": 2.0,
+      "log_mean": 2.6666666666666665
+    },
+    {
+      "kind": "player",
+      "team": "POR",
+      "player_id": 1630695,
+      "player": "Micah Potter",
+      "field": "REB",
+      "dashboard": 3.0,
+      "log_mean": 3.6666666666666665
+    },
+    {
+      "kind": "player",
+      "team": "GSW",
+      "player_id": 1642939,
+      "player": "Miles Kelly",
+      "field": "PTS",
+      "dashboard": 8.7,
+      "log_mean": 10.666666666666666
+    },
+    {
+      "kind": "player",
+      "team": "GSW",
+      "player_id": 1642939,
+      "player": "Miles Kelly",
+      "field": "FGA",
+      "dashboard": 6.3,
+      "log_mean": 7.333333333333333
+    },
+    {
+      "kind": "player",
+      "team": "GSW",
+      "player_id": 1642939,
+      "player": "Miles Kelly",
+      "field": "FG3A",
+      "dashboard": 4.0,
+      "log_mean": 5.0
+    },
+    {
+      "kind": "player",
+      "team": "GSW",
+      "player_id": 1642939,
+      "player": "Miles Kelly",
+      "field": "FG3M",
+      "dashboard": 2.0,
+      "log_mean": 2.6666666666666665
+    },
+    {
+      "kind": "player",
+      "team": "GSW",
+      "player_id": 1642939,
+      "player": "Miles Kelly",
+      "field": "REB",
+      "dashboard": 2.0,
+      "log_mean": 2.3333333333333335
+    },
+    {
+      "kind": "player",
+      "team": "BOS",
+      "player_id": 1642870,
+      "player": "Milos Uzan",
+      "field": "PTS",
+      "dashboard": 7.3,
+      "log_mean": 8.0
+    },
+    {
+      "kind": "player",
+      "team": "BOS",
+      "player_id": 1642870,
+      "player": "Milos Uzan",
+      "field": "FGA",
+      "dashboard": 5.3,
+      "log_mean": 5.666666666666667
+    },
+    {
+      "kind": "player",
+      "team": "BOS",
+      "player_id": 1642870,
+      "player": "Milos Uzan",
+      "field": "REB",
+      "dashboard": 1.3,
+      "log_mean": 1.6666666666666667
+    },
+    {
+      "kind": "player",
+      "team": "MIA",
+      "player_id": 1642066,
+      "player": "Myron Gardner",
+      "field": "PTS",
+      "dashboard": 6.2,
+      "log_mean": 7.4
+    },
+    {
+      "kind": "player",
+      "team": "MIA",
+      "player_id": 1642066,
+      "player": "Myron Gardner",
+      "field": "FGA",
+      "dashboard": 6.6,
+      "log_mean": 7.0
+    },
+    {
+      "kind": "player",
+      "team": "MIA",
+      "player_id": 1642066,
+      "player": "Myron Gardner",
+      "field": "FG3A",
+      "dashboard": 4.0,
+      "log_mean": 4.2
+    },
+    {
+      "kind": "player",
+      "team": "MIA",
+      "player_id": 1642066,
+      "player": "Myron Gardner",
+      "field": "FG3M",
+      "dashboard": 1.4,
+      "log_mean": 1.6
+    },
+    {
+      "kind": "player",
+      "team": "MIA",
+      "player_id": 1642066,
+      "player": "Myron Gardner",
+      "field": "REB",
+      "dashboard": 3.0,
+      "log_mean": 3.8
+    },
+    {
+      "kind": "player",
+      "team": "MIA",
+      "player_id": 1630208,
+      "player": "Nick Richards",
+      "field": "PTS",
+      "dashboard": 5.6,
+      "log_mean": 6.4
+    },
+    {
+      "kind": "player",
+      "team": "MIA",
+      "player_id": 1630208,
+      "player": "Nick Richards",
+      "field": "FGA",
+      "dashboard": 2.4,
+      "log_mean": 2.6
+    },
+    {
+      "kind": "player",
+      "team": "MIA",
+      "player_id": 1630208,
+      "player": "Nick Richards",
+      "field": "REB",
+      "dashboard": 8.2,
+      "log_mean": 8.4
+    },
+    {
+      "kind": "player",
+      "team": "DEN",
+      "player_id": 203999,
+      "player": "Nikola Joki\u0107",
+      "field": "PTS",
+      "dashboard": 10.0,
+      "log_mean": 10.6
+    },
+    {
+      "kind": "player",
+      "team": "DEN",
+      "player_id": 203999,
+      "player": "Nikola Joki\u0107",
+      "field": "FGA",
+      "dashboard": 6.0,
+      "log_mean": 6.2
+    },
+    {
+      "kind": "player",
+      "team": "DEN",
+      "player_id": 203999,
+      "player": "Nikola Joki\u0107",
+      "field": "AST",
+      "dashboard": 7.2,
+      "log_mean": 7.4
+    },
+    {
+      "kind": "player",
+      "team": "MIA",
+      "player_id": 1631107,
+      "player": "Nikola Jovi\u0107",
+      "field": "PTS",
+      "dashboard": 10.0,
+      "log_mean": 10.4
+    },
+    {
+      "kind": "player",
+      "team": "MIA",
+      "player_id": 1631107,
+      "player": "Nikola Jovi\u0107",
+      "field": "FGA",
+      "dashboard": 7.2,
+      "log_mean": 7.6
+    },
+    {
+      "kind": "player",
+      "team": "CHI",
+      "player_id": 1631115,
+      "player": "Orlando Robinson",
+      "field": "FGA",
+      "dashboard": 3.7,
+      "log_mean": 4.0
+    },
+    {
+      "kind": "player",
+      "team": "CHI",
+      "player_id": 1631115,
+      "player": "Orlando Robinson",
+      "field": "FG3A",
+      "dashboard": 0.3,
+      "log_mean": 0.6666666666666666
+    },
+    {
+      "kind": "player",
+      "team": "BOS",
+      "player_id": 1630202,
+      "player": "Payton Pritchard",
+      "field": "AST",
+      "dashboard": 9.0,
+      "log_mean": 8.5
+    },
+    {
+      "kind": "player",
+      "team": "MIA",
+      "player_id": 1641796,
+      "player": "Pelle Larsson",
+      "field": "AST",
+      "dashboard": 3.0,
+      "log_mean": 3.5
+    },
+    {
+      "kind": "player",
+      "team": "POR",
+      "player_id": 1629057,
+      "player": "Robert Williams III",
+      "field": "PTS",
+      "dashboard": 7.5,
+      "log_mean": 8.5
+    },
+    {
+      "kind": "player",
+      "team": "POR",
+      "player_id": 1629057,
+      "player": "Robert Williams III",
+      "field": "FGA",
+      "dashboard": 4.5,
+      "log_mean": 5.5
+    },
+    {
+      "kind": "player",
+      "team": "POR",
+      "player_id": 1629057,
+      "player": "Robert Williams III",
+      "field": "FG3A",
+      "dashboard": 0.0,
+      "log_mean": 0.5
+    },
+    {
+      "kind": "player",
+      "team": "POR",
+      "player_id": 1629057,
+      "player": "Robert Williams III",
+      "field": "REB",
+      "dashboard": 6.0,
+      "log_mean": 6.5
+    },
+    {
+      "kind": "player",
+      "team": "MIN",
+      "player_id": 1642911,
+      "player": "Rocco Zikarsky",
+      "field": "FGA",
+      "dashboard": 1.0,
+      "log_mean": 2.0
+    },
+    {
+      "kind": "player",
+      "team": "MIN",
+      "player_id": 1642911,
+      "player": "Rocco Zikarsky",
+      "field": "FG3A",
+      "dashboard": 0.5,
+      "log_mean": 1.0
+    },
+    {
+      "kind": "player",
+      "team": "MIN",
+      "player_id": 1642911,
+      "player": "Rocco Zikarsky",
+      "field": "REB",
+      "dashboard": 1.5,
+      "log_mean": 2.0
+    },
+    {
+      "kind": "player",
+      "team": "BOS",
+      "player_id": 1631199,
+      "player": "Ron Harper Jr.",
+      "field": "PTS",
+      "dashboard": 7.5,
+      "log_mean": 8.0
+    },
+    {
+      "kind": "player",
+      "team": "MIA",
+      "player_id": 1643553,
+      "player": "Ryan Conwell",
+      "field": "PTS",
+      "dashboard": 12.0,
+      "log_mean": 13.0
+    },
+    {
+      "kind": "player",
+      "team": "MIA",
+      "player_id": 1643553,
+      "player": "Ryan Conwell",
+      "field": "FGA",
+      "dashboard": 10.2,
+      "log_mean": 11.0
+    },
+    {
+      "kind": "player",
+      "team": "MIA",
+      "player_id": 1643553,
+      "player": "Ryan Conwell",
+      "field": "FG3A",
+      "dashboard": 4.8,
+      "log_mean": 5.2
+    },
+    {
+      "kind": "player",
+      "team": "MIA",
+      "player_id": 1643553,
+      "player": "Ryan Conwell",
+      "field": "FG3M",
+      "dashboard": 1.4,
+      "log_mean": 1.6
+    },
+    {
+      "kind": "player",
+      "team": "MIA",
+      "player_id": 1643553,
+      "player": "Ryan Conwell",
+      "field": "REB",
+      "dashboard": 1.6,
+      "log_mean": 1.8
+    },
+    {
+      "kind": "player",
+      "team": "POR",
+      "player_id": 1630703,
+      "player": "Scoot Henderson",
+      "field": "PTS",
+      "dashboard": 11.8,
+      "log_mean": 12.25
+    },
+    {
+      "kind": "player",
+      "team": "POR",
+      "player_id": 1630703,
+      "player": "Scoot Henderson",
+      "field": "FGA",
+      "dashboard": 9.0,
+      "log_mean": 10.0
+    },
+    {
+      "kind": "player",
+      "team": "POR",
+      "player_id": 1630703,
+      "player": "Scoot Henderson",
+      "field": "FG3A",
+      "dashboard": 5.0,
+      "log_mean": 5.25
+    },
+    {
+      "kind": "player",
+      "team": "POR",
+      "player_id": 1630703,
+      "player": "Scoot Henderson",
+      "field": "REB",
+      "dashboard": 0.8,
+      "log_mean": 1.25
+    },
+    {
+      "kind": "player",
+      "team": "POR",
+      "player_id": 1631321,
+      "player": "Sidy Cissoko",
+      "field": "AST",
+      "dashboard": 1.3,
+      "log_mean": 1.5
+    },
+    {
+      "kind": "player",
+      "team": "MIA",
+      "player_id": 1631323,
+      "player": "Simone Fontecchio",
+      "field": "PTS",
+      "dashboard": 8.2,
+      "log_mean": 8.6
+    },
+    {
+      "kind": "player",
+      "team": "MIA",
+      "player_id": 1631323,
+      "player": "Simone Fontecchio",
+      "field": "FGA",
+      "dashboard": 7.2,
+      "log_mean": 7.6
+    },
+    {
+      "kind": "player",
+      "team": "MIA",
+      "player_id": 1631323,
+      "player": "Simone Fontecchio",
+      "field": "FG3A",
+      "dashboard": 4.6,
+      "log_mean": 4.8
+    },
+    {
+      "kind": "player",
+      "team": "MIA",
+      "player_id": 1631323,
+      "player": "Simone Fontecchio",
+      "field": "REB",
+      "dashboard": 1.6,
+      "log_mean": 1.8
+    },
+    {
+      "kind": "player",
+      "team": "MIN",
+      "player_id": 1630545,
+      "player": "Terrence Shannon Jr",
+      "field": "PTS",
+      "dashboard": 8.2,
+      "log_mean": 9.0
+    },
+    {
+      "kind": "player",
+      "team": "MIN",
+      "player_id": 1630545,
+      "player": "Terrence Shannon Jr",
+      "field": "FGA",
+      "dashboard": 5.8,
+      "log_mean": 6.8
+    },
+    {
+      "kind": "player",
+      "team": "MIN",
+      "player_id": 1630545,
+      "player": "Terrence Shannon Jr",
+      "field": "FG3A",
+      "dashboard": 2.0,
+      "log_mean": 2.4
+    },
+    {
+      "kind": "player",
+      "team": "MIN",
+      "player_id": 1630545,
+      "player": "Terrence Shannon Jr",
+      "field": "REB",
+      "dashboard": 1.2,
+      "log_mean": 1.8
+    },
+    {
+      "kind": "player",
+      "team": "MIN",
+      "player_id": 1630545,
+      "player": "Terrence Shannon Jr",
+      "field": "AST",
+      "dashboard": 2.8,
+      "log_mean": 3.0
+    },
+    {
+      "kind": "player",
+      "team": "ORL",
+      "player_id": 1641783,
+      "player": "Tristan da Silva",
+      "field": "AST",
+      "dashboard": 2.8,
+      "log_mean": 2.5
+    },
+    {
+      "kind": "player",
+      "team": "DEN",
+      "player_id": 1626145,
+      "player": "Tyus Jones",
+      "field": "PTS",
+      "dashboard": 2.2,
+      "log_mean": 2.8
+    },
+    {
+      "kind": "player",
+      "team": "DEN",
+      "player_id": 1626145,
+      "player": "Tyus Jones",
+      "field": "FGA",
+      "dashboard": 2.6,
+      "log_mean": 2.8
+    },
+    {
+      "kind": "player",
+      "team": "DEN",
+      "player_id": 1626145,
+      "player": "Tyus Jones",
+      "field": "FG3A",
+      "dashboard": 1.2,
+      "log_mean": 1.4
+    },
+    {
+      "kind": "player",
+      "team": "DEN",
+      "player_id": 1626145,
+      "player": "Tyus Jones",
+      "field": "FG3M",
+      "dashboard": 0.2,
+      "log_mean": 0.4
+    },
+    {
+      "kind": "player",
+      "team": "DEN",
+      "player_id": 1626145,
+      "player": "Tyus Jones",
+      "field": "AST",
+      "dashboard": 5.6,
+      "log_mean": 5.8
+    },
+    {
+      "kind": "player",
+      "team": "MIA",
+      "player_id": 1642884,
+      "player": "Vladislav Goldin",
+      "field": "FGA",
+      "dashboard": 5.7,
+      "log_mean": 6.0
+    },
+    {
+      "kind": "player",
+      "team": "MIA",
+      "player_id": 1642884,
+      "player": "Vladislav Goldin",
+      "field": "FG3A",
+      "dashboard": 0.7,
+      "log_mean": 1.0
+    },
+    {
+      "kind": "player",
+      "team": "MIA",
+      "player_id": 1642884,
+      "player": "Vladislav Goldin",
+      "field": "REB",
+      "dashboard": 2.7,
+      "log_mean": 3.0
+    },
+    {
+      "kind": "player",
+      "team": "GSW",
+      "player_id": 1642954,
+      "player": "Will Richard",
+      "field": "PTS",
+      "dashboard": 6.3,
+      "log_mean": 6.666666666666667
+    },
+    {
+      "kind": "player",
+      "team": "GSW",
+      "player_id": 1642954,
+      "player": "Will Richard",
+      "field": "FGA",
+      "dashboard": 4.2,
+      "log_mean": 4.333333333333333
+    },
+    {
+      "kind": "player",
+      "team": "MIN",
+      "player_id": 1642389,
+      "player": "Zyon Pullin",
+      "field": "PTS",
+      "dashboard": 10.2,
+      "log_mean": 10.833333333333334
+    },
+    {
+      "kind": "player",
+      "team": "MIN",
+      "player_id": 1642389,
+      "player": "Zyon Pullin",
+      "field": "FGA",
+      "dashboard": 5.7,
+      "log_mean": 6.0
+    },
+    {
+      "kind": "player",
+      "team": "MIN",
+      "player_id": 1642389,
+      "player": "Zyon Pullin",
+      "field": "FG3A",
+      "dashboard": 1.2,
+      "log_mean": 1.3333333333333333
+    },
+    {
+      "kind": "player",
+      "team": "MIN",
+      "player_id": 1642389,
+      "player": "Zyon Pullin",
+      "field": "REB",
+      "dashboard": 2.5,
+      "log_mean": 2.6666666666666665
+    },
+    {
+      "kind": "team",
+      "team": "UTA",
+      "field": "EFG_PCT",
+      "dashboard": 0.534,
+      "log_calculation": 0.5359195402298851
+    },
+    {
+      "kind": "team",
+      "team": "GSW",
+      "field": "EFG_PCT",
+      "dashboard": 0.539,
+      "log_calculation": 0.538160469667319
+    },
+    {
+      "kind": "team",
+      "team": "MIA",
+      "field": "EFG_PCT",
+      "dashboard": 0.565,
+      "log_calculation": 0.5639412997903563
+    },
+    {
+      "kind": "team",
+      "team": "MIN",
+      "field": "EFG_PCT",
+      "dashboard": 0.543,
+      "log_calculation": 0.537
+    },
+    {
+      "kind": "team",
+      "team": "PHI",
+      "field": "EFG_PCT",
+      "dashboard": 0.499,
+      "log_calculation": 0.49707602339181284
+    },
+    {
+      "kind": "team",
+      "team": "POR",
+      "field": "EFG_PCT",
+      "dashboard": 0.588,
+      "log_calculation": 0.5730659025787965
+    }
+  ]
+}

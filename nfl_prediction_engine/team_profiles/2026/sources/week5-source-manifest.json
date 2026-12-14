@@ -1,0 +1,1341 @@
+[
+  {
+    "key": "nflverse-pbp",
+    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv",
+    "file": "nflverse-pbp-2026-10-06.csv",
+    "final_url": "https://release-assets.githubusercontent.com/github-production-release-asset/452908115/15043e0a-aefd-4ce9-bee6-04238e2c6d5a?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-10-06T15%3A34%3A26Z&rscd=attachment%3B+filename%3Dplay_by_play_2026.csv&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-10-06T14%3A33%3A33Z&ske=2026-10-06T15%3A34%3A26Z&sks=b&skv=2018-11-09&sig=CRlGiZSqDfyuzYeuxFPQsiDa8l6xnO7sgM9iAYzvR0A%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5MTI5OTUzNCwibmJmIjoxNzkxMjk3NzM0LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.lnACaoaM8wtff3co7rcxUouZ0FDE3TxYHxqSRj2gAE8&response-content-disposition=attachment%3B%20filename%3Dplay_by_play_2026.csv&response-content-type=application%2Foctet-stream",
+    "retrieved_at": "2026-10-06T14:42:17.583592+00:00",
+    "bytes": 22408043,
+    "sha256": "9789312b0fa22aa94a5103c1b047b331681e4b2b375fbc4012ba4286312f1bda"
+  },
+  {
+    "key": "ftn-charting",
+    "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.csv",
+    "file": "ftn-charting-2026-10-06.csv",
+    "final_url": "https://release-assets.githubusercontent.com/github-production-release-asset/452908115/d9bcf3a5-94fe-4aec-a3d9-35ffe2e3b57a?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-10-06T15%3A20%3A13Z&rscd=attachment%3B+filename%3Dftn_charting_2026.csv&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-10-06T14%3A19%3A20Z&ske=2026-10-06T15%3A20%3A13Z&sks=b&skv=2018-11-09&sig=5cZLalj6rgghXF6gb%2B0Wy9wuyDVb5cTms%2BPY5MMhHcI%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5MTI5ODAzNCwibmJmIjoxNzkxMjk3NzM0LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.K2a_09nTb2FlSsMjz4x1xcDzgLz1xX3zmEtgsUYf10U&response-content-disposition=attachment%3B%20filename%3Dftn_charting_2026.csv&response-content-type=application%2Foctet-stream",
+    "retrieved_at": "2026-10-06T14:42:15.162019+00:00",
+    "bytes": 1826229,
+    "sha256": "f9293bb8c5698db305e2e2185c81292d80b2a8a4e6d956b055602b1800081434"
+  },
+  {
+    "key": "sumer-offense",
+    "url": "https://sumersports.com/teams/offensive/",
+    "file": "sumer-offense-2026-10-06.html",
+    "final_url": "https://sumersports.com/teams/offensive/",
+    "retrieved_at": "2026-10-06T14:42:15.372108+00:00",
+    "bytes": 813322,
+    "sha256": "c18c5c4a6cd4a906268a767e51a66db1546231cdd749ba8176d58cbbb2c2dbdd"
+  },
+  {
+    "key": "sumer-defense",
+    "url": "https://sumersports.com/teams/defensive/",
+    "file": "sumer-defense-2026-10-06.html",
+    "final_url": "https://sumersports.com/teams/defensive/",
+    "retrieved_at": "2026-10-06T14:42:16.342863+00:00",
+    "bytes": 802689,
+    "sha256": "b5466d9b26342d4c55c7e279ac185902aa96ffb4129945d2e25ad3121ffa7faf"
+  },
+  {
+    "key": "sumer-personnel",
+    "url": "https://sumersports.com/teams/offensive/personnel-tendency/",
+    "file": "sumer-personnel-2026-10-06.html",
+    "final_url": "https://sumersports.com/teams/offensive/personnel-tendency/",
+    "retrieved_at": "2026-10-06T14:42:18.308741+00:00",
+    "bytes": 2908165,
+    "sha256": "a2fb8e12ccad9093dc5bd3ac8e5e5064761dbd374e82b87820ef68e3ee00c7af"
+  },
+  {
+    "key": "sumer-qb",
+    "url": "https://sumersports.com/players/quarterback/",
+    "file": "sumer-qb-2026-10-06.html",
+    "final_url": "https://sumersports.com/players/quarterback/",
+    "retrieved_at": "2026-10-06T14:42:15.200973+00:00",
+    "bytes": 1230993,
+    "sha256": "15aad2dec69c07325c72371c053d66c2daf2ff8067d525a485300552a9e8c535"
+  },
+  {
+    "key": "sumer-rb",
+    "url": "https://sumersports.com/players/running-back/",
+    "file": "sumer-rb-2026-10-06.html",
+    "final_url": "https://sumersports.com/players/running-back/",
+    "retrieved_at": "2026-10-06T14:42:15.399993+00:00",
+    "bytes": 1513544,
+    "sha256": "43639df7b4e8841f7386809a7d53745d9cf10e96ca1ac6e2351e65fc51b84e6f"
+  },
+  {
+    "key": "sumer-wr",
+    "url": "https://sumersports.com/players/wide-receiver/",
+    "file": "sumer-wr-2026-10-06.html",
+    "final_url": "https://sumersports.com/players/wide-receiver/",
+    "retrieved_at": "2026-10-06T14:42:17.732169+00:00",
+    "bytes": 1793184,
+    "sha256": "6024dae960428e7fa88f286e65851877bb09c70ed885fee94abee34387a89e7e"
+  },
+  {
+    "key": "sumer-te",
+    "url": "https://sumersports.com/players/tight-end/",
+    "file": "sumer-te-2026-10-06.html",
+    "final_url": "https://sumersports.com/players/tight-end/",
+    "retrieved_at": "2026-10-06T14:42:16.907693+00:00",
+    "bytes": 1503408,
+    "sha256": "d923cbad73c76f23ed084ca8774262a0e13fd2685da5da90e3338cbcea108646"
+  },
+  {
+    "key": "sharp-offensive-line",
+    "url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-offensive-line-stats/",
+    "file": "sharp-offensive-line-2026-10-06.html",
+    "final_url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-offensive-line-stats/",
+    "retrieved_at": "2026-10-06T14:42:16.004043+00:00",
+    "bytes": 165171,
+    "sha256": "73a0607a61f669c75de5bab849b11fc47172b141649de6a70fcccca6ca9fb70e"
+  },
+  {
+    "key": "sharp-defensive-line",
+    "url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-defensive-line-stats/",
+    "file": "sharp-defensive-line-2026-10-06.html",
+    "final_url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-defensive-line-stats/",
+    "retrieved_at": "2026-10-06T14:42:15.957512+00:00",
+    "bytes": 162753,
+    "sha256": "3810a1fd8c24fff4ad5004a53fbeaeffc15e2258287dec90658f566caa09c2cc"
+  },
+  {
+    "key": "sharp-offensive-tendencies",
+    "url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-offensive-tendencies-stats/",
+    "file": "sharp-offensive-tendencies-2026-10-06.html",
+    "final_url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-offensive-tendencies-stats/",
+    "retrieved_at": "2026-10-06T14:42:15.957512+00:00",
+    "bytes": 165214,
+    "sha256": "e6c5f246b3097742a2031661811102fcc2b80d560daead30bc03db410f8b7450"
+  },
+  {
+    "key": "sharp-defensive-tendencies",
+    "url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-defensive-tendencies/",
+    "file": "sharp-defensive-tendencies-2026-10-06.html",
+    "final_url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-defensive-tendencies/",
+    "retrieved_at": "2026-10-06T14:42:16.398338+00:00",
+    "bytes": 162647,
+    "sha256": "9e1393ff09686c0664b51a217fbafaa9661d121bc1a7a9e433d71feb28b3737e"
+  },
+  {
+    "key": "sharp-coverage",
+    "url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+    "file": "sharp-coverage-2026-10-06.html",
+    "final_url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+    "retrieved_at": "2026-10-06T14:42:16.712625+00:00",
+    "bytes": 162605,
+    "sha256": "91cdd92b1c9ce15d8044eec763fb540866f73955791d8553c3220b67d807096b"
+  },
+  {
+    "key": "sharp-pace",
+    "url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-team-pace-stats/",
+    "file": "sharp-pace-2026-10-06.html",
+    "final_url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-team-pace-stats/",
+    "retrieved_at": "2026-10-06T14:42:16.510062+00:00",
+    "bytes": 156621,
+    "sha256": "0cb45324872db0c34ac8118b2e324073cf8134bcfcfe1fa08ddc7aff55961144"
+  },
+  {
+    "key": "sharp-week4-box",
+    "url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-advanced-box-scores/",
+    "file": "sharp-week4-box-2026-10-06.html",
+    "final_url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-advanced-box-scores/",
+    "retrieved_at": "2026-10-06T14:42:16.949263+00:00",
+    "bytes": 158677,
+    "sha256": "0bc50c64b7570ad5aeaf56a28fa80663ca22f2fed0482d888a46aebef25ba4e5"
+  },
+  {
+    "key": "nfl-injuries",
+    "url": "https://www.nfl.com/injuries/",
+    "file": "nfl-injuries-2026-10-06.html",
+    "final_url": "https://www.nfl.com/injuries/",
+    "retrieved_at": "2026-10-06T14:42:17.468196+00:00",
+    "bytes": 373179,
+    "sha256": "c16c3a3e92a3429312cddd9ca4eebb6b014676da0fc3ddaafc3a656af1f04aaa"
+  },
+  {
+    "key": "nfl-week4",
+    "url": "https://www.nfl.com/schedules/2026/by-week/week-4",
+    "file": "nfl-week4-2026-10-06.html",
+    "final_url": "https://www.nfl.com/schedules/2026/by-week/week-4",
+    "retrieved_at": "2026-10-06T14:42:18.293913+00:00",
+    "bytes": 2399804,
+    "sha256": "e0e39cd2a8debdd345100147e63e7a1fba180b704620a115972178cf23dfefc8"
+  },
+  {
+    "key": "nfl-week5",
+    "url": "https://www.nfl.com/schedules/2026/by-week/week-5",
+    "file": "nfl-week5-2026-10-06.html",
+    "final_url": "https://www.nfl.com/schedules/2026/by-week/week-5",
+    "retrieved_at": "2026-10-06T14:42:18.280622+00:00",
+    "bytes": 2443265,
+    "sha256": "475142b7ac4f0fbc0ce851ff833fd94e225430bdc846874eb86c72b29530483e"
+  },
+  {
+    "key": "nfl-standings",
+    "url": "https://www.nfl.com/standings/",
+    "file": "nfl-standings-2026-10-06.html",
+    "final_url": "https://www.nfl.com/standings/",
+    "retrieved_at": "2026-10-06T14:42:17.629968+00:00",
+    "bytes": 230170,
+    "sha256": "a77eb8e3834c63bebf28b94d6c07b839835410a5c8a06fe20deda14effe0f434"
+  },
+  {
+    "key": "official-ari-depth",
+    "url": "https://www.azcardinals.com/team/depth-chart",
+    "file": "official-ari-depth-2026-10-06.html",
+    "final_url": "https://www.azcardinals.com/team/depth-chart",
+    "retrieved_at": "2026-10-06T14:42:17.919949+00:00",
+    "bytes": 251660,
+    "sha256": "60bf85fca6bd71a847d1ca9ebbef5ee3d4c4e1f0f72ca73d1035d0b7ee3bc771"
+  },
+  {
+    "key": "official-ari-coaches",
+    "url": "https://www.azcardinals.com/team/coaches-roster/",
+    "file": "official-ari-coaches-2026-10-06.html",
+    "final_url": "https://www.azcardinals.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:18.156863+00:00",
+    "bytes": 306803,
+    "sha256": "f84bdb07089acb7c250a5b0691b1c2e82293ebf6673a6e9249ab479128687473"
+  },
+  {
+    "key": "official-atl-depth",
+    "url": "https://www.atlantafalcons.com/team/depth-chart",
+    "file": "official-atl-depth-2026-10-06.html",
+    "final_url": "https://www.atlantafalcons.com/team/depth-chart",
+    "retrieved_at": "2026-10-06T14:42:17.905685+00:00",
+    "bytes": 280824,
+    "sha256": "f3382fa797b1cace12efa024b0e21cfa886bfcb962417cc3cb339cbb3d74d6ff"
+  },
+  {
+    "key": "official-atl-coaches",
+    "url": "https://www.atlantafalcons.com/team/coaches-roster/",
+    "file": "official-atl-coaches-2026-10-06.html",
+    "final_url": "https://www.atlantafalcons.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:18.168902+00:00",
+    "bytes": 374457,
+    "sha256": "5b0ec463157067f67fa67ddf82d962564baa7a138ea36682576d9109fb355be5"
+  },
+  {
+    "key": "official-bal-depth",
+    "url": "https://www.baltimoreravens.com/team/depth-chart",
+    "file": "official-bal-depth-2026-10-06.html",
+    "final_url": "https://www.baltimoreravens.com/team/depth-chart",
+    "retrieved_at": "2026-10-06T14:42:18.078500+00:00",
+    "bytes": 259242,
+    "sha256": "8e1b22814b89a0cc7b7b55d52f2ed375243e517246a6219df9051fdd92bc8c3f"
+  },
+  {
+    "key": "official-bal-coaches",
+    "url": "https://www.baltimoreravens.com/team/coaches-roster/",
+    "file": "official-bal-coaches-2026-10-06.html",
+    "final_url": "https://www.baltimoreravens.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:18.328184+00:00",
+    "bytes": 321888,
+    "sha256": "e4e5cc01bf513027a01a48f27b073b68d23b1c2ffad40b6022ded54084301076"
+  },
+  {
+    "key": "official-buf-depth",
+    "url": "https://www.buffalobills.com/team/depth-chart",
+    "file": "official-buf-depth-2026-10-06.html",
+    "final_url": "https://www.buffalobills.com/team/depth-chart",
+    "retrieved_at": "2026-10-06T14:42:18.394538+00:00",
+    "bytes": 262955,
+    "sha256": "1ea051b6b38a09a64f5cc2e480e27a6b40ff0e1fdd80293b0b4e471d1d275b37"
+  },
+  {
+    "key": "official-buf-coaches",
+    "url": "https://www.buffalobills.com/team/coaches-roster/",
+    "file": "official-buf-coaches-2026-10-06.html",
+    "final_url": "https://www.buffalobills.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:18.443340+00:00",
+    "bytes": 316165,
+    "sha256": "36846c05871519b9178347ad58084b165a16c220c2e44d46e0a95d8b020fdd83"
+  },
+  {
+    "key": "official-car-depth",
+    "url": "https://www.panthers.com/team/depth-chart",
+    "file": "official-car-depth-2026-10-06.html",
+    "final_url": "https://www.panthers.com/team/depth-chart",
+    "retrieved_at": "2026-10-06T14:42:18.456071+00:00",
+    "bytes": 293755,
+    "sha256": "a3319eacf53fe346aa8320c8e5c0039ecd3abaddf14667f88cbcbdb2e496e5a0"
+  },
+  {
+    "key": "official-car-coaches",
+    "url": "https://www.panthers.com/team/coaches-roster/",
+    "file": "official-car-coaches-2026-10-06.html",
+    "final_url": "https://www.panthers.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:18.659033+00:00",
+    "bytes": 337194,
+    "sha256": "44eea094927d405b609f92b3a2bfa3a5e068430c36452f94d7c45ed000aa84cf"
+  },
+  {
+    "key": "official-chi-depth",
+    "url": "https://www.chicagobears.com/team/depth-chart",
+    "file": "official-chi-depth-2026-10-06.html",
+    "final_url": "https://www.chicagobears.com/team/depth-chart",
+    "retrieved_at": "2026-10-06T14:42:18.703302+00:00",
+    "bytes": 252449,
+    "sha256": "dbb4b708f742507e9ef0d20811bb5f7ffb7de733745a1eb2e5acbe915763b5c6"
+  },
+  {
+    "key": "official-chi-coaches",
+    "url": "https://www.chicagobears.com/team/coaches/",
+    "file": "official-chi-coaches-2026-10-06.html",
+    "final_url": "https://www.chicagobears.com/team/coaches/",
+    "retrieved_at": "2026-10-06T14:42:18.600533+00:00",
+    "bytes": 308180,
+    "sha256": "f03f83a6df94d6f0e98d3cc9c35ef29a0391978cc6ccf92703d95e8817cbd2b6"
+  },
+  {
+    "key": "official-cin-depth",
+    "url": "https://www.bengals.com/team/depth-chart",
+    "file": "official-cin-depth-2026-10-06.html",
+    "final_url": "https://www.bengals.com/team/depth-chart",
+    "retrieved_at": "2026-10-06T14:42:18.529988+00:00",
+    "bytes": 256136,
+    "sha256": "dadd9d741dbffe82ff8550ccdfbef4bf25ff3da2d0a1ab874eb77071f5e9b82c"
+  },
+  {
+    "key": "official-cin-coaches",
+    "url": "https://www.bengals.com/team/coaches-roster/",
+    "file": "official-cin-coaches-2026-10-06.html",
+    "final_url": "https://www.bengals.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:18.735193+00:00",
+    "bytes": 300967,
+    "sha256": "590b170873a9e34a9d6527b1a68bc5bdf5234872c02bc4daecf607bcfbcbd4b1"
+  },
+  {
+    "key": "official-cle-depth",
+    "url": "https://www.clevelandbrowns.com/team/depth-chart",
+    "file": "official-cle-depth-2026-10-06.html",
+    "final_url": "https://www.clevelandbrowns.com/team/depth-chart",
+    "retrieved_at": "2026-10-06T14:42:18.703302+00:00",
+    "bytes": 258598,
+    "sha256": "384d9cd0d19013c4aa5a78cb5d77c8fd20449bc164f4a58a1d33c96bffa8a8bf"
+  },
+  {
+    "key": "official-cle-coaches",
+    "url": "https://www.clevelandbrowns.com/team/coaches-roster/",
+    "file": "official-cle-coaches-2026-10-06.html",
+    "final_url": "https://www.clevelandbrowns.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:18.789430+00:00",
+    "bytes": 327701,
+    "sha256": "df152dc97392814fd6ad55aa763daeff90779b62e494f81035717a0408aaf090"
+  },
+  {
+    "key": "official-dal-depth",
+    "url": "https://www.dallascowboys.com/team/depth-chart",
+    "file": "official-dal-depth-2026-10-06.html",
+    "final_url": "https://www.dallascowboys.com/team/depth-chart",
+    "retrieved_at": "2026-10-06T14:42:18.773395+00:00",
+    "bytes": 241631,
+    "sha256": "88e1b967c78c7b598da3d55b69f65b13022f6883946df988349edbc16c77186c"
+  },
+  {
+    "key": "official-dal-coaches",
+    "url": "https://www.dallascowboys.com/team/coaches-roster/",
+    "file": "official-dal-coaches-2026-10-06.html",
+    "final_url": "https://www.dallascowboys.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:18.842759+00:00",
+    "bytes": 292107,
+    "sha256": "c453931ef552170ae05b8accb8e9d8e05528b8fdc50e66b8b869fe5aeb886964"
+  },
+  {
+    "key": "official-den-depth",
+    "url": "https://www.denverbroncos.com/team/depth-chart",
+    "file": "official-den-depth-2026-10-06.html",
+    "final_url": "https://www.denverbroncos.com/team/depth-chart/",
+    "retrieved_at": "2026-10-06T14:42:19.134875+00:00",
+    "bytes": 255959,
+    "sha256": "722da14ac2f41958d7621144fa5cae0288a80c0d088b8604c74ab896b70ed34e"
+  },
+  {
+    "key": "official-den-coaches",
+    "url": "https://www.denverbroncos.com/team/coaches-roster/",
+    "file": "official-den-coaches-2026-10-06.html",
+    "final_url": "https://www.denverbroncos.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:19.130852+00:00",
+    "bytes": 313454,
+    "sha256": "84ece3793051381abab13158a3e6ce042d70a56af47d0087707233b90a88698e"
+  },
+  {
+    "key": "official-det-depth",
+    "url": "https://www.detroitlions.com/team/depth-chart",
+    "file": "official-det-depth-2026-10-06.html",
+    "final_url": "https://www.detroitlions.com/team/depth-chart",
+    "retrieved_at": "2026-10-06T14:42:18.905805+00:00",
+    "bytes": 252519,
+    "sha256": "ea3d9325830f1b1ba49a548c783730a5705c728cb8eb545f9907f4f89bddfc21"
+  },
+  {
+    "key": "official-det-coaches",
+    "url": "https://www.detroitlions.com/team/coaches-roster/",
+    "file": "official-det-coaches-2026-10-06.html",
+    "final_url": "https://www.detroitlions.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:19.107757+00:00",
+    "bytes": 301377,
+    "sha256": "03923188afeee69e7dbd3104f06cab796e1f69786073bfb3b11b3fe8f1fa88a4"
+  },
+  {
+    "key": "official-gb-depth",
+    "url": "https://www.packers.com/team/depth-chart",
+    "file": "official-gb-depth-2026-10-06.html",
+    "final_url": "https://www.packers.com/team/depth-chart",
+    "retrieved_at": "2026-10-06T14:42:19.046709+00:00",
+    "bytes": 254871,
+    "sha256": "ef918f80cd2dc96ee3a8a7db210c4445cb461433bb7454707bafc00b4229d48e"
+  },
+  {
+    "key": "official-gb-coaches",
+    "url": "https://www.packers.com/team/coaches-roster/",
+    "file": "official-gb-coaches-2026-10-06.html",
+    "final_url": "https://www.packers.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:19.289117+00:00",
+    "bytes": 307520,
+    "sha256": "0e40025ef25881d56f87819a0780c5ffd76e68cdcd06970293c26970538e357f"
+  },
+  {
+    "key": "official-hou-depth",
+    "url": "https://www.houstontexans.com/team/depth-chart",
+    "file": "official-hou-depth-2026-10-06.html",
+    "final_url": "https://www.houstontexans.com/team/depth-chart",
+    "retrieved_at": "2026-10-06T14:42:18.978086+00:00",
+    "bytes": 431941,
+    "sha256": "a59f56ef5a33f626ee54291a663bcec5cc99e2ae07b0189a8a104dce9d1415eb"
+  },
+  {
+    "key": "official-hou-coaches",
+    "url": "https://www.houstontexans.com/team/coaches-roster/",
+    "file": "official-hou-coaches-2026-10-06.html",
+    "final_url": "https://www.houstontexans.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:19.210743+00:00",
+    "bytes": 465125,
+    "sha256": "93ccdab2dd2c6b9a75c39107f9e8d2c34a3ac7cbe96bd5be0366cabb2dd23cfd"
+  },
+  {
+    "key": "official-ind-depth",
+    "url": "https://www.colts.com/team/depth-chart",
+    "file": "official-ind-depth-2026-10-06.html",
+    "final_url": "https://www.colts.com/team/depth-chart",
+    "retrieved_at": "2026-10-06T14:42:19.289117+00:00",
+    "bytes": 308682,
+    "sha256": "b7d13cd6de55547970f264f23f8444ffb47d9d0aaf2fd19505d800e38cd6f140"
+  },
+  {
+    "key": "official-ind-coaches",
+    "url": "https://www.colts.com/team/coaches-roster/",
+    "file": "official-ind-coaches-2026-10-06.html",
+    "final_url": "https://www.colts.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:19.378730+00:00",
+    "bytes": 318773,
+    "sha256": "2528e124b6601bc857b08e3d08b0119d98ae83898a2824d07ab3a039830fee66"
+  },
+  {
+    "key": "official-jax-depth",
+    "url": "https://www.jaguars.com/team/depth-chart",
+    "file": "official-jax-depth-2026-10-06.html",
+    "final_url": "https://www.jaguars.com/team/depth-chart",
+    "retrieved_at": "2026-10-06T14:42:19.273718+00:00",
+    "bytes": 271712,
+    "sha256": "028dbf392f2257f1e1263f2c3f441095fb9c5f260a8c73ca794fa16354bca1bd"
+  },
+  {
+    "key": "official-jax-coaches",
+    "url": "https://www.jaguars.com/team/coaches-roster/",
+    "file": "official-jax-coaches-2026-10-06.html",
+    "final_url": "https://www.jaguars.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:19.486359+00:00",
+    "bytes": 321666,
+    "sha256": "47dc78500d5eea84b15c11247767be8d2a7dc8c21296f3c0cfb6e6d6e8518043"
+  },
+  {
+    "key": "official-kc-depth",
+    "url": "https://www.chiefs.com/team/depth-chart",
+    "file": "official-kc-depth-2026-10-06.html",
+    "final_url": "https://www.chiefs.com/team/depth-chart",
+    "retrieved_at": "2026-10-06T14:42:19.404948+00:00",
+    "bytes": 263071,
+    "sha256": "3ed60af177b9fabb9b8d0901ef6e093fd01275e97e71cc452a842457876fe153"
+  },
+  {
+    "key": "official-kc-coaches",
+    "url": "https://www.chiefs.com/team/coaches-roster/",
+    "file": "official-kc-coaches-2026-10-06.html",
+    "final_url": "https://www.chiefs.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:19.572785+00:00",
+    "bytes": 313639,
+    "sha256": "ffbd5eb1397e485a6fc39b92976fcb8e370c124252b715a718f50407d15590b9"
+  },
+  {
+    "key": "official-lv-depth",
+    "url": "https://www.raiders.com/team/depth-chart",
+    "file": "official-lv-depth-2026-10-06.html",
+    "final_url": "https://www.raiders.com/team/depth-chart",
+    "retrieved_at": "2026-10-06T14:42:19.433751+00:00",
+    "bytes": 258812,
+    "sha256": "99847187334105970cc06c557578b029f3b7c58ef4e065b3f3ba60d516a09a5e"
+  },
+  {
+    "key": "official-lv-coaches",
+    "url": "https://www.raiders.com/team/coaches-roster/",
+    "file": "official-lv-coaches-2026-10-06.html",
+    "final_url": "https://www.raiders.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:19.635501+00:00",
+    "bytes": 324941,
+    "sha256": "8edfb47c99bc6ce1060926cb962690a0245f829155c7adb6589289e08ebcbf68"
+  },
+  {
+    "key": "official-lac-depth",
+    "url": "https://www.chargers.com/team/depth-chart",
+    "file": "official-lac-depth-2026-10-06.html",
+    "final_url": "https://www.chargers.com/team/depth-chart",
+    "retrieved_at": "2026-10-06T14:42:19.566460+00:00",
+    "bytes": 320832,
+    "sha256": "965e18c941980ddd0a3bd375d2ed817bdd11a05bff2a861263e41035116839f6"
+  },
+  {
+    "key": "official-lac-coaches",
+    "url": "https://www.chargers.com/team/coaches-roster/",
+    "file": "official-lac-coaches-2026-10-06.html",
+    "final_url": "https://www.chargers.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:19.675947+00:00",
+    "bytes": 318794,
+    "sha256": "5e31c51390ab5e7d618af87257a43454b27dc22888884b4bfca82177ebe83574"
+  },
+  {
+    "key": "official-la-depth",
+    "url": "https://www.therams.com/team/depth-chart",
+    "file": "official-la-depth-2026-10-06.html",
+    "final_url": "https://www.therams.com/team/depth-chart",
+    "retrieved_at": "2026-10-06T14:42:19.665380+00:00",
+    "bytes": 251201,
+    "sha256": "eccc8a0fe5e86ea6455d1b559739599bfafd3ea49149424d0b13a8532b2e8c02"
+  },
+  {
+    "key": "official-la-coaches",
+    "url": "https://www.therams.com/team/coaches-roster/",
+    "file": "official-la-coaches-2026-10-06.html",
+    "final_url": "https://www.therams.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:19.842878+00:00",
+    "bytes": 295622,
+    "sha256": "b52103edbf920bfc194c333193afb82d31af7193b565e55b69194cc9933dca0a"
+  },
+  {
+    "key": "official-mia-depth",
+    "url": "https://www.miamidolphins.com/team/depth-chart",
+    "file": "official-mia-depth-2026-10-06.html",
+    "final_url": "https://www.miamidolphins.com/team/depth-chart",
+    "retrieved_at": "2026-10-06T14:42:19.709285+00:00",
+    "bytes": 246466,
+    "sha256": "0b5e33aefb71e5dae00a84e2da5746d4b891cae0c1746fa4f392db51a24a7f5c"
+  },
+  {
+    "key": "official-mia-coaches",
+    "url": "https://www.miamidolphins.com/team/coaches-roster/",
+    "file": "official-mia-coaches-2026-10-06.html",
+    "final_url": "https://www.miamidolphins.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:19.888300+00:00",
+    "bytes": 298005,
+    "sha256": "6e15e5f5d6a258b16c1c20feb70a4b2e566ab0bd9e21bb2fa85b5d772cb59ecc"
+  },
+  {
+    "key": "official-min-depth",
+    "url": "https://www.vikings.com/team/depth-chart",
+    "file": "official-min-depth-2026-10-06.html",
+    "final_url": "https://www.vikings.com/team/depth-chart",
+    "retrieved_at": "2026-10-06T14:42:19.878540+00:00",
+    "bytes": 268932,
+    "sha256": "75e845515aa536b23989f0bd0b9ffa680ffc7dd48044b7dec03a1d978e7bad32"
+  },
+  {
+    "key": "official-min-coaches",
+    "url": "https://www.vikings.com/team/coaches-roster/",
+    "file": "official-min-coaches-2026-10-06.html",
+    "final_url": "https://www.vikings.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:20.100452+00:00",
+    "bytes": 309200,
+    "sha256": "1767d4a6ededcabaad8f25ba9a417ba8b77f66ed18b338b909b5770fed1455a9"
+  },
+  {
+    "key": "official-ne-depth",
+    "url": "https://www.patriots.com/team/depth-chart",
+    "file": "official-ne-depth-2026-10-06.html",
+    "final_url": "https://www.patriots.com/team/depth-chart",
+    "retrieved_at": "2026-10-06T14:42:20.080759+00:00",
+    "bytes": 317194,
+    "sha256": "ce437aee6096779cf6a86ada54399b947635047e6bba2213b89d5b7ffa0192d2"
+  },
+  {
+    "key": "official-ne-coaches",
+    "url": "https://www.patriots.com/team/coaches-roster/",
+    "file": "official-ne-coaches-2026-10-06.html",
+    "final_url": "https://www.patriots.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:19.988497+00:00",
+    "bytes": 359967,
+    "sha256": "0916172f11ba4b523d42c6193fab4eb3eff0db646b265f69a30a57aa4d012cae"
+  },
+  {
+    "key": "official-no-depth",
+    "url": "https://www.neworleanssaints.com/team/depth-chart",
+    "file": "official-no-depth-2026-10-06.html",
+    "final_url": "https://www.neworleanssaints.com/team/depth-chart",
+    "retrieved_at": "2026-10-06T14:42:20.282979+00:00",
+    "bytes": 469529,
+    "sha256": "854a66be224ba6f027362c1eb488e6654c2a8a09ef5672f3f8bd66dd76410173"
+  },
+  {
+    "key": "official-no-coaches",
+    "url": "https://www.neworleanssaints.com/team/coaches-roster/",
+    "file": "official-no-coaches-2026-10-06.html",
+    "final_url": "https://www.neworleanssaints.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:20.116411+00:00",
+    "bytes": 300387,
+    "sha256": "bde57e24fdaa9ed0a31d34d6bdb888d9efbfe4c5f44f0540a8b90b675fbb7168"
+  },
+  {
+    "key": "official-nyg-depth",
+    "url": "https://www.giants.com/team/depth-chart",
+    "file": "official-nyg-depth-2026-10-06.html",
+    "final_url": "https://www.giants.com/team/depth-chart",
+    "retrieved_at": "2026-10-06T14:42:20.055235+00:00",
+    "bytes": 256866,
+    "sha256": "e0f24cf7e1172836d0fbfb77f2396c86d1a02a824a86aa7d591a9c706ac889cc"
+  },
+  {
+    "key": "official-nyg-coaches",
+    "url": "https://www.giants.com/team/coaches-roster/",
+    "file": "official-nyg-coaches-2026-10-06.html",
+    "final_url": "https://www.giants.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:20.239121+00:00",
+    "bytes": 322602,
+    "sha256": "543d0f3f68daea05dd1219c0b6b99fa8cd43c5c32c385a190ab21b7577b950f2"
+  },
+  {
+    "key": "official-nyj-depth",
+    "url": "https://www.newyorkjets.com/team/depth-chart",
+    "file": "official-nyj-depth-2026-10-06.html",
+    "final_url": "https://www.newyorkjets.com/team/depth-chart",
+    "retrieved_at": "2026-10-06T14:42:20.095368+00:00",
+    "bytes": 254287,
+    "sha256": "a5b3d01e7b392da68095a48ea39871fa0c8b101c7893b484b76f54ce39d3583e"
+  },
+  {
+    "key": "official-nyj-coaches",
+    "url": "https://www.newyorkjets.com/team/coaches-roster/",
+    "file": "official-nyj-coaches-2026-10-06.html",
+    "final_url": "https://www.newyorkjets.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:20.333382+00:00",
+    "bytes": 293484,
+    "sha256": "5a8693314127193f42c86196fa44effe8b1f39a7952e964fa2a5410cf1abfbab"
+  },
+  {
+    "key": "official-phi-depth",
+    "url": "https://www.philadelphiaeagles.com/team/depth-chart",
+    "file": "official-phi-depth-2026-10-06.html",
+    "final_url": "https://www.philadelphiaeagles.com/team/depth-chart",
+    "retrieved_at": "2026-10-06T14:42:20.380288+00:00",
+    "bytes": 322105,
+    "sha256": "5c0d9d8a0156bc12e5d76ac70bab21844984a6c3c871a7d7b564ce0b4e532e8f"
+  },
+  {
+    "key": "official-phi-coaches",
+    "url": "https://www.philadelphiaeagles.com/team/coaches-roster/",
+    "file": "official-phi-coaches-2026-10-06.html",
+    "final_url": "https://www.philadelphiaeagles.com/team/coaches/",
+    "retrieved_at": "2026-10-06T14:42:20.759878+00:00",
+    "bytes": 304588,
+    "sha256": "146d6a3129d724ddd0c264eed5968f2f0fc32dac6e26635743026436560287ee"
+  },
+  {
+    "key": "official-pit-depth",
+    "url": "https://www.steelers.com/team/depth-chart",
+    "file": "official-pit-depth-2026-10-06.html",
+    "final_url": "https://www.steelers.com/team/depth-chart/",
+    "retrieved_at": "2026-10-06T14:42:20.406921+00:00",
+    "bytes": 271323,
+    "sha256": "61f353305aa89ae80888053284a76b383e2d8eb2574071b13efb9fb1dc568935"
+  },
+  {
+    "key": "official-pit-coaches",
+    "url": "https://www.steelers.com/team/coaches-roster/",
+    "file": "official-pit-coaches-2026-10-06.html",
+    "final_url": "https://www.steelers.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:20.431421+00:00",
+    "bytes": 322386,
+    "sha256": "a9c94fc076275bec124492fe9161284d63b22072ba0667a316b9741f1da43ef2"
+  },
+  {
+    "key": "official-sf-depth",
+    "url": "https://www.49ers.com/team/depth-chart",
+    "file": "official-sf-depth-2026-10-06.html",
+    "final_url": "https://www.49ers.com/team/depth-chart",
+    "retrieved_at": "2026-10-06T14:42:20.282979+00:00",
+    "bytes": 250419,
+    "sha256": "af2638b418aac02503cf696f675d3140f703fd6890643109e86d908e44b478b2"
+  },
+  {
+    "key": "official-sf-coaches",
+    "url": "https://www.49ers.com/team/coaches-roster/",
+    "file": "official-sf-coaches-2026-10-06.html",
+    "final_url": "https://www.49ers.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:20.587354+00:00",
+    "bytes": 310371,
+    "sha256": "739a193c33838898738bc0655c70e154ceaedc34239ae5743978c5a56782e89d"
+  },
+  {
+    "key": "official-sea-depth",
+    "url": "https://www.seahawks.com/team/depth-chart",
+    "file": "official-sea-depth-2026-10-06.html",
+    "final_url": "https://www.seahawks.com/team/depth-chart/",
+    "retrieved_at": "2026-10-06T14:42:20.842822+00:00",
+    "bytes": 272589,
+    "sha256": "6c78416b814f9eb65732e6f204d2e81b5138020260389ff606a89b0123360b03"
+  },
+  {
+    "key": "official-sea-coaches",
+    "url": "https://www.seahawks.com/team/coaches-roster/",
+    "file": "official-sea-coaches-2026-10-06.html",
+    "final_url": "https://www.seahawks.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:20.842822+00:00",
+    "bytes": 327265,
+    "sha256": "c04a7a422fe6e81923ae70f89e46dbe45a84cfa8458e8961509578309c261686"
+  },
+  {
+    "key": "official-tb-depth",
+    "url": "https://www.buccaneers.com/team/depth-chart",
+    "file": "official-tb-depth-2026-10-06.html",
+    "final_url": "https://www.buccaneers.com/team/depth-chart",
+    "retrieved_at": "2026-10-06T14:42:20.531381+00:00",
+    "bytes": 256152,
+    "sha256": "2bd44a678d877d1a079bbf6b2454b373289e322f5bd7f052a8d343b3fdba4245"
+  },
+  {
+    "key": "official-tb-coaches",
+    "url": "https://www.buccaneers.com/team/coaches-roster/",
+    "file": "official-tb-coaches-2026-10-06.html",
+    "final_url": "https://www.buccaneers.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:20.727378+00:00",
+    "bytes": 295048,
+    "sha256": "2e6b8d1eef84f8949fa70cbb07bbbce61c19e365f2e09960a830e3136ac0a889"
+  },
+  {
+    "key": "official-ten-depth",
+    "url": "https://www.tennesseetitans.com/team/depth-chart",
+    "file": "official-ten-depth-2026-10-06.html",
+    "final_url": "https://www.tennesseetitans.com/team/depth-chart",
+    "retrieved_at": "2026-10-06T14:42:20.753328+00:00",
+    "bytes": 264957,
+    "sha256": "f1d7e946588b4ded9bc93a76b7942b09905223877f5ae323ea1e54fd4fc9d708"
+  },
+  {
+    "key": "official-ten-coaches",
+    "url": "https://www.tennesseetitans.com/team/coaches-roster/",
+    "file": "official-ten-coaches-2026-10-06.html",
+    "final_url": "https://www.tennesseetitans.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:20.842822+00:00",
+    "bytes": 312953,
+    "sha256": "e73434d3ba24245d9c6a4714815bc56c40306c14c44d4f83926a1dd00195f20d"
+  },
+  {
+    "key": "official-was-depth",
+    "url": "https://www.commanders.com/team/depth-chart",
+    "file": "official-was-depth-2026-10-06.html",
+    "final_url": "https://www.commanders.com/team/depth-chart",
+    "retrieved_at": "2026-10-06T14:42:20.710694+00:00",
+    "bytes": 263221,
+    "sha256": "d273cea87950489e8538d4c2e95f3d91f01ed461b277addc2f5a2cfd44ceea52"
+  },
+  {
+    "key": "official-was-coaches",
+    "url": "https://www.commanders.com/team/coaches-roster/",
+    "file": "official-was-coaches-2026-10-06.html",
+    "final_url": "https://www.commanders.com/team/coaches-roster/",
+    "retrieved_at": "2026-10-06T14:42:20.904191+00:00",
+    "bytes": 308152,
+    "sha256": "04ad5d52c6d23fe83d52bf01e5ba1a38fe5df6a8777088d09499931b8cf024c6"
+  },
+  {
+    "key": "nflverse-games",
+    "url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+    "file": "nflverse-games-2026-10-06.csv",
+    "error": "<urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>",
+    "retrieved_at": "2026-10-06T14:43:29.669027+00:00"
+  },
+  {
+    "key": "participation-metadata",
+    "url": "https://api.github.com/repos/nflverse/nflverse-data/releases/tags/pbp_participation",
+    "file": "participation-metadata-2026-10-06.json",
+    "final_url": "https://api.github.com/repos/nflverse/nflverse-data/releases/tags/pbp_participation",
+    "retrieved_at": "2026-10-06T14:43:29.938175+00:00",
+    "bytes": 68828,
+    "sha256": "84841269640597e042f173b0cc8b547e91f1216f2150749f94fc6f32c55d2289"
+  },
+  {
+    "key": "nfl-week6",
+    "url": "https://www.nfl.com/schedules/2026/by-week/week-6",
+    "file": "nfl-week6-2026-10-06.html",
+    "final_url": "https://www.nfl.com/schedules/2026/by-week/week-6",
+    "retrieved_at": "2026-10-06T14:46:24.750036+00:00",
+    "bytes": 2415623,
+    "sha256": "b0af4f3125407ca171bbfa572538a0a6db5a21133f446f41c79f5d377d7c9cef"
+  },
+  {
+    "key": "official-ari-injuries",
+    "url": "https://www.azcardinals.com/team/injury-report/",
+    "file": "official-ari-injuries-2026-10-06.html",
+    "final_url": "https://www.azcardinals.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:24.474059+00:00",
+    "bytes": 272218,
+    "sha256": "cdec318d8ae87a1e1089c3282f303b7a4ec04b9eb1959cd14456a19b1419c274"
+  },
+  {
+    "key": "official-atl-injuries",
+    "url": "https://www.atlantafalcons.com/team/injury-report/",
+    "file": "official-atl-injuries-2026-10-06.html",
+    "final_url": "https://www.atlantafalcons.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:24.437142+00:00",
+    "bytes": 344372,
+    "sha256": "0d8c465d65f5f34579f3065b1d4cd54b15a1c0a99643a97c419764800378d2d4"
+  },
+  {
+    "key": "official-bal-injuries",
+    "url": "https://www.baltimoreravens.com/team/injury-report/",
+    "file": "official-bal-injuries-2026-10-06.html",
+    "final_url": "https://www.baltimoreravens.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:24.396846+00:00",
+    "bytes": 279256,
+    "sha256": "6297cc1c7fbcda838455dee5f505d4fc1eb7346c1a58a0b2b937177ba6956f42"
+  },
+  {
+    "key": "official-buf-injuries",
+    "url": "https://www.buffalobills.com/team/injury-report/",
+    "file": "official-buf-injuries-2026-10-06.html",
+    "final_url": "https://www.buffalobills.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:24.477279+00:00",
+    "bytes": 298887,
+    "sha256": "bea3478178cbac9f495af8cf7248cfd4cafc5029c9cce5621443ddd9c5becd63"
+  },
+  {
+    "key": "official-car-injuries",
+    "url": "https://www.panthers.com/team/injury-report/",
+    "file": "official-car-injuries-2026-10-06.html",
+    "final_url": "https://www.panthers.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:24.622317+00:00",
+    "bytes": 449741,
+    "sha256": "82a89d149a87230ac040fc13d75cf1ccdce238cd422f5de7bd76f6b703a00976"
+  },
+  {
+    "key": "official-chi-injuries",
+    "url": "https://www.chicagobears.com/team/injury-report/",
+    "file": "official-chi-injuries-2026-10-06.html",
+    "final_url": "https://www.chicagobears.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:24.330455+00:00",
+    "bytes": 281794,
+    "sha256": "715cce4ebf85e5473e5d64f31a8108bdfb8fa1768db964edc20090f38615aaba"
+  },
+  {
+    "key": "official-cin-injuries",
+    "url": "https://www.bengals.com/team/injury-report/",
+    "file": "official-cin-injuries-2026-10-06.html",
+    "final_url": "https://www.bengals.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:24.430659+00:00",
+    "bytes": 283365,
+    "sha256": "db23fabb650bc50914cd73cbdc714ea5b887ba28b8221dfe7bf2629221135de2"
+  },
+  {
+    "key": "official-cle-injuries",
+    "url": "https://www.clevelandbrowns.com/team/injury-report/",
+    "file": "official-cle-injuries-2026-10-06.html",
+    "final_url": "https://www.clevelandbrowns.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:24.612364+00:00",
+    "bytes": 268011,
+    "sha256": "1e410724d4c7bec67ed2ebc3c99be4536f4ebfbd39c226bf86194ce803281edd"
+  },
+  {
+    "key": "official-dal-injuries",
+    "url": "https://www.dallascowboys.com/team/injury-report/",
+    "file": "official-dal-injuries-2026-10-06.html",
+    "final_url": "https://www.dallascowboys.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:24.653778+00:00",
+    "bytes": 246740,
+    "sha256": "64e630a42a03813c3b44edbf7358e1665450319dcf7e02a56376b683ba7c8775"
+  },
+  {
+    "key": "official-den-injuries",
+    "url": "https://www.denverbroncos.com/team/injury-report/",
+    "file": "official-den-injuries-2026-10-06.html",
+    "final_url": "https://www.denverbroncos.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:24.697727+00:00",
+    "bytes": 282092,
+    "sha256": "a0a2e10d356832d7982b7992ec7fe6800cc30b719e18d2acba0f7ead8bd14428"
+  },
+  {
+    "key": "official-det-injuries",
+    "url": "https://www.detroitlions.com/team/injury-report/",
+    "file": "official-det-injuries-2026-10-06.html",
+    "final_url": "https://www.detroitlions.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:24.797049+00:00",
+    "bytes": 270593,
+    "sha256": "fd8b2e11ac4ce9f95850a19612b1b4ea4af4f0c60445141bcb6aa4e1df60b252"
+  },
+  {
+    "key": "official-gb-injuries",
+    "url": "https://www.packers.com/team/injury-report/",
+    "file": "official-gb-injuries-2026-10-06.html",
+    "final_url": "https://www.packers.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:24.790066+00:00",
+    "bytes": 289307,
+    "sha256": "ac5cb3852083a622c71b899aad5c8b58d1cdef81a25f949bf89bd3ca3725c7e8"
+  },
+  {
+    "key": "official-hou-injuries",
+    "url": "https://www.houstontexans.com/team/injury-report/",
+    "file": "official-hou-injuries-2026-10-06.html",
+    "final_url": "https://www.houstontexans.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:24.785299+00:00",
+    "bytes": 447693,
+    "sha256": "0a132b0931583b2ea2636addd620992d9656597bf014c310d6a3345cca194cb7"
+  },
+  {
+    "key": "official-ind-injuries",
+    "url": "https://www.colts.com/team/injury-report/",
+    "file": "official-ind-injuries-2026-10-06.html",
+    "final_url": "https://www.colts.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:24.863481+00:00",
+    "bytes": 298088,
+    "sha256": "cd37b7d2a00d76e8e817738e3027fe90a55264f3e51f5fa211afe21f48b3da3b"
+  },
+  {
+    "key": "official-jax-injuries",
+    "url": "https://www.jaguars.com/team/injury-report/",
+    "file": "official-jax-injuries-2026-10-06.html",
+    "final_url": "https://www.jaguars.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:24.889696+00:00",
+    "bytes": 292420,
+    "sha256": "ea2293a020a87d2432b7d4ff97cf542b52d1d15956d38fd9252852df7476ffaf"
+  },
+  {
+    "key": "official-kc-injuries",
+    "url": "https://www.chiefs.com/team/injury-report/",
+    "file": "official-kc-injuries-2026-10-06.html",
+    "final_url": "https://www.chiefs.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:25.002423+00:00",
+    "bytes": 297941,
+    "sha256": "6069751b3fc32505b799fa7eda4664ed7892f4e5ecf70449fde978e5983575f0"
+  },
+  {
+    "key": "official-lv-injuries",
+    "url": "https://www.raiders.com/team/injury-report/",
+    "file": "official-lv-injuries-2026-10-06.html",
+    "final_url": "https://www.raiders.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:25.034628+00:00",
+    "bytes": 285831,
+    "sha256": "faab3be0c42a8b636255e6e295234a6cd4fa52ac588a5c4fe25060c009ee4ca6"
+  },
+  {
+    "key": "official-lac-injuries",
+    "url": "https://www.chargers.com/team/injury-report/",
+    "file": "official-lac-injuries-2026-10-06.html",
+    "final_url": "https://www.chargers.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:25.015078+00:00",
+    "bytes": 298083,
+    "sha256": "22e222b1fd0f792f8fdb2e474560a241218dfd078f4dd07042e25686c0be291b"
+  },
+  {
+    "key": "official-la-injuries",
+    "url": "https://www.therams.com/team/injury-report/",
+    "file": "official-la-injuries-2026-10-06.html",
+    "final_url": "https://www.therams.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:25.095356+00:00",
+    "bytes": 291042,
+    "sha256": "f377894076bb4be93dd4278458eb48c46a59cce7f1cf07ce5355fabf2c1df60c"
+  },
+  {
+    "key": "official-mia-injuries",
+    "url": "https://www.miamidolphins.com/team/injury-report/",
+    "file": "official-mia-injuries-2026-10-06.html",
+    "final_url": "https://www.miamidolphins.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:25.072495+00:00",
+    "bytes": 269163,
+    "sha256": "a1a2503cc2644f720ec947f1a3f7b54d71aeafce44a6985301212e965e21c277"
+  },
+  {
+    "key": "official-min-injuries",
+    "url": "https://www.vikings.com/team/injury-report/",
+    "file": "official-min-injuries-2026-10-06.html",
+    "final_url": "https://www.vikings.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:25.171573+00:00",
+    "bytes": 286908,
+    "sha256": "7a45510e31ab00403505ae77117b5cb6fdba6791d641d69e60eb78b8ae8f3073"
+  },
+  {
+    "key": "official-ne-injuries",
+    "url": "https://www.patriots.com/team/injury-report/",
+    "file": "official-ne-injuries-2026-10-06.html",
+    "final_url": "https://www.patriots.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:25.150987+00:00",
+    "bytes": 340794,
+    "sha256": "69ce3120ff205881775dd86feb98dacf31a28b1d54327bd63f46f8ec6209e96e"
+  },
+  {
+    "key": "official-no-injuries",
+    "url": "https://www.neworleanssaints.com/team/injury-report/",
+    "file": "official-no-injuries-2026-10-06.html",
+    "final_url": "https://www.neworleanssaints.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:25.171573+00:00",
+    "bytes": 496721,
+    "sha256": "7020bd96ed5d12a387f4b814e93229f9754bb102bd63564c41c0102cca490a61"
+  },
+  {
+    "key": "official-nyg-injuries",
+    "url": "https://www.giants.com/team/injury-report/",
+    "file": "official-nyg-injuries-2026-10-06.html",
+    "final_url": "https://www.giants.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:25.492303+00:00",
+    "bytes": 278135,
+    "sha256": "865d3dc2aabe6b2bad2eadb5a6945e6870e3904c44b7597806013d0927e9b073"
+  },
+  {
+    "key": "official-nyj-injuries",
+    "url": "https://www.newyorkjets.com/team/injury-report/",
+    "file": "official-nyj-injuries-2026-10-06.html",
+    "final_url": "https://www.newyorkjets.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:25.311130+00:00",
+    "bytes": 281070,
+    "sha256": "fa1b87be62245f8bc03de650cbbe2f3adb6558360fcf584fbdeb24fb853b8f84"
+  },
+  {
+    "key": "official-phi-injuries",
+    "url": "https://www.philadelphiaeagles.com/team/injury-report/",
+    "file": "official-phi-injuries-2026-10-06.html",
+    "final_url": "https://www.philadelphiaeagles.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:25.299550+00:00",
+    "bytes": 362465,
+    "sha256": "06ded0c3b55ceb16521b65fa003afcf1dc953657f3ec5479cc1507dc1d80d893"
+  },
+  {
+    "key": "official-pit-injuries",
+    "url": "https://www.steelers.com/team/injury-report/",
+    "file": "official-pit-injuries-2026-10-06.html",
+    "final_url": "https://www.steelers.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:25.364956+00:00",
+    "bytes": 290016,
+    "sha256": "74e05269c0651f12526b796560ae95356454b6bbb07a83d1909ed710425197e7"
+  },
+  {
+    "key": "official-sf-injuries",
+    "url": "https://www.49ers.com/team/injury-report/",
+    "file": "official-sf-injuries-2026-10-06.html",
+    "final_url": "https://www.49ers.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:25.440805+00:00",
+    "bytes": 329526,
+    "sha256": "f85b18c42f0799b0d30ccf318ade14171b2ad8a2c893e1630a5c11f139973f3d"
+  },
+  {
+    "key": "official-sea-injuries",
+    "url": "https://www.seahawks.com/team/injury-report/",
+    "file": "official-sea-injuries-2026-10-06.html",
+    "final_url": "https://www.seahawks.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:25.397316+00:00",
+    "bytes": 306540,
+    "sha256": "c384fc1e2d7bc8ea37b716f0baee4a6d9c9c7eba52ec5206ef262e41515ef5ae"
+  },
+  {
+    "key": "official-tb-injuries",
+    "url": "https://www.buccaneers.com/team/injury-report/",
+    "file": "official-tb-injuries-2026-10-06.html",
+    "final_url": "https://www.buccaneers.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:25.429746+00:00",
+    "bytes": 287707,
+    "sha256": "fbac5917157cada44fe94ce5b410f0d1b35bc17dc337a399342a7017644d86f7"
+  },
+  {
+    "key": "official-ten-injuries",
+    "url": "https://www.tennesseetitans.com/team/injury-report/",
+    "file": "official-ten-injuries-2026-10-06.html",
+    "final_url": "https://www.tennesseetitans.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:25.644429+00:00",
+    "bytes": 285050,
+    "sha256": "1488fd5d5b3843526799ee20a5590168e63b1c42f869b7724aedaff476f5e5aa"
+  },
+  {
+    "key": "official-was-injuries",
+    "url": "https://www.commanders.com/team/injury-report/",
+    "file": "official-was-injuries-2026-10-06.html",
+    "final_url": "https://www.commanders.com/team/injury-report/",
+    "retrieved_at": "2026-10-06T14:46:26.893760+00:00",
+    "bytes": 294719,
+    "sha256": "d6a5a029736a13bf8b7c282e7a51b33b92cbf30ba3078963dfe9e1c636743f7d"
+  },
+  {
+    "key": "nfl-news-00",
+    "url": "https://www.nfl.com/news/eagles-rb-saquon-barkley-hamstring-considered-week-to-week-avoids-long-term-injury",
+    "file": "nfl-news-00-2026-10-06.html",
+    "final_url": "https://www.nfl.com/news/eagles-rb-saquon-barkley-hamstring-considered-week-to-week-avoids-long-term-injury",
+    "retrieved_at": "2026-10-06T14:48:58.162072+00:00",
+    "bytes": 699945,
+    "sha256": "b19ef46a35c41034d5a7ceb77023a149fb4477ba460810640501b53e65bc3397"
+  },
+  {
+    "key": "nfl-news-01",
+    "url": "https://www.nfl.com/news/ravens-lamar-jackson-ankle-injury-titans",
+    "file": "nfl-news-01-2026-10-06.html",
+    "final_url": "https://www.nfl.com/news/ravens-lamar-jackson-ankle-injury-titans",
+    "retrieved_at": "2026-10-06T14:48:58.173424+00:00",
+    "bytes": 709774,
+    "sha256": "974c0edbde03c50ccc4c5e792ba89199e4f69ffad81f4fdb77eb0afb13ba9f2e"
+  },
+  {
+    "key": "nfl-news-02",
+    "url": "https://www.nfl.com/news/commanders-qb-marcus-mariota-knee-injury-colts-athan-kaliakmanis",
+    "file": "nfl-news-02-2026-10-06.html",
+    "final_url": "https://www.nfl.com/news/commanders-qb-marcus-mariota-knee-injury-colts-athan-kaliakmanis",
+    "retrieved_at": "2026-10-06T14:48:58.336503+00:00",
+    "bytes": 715458,
+    "sha256": "b5a482124d24f651046413a2972269e46ec1e2a8721ea598dcd58b1cc8c8c803"
+  },
+  {
+    "key": "nfl-news-03",
+    "url": "https://www.nfl.com/news/notable-injuries-news-sunday-week-4-games",
+    "file": "nfl-news-03-2026-10-06.html",
+    "final_url": "https://www.nfl.com/news/notable-injuries-news-sunday-week-4-games",
+    "retrieved_at": "2026-10-06T14:48:58.173992+00:00",
+    "bytes": 791751,
+    "sha256": "b48ff64c12d495b57ea436a9448ca6ee671403163f0e41f8883d7fcff57ba57f"
+  },
+  {
+    "key": "nfl-news-04",
+    "url": "https://www.nfl.com/news/week-4-injuries-sunday-pregame-2026-nfl-season",
+    "file": "nfl-news-04-2026-10-06.html",
+    "final_url": "https://www.nfl.com/news/week-4-injuries-sunday-pregame-2026-nfl-season",
+    "retrieved_at": "2026-10-06T14:48:58.301449+00:00",
+    "bytes": 783117,
+    "sha256": "2bbaa62e69217b59a877514b361e7211bc6275baf9a14f1a8121b467f630a098"
+  },
+  {
+    "key": "nfl-news-05",
+    "url": "https://www.nfl.com/news/nfl-week-4-inactives-players-ruled-out-sunday-14-games-2026",
+    "file": "nfl-news-05-2026-10-06.html",
+    "final_url": "https://www.nfl.com/news/nfl-week-4-inactives-players-ruled-out-sunday-14-games-2026",
+    "retrieved_at": "2026-10-06T14:48:58.507131+00:00",
+    "bytes": 918989,
+    "sha256": "20ef25132d7712b81debb485f9e740d6ce466f9e9f2401533c3efff8f2d215d3"
+  },
+  {
+    "key": "nfl-news-06",
+    "url": "https://www.nfl.com/news/vikings-wr-justin-jefferson-ankle-out-dolphins",
+    "file": "nfl-news-06-2026-10-06.html",
+    "final_url": "https://www.nfl.com/news/vikings-wr-justin-jefferson-ankle-out-dolphins",
+    "retrieved_at": "2026-10-06T14:48:58.195063+00:00",
+    "bytes": 713079,
+    "sha256": "39da5d87355fd7b9f6e0fc03525ff21e4616b1aee5ee0fe281458dbdc8ebfbc3"
+  },
+  {
+    "key": "nfl-news-07",
+    "url": "https://www.nfl.com/news/jayden-daniels-left-elbow-out-london-game-qb-marcus-mariota-start-colts",
+    "file": "nfl-news-07-2026-10-06.html",
+    "final_url": "https://www.nfl.com/news/jayden-daniels-left-elbow-out-london-game-qb-marcus-mariota-start-colts",
+    "retrieved_at": "2026-10-06T14:48:58.371795+00:00",
+    "bytes": 721321,
+    "sha256": "c3c227cc612876b06dfb31c17abda07e462a0cf7058303e26cb87f59c8c3ece7"
+  },
+  {
+    "key": "nfl-news-08",
+    "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-thursday-oct-1",
+    "file": "nfl-news-08-2026-10-06.html",
+    "final_url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-thursday-oct-1",
+    "retrieved_at": "2026-10-06T14:48:59.170880+00:00",
+    "bytes": 1196340,
+    "sha256": "834b609155bd472e6c65442b67f61a9621edc144386fdf2e625c33ed6bc160a1"
+  },
+  {
+    "key": "nfl-news-09",
+    "url": "https://www.nfl.com/news/los-angeles-rams-expect-wr-puka-nacua-to-play-in-week-4-vs-eagles",
+    "file": "nfl-news-09-2026-10-06.html",
+    "final_url": "https://www.nfl.com/news/los-angeles-rams-expect-wr-puka-nacua-to-play-in-week-4-vs-eagles",
+    "retrieved_at": "2026-10-06T14:48:58.611369+00:00",
+    "bytes": 715698,
+    "sha256": "8483fb263341d16b74ad3459e2e8d73d19c2f6a2ea21f39d60f5b7c74542afca"
+  },
+  {
+    "key": "nfl-news-10",
+    "url": "https://www.nfl.com/news/nfl-week-4-injury-report-player-statuses-for-all-16-games",
+    "file": "nfl-news-10-2026-10-06.html",
+    "final_url": "https://www.nfl.com/news/nfl-week-4-injury-report-player-statuses-for-all-16-games",
+    "retrieved_at": "2026-10-06T14:48:59.286571+00:00",
+    "bytes": 1036037,
+    "sha256": "0cab87b78c72c94fa12ea3f1f41982f392f7b235efd8ccf6b8e07e6e968e8203"
+  },
+  {
+    "key": "nfl-news-11",
+    "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-wednesday-sept-30",
+    "file": "nfl-news-11-2026-10-06.html",
+    "final_url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-wednesday-sept-30",
+    "retrieved_at": "2026-10-06T14:48:59.606625+00:00",
+    "bytes": 1179351,
+    "sha256": "29a0657b8390618b60255196b86ba6b21e80789d4d30954c70a718bdc23c9ad5"
+  },
+  {
+    "key": "nfl-news-12",
+    "url": "https://www.nfl.com/news/buccaneers-qb-baker-mayfield-thumb-out-at-least-three-weeks-jalon-daniels",
+    "file": "nfl-news-12-2026-10-06.html",
+    "final_url": "https://www.nfl.com/news/buccaneers-qb-baker-mayfield-thumb-out-at-least-three-weeks-jalon-daniels",
+    "retrieved_at": "2026-10-06T14:48:59.015243+00:00",
+    "bytes": 720909,
+    "sha256": "c0e89273b88986f0f5e0d697def12525f59f5028d4636e94ac74be72c9ae3d34"
+  },
+  {
+    "key": "nfl-news-13",
+    "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-sept-28",
+    "file": "nfl-news-13-2026-10-06.html",
+    "final_url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-sept-28",
+    "retrieved_at": "2026-10-06T14:48:59.303802+00:00",
+    "bytes": 946102,
+    "sha256": "1c1a60cf28ac6679100ce066f14b846053ce7156da0becdf09a709dddde9bc56"
+  },
+  {
+    "key": "nfl-news-14",
+    "url": "https://www.nfl.com/news/dolphins-rb-devon-achane-miss-2026-season-acl-tear",
+    "file": "nfl-news-14-2026-10-06.html",
+    "final_url": "https://www.nfl.com/news/dolphins-rb-devon-achane-miss-2026-season-acl-tear",
+    "retrieved_at": "2026-10-06T14:48:59.147469+00:00",
+    "bytes": 717329,
+    "sha256": "f3e72db7e128e024f854e3eda5c09fd059e9c76d9e092b1fc8581e3a7c78043d"
+  },
+  {
+    "key": "nfl-news-15",
+    "url": "https://www.nfl.com/news/giants-brian-burns-torn-acl-win-titans",
+    "file": "nfl-news-15-2026-10-06.html",
+    "final_url": "https://www.nfl.com/news/giants-brian-burns-torn-acl-win-titans",
+    "retrieved_at": "2026-10-06T14:48:59.328505+00:00",
+    "bytes": 712188,
+    "sha256": "199fc1ed7fb99a82b46cbe2fb56a5e150599e22fe5c450ca2bc0b35f2eb55ffb"
+  },
+  {
+    "key": "nfl-news-16",
+    "url": "https://www.nfl.com/news/notable-injuries-news-from-sunday-week-3-games",
+    "file": "nfl-news-16-2026-10-06.html",
+    "final_url": "https://www.nfl.com/news/notable-injuries-news-from-sunday-week-3-games",
+    "retrieved_at": "2026-10-06T14:48:59.665723+00:00",
+    "bytes": 769236,
+    "sha256": "d67c561ad38e03d296f49c847b4e1eb9c67c0aa712ac0958dba64a9ae138b821"
+  },
+  {
+    "key": "nfl-news-17",
+    "url": "https://www.nfl.com/news/nfl-week-3-inactives-players-ruled-out-sunday-14-games-2026",
+    "file": "nfl-news-17-2026-10-06.html",
+    "final_url": "https://www.nfl.com/news/nfl-week-3-inactives-players-ruled-out-sunday-14-games-2026",
+    "retrieved_at": "2026-10-06T14:48:59.917032+00:00",
+    "bytes": 921073,
+    "sha256": "931f97561e451364a4bddfbd467b7064f7b0adce609849c7eef8622a8ccca0dd"
+  },
+  {
+    "key": "nfl-news-18",
+    "url": "https://www.nfl.com/news/week-3-injuries-sunday-pregame-2026-nfl-season",
+    "file": "nfl-news-18-2026-10-06.html",
+    "final_url": "https://www.nfl.com/news/week-3-injuries-sunday-pregame-2026-nfl-season",
+    "retrieved_at": "2026-10-06T14:48:59.965687+00:00",
+    "bytes": 790243,
+    "sha256": "dd83bdc4612f8674780136cb2ba40293f63683183ef21290c8fd0fa3e3ec502d"
+  },
+  {
+    "key": "nfl-news-19",
+    "url": "https://www.nfl.com/news/sam-darnold-glute-seahawks-commanders",
+    "file": "nfl-news-19-2026-10-06.html",
+    "final_url": "https://www.nfl.com/news/sam-darnold-glute-seahawks-commanders",
+    "retrieved_at": "2026-10-06T14:48:59.898535+00:00",
+    "bytes": 716124,
+    "sha256": "b4d508e0caa8ade5166007514033d735a8d311b94636ec4780cef05a5ad4d9ac"
+  },
+  {
+    "key": "nfl-news-20",
+    "url": "https://www.nfl.com/news/rams-puka-nacua-doubtful-to-play-sunday-night-broncos",
+    "file": "nfl-news-20-2026-10-06.html",
+    "final_url": "https://www.nfl.com/news/rams-puka-nacua-doubtful-to-play-sunday-night-broncos",
+    "retrieved_at": "2026-10-06T14:49:00.003561+00:00",
+    "bytes": 718307,
+    "sha256": "47fa01f89b09835f980afa0eb0a03ced1d2b2a45461f01f1434b61be574cafbd"
+  },
+  {
+    "key": "nfl-news-21",
+    "url": "https://www.nfl.com/news/nick-bosa-49ers-calf-injury-out-multiple-weeks",
+    "file": "nfl-news-21-2026-10-06.html",
+    "final_url": "https://www.nfl.com/news/nick-bosa-49ers-calf-injury-out-multiple-weeks",
+    "retrieved_at": "2026-10-06T14:49:00.010129+00:00",
+    "bytes": 722163,
+    "sha256": "4e0d0ba6de0e053de42e96315b018097cdc11587d69b4e4af0ba9d0a651d9311"
+  },
+  {
+    "key": "nfl-news-22",
+    "url": "https://www.nfl.com/news/jayden-daniels-commanders-gm-ir-not-option-surgery-not-on-table",
+    "file": "nfl-news-22-2026-10-06.html",
+    "final_url": "https://www.nfl.com/news/jayden-daniels-commanders-gm-ir-not-option-surgery-not-on-table",
+    "retrieved_at": "2026-10-06T14:49:00.010129+00:00",
+    "bytes": 720717,
+    "sha256": "75c120119f871b8ee1ba9f0f32e3c3ce515ca39917a070c0232f67a54dc0bd1a"
+  },
+  {
+    "key": "nfl-news-23",
+    "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-thursday-sept-24",
+    "file": "nfl-news-23-2026-10-06.html",
+    "final_url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-thursday-sept-24",
+    "retrieved_at": "2026-10-06T14:49:00.238032+00:00",
+    "bytes": 1144097,
+    "sha256": "75400b91d2abd445953c3a867f3c7b8633ef0582aa859e7a62f92ba7948d104e"
+  },
+  {
+    "key": "nfl-news-24",
+    "url": "https://www.nfl.com/news/nfl-week-3-injury-report-player-statuses-for-all-16-games",
+    "file": "nfl-news-24-2026-10-06.html",
+    "final_url": "https://www.nfl.com/news/nfl-week-3-injury-report-player-statuses-for-all-16-games",
+    "retrieved_at": "2026-10-06T14:49:00.237070+00:00",
+    "bytes": 1039419,
+    "sha256": "a9fe29b9a45e77a6cebed29b08fa0ae4241a8cc5a6d822a32944a7546ba1b120"
+  },
+  {
+    "key": "official-hou-depth-image",
+    "url": "https://static.clubs.nfl.com/image/upload/texans/tzlxyt90g3ccnnikdguu",
+    "file": "official-hou-depth-image-2026-10-06.png",
+    "final_url": "https://static.clubs.nfl.com/image/upload/texans/tzlxyt90g3ccnnikdguu",
+    "retrieved_at": "2026-10-06T14:56:02.925129+00:00",
+    "bytes": 2528359,
+    "sha256": "d064430ab8dac380161a6cb1730286eb2cae041cb1e34e835d109594ee5f8169"
+  },
+  {
+    "key": "official-tb-week5-monday",
+    "url": "https://www.buccaneers.com/news/buccaneers-cowboys-injury-report-oct-5-week-5-2026",
+    "file": "official-tb-week5-monday-2026-10-06.html",
+    "final_url": "https://www.buccaneers.com/news/buccaneers-cowboys-injury-report-oct-5-week-5-2026",
+    "retrieved_at": "2026-10-06T15:08:21.897206+00:00",
+    "bytes": 363707,
+    "sha256": "c811d68ccecbb5a3271876b32c0b4863a1c5df49ee9f3b9da8ce4376462be710"
+  },
+  {
+    "key": "official-dal-october-updates",
+    "url": "https://www.dallascowboys.com/news/updates-october-2026",
+    "file": "official-dal-october-updates-2026-10-06.html",
+    "final_url": "https://www.dallascowboys.com/news/updates-october-2026",
+    "retrieved_at": "2026-10-06T15:08:21.897206+00:00",
+    "bytes": 361694,
+    "sha256": "9067c9ff5fba443ad267cf040fb473d9dab70e1fca0455d1109502758c286472"
+  },
+  {
+    "key": "official-dal-smith-window",
+    "url": "https://www.dallascowboys.com/news/cowboys-open-practice-window-for-all-pro-tyler-smith",
+    "file": "official-dal-smith-window-2026-10-06.html",
+    "final_url": "https://www.dallascowboys.com/news/cowboys-open-practice-window-for-all-pro-tyler-smith",
+    "retrieved_at": "2026-10-06T15:08:22.107599+00:00",
+    "bytes": 387154,
+    "sha256": "9d4b839a2bbe800a3a5b5599e6d4fc8f1efcc0e642b1b0603241a90277bce7f0"
+  },
+  {
+    "key": "official-atl-week4-actives",
+    "url": "https://www.atlantafalcons.com/news/atlanta-falcons-week-4-inactives-vs-new-orleans-saints-on-monday-night-football",
+    "file": "official-atl-week4-actives-2026-10-06.html",
+    "final_url": "https://www.atlantafalcons.com/news/atlanta-falcons-week-4-inactives-vs-new-orleans-saints-on-monday-night-football",
+    "retrieved_at": "2026-10-06T15:08:22.114438+00:00",
+    "bytes": 559454,
+    "sha256": "ef9d0462a9a3a72eaae3d987d51a894426c7926fc24181e930facc5d9c851dd2"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "key": "ftn-charting",
+  "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.csv",
+  "batch": "20261019T161225Z",
+  "final_url": "https://release-assets.githubusercontent.com/github-production-release-asset/452908115/281800b3-6a30-41da-a2d7-31fc1cea7be6?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-10-19T16%3A45%3A54Z&rscd=attachment%3B+filename%3Dftn_charting_2026.csv&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-10-19T15%3A45%3A31Z&ske=2026-10-19T16%3A45%3A54Z&sks=b&skv=2018-11-09&sig=Jtc%2FN3%2FMQQgEWiswf9U9sv23V6byVw9l3XtED90L35g%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5MjQyNjY0NiwibmJmIjoxNzkyNDI2MzQ2LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.POTQSx0OPUCwbvjlPP0Tx5W-XiH0QSEQRR8mSDxUzYk&response-content-disposition=attachment%3B%20filename%3Dftn_charting_2026.csv&response-content-type=application%2Foctet-stream",
+  "retrieved_at": "2026-10-19T16:12:26.912149+00:00",
+  "bytes": 2333920,
+  "sha256": "f6b81c2a5721b7219ee9542dd58065dfea1cce35a116bc345e5362336aa5c16a",
+  "file": "ftn-charting-2026-10-19.csv"
+}

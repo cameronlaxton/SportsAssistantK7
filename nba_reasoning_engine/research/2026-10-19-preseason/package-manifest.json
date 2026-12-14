@@ -1,0 +1,741 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-21T11:21:29.294238-04:00",
+  "evidence_cutoff": "2026-10-19",
+  "validation_date": "2026-10-21",
+  "root_inventory_id": "83ae42a438f338bc6bbb605f12db791e58c5235298a5f467344bdf707b878523",
+  "season_inventory_id": "35754b6773ad15dafad603279ac8d579bf65eedd43e63db18ed6b07a3bb4249a",
+  "status": "complete preseason preparation profiles; upstream source disagreements unresolved and marked",
+  "files": [
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/BUILD-HANDOFF.md",
+      "sha256": "e4c33b9dab652262380b7f4aa70a626c2c9526514e5689e8f8e8a18c283a900e",
+      "size_bytes": 27752
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/build_profiles.py",
+      "sha256": "491e57cfeb84d4067d78593bd8ed8a0c3d77098beffd9d63112be2048e5d4e91",
+      "size_bytes": 25218
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/EVIDENCE-LEDGER.md",
+      "sha256": "fe9558ef386889c4eaba20b620de715b411313669c1f2bf20031f3e65b5dc73f",
+      "size_bytes": 24199
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/fetch-status.json",
+      "sha256": "7dbf4357be585803f57eadb4306fd1029eba4d737275ab48a9112f9ae6e2892e",
+      "size_bytes": 785
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/fetch_logs.py",
+      "sha256": "368cf0bb946ab7750b447dd7472cb6fbe564573a21eb0cdbbc14499987582d0d",
+      "size_bytes": 693
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/fetch_preseason.py",
+      "sha256": "9f876b42819fe6a13d610fe0a928af8299c4fab315ecc77d8e5cd3da5e5adc6b",
+      "size_bytes": 1900
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/finalize_package.py",
+      "sha256": "50215f850847aacd494f0d81e35951d7eabbe3a1d9e133e253abc644a131bbd8",
+      "size_bytes": 4262
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/FRESHNESS-VERIFICATION.md",
+      "sha256": "164597a5102ac52d1ed7bc57fa6301b2f546a628af1430df1821bb67a8286180",
+      "size_bytes": 1625
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/inspect_batch.py",
+      "sha256": "08ed608a7e7455a8bbc15d8fb37586ad4a88a46667d8c08cc4af7c47c887dd0d",
+      "size_bytes": 765
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/logs_P.json",
+      "sha256": "6ef93eaf5d56209ad58b6fe6463eb29cf6b612464f15d0d294da045d5d49ab71",
+      "size_bytes": 402837
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/logs_T.json",
+      "sha256": "7724ba394966c40b39acbbff35932bbf668cf697c1a44966b0eacd80524db4e0",
+      "size_bytes": 25884
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/players_advanced.json",
+      "sha256": "7ba075d7a8d1603135857e5515b9a11511777e32cefc70c9a3f4d91fd7aaedcb",
+      "size_bytes": 263349
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/players_base.json",
+      "sha256": "09bc8bf40da22cf23c094706bd8d6fded706260d85352f80948f53f51abff9ac",
+      "size_bytes": 211387
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/prebuild-hashes.json",
+      "sha256": "f5f90c9d2de85395151b07e535b30f8421ae0113c2b0c185ea3054050fd0b296",
+      "size_bytes": 8559
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/SOURCE-RECONCILIATION.md",
+      "sha256": "1281296d68302589b1c9ad74f2abb0d4acf54ffa0ce3abfbf311bb48838beeef",
+      "size_bytes": 3521
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/summarize_build_inputs.py",
+      "sha256": "91fa50095272818635709089e9ae484ca79312ba9f68723b271492ec803fd3b3",
+      "size_bytes": 1658
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/ATL-player-games.csv",
+      "sha256": "2440e4692a360ed8fddf443693a294ba57ecf18d82415c1ed43ca8a2a36f1bfb",
+      "size_bytes": 11142
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/ATL-players.csv",
+      "sha256": "968be7c98e504cbfa580ab3ca0adc28162a3d0467b2d00156270e523a4ade184",
+      "size_bytes": 6460
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/ATL-team-games.csv",
+      "sha256": "e39e499495f296934a4580179dbee3e0fbd84a55209399829e909421771358f0",
+      "size_bytes": 903
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/BKN-player-games.csv",
+      "sha256": "cd42d737713d6a17a43514e12d8427cac31a5cd10f5db923f84f67c9739976aa",
+      "size_bytes": 9620
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/BKN-players.csv",
+      "sha256": "6dc7901a6c98fc481a7db7212caa84054671be14471ee897dee4d726e4dc0cc0",
+      "size_bytes": 6288
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/BKN-team-games.csv",
+      "sha256": "9d755aa04925be4c078889776d96334032839cf4da547748b4747820c03051b0",
+      "size_bytes": 757
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/BOS-player-games.csv",
+      "sha256": "13038266450a7385433ae737e9e7c470944e9ce9cef16163ba59a90ad7e40edb",
+      "size_bytes": 8584
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/BOS-players.csv",
+      "sha256": "37b0b0e2edfcc1b756b2e88107606186a6108e39cc8399a5b47690cfd290ec8e",
+      "size_bytes": 6632
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/BOS-team-games.csv",
+      "sha256": "c4c213b7cd29c02d3072cb9062b75ff34a3661b4513627f927887e12aff284cb",
+      "size_bytes": 765
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/CHA-player-games.csv",
+      "sha256": "673629e7f487ed305c0b4d9b079f74cd95a72c1915b1707673d10d89c9e42e3e",
+      "size_bytes": 9177
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/CHA-players.csv",
+      "sha256": "559bcc4611cf9fbe3a661b54adac942471e4fbe7a775a55ac03d78ad5694c45e",
+      "size_bytes": 6169
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/CHA-team-games.csv",
+      "sha256": "67efc7f4037ba8dc8505c38f3aded4e6f005422952c5be1705defce78e571e08",
+      "size_bytes": 772
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/CHI-player-games.csv",
+      "sha256": "d7daa151320c383e7d6e083348097bac2c241920306de78602ebec2de53a2f77",
+      "size_bytes": 11538
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/CHI-players.csv",
+      "sha256": "e076dc7927d01cd24396a9d1e042332d78024e81aace7d2b0d34a51a0750cba4",
+      "size_bytes": 6447
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/CHI-team-games.csv",
+      "sha256": "d9f4a6710a4e57011c7bb506743aa591908052fac3d239984fa084a410698ef0",
+      "size_bytes": 895
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/CLE-player-games.csv",
+      "sha256": "27a48f85bee2f857ab2834b4dde9dce9832411419ae0ae05a784b77a33bb339a",
+      "size_bytes": 7241
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/CLE-players.csv",
+      "sha256": "eb16fd3bd2403a1efe21aba9832c4ee1516c542a5ba79e3433bbfa52f6a71e7e",
+      "size_bytes": 6213
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/CLE-team-games.csv",
+      "sha256": "90916881904cd4f1acfca01415f4cce964ac645b05c1b1ecf729c31d37e97042",
+      "size_bytes": 640
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/DAL-player-games.csv",
+      "sha256": "adcb40f6d4453134a91e27d98b30ffec36dcd170dced6c5466c704d7e4a8819a",
+      "size_bytes": 8994
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/DAL-players.csv",
+      "sha256": "87f39856ff3614b59712d39d3848133c076c03d89e16b7955754230d91c2289b",
+      "size_bytes": 6491
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/DAL-team-games.csv",
+      "sha256": "13568ad3adf6b4cac59bd35cda194cf3be9edf394dd4ac987ac8447b8f18519e",
+      "size_bytes": 776
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/DEN-player-games.csv",
+      "sha256": "aeb41ad0589f50a4dd7f1af5aafe47d04bff3f68291761e13607fe278e9a8581",
+      "size_bytes": 12493
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/DEN-players.csv",
+      "sha256": "4515767b704a69ab9795a05ef90b9b6c395092cf05bd7ad7046b8d2dcd209e6a",
+      "size_bytes": 6664
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/DEN-team-games.csv",
+      "sha256": "a9482587bf32defcb3d8d2b870dc0ba25c7a324b5edbda05f7640612644e091a",
+      "size_bytes": 904
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/DET-player-games.csv",
+      "sha256": "2d8883632c542a6c7e75603a27eb0f81c7b3a7167c2c65b950fa7be42f0aea2c",
+      "size_bytes": 10677
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/DET-players.csv",
+      "sha256": "668ecc2f680a467830237fcae8f2ea4a409fb7800ce6874e363d4cfb0553be7c",
+      "size_bytes": 6440
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/DET-team-games.csv",
+      "sha256": "335f18e4187af728282f7c9966673e52477cd44461d1c2bace35f503062611ed",
+      "size_bytes": 765
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/GSW-player-games.csv",
+      "sha256": "b31f61d6d9736a156a171ba4248b5e4aad243315b83c9936d4b6c204329a662c",
+      "size_bytes": 14531
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/GSW-players.csv",
+      "sha256": "0347c8384459cdf2cf5756eabc6b143cdea8340dbc8bd6a968c24ed9b9825758",
+      "size_bytes": 6587
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/GSW-team-games.csv",
+      "sha256": "e42a0eabc6d507b7d917afc396caaf6abfb2968c4ffd071a528b50bba05a905a",
+      "size_bytes": 1095
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/HOU-player-games.csv",
+      "sha256": "e505ccd21ce23115affe6a2473c71dcb0b72b98a99fb5affc5ff665e41309251",
+      "size_bytes": 7350
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/HOU-players.csv",
+      "sha256": "b398c03a7ae8e0a67cc87986c283ff4188fda45acf9bc0e0189c6616de0df9c4",
+      "size_bytes": 6146
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/HOU-team-games.csv",
+      "sha256": "f4dc3d47faa797fa6249790391878b2a5c9f77635bf810f92f032eabc4e0d8c4",
+      "size_bytes": 623
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/IND-player-games.csv",
+      "sha256": "82c32e037d92c69120979820cbf11f877daf2d13d70d4cc5e29410a7a527cd42",
+      "size_bytes": 9896
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/IND-players.csv",
+      "sha256": "2eadfac3a001980afe2c0329b88aef4bd7de32873e56b65cc3dcf95de1eb3c9f",
+      "size_bytes": 6168
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/IND-team-games.csv",
+      "sha256": "8ee7954c8b7bc9c9b3ab45b0929e8dcec65ad7c82097641b80bbdc0529d7eeac",
+      "size_bytes": 765
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/LAC-player-games.csv",
+      "sha256": "972e50c0bb9b041feaf72682cf363f76d600eab1095ce9618e7654c89b45159c",
+      "size_bytes": 6873
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/LAC-players.csv",
+      "sha256": "898c59919f021ea4a5f3ba6f8d428f61f47e1d36554d892c8800e61f6085b201",
+      "size_bytes": 6316
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/LAC-team-games.csv",
+      "sha256": "be8f6d24289403b8522f8f71b95ac799f80c3465b2ae7db6409787822c8d91b1",
+      "size_bytes": 606
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/LAL-player-games.csv",
+      "sha256": "2055ebcf0aa963f1b8f4e5f293e9fb672c196534180ba8fc7c072eb34fd86150",
+      "size_bytes": 11903
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/LAL-players.csv",
+      "sha256": "6d6a4d162d379f4be3e22452f4e3c6f2ab6a738a25b1cfeb0bf03688923395ba",
+      "size_bytes": 6914
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/LAL-team-games.csv",
+      "sha256": "9bee533b299b6900cb21b3ad6f496f86ade2224244be7fd0a2aa58e57c6c2c2c",
+      "size_bytes": 925
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/MEM-player-games.csv",
+      "sha256": "3780071478ccccfd66fba68f3446ee31a35588e89e03a02213d66b0418fdb86d",
+      "size_bytes": 10861
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/MEM-players.csv",
+      "sha256": "ba0e7c44ba69940b8e6db7bae64895126389635a5d058081d0141b88d7dfadd3",
+      "size_bytes": 6346
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/MEM-team-games.csv",
+      "sha256": "be8cd4d2d6b799e96a8b025957c1c49d3a678eab186c6f693552a8cbf1546490",
+      "size_bytes": 774
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/MIA-player-games.csv",
+      "sha256": "d90e9943879258ff029d375806ebca365609ac83da7b32820a836357698df0e4",
+      "size_bytes": 11407
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/MIA-players.csv",
+      "sha256": "687399ad44e0d755267af76a7211a51c9d3e49cb1f043c26d1ba04953ea17a26",
+      "size_bytes": 7191
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/MIA-team-games.csv",
+      "sha256": "a5d02fa90a378f77195a39bc18a1c665574c6aed8b2f228cb0ad3f2ba4a04075",
+      "size_bytes": 889
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/MIL-player-games.csv",
+      "sha256": "f7bd8f55e4e67891c0f1aaf6af92fa0099cd8562b9e5956a0d7fe5c98cd97a32",
+      "size_bytes": 10768
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/MIL-players.csv",
+      "sha256": "e77e0313b3151e7de2f5dc62f3111f731afad5b2cc45d3d0673c8efa3d7d6b1f",
+      "size_bytes": 6752
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/MIL-team-games.csv",
+      "sha256": "8f1c5a96e750b95e42b1065b4d088add4b9d606f7c982097423307d39ec057ef",
+      "size_bytes": 906
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/MIN-player-games.csv",
+      "sha256": "0a7378a9c97916b36034ef1bb2959bf08bd42579e80780e3a60f55cc94961d2e",
+      "size_bytes": 14820
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/MIN-players.csv",
+      "sha256": "0a34e837766c09457c3bfad1991daccbbf89d454de18fb92b362fe37fd54659d",
+      "size_bytes": 6637
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/MIN-team-games.csv",
+      "sha256": "233b8e40c9d7df28b86de9538d8635f3a7e3a5a0f2105ee4e5bbfc25f8571604",
+      "size_bytes": 1095
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/nba-preseason-team-metrics.csv",
+      "sha256": "dca052c7bb6eaf57ecd19506a72bbfb1712f094fa9a67c69fdfc43f5f15a3977",
+      "size_bytes": 8061
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/NOP-player-games.csv",
+      "sha256": "b1877ae264f9c0b4d363b282cf87fab78dd49154f6aabdfeee3321d92484f3f3",
+      "size_bytes": 11052
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/NOP-players.csv",
+      "sha256": "d91aa5440cb2745e884a75dcdb6864b2eff26d0258548acb797baed6eb33b3c0",
+      "size_bytes": 7056
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/NOP-team-games.csv",
+      "sha256": "2d2295881cc5939c1a95cb2646e552c093f16f539e4e524194821ecb8709a856",
+      "size_bytes": 783
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/NYK-player-games.csv",
+      "sha256": "b23e9d769ce6b106d4fd1e0c52f84530eb6f9a40080035500b61f825791021f0",
+      "size_bytes": 12890
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/NYK-players.csv",
+      "sha256": "a983c2d9897c5fd257db25ee45ace63cfd3096d8b18aa840769c9a902f9498a4",
+      "size_bytes": 6777
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/NYK-team-games.csv",
+      "sha256": "18aa040e490479648e1dadb6c74ce489395528c85e4e5556b88fa3037ece5cb7",
+      "size_bytes": 910
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/OKC-player-games.csv",
+      "sha256": "a64375a1093ea0d7a7e129d289984baacc4e3287dbb51f25bf28755cb6a27aca",
+      "size_bytes": 10912
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/OKC-players.csv",
+      "sha256": "d2ac3e548f7c1f2d7c746b18339b0391f67f0e10025f36cc6dda3388130b9a8d",
+      "size_bytes": 6164
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/OKC-team-games.csv",
+      "sha256": "ac79422e295037ff19450102e0009a58301ff584800f3b82025551842728d591",
+      "size_bytes": 938
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/ORL-player-games.csv",
+      "sha256": "6c98f0db039a57e9064d5cb135174ba0d2800e6b4366ee1269a62ef11dbc66a3",
+      "size_bytes": 9853
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/ORL-players.csv",
+      "sha256": "7ace593beaac1bdb876ad799040de412cdb437661a0dd07fd498d6c028399137",
+      "size_bytes": 6005
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/ORL-team-games.csv",
+      "sha256": "e0befb2d1dd2cd95c63a602692300eabbfe1691a0a3f12eb35722db312000524",
+      "size_bytes": 760
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/PHI-player-games.csv",
+      "sha256": "148467e706ac2ab976f44c2b11811d0df3574f02618dfe156a7e501c7a7c634f",
+      "size_bytes": 8806
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/PHI-players.csv",
+      "sha256": "104566e1964241424a81c526805a26ce13ba6a09b7fea2c0fc145fc5e30c15a1",
+      "size_bytes": 6150
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/PHI-team-games.csv",
+      "sha256": "a87bbde760d5717240e28fd07e572f8c75f840d07a210148117778006a6469b0",
+      "size_bytes": 778
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/PHX-player-games.csv",
+      "sha256": "f672e15d44b55bf30d1c5d72a065b98013bac8506938a28d51bfee55f3126c9e",
+      "size_bytes": 11540
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/PHX-players.csv",
+      "sha256": "89d7f1b41abaa350b2e085349d8a02425a8460b7501d4913ce8ad900acc815a0",
+      "size_bytes": 6611
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/PHX-team-games.csv",
+      "sha256": "112310dbda3efd7981ad914456237de353727eda7d6ddf05a7526d2e0090572d",
+      "size_bytes": 893
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/POR-player-games.csv",
+      "sha256": "17c50f3a7d52f2059a0ba8c3fd4dfca5fc4222ce0396254ed8769ea1fbbdaf36",
+      "size_bytes": 9780
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/POR-players.csv",
+      "sha256": "58de479817da38153deb3225a3b8b1e74c9139f2a2fa483c2286ffbfd9fc3eb0",
+      "size_bytes": 5717
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/POR-team-games.csv",
+      "sha256": "8e288ee8b2bc0db5a50a2ca0eea5b9a9fecc43470e1f18e59f07d9d9af8e7b88",
+      "size_bytes": 795
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/SAC-player-games.csv",
+      "sha256": "005058de808908dd236ca5d743b06cf368e866255476230a80f938217bdf7607",
+      "size_bytes": 10409
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/SAC-players.csv",
+      "sha256": "1ce26958293f6b22b779407608c0e9edf643bd49a60f26a06e207d8b399b3786",
+      "size_bytes": 6326
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/SAC-team-games.csv",
+      "sha256": "4491f4d948c36c26aa968a95f4f45f24a97368d6cd1c21bf5ab0db8131b32ab1",
+      "size_bytes": 915
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/SAS-player-games.csv",
+      "sha256": "afae0afd424fff3f9bd3dfb0d8a0b28ec7c5d72db50d27b666dcfae1013ad6a1",
+      "size_bytes": 11617
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/SAS-players.csv",
+      "sha256": "8679538d457d05acd485eb5e3d2a6541d3fce4d158e5225f927d210f2414361f",
+      "size_bytes": 6185
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/SAS-team-games.csv",
+      "sha256": "757642ea46617731965dd20568efcbcc52f9c62ccec165f264a7abb5fed84cbe",
+      "size_bytes": 923
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/source-discrepancies.csv",
+      "sha256": "3a9201f8222eac799a92694616623574b0dc7b237aba86caa5c0e282dea34479",
+      "size_bytes": 16433
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/TOR-player-games.csv",
+      "sha256": "583434b263f73c11bd9100ab0a456e029f8cf44738a63693a71c3e9a417af881",
+      "size_bytes": 11148
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/TOR-players.csv",
+      "sha256": "8a4f86ef7fe644c55bf65b18082f7efa76c32868376733c154bc8d979951146d",
+      "size_bytes": 7237
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/TOR-team-games.csv",
+      "sha256": "4e008dafb5e8bc30997f360d46aa343efc4aa7126a48a32fe054ce7f2b68c646",
+      "size_bytes": 915
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/UTA-player-games.csv",
+      "sha256": "26ff4ccd81198ebf79a734c63609f28018b560c799f93f70911620cc7fb83407",
+      "size_bytes": 9415
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/UTA-players.csv",
+      "sha256": "319f36a2e796b93a4f8e8fb08ebbe2b5e32e350afe7adca5ec0fbc91b19c1059",
+      "size_bytes": 6605
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/UTA-team-games.csv",
+      "sha256": "cf0d252bbe48343cf618c1c08ddedaded370f1b5e600f9f4dfb761a8d11fbf0c",
+      "size_bytes": 740
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/WAS-player-games.csv",
+      "sha256": "2f0c1895c00f4f4e4a4f32cf07f61eb718d7af8e59183dda164b2bfaa68517ae",
+      "size_bytes": 9648
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/WAS-players.csv",
+      "sha256": "8c959f206d840ad8115fe30e044f7e1cb471aa6605a1997d66c6311b5fabfe11",
+      "size_bytes": 6463
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/support/WAS-team-games.csv",
+      "sha256": "b68d888f9a39aa91482d1038911f82d88f3345d0d2cd00f7b90caf2d5dcc64db",
+      "size_bytes": 782
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/team_synthesis.py",
+      "sha256": "0798d7085beb4c79d5fdf704b5d2c90c2d34d14c3dfbddf9b079a976f51de975",
+      "size_bytes": 106355
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/teams_advanced.json",
+      "sha256": "08285b76df5d4a9bd20b3c27d560b5529e16bcbf8f19d51b6ce06eafba018327",
+      "size_bytes": 9307
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/teams_base.json",
+      "sha256": "4db1cfee0769f01f5fbaba81658e27aa40a32f10a0b402ba4ddbd9e07eeaaa01",
+      "size_bytes": 9850
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/verification-initial-20261019.json",
+      "sha256": "00207994c0d09c265f284dba7db35fab27c7f424f5b142d105456bef3621536f",
+      "size_bytes": 8126
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/verification-results.json",
+      "sha256": "01bfb6e00b188397ef17422d7ed72c0f2500130935a58daedf5a689a977c985e",
+      "size_bytes": 32193
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/VERIFICATION.md",
+      "sha256": "ba74d565f86809fd956b08f0fe5c7841a8b4ac6793c14bdd98e0a18c8b760839",
+      "size_bytes": 3717
+    },
+    {
+      "path": "nba_reasoning_engine/research/2026-10-19-preseason/verify_build.py",
+      "sha256": "201e7ebbc4d0129c0cc6b7647243a89dcd37089943b3084658d94b8770c616ca",
+      "size_bytes": 14828
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/atlanta-hawks.md",
+      "sha256": "0818eee6cc275b0339bf5ecdbf36cd11eca9c98359f38c7357678155ad971da0",
+      "size_bytes": 8801
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/boston-celtics.md",
+      "sha256": "14c5b5809fceea3784824f7d026c9bfcff97bcb98a2cc8cb3973379a05e98c9f",
+      "size_bytes": 9490
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/brooklyn-nets.md",
+      "sha256": "bfb17803a04e13a69fd93a26939c6910b0453b3033cb3bf74d22d8e3745cadb8",
+      "size_bytes": 9130
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/charlotte-hornets.md",
+      "sha256": "b341826a28ca8db94a1731b0cf13ea28a43af48866b9a0a9c9eeb09f6a18df79",
+      "size_bytes": 8821
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/chicago-bulls.md",
+      "sha256": "fe804a2a208a835ec8dd61f2e550f11ac00d490785446f00bddee368b07103d8",
+      "size_bytes": 8711
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/cleveland-cavaliers.md",
+      "sha256": "e52de4129a7ba23c78f3c158f3feea19d6995452b9b17d6717ff91094ff5cdc8",
+      "size_bytes": 8579
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/dallas-mavericks.md",
+      "sha256": "769caaac741db457f1100d14d629ae3bcb5b6b4e6694e6ff85a52b78fd8780ea",
+      "size_bytes": 8862
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/denver-nuggets.md",
+      "sha256": "5872a1d81340f77d64a41a4af5c795bbb35c75a67cb84075ddf7f76d5826e7cc",
+      "size_bytes": 9598
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/detroit-pistons.md",
+      "sha256": "3f50d54223114f3c4377f5173401f36f3110b228ce40fa56e1cc25389fc3cafa",
+      "size_bytes": 8314
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/golden-state-warriors.md",
+      "sha256": "014335193dc5976cc86ba033ec6be000ec52bdaad1917129ace13a70fcda18ca",
+      "size_bytes": 9574
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/houston-rockets.md",
+      "sha256": "166c72df8ae0391190c1fd15e23b423105aa4e69ee8bda31d61d208b807f6525",
+      "size_bytes": 8553
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/indiana-pacers.md",
+      "sha256": "91cf7868991617e0d46711720d73b6951dddf0eb057b12b76b36e28e7d2c5080",
+      "size_bytes": 9249
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/los-angeles-clippers.md",
+      "sha256": "043d95d9f6776d5dc30668cf3fff4b3fcf1241f255b5709186e143e4c1c0c9f2",
+      "size_bytes": 9300
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/los-angeles-lakers.md",
+      "sha256": "62b700bdedd5a55bb0b32955facdbad779887d14a92f7dec29113ef9cdf05453",
+      "size_bytes": 8731
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/memphis-grizzlies.md",
+      "sha256": "cc20df483159dec5f3812aa2220fe344462accf94a590871ebbae70b64482385",
+      "size_bytes": 8782
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/miami-heat.md",
+      "sha256": "f0bcca116a2450c15cb4ab8ed49ebbc8cbf6065511dbd3f11b463f9e06afe72c",
+      "size_bytes": 10140
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/milwaukee-bucks.md",
+      "sha256": "0f1909651b7bef59d9ef93c7d73a23d61738cb1575c349eac5a7d507d680bb00",
+      "size_bytes": 8364
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/minnesota-timberwolves.md",
+      "sha256": "00541c38d4d3f733698b97da83bbe89b5a6d5b8561b3e556fd488609285c3ca1",
+      "size_bytes": 9467
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/new-orleans-pelicans.md",
+      "sha256": "6a02ff9502ec849bc69943bd0cb4d835ed14bbe9ac5945d57b459065f3b2384d",
+      "size_bytes": 8320
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/new-york-knicks.md",
+      "sha256": "0c4d8f85b873ff00b6d20e4a433ce02d02ab8a654604341313c6ca2c78678093",
+      "size_bytes": 8734
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/oklahoma-city-thunder.md",
+      "sha256": "9b2710282d3cb89aeb0a571f539cec86dbab141f4552cb28685d71db88a2b90f",
+      "size_bytes": 8706
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/OPENING-SEASON-INDEX.md",
+      "sha256": "ce70ffc7e28d904fe5338582d0aa5a0fb44670803887025b65852e1228cbd8ef",
+      "size_bytes": 13173
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/orlando-magic.md",
+      "sha256": "cd833d9f8719472dc61e23c475f7bbc86a446826b43dc8a436aaf890f7bf2882",
+      "size_bytes": 9102
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/philadelphia-76ers.md",
+      "sha256": "6e7fa43a2c198ca310b51ecd1b6b3bf100173b39587b83fc7751543feb69f5d3",
+      "size_bytes": 9949
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/phoenix-suns.md",
+      "sha256": "6802d1142576b4f1667eca5bec8fd94e69f6c9195fde5c23789fdf1ec0694ee0",
+      "size_bytes": 8398
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/portland-trail-blazers.md",
+      "sha256": "637598323c3b5e027601826351076a2831ad3cab694e42af4c5594558a493df6",
+      "size_bytes": 9877
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/sacramento-kings.md",
+      "sha256": "0b1b5a9bc210d72feee5a282db546576747a1488ebff6670d7c8c5f53cce4e43",
+      "size_bytes": 8846
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/san-antonio-spurs.md",
+      "sha256": "0162be5cc1fd4a8de7aee362b3277b4e050653e89a6ede97bd6f690765d27efc",
+      "size_bytes": 8840
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/toronto-raptors.md",
+      "sha256": "995c20937f7850b68b947c2c8ff6290d339df811143678ba63074ccaec7586c3",
+      "size_bytes": 8752
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/utah-jazz.md",
+      "sha256": "32a68e782acd1fd5204f00e775c4d18c7d6e43c18b91b3d0b8c127e5046a01bc",
+      "size_bytes": 10401
+    },
+    {
+      "path": "nba_reasoning_engine/team_profiles/2026-27/washington-wizards.md",
+      "sha256": "bb3c7891b876caa9df9ed2fecea559de2e0bdfc15f37d4559a7a40cdc50875ac",
+      "size_bytes": 9015
+    }
+  ]
+}

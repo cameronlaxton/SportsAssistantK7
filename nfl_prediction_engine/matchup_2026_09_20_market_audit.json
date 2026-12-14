@@ -1,0 +1,186 @@
+{
+  "status": "DIAGNOSTIC ONLY; no independent matchup forecast or approved bets",
+  "retrieved_utc": "2026-09-19 approximately 16:50-16:59 UTC",
+  "source": "https://parlaybuilder.ai/nfl/game/ind-kc",
+  "source_caveat": "Secondary indicative prices, stale injury labels; confirm exact sportsbook offers.",
+  "assumptions": "KBA NB variance 1.3*mean; rushing lognormal CV .50; receiving CV .65. These are generic priors, not calibrated player distributions.",
+  "markets": [
+    {
+      "market": "Rice receptions",
+      "line": 4.5,
+      "over": -138,
+      "under": 104,
+      "fair_over": 0.5464208361470749,
+      "break_even": 0.5798319327731093,
+      "market_implied_mean": 5.061640310467514,
+      "minimum_raw_probability_at_weight_025": 0.6800652226512124,
+      "minimum_mean_at_weight_025": 6.001417255371333
+    },
+    {
+      "market": "Warren receptions",
+      "line": 4.5,
+      "over": -130,
+      "under": -102,
+      "fair_over": 0.5312123494364491,
+      "break_even": 0.5652173913043478,
+      "market_implied_mean": 4.964982335729156,
+      "minimum_raw_probability_at_weight_025": 0.6672325169080437,
+      "minimum_mean_at_weight_025": 5.901736366840463
+    },
+    {
+      "market": "Kelce receptions",
+      "line": 3.5,
+      "over": -154,
+      "under": 116,
+      "fair_over": 0.5742079876567959,
+      "break_even": 0.6062992125984252,
+      "market_implied_mean": 4.190940229398967,
+      "minimum_raw_probability_at_weight_025": 0.7025728874233131,
+      "minimum_mean_at_weight_025": 5.034651510165553
+    },
+    {
+      "market": "Downs receptions",
+      "line": 3.5,
+      "over": -172,
+      "under": 128,
+      "fair_over": 0.6004234693007795,
+      "break_even": 0.6323529411764706,
+      "market_implied_mean": 4.3483775929346535,
+      "minimum_raw_probability_at_weight_025": 0.7281413568035437,
+      "minimum_mean_at_weight_025": 5.231863900260695
+    },
+    {
+      "market": "Allen receptions",
+      "line": 3.5,
+      "over": -130,
+      "under": -102,
+      "fair_over": 0.5312123494364491,
+      "break_even": 0.5652173913043478,
+      "market_implied_mean": 3.944091591896539,
+      "minimum_raw_probability_at_weight_025": 0.6672325169080437,
+      "minimum_mean_at_weight_025": 4.781320813603045
+    },
+    {
+      "market": "Pierce receptions",
+      "line": 2.5,
+      "over": -172,
+      "under": 128,
+      "fair_over": 0.6004234693007795,
+      "break_even": 0.6323529411764706,
+      "market_implied_mean": 3.26805814332268,
+      "minimum_raw_probability_at_weight_025": 0.7281413568035437,
+      "minimum_mean_at_weight_025": 4.03770184919426
+    },
+    {
+      "market": "Taylor receptions",
+      "line": 2.5,
+      "over": -136,
+      "under": 102,
+      "fair_over": 0.5420932924427201,
+      "break_even": 0.576271186440678,
+      "market_implied_mean": 2.973175614564581,
+      "minimum_raw_probability_at_weight_025": 0.6788048684345517,
+      "minimum_mean_at_weight_025": 3.713956093207795
+    },
+    {
+      "market": "Walker receptions",
+      "line": 3.5,
+      "over": 130,
+      "under": -174,
+      "fair_over": 0.39627291717320107,
+      "break_even": 0.43478260869565216,
+      "market_implied_mean": 3.2280275276610197,
+      "minimum_raw_probability_at_weight_025": 0.5503116832630055,
+      "minimum_mean_at_weight_025": 4.052183423512798
+    },
+    {
+      "market": "Worthy receptions",
+      "line": 3.5,
+      "over": 106,
+      "under": -140,
+      "fair_over": 0.4493361435062362,
+      "break_even": 0.4854368932038835,
+      "market_implied_mean": 3.5021666258645574,
+      "minimum_raw_probability_at_weight_025": 0.5937391422968255,
+      "minimum_mean_at_weight_025": 4.307667929579946
+    },
+    {
+      "market": "Walker rushing yards",
+      "line": 79.5,
+      "over": -114,
+      "under": -114,
+      "fair_over": 0.49999999999999994,
+      "break_even": 0.5327102803738317,
+      "market_implied_mean": 88.88370210561663,
+      "minimum_raw_probability_at_weight_025": 0.6308411214953271,
+      "minimum_mean_at_weight_025": 104.0782113474713
+    },
+    {
+      "market": "Taylor rushing yards",
+      "line": 86.5,
+      "over": -114,
+      "under": -114,
+      "fair_over": 0.49999999999999994,
+      "break_even": 0.5327102803738317,
+      "market_implied_mean": 96.70994002686592,
+      "minimum_raw_probability_at_weight_025": 0.6308411214953271,
+      "minimum_mean_at_weight_025": 113.24233058561347
+    },
+    {
+      "market": "Rice receiving yards",
+      "line": 51.5,
+      "over": -114,
+      "under": -114,
+      "fair_over": 0.49999999999999994,
+      "break_even": 0.5327102803738317,
+      "market_implied_mean": 61.42333127566428,
+      "minimum_raw_probability_at_weight_025": 0.6308411214953271,
+      "minimum_mean_at_weight_025": 74.89717881175133
+    }
+  ],
+  "moneyline": {
+    "odds_KC_IND": [
+      -320,
+      260
+    ],
+    "power_fair": [
+      0.7469639076664234,
+      0.25303609233357655
+    ],
+    "independent_probability": null,
+    "post_shrink_edge": null,
+    "verdict": "PASS"
+  },
+  "game_baseline": {
+    "market_implied_KC_points": 26.5,
+    "market_implied_IND_points": 20.0,
+    "normal_win_probability_at_market_margin": 0.6849128309162449,
+    "note": "Market-derived score centers, not independent projections. Generic continuous Normal is unsuitable for declaring an NFL key-number edge."
+  },
+  "rice_sensitivity": [
+    {
+      "hypothetical_mean": 4,
+      "raw": 0.3700411142491198,
+      "market": 0.5464208361470749,
+      "post": 0.5023259056725862,
+      "edge": -0.04409493047448876,
+      "ev": -0.13366981485452523
+    },
+    {
+      "hypothetical_mean": 5,
+      "raw": 0.536749188052989,
+      "market": 0.5464208361470749,
+      "post": 0.5440029241235534,
+      "edge": -0.0024179120235214846,
+      "ev": -0.06179205839561064
+    },
+    {
+      "hypothetical_mean": 6,
+      "raw": 0.6798851263970052,
+      "market": 0.5464208361470749,
+      "post": 0.5797869087095575,
+      "edge": 0.033366072562482585,
+      "ev": -7.765019656014172e-05
+    }
+  ]
+}

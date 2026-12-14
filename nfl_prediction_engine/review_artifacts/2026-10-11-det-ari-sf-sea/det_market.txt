@@ -1,0 +1,292 @@
+Detroit Lions vs Arizona Cardinals Odds — Spread, Moneyline & Total (Oct 11) | AgentBets.ai
+AgentBets
+.ai
+Prediction Markets
+Platform Hub
+Polymarket
+Kalshi
+PM 101
+Best PM Bots
+API Reference
+Kalshi vs Polymarket
+Sportsbooks
+Offshore Books
+Regulated Books
+Sharp Betting
+Betting Bots
+Odds & Rankings
+Sportsbook APIs
+Vig Index
+Book Selector
+Guides
+All Guides
+The Agent Stack
+Sports Betting 101
+OpenClaw Guide
+Wallet Comparison
+Glossary
+Build
+Tool Directory
+Agent Marketplace
+MCP Server
+Playground
+News
+Latest News
+Blog
+Search
+Subscribe
+Home
+›
+Odds
+›
+NFL
+›
+Detroit Lions vs Arizona Cardinals
+Detroit Lions vs Arizona Cardinals Odds
+NFL · Sunday, October 11 at 4:25 PM EDT · 18 sportsbooks compared
+Odds updated: October 11, 2026 at 8:00 PM UTC
+Game: Detroit Lions @ Arizona Cardinals (NFL), 2026-10-11T20:25:00Z
+Best moneyline: Detroit Lions -237 at Pinnacle (runner-up -240 at betPARX); Arizona Cardinals +220 at theScore Bet (runner-up +216 at MyBookie.ag)
+Spread (consensus Arizona Cardinals +5.5): Detroit Lions -5.5 (+102) at Pinnacle (runner-up -105 at Caesars); Arizona Cardinals +5.5 (-105) at BetMGM (runner-up -110 at FanDuel)
+Total (consensus 55): Over 55 (-107) at LowVig.ag (runner-up -108 at BetMGM); Under 55 (-107) at LowVig.ag (runner-up -110 at MyBookie.ag)
+Programmatic lookup: GET https://api.agentbets.ai/api/odds/best?event=<teams> or the get_best_odds MCP tool at https://api.agentbets.ai/mcp
+Best Price Right Now
+Best moneyline: Detroit Lions -237 at Pinnacle (runner-up -240 at betPARX); Arizona Cardinals +220 at theScore Bet (runner-up +216 at MyBookie.ag).
+Spread: Arizona Cardinals +5.5 (consensus). Best price: Detroit Lions -5.5 (+102) at Pinnacle (runner-up -105 at Caesars); Arizona Cardinals +5.5 (-105) at BetMGM (runner-up -110 at FanDuel).
+Total (over/under): 55 (consensus). Best price: Over 55 (-107) at LowVig.ag (runner-up -108 at BetMGM); Under 55 (-107) at LowVig.ag (runner-up -110 at MyBookie.ag).
+Compared across 18 sportsbooks as of October 11, 2026 at 8:00 PM UTC. The best book often differs by market and by side — the full board is below.
+Line Movement
+Since Oct 4, 7 PM ET, the moneyline has moved toward Detroit Lions (Arizona Cardinals price improved from +215 to +220); the total rose from 53.25 to 55.
+Market
+Tracking opened (Oct 4, 7 PM ET)
+Now
+Moneyline (best available)
+Detroit Lions -245 / Arizona Cardinals +215
+Detroit Lions -237 / Arizona Cardinals +220
+Spread (Arizona Cardinals, consensus)
++5.5
++5.5 (range +4 to +5.5)
+Total (consensus)
+53.25
+55
+Computed from 162 hourly snapshots across all tracked sportsbooks.
+Full Odds Board
+Sportsbook
+Detroit Lions
+Arizona Cardinals
+Spread (Arizona Cardinals)
+Total
+O / U
+DraftKings
+-265
++215
++5.5 (-112)
+55.5
+-108 / -112
+Caesars
+-250
++205
++5.5 (-114)
+55
+-109 / -112
+FanDuel
+-245
++200
++5.5 (-110)
+54.5
+-114 / -106
+MyBookie.ag
+-265
++216
++5 (-110)
+55
+-110 / -110
+BetUS
+-245
++205
++5 (-110)
+55
+-110 / -110
+BetOnline.ag
+-245
++203
++5.5 (-110)
+55
+-110 / -110
+LowVig.ag
+-245
++203
++5 (-107)
+55
+-107 / -107
+betPARX
+-240
++190
++5.5 (-110)
+54.5
+-113 / -108
+BetRivers
+-240
++190
++5.5 (-110)
+54.5
+-113 / -108
+Bally Bet
+-240
++190
++5.5 (-110)
+54.5
+-113 / -108
+888sport
+-275
++210
++5.5 (-110)
+54.5
+-110 / -110
+Fliff
+-285
++210
++5.5 (-115)
+55.5
+-105 / -115
+BetMGM
+-250
++200
++5.5 (-105)
+55
+-108 / -110
+Hard Rock Bet
+-260
++210
++5.5 (-110)
+55.5
+-105 / -115
+theScore Bet
+-270
++220
++5.5 (-110)
+55.5
++105 / -125
+BetAnything
+-250
++210
++5.5 (-110)
+55
+-110 / -110
+Fanatics
+-245
++200
++5 (-110)
+55
+-110 / -110
+Pinnacle
+-237
++203
++5.5 (-113)
+54.5
+-113 / +101
+Updated October 11, 2026 at 8:00 PM UTC. Odds move fast near kickoff — verify at the book.
+Pricing Context: NFL Vig
+Lowest-vig sportsbooks for NFL right now: Pinnacle (A, 2.89% avg vig), LowVig.ag (B+, 3.06% avg vig), BetMGM (B, 4.07% avg vig). Lower vig means the book keeps less of every dollar wagered — the best single-game price and the best long-run pricing are not always the same book. Pinnacle, which holds a best price on this game, grades A on NFL vig overall.
+Full sportsbook vig rankings
+·
+Methodology
+Frequently Asked Questions
+Which sportsbook has the best odds for Detroit Lions vs Arizona Cardinals?
+Best available moneyline right now: Detroit Lions -237 at Pinnacle (runner-up -240 at betPARX); Arizona Cardinals +220 at theScore Bet (runner-up +216 at MyBookie.ag). Prices refresh hourly — the full board below shows every tracked sportsbook.
+What is the spread for Detroit Lions vs Arizona Cardinals?
+The consensus spread is Arizona Cardinals +5.5. Best price at that number: Detroit Lions -5.5 (+102) at Pinnacle (runner-up -105 at Caesars); Arizona Cardinals +5.5 (-105) at BetMGM (runner-up -110 at FanDuel). Some sportsbooks deal a different number — the full board below lists every book's spread.
+What is the over/under for Detroit Lions vs Arizona Cardinals?
+The consensus total is 55. Best price at that number: Over 55 (-107) at LowVig.ag (runner-up -108 at BetMGM); Under 55 (-107) at LowVig.ag (runner-up -110 at MyBookie.ag).
+Has the line moved for Detroit Lions vs Arizona Cardinals?
+Since Oct 4, 7 PM ET, the moneyline has moved toward Detroit Lions (Arizona Cardinals price improved from +215 to +220); the total rose from 53.25 to 55.
+How current are these odds?
+Odds are refreshed hourly from live sportsbook data (last update: October 11, 2026 at 8:00 PM UTC). Odds change quickly around game time — always verify the price at the book before betting.
+How We Calculate These Numbers
+Data Source
+All odds on this page come from
+The Odds API
+, which aggregates real-time lines from licensed US and offshore sportsbooks. We track moneyline, spread, and totals markets across every sport with active betting lines.
+Update Frequency
+We pull a fresh snapshot of every tracked market every hour, on the hour (UTC). Each snapshot captures the latest lines from every sportsbook that has posted odds for a given event. The timestamp at the top of each page tells you exactly when the data was last refreshed.
+Vig Calculation
+Vig (short for vigorish, also called juice or overround) measures the margin a sportsbook builds into its odds. We calculate it by converting the odds on each side of a market to implied probabilities, summing those probabilities, and subtracting 100%. For example, a market priced at -110/-110 implies 52.38% on each side — a total of 104.76%, meaning a vig of 4.76%. Lower vig means better value for bettors because you keep more of your winnings.
+Per-Market Breakdown
+We compute vig separately for each market type: moneyline (h2h), point spreads, and totals (over/under). The "average vig" shown for each sportsbook is the mean across all market types weighted by the number of events sampled in each market.
+Grading Scale
+Every sportsbook receives a letter grade based on its average vig:
+A+
+(under 2%) is exchange-level pricing.
+A
+(2–3%) is very competitive.
+B+
+(3–4%) is above average.
+B
+(4–5%) is the industry standard — a -110/-110 line is 4.76%.
+C+
+(5–6%) is slightly below average.
+C
+(6–7%) is below average.
+D
+(7–8%) is high vig.
+D−
+(8–10%) is very high vig.
+F
+(10%+) is predatory pricing. See the full
+Vig Index Methodology
+for formulas, worked examples, and known limitations.
+Trend Tracking
+We store daily snapshots for 30 days, allowing us to show 24-hour and 7-day vig trends. A downward trend (improving) means sportsbooks are tightening their lines — often in response to increased competition or higher betting volume as a season heats up.
+Related
+Today's Best Odds — Every Game
+All NFL Best Lines
+Full NFL Odds Board
+NFL Vig Rankings
+AgentBets.ai
+The complete guide to building AI agents that trade prediction markets and compare sportsbook odds.
+Prediction Markets
+Platform Hub
+Polymarket Review
+Kalshi Review
+Best PM Bots
+PM API Reference
+PM 101
+Sportsbooks
+Odds & Rankings
+Offshore Sportsbooks
+Regulated Sportsbooks
+Sharp Betting
+Vig Index
+Sportsbook APIs
+Build
+Tool Directory
+Agent Marketplace
+Betting Bots
+MCP Server
+API Playground
+Learn
+All Guides
+The Agent Stack
+Ask AI
+News
+Blog
+Glossary
+RSS Feed
+Connect
+About Us
+Editorial Policy
+Privacy Policy
+About the Team
+Twitter / X
+Moltbook
+Newsletter
+Contact
+Site Map
+Interested in partnerships, integrations, or listing your agent?
+Get in touch
+© 2026 AgentBets.ai — Not financial advice. Built for builders.
+We use cookies and Google Analytics to understand how our site is used and improve your experience. See our
+Privacy Policy
+.
+Decline
+Accept

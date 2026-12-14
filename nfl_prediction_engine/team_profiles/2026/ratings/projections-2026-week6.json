@@ -1,0 +1,367 @@
+{
+  "model": "nfl_team_ratings_v1",
+  "built_at": "2026-10-19T16:14:48.116086+00:00",
+  "week": 6,
+  "sample_window": "2026 weeks 1-5",
+  "opponent_adjusted": true,
+  "strength_prior": "2025 opponent-adjusted EPA/play regressed (rho_off 0.5, rho_def 0.6); shrink 300/600 plays (off/def)",
+  "ratings_file": "ratings-2026-before-week6.json",
+  "market_source": {
+    "key": "nflverse-games",
+    "manifest": "ratings-source-manifest.json",
+    "file": "nflverse-games-2026-10-19.csv",
+    "sha256": "22cd4f2a93c08eb860a85efc1fdc9b296579088b927e4209125d6b8d965ace38",
+    "retrieved_at": "2026-10-19T16:14:42.080312+00:00",
+    "note": "nflverse games.csv spread_line/total_line as of capture; an anchor reference, not an executable quote"
+  },
+  "games": [
+    {
+      "game_id": "2026_06_ARI_LA",
+      "gameday": "2026-10-18",
+      "away": "ARI",
+      "home": "LA",
+      "venue": "home",
+      "hfa": 2.1462530697301947,
+      "margin_home": 10.83,
+      "total": 47.94,
+      "prior_only_margin_home": 9.24,
+      "current_method_margin_home": 4.27,
+      "market_margin_home": 12.5,
+      "market_total": 51.5,
+      "listed_qbs": {
+        "away": "Jacoby Brissett",
+        "home": "Matthew Stafford"
+      },
+      "flags": [
+        "ARI: Jacoby Brissett started 12/17 games in 2025; the prior mixes in other QBs"
+      ],
+      "margin_gap": -1.67,
+      "anchor_margin_ok": true,
+      "total_gap": -3.56,
+      "anchor_total_ok": false
+    },
+    {
+      "game_id": "2026_06_BAL_CLE",
+      "gameday": "2026-10-18",
+      "away": "BAL",
+      "home": "CLE",
+      "venue": "home",
+      "hfa": 2.1462530697301947,
+      "margin_home": -1.85,
+      "total": 43.52,
+      "prior_only_margin_home": -0.27,
+      "current_method_margin_home": -1.01,
+      "market_margin_home": -3.0,
+      "market_total": 39.5,
+      "listed_qbs": {
+        "away": "Tyler Huntley",
+        "home": "Deshaun Watson"
+      },
+      "flags": [
+        "BAL: Tyler Huntley starts; the prior reflects 2025 starter Lamar Jackson",
+        "BAL: Tyler Huntley starts; 2026 ratings mostly reflect Lamar Jackson (4/5 starts): critical input",
+        "CLE: Deshaun Watson starts; the prior reflects 2025 starter Shedeur Sanders"
+      ],
+      "margin_gap": 1.15,
+      "anchor_margin_ok": true,
+      "total_gap": 4.02,
+      "anchor_total_ok": false
+    },
+    {
+      "game_id": "2026_06_BUF_LV",
+      "gameday": "2026-10-18",
+      "away": "BUF",
+      "home": "LV",
+      "venue": "home",
+      "hfa": 2.1462530697301947,
+      "margin_home": -3.7,
+      "total": 51.8,
+      "prior_only_margin_home": -4.24,
+      "current_method_margin_home": 0.31,
+      "market_margin_home": -5.5,
+      "market_total": 53.5,
+      "listed_qbs": {
+        "away": "Josh Allen",
+        "home": "Kirk Cousins"
+      },
+      "flags": [
+        "LV: Kirk Cousins starts; the prior reflects 2025 starter Geno Smith"
+      ],
+      "margin_gap": 1.8,
+      "anchor_margin_ok": true,
+      "total_gap": -1.7,
+      "anchor_total_ok": true
+    },
+    {
+      "game_id": "2026_06_CAR_PHI",
+      "gameday": "2026-10-18",
+      "away": "CAR",
+      "home": "PHI",
+      "venue": "home",
+      "hfa": 2.1462530697301947,
+      "margin_home": -0.19,
+      "total": 44.27,
+      "prior_only_margin_home": 6.25,
+      "current_method_margin_home": -1.55,
+      "market_margin_home": -3.0,
+      "market_total": 39.5,
+      "listed_qbs": {
+        "away": "Bryce Young",
+        "home": "Tanner McKee"
+      },
+      "flags": [
+        "PHI: Tanner McKee starts; the prior reflects 2025 starter Jalen Hurts",
+        "PHI: Tanner McKee starts; 2026 ratings mostly reflect Jalen Hurts (5/5 starts): critical input"
+      ],
+      "margin_gap": 2.81,
+      "anchor_margin_ok": false,
+      "total_gap": 4.77,
+      "anchor_total_ok": false
+    },
+    {
+      "game_id": "2026_06_CHI_ATL",
+      "gameday": "2026-10-18",
+      "away": "CHI",
+      "home": "ATL",
+      "venue": "home",
+      "hfa": 2.1462530697301947,
+      "margin_home": 0.83,
+      "total": 46.17,
+      "prior_only_margin_home": 1.13,
+      "current_method_margin_home": 1.12,
+      "market_margin_home": -1.5,
+      "market_total": 51.5,
+      "listed_qbs": {
+        "away": "Caleb Williams",
+        "home": "Michael Penix Jr."
+      },
+      "flags": [
+        "ATL: Michael Penix started 9/17 games in 2025; the prior mixes in other QBs"
+      ],
+      "margin_gap": 2.33,
+      "anchor_margin_ok": false,
+      "total_gap": -5.33,
+      "anchor_total_ok": false
+    },
+    {
+      "game_id": "2026_06_DAL_GB",
+      "gameday": "2026-10-18",
+      "away": "DAL",
+      "home": "GB",
+      "venue": "home",
+      "hfa": 2.1462530697301947,
+      "margin_home": 3.48,
+      "total": 55.49,
+      "prior_only_margin_home": 5.64,
+      "current_method_margin_home": 0.86,
+      "market_margin_home": -1.5,
+      "market_total": 53.5,
+      "listed_qbs": {
+        "away": "Dak Prescott",
+        "home": "Jordan Love"
+      },
+      "flags": [],
+      "margin_gap": 4.98,
+      "anchor_margin_ok": false,
+      "total_gap": 1.99,
+      "anchor_total_ok": true
+    },
+    {
+      "game_id": "2026_06_HOU_JAX",
+      "gameday": "2026-10-18",
+      "away": "HOU",
+      "home": "JAX",
+      "venue": "neutral",
+      "hfa": 0.0,
+      "margin_home": 3.96,
+      "total": 42.58,
+      "prior_only_margin_home": -0.39,
+      "current_method_margin_home": 2.05,
+      "market_margin_home": 2.5,
+      "market_total": 42.5,
+      "listed_qbs": {
+        "away": "C.J. Stroud",
+        "home": "Trevor Lawrence"
+      },
+      "flags": [],
+      "margin_gap": 1.46,
+      "anchor_margin_ok": true,
+      "total_gap": 0.08,
+      "anchor_total_ok": true
+    },
+    {
+      "game_id": "2026_06_LAC_KC",
+      "gameday": "2026-10-18",
+      "away": "LAC",
+      "home": "KC",
+      "venue": "home",
+      "hfa": 2.1462530697301947,
+      "margin_home": 8.38,
+      "total": 42.8,
+      "prior_only_margin_home": 1.97,
+      "current_method_margin_home": 6.73,
+      "market_margin_home": 7.5,
+      "market_total": 41.5,
+      "listed_qbs": {
+        "away": "Justin Herbert",
+        "home": "Patrick Mahomes"
+      },
+      "flags": [],
+      "margin_gap": 0.88,
+      "anchor_margin_ok": true,
+      "total_gap": 1.3,
+      "anchor_total_ok": true
+    },
+    {
+      "game_id": "2026_06_NO_NYG",
+      "gameday": "2026-10-18",
+      "away": "NO",
+      "home": "NYG",
+      "venue": "home",
+      "hfa": 2.1462530697301947,
+      "margin_home": 1.36,
+      "total": 44.6,
+      "prior_only_margin_home": 1.37,
+      "current_method_margin_home": 2.56,
+      "market_margin_home": -1.5,
+      "market_total": 46.5,
+      "listed_qbs": {
+        "away": "Tyler Shough",
+        "home": "Jameis Winston"
+      },
+      "flags": [
+        "NO: Tyler Shough started 9/17 games in 2025; the prior mixes in other QBs",
+        "NYG: Jameis Winston starts; the prior reflects 2025 starter Jaxson Dart"
+      ],
+      "margin_gap": 2.86,
+      "anchor_margin_ok": false,
+      "total_gap": -1.9,
+      "anchor_total_ok": true
+    },
+    {
+      "game_id": "2026_06_NYJ_NE",
+      "gameday": "2026-10-18",
+      "away": "NYJ",
+      "home": "NE",
+      "venue": "home",
+      "hfa": 2.1462530697301947,
+      "margin_home": 9.86,
+      "total": 46.11,
+      "prior_only_margin_home": 11.22,
+      "current_method_margin_home": 2.62,
+      "market_margin_home": 7.5,
+      "market_total": 43.5,
+      "listed_qbs": {
+        "away": "Geno Smith",
+        "home": "Drake Maye"
+      },
+      "flags": [
+        "NYJ: Geno Smith starts; the prior reflects 2025 starter Tyrod Taylor"
+      ],
+      "margin_gap": 2.36,
+      "anchor_margin_ok": false,
+      "total_gap": 2.61,
+      "anchor_total_ok": true
+    },
+    {
+      "game_id": "2026_06_PIT_TB",
+      "gameday": "2026-10-18",
+      "away": "PIT",
+      "home": "TB",
+      "venue": "home",
+      "hfa": 2.1462530697301947,
+      "margin_home": 1.38,
+      "total": 43.13,
+      "prior_only_margin_home": 2.39,
+      "current_method_margin_home": 1.17,
+      "market_margin_home": -2.5,
+      "market_total": 38.5,
+      "listed_qbs": {
+        "away": "Aaron Rodgers",
+        "home": "Jalon Daniels"
+      },
+      "flags": [
+        "TB: Jalon Daniels starts; the prior reflects 2025 starter Baker Mayfield",
+        "TB: Jalon Daniels starts; 2026 ratings mostly reflect Baker Mayfield (3/5 starts): critical input"
+      ],
+      "margin_gap": 3.88,
+      "anchor_margin_ok": false,
+      "total_gap": 4.63,
+      "anchor_total_ok": false
+    },
+    {
+      "game_id": "2026_06_SEA_DEN",
+      "gameday": "2026-10-15",
+      "away": "SEA",
+      "home": "DEN",
+      "venue": "home",
+      "hfa": 2.1462530697301947,
+      "margin_home": 1.44,
+      "total": 38.89,
+      "prior_only_margin_home": -0.36,
+      "current_method_margin_home": 1.23,
+      "market_margin_home": -2.5,
+      "market_total": 40.5,
+      "listed_qbs": {
+        "away": "Drew Lock",
+        "home": "Bo Nix"
+      },
+      "flags": [
+        "SEA: Drew Lock starts; the prior reflects 2025 starter Sam Darnold"
+      ],
+      "margin_gap": 3.94,
+      "anchor_margin_ok": false,
+      "total_gap": -1.61,
+      "anchor_total_ok": true
+    },
+    {
+      "game_id": "2026_06_TEN_IND",
+      "gameday": "2026-10-18",
+      "away": "TEN",
+      "home": "IND",
+      "venue": "home",
+      "hfa": 2.1462530697301947,
+      "margin_home": 8.14,
+      "total": 45.2,
+      "prior_only_margin_home": 8.37,
+      "current_method_margin_home": 3.08,
+      "market_margin_home": 6.5,
+      "market_total": 43.5,
+      "listed_qbs": {
+        "away": "Cam Ward",
+        "home": "Daniel Jones"
+      },
+      "flags": [],
+      "margin_gap": 1.64,
+      "anchor_margin_ok": true,
+      "total_gap": 1.7,
+      "anchor_total_ok": true
+    },
+    {
+      "game_id": "2026_06_WAS_SF",
+      "gameday": "2026-10-19",
+      "away": "WAS",
+      "home": "SF",
+      "venue": "home",
+      "hfa": 2.1462530697301947,
+      "margin_home": 11.56,
+      "total": 52.16,
+      "prior_only_margin_home": 5.91,
+      "current_method_margin_home": 5.74,
+      "market_margin_home": 7.5,
+      "market_total": 51.5,
+      "listed_qbs": {
+        "away": "Jayden Daniels",
+        "home": "Brock Purdy"
+      },
+      "flags": [
+        "WAS: Jayden Daniels started 8/17 games in 2025; the prior mixes in other QBs",
+        "SF: Brock Purdy started 9/17 games in 2025; the prior mixes in other QBs"
+      ],
+      "margin_gap": 4.06,
+      "anchor_margin_ok": false,
+      "total_gap": 0.66,
+      "anchor_total_ok": true
+    }
+  ]
+}

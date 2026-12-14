@@ -1,0 +1,638 @@
+[
+  {
+    "team": "ARI",
+    "kind": "coaches",
+    "url": "https://www.azcardinals.com/team/coaches-roster/",
+    "final_url": "https://www.azcardinals.com/team/coaches-roster/",
+    "file": "official-ari-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:22.243536+00:00",
+    "sha256": "d21260f5ac8707c674f76e2ac7597c0a6ad5041d512eb77f3e78e37cd2a18f15",
+    "bytes": 338989
+  },
+  {
+    "team": "ARI",
+    "kind": "depth",
+    "url": "https://www.azcardinals.com/team/depth-chart",
+    "final_url": "https://www.azcardinals.com/team/depth-chart",
+    "file": "official-ari-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:22.572719+00:00",
+    "sha256": "c4caaada02ad91a83e93ed0d6ae951c95d34a2dd38d7a86a83db693f4969532a",
+    "bytes": 283846
+  },
+  {
+    "team": "ATL",
+    "kind": "coaches",
+    "url": "https://www.atlantafalcons.com/team/coaches-roster/",
+    "final_url": "https://www.atlantafalcons.com/team/coaches-roster/",
+    "file": "official-atl-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:22.061197+00:00",
+    "sha256": "3fda94d55674defc5d4e1c93201e7f65aa02d91f50a1db229dfbbc931e0b6d89",
+    "bytes": 406643
+  },
+  {
+    "team": "ATL",
+    "kind": "depth",
+    "url": "https://www.atlantafalcons.com/team/depth-chart",
+    "final_url": "https://www.atlantafalcons.com/team/depth-chart",
+    "file": "official-atl-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:22.436033+00:00",
+    "sha256": "1b68707c8b842c6048ccfde6618844348f34bb67fd703d5e0b9d2c5e892080d8",
+    "bytes": 312838
+  },
+  {
+    "team": "BAL",
+    "kind": "coaches",
+    "url": "https://www.baltimoreravens.com/team/coaches-roster/",
+    "final_url": "https://www.baltimoreravens.com/team/coaches-roster/",
+    "file": "official-bal-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:22.287805+00:00",
+    "sha256": "3add89cb8a5e2a3da49a008a00ded9e909e5fde5d1b39fdfee396ac0a58c68c5",
+    "bytes": 354911
+  },
+  {
+    "team": "BAL",
+    "kind": "depth",
+    "url": "https://www.baltimoreravens.com/team/depth-chart",
+    "final_url": "https://www.baltimoreravens.com/team/depth-chart",
+    "file": "official-bal-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:22.562653+00:00",
+    "sha256": "d491b653daa5457f449f5b2364a7459d63d4967db1df18d7bccb60b70580ff4b",
+    "bytes": 292265
+  },
+  {
+    "team": "BUF",
+    "kind": "coaches",
+    "url": "https://www.buffalobills.com/team/coaches-roster/",
+    "final_url": "https://www.buffalobills.com/team/coaches-roster/",
+    "file": "official-buf-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:22.247539+00:00",
+    "sha256": "fd6eb9b55a812aec6fee552fc124a89e1c8f5385f67ac017725b0191bfd1d880",
+    "bytes": 348351
+  },
+  {
+    "team": "BUF",
+    "kind": "depth",
+    "url": "https://www.buffalobills.com/team/depth-chart",
+    "final_url": "https://www.buffalobills.com/team/depth-chart",
+    "file": "official-buf-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:22.405371+00:00",
+    "sha256": "7fd6a01a4e16da1ad1553c984845b98bc7fef545f8d225200e418db5a3b88104",
+    "bytes": 295141
+  },
+  {
+    "team": "CAR",
+    "kind": "coaches",
+    "url": "https://www.panthers.com/team/coaches-roster/",
+    "final_url": "https://www.panthers.com/team/coaches-roster/",
+    "file": "official-car-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:22.275806+00:00",
+    "sha256": "ed5c1ee729d5adc26929cedaf3e1a05de230f82dff414c846e49e7b091ec44f5",
+    "bytes": 369809
+  },
+  {
+    "team": "CAR",
+    "kind": "depth",
+    "url": "https://www.panthers.com/team/depth-chart",
+    "final_url": "https://www.panthers.com/team/depth-chart",
+    "file": "official-car-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:22.467955+00:00",
+    "sha256": "b353832ec2edfdcd84456f80d781c957ae639b276ab0bdc4b7cec9917548b9a5",
+    "bytes": 326370
+  },
+  {
+    "team": "CHI",
+    "kind": "coaches",
+    "url": "https://www.chicagobears.com/team/coaches-roster/",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "team": "CHI",
+    "kind": "depth",
+    "url": "https://www.chicagobears.com/team/depth-chart",
+    "final_url": "https://www.chicagobears.com/team/depth-chart",
+    "file": "official-chi-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:22.399371+00:00",
+    "sha256": "7e1edb2cdfcd715be6d90e94e7ac2a6c43e2dac9a26dca9516efa5ae937a86fd",
+    "bytes": 284731
+  },
+  {
+    "team": "CIN",
+    "kind": "coaches",
+    "url": "https://www.bengals.com/team/coaches-roster/",
+    "final_url": "https://www.bengals.com/team/coaches-roster/",
+    "file": "official-cin-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:22.324455+00:00",
+    "sha256": "9e59b1bcb421cd3aa6dcba1779c2139e9dd43eb7c57e51b91ca217330f4e59c2",
+    "bytes": 333153
+  },
+  {
+    "team": "CIN",
+    "kind": "depth",
+    "url": "https://www.bengals.com/team/depth-chart",
+    "final_url": "https://www.bengals.com/team/depth-chart",
+    "file": "official-cin-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:22.690952+00:00",
+    "sha256": "1cb2cb578cc7f645d094f0af190d68e0c1f1595a1c4584615417cef13b6079df",
+    "bytes": 288322
+  },
+  {
+    "team": "CLE",
+    "kind": "coaches",
+    "url": "https://www.clevelandbrowns.com/team/coaches-roster/",
+    "final_url": "https://www.clevelandbrowns.com/team/coaches-roster/",
+    "file": "official-cle-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:22.385088+00:00",
+    "sha256": "6a51b8e30f0fbeb2511d6dfa68910197b73314cce381adbd41b043c567424825",
+    "bytes": 359887
+  },
+  {
+    "team": "CLE",
+    "kind": "depth",
+    "url": "https://www.clevelandbrowns.com/team/depth-chart",
+    "final_url": "https://www.clevelandbrowns.com/team/depth-chart",
+    "file": "official-cle-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:22.607667+00:00",
+    "sha256": "00604a789027573cf5680f5d39676e877fdb4a3b261b0e0dc75c76bdcd4d502c",
+    "bytes": 290784
+  },
+  {
+    "team": "DAL",
+    "kind": "coaches",
+    "url": "https://www.dallascowboys.com/team/coaches-roster/",
+    "final_url": "https://www.dallascowboys.com/team/coaches-roster/",
+    "file": "official-dal-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:22.836415+00:00",
+    "sha256": "b59e382e0adfc786d4dfecba66af64f134f5f1c3e04a2ea0275659e14d81fed7",
+    "bytes": 324293
+  },
+  {
+    "team": "DAL",
+    "kind": "depth",
+    "url": "https://www.dallascowboys.com/team/depth-chart",
+    "final_url": "https://www.dallascowboys.com/team/depth-chart",
+    "file": "official-dal-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:23.113240+00:00",
+    "sha256": "fa5b30370ba922633ec5f302e74788ac2e8ceb54b9ad3a6c56148aec8b433db8",
+    "bytes": 273851
+  },
+  {
+    "team": "DEN",
+    "kind": "coaches",
+    "url": "https://www.denverbroncos.com/team/coaches-roster/",
+    "final_url": "https://www.denverbroncos.com/team/coaches-roster/",
+    "file": "official-den-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:23.039952+00:00",
+    "sha256": "41718ac41bfc44b78ade203455d83fbf9b18ba2e552200bd337202d41ef304a8",
+    "bytes": 345640
+  },
+  {
+    "team": "DEN",
+    "kind": "depth",
+    "url": "https://www.denverbroncos.com/team/depth-chart",
+    "final_url": "https://www.denverbroncos.com/team/depth-chart/",
+    "file": "official-den-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:23.477696+00:00",
+    "sha256": "57f074fac596d73936b7c0dad9d708596a4e176429dd930fe15a208a18557a3f",
+    "bytes": 288145
+  },
+  {
+    "team": "DET",
+    "kind": "coaches",
+    "url": "https://www.detroitlions.com/team/coaches-roster/",
+    "final_url": "https://www.detroitlions.com/team/coaches-roster/",
+    "file": "official-det-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:23.068956+00:00",
+    "sha256": "740413b1c2cfad88bbdcc2e01d5a54044f05399a360945f95ea674182ccd0731",
+    "bytes": 333563
+  },
+  {
+    "team": "DET",
+    "kind": "depth",
+    "url": "https://www.detroitlions.com/team/depth-chart",
+    "final_url": "https://www.detroitlions.com/team/depth-chart",
+    "file": "official-det-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:23.338198+00:00",
+    "sha256": "20073dc49bd62f7c77349ac7e664ddb7a67362ca570fdb30cd30c1d93afb3e88",
+    "bytes": 284705
+  },
+  {
+    "team": "GB",
+    "kind": "coaches",
+    "url": "https://www.packers.com/team/coaches-roster/",
+    "final_url": "https://www.packers.com/team/coaches-roster/",
+    "file": "official-gb-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:22.971751+00:00",
+    "sha256": "a15a46aed46be2d9aca233e5e62958f1ab5a2094104511fba20298452d39ae96",
+    "bytes": 340158
+  },
+  {
+    "team": "GB",
+    "kind": "depth",
+    "url": "https://www.packers.com/team/depth-chart",
+    "final_url": "https://www.packers.com/team/depth-chart",
+    "file": "official-gb-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:23.329196+00:00",
+    "sha256": "e4aa670e4cb25ff9835324f5dfa4b221f94a8fd1f6e6327f1b70eba166142675",
+    "bytes": 287526
+  },
+  {
+    "team": "HOU",
+    "kind": "coaches",
+    "url": "https://www.houstontexans.com/team/coaches-roster/",
+    "final_url": "https://www.houstontexans.com/team/coaches-roster/",
+    "file": "official-hou-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:23.096951+00:00",
+    "sha256": "efb6c16976869617c21ea65c22551fb8a99a423784c423aeef4a4347d13e4929",
+    "bytes": 497306
+  },
+  {
+    "team": "HOU",
+    "kind": "depth",
+    "url": "https://www.houstontexans.com/team/depth-chart",
+    "final_url": "https://www.houstontexans.com/team/depth-chart",
+    "file": "official-hou-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:23.479696+00:00",
+    "sha256": "fbf6574640e444d0e638a4648beb079abe7c6b0a6bdefe61616a50ce7dcc91c7",
+    "bytes": 463400
+  },
+  {
+    "team": "IND",
+    "kind": "coaches",
+    "url": "https://www.colts.com/team/coaches-roster/",
+    "final_url": "https://www.colts.com/team/coaches-roster/",
+    "file": "official-ind-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:22.809966+00:00",
+    "sha256": "0e1b1e94a29aeb73bbca0d56017b0841e7871d569de11b533a25c605ea8857c7",
+    "bytes": 351180
+  },
+  {
+    "team": "IND",
+    "kind": "depth",
+    "url": "https://www.colts.com/team/depth-chart",
+    "final_url": "https://www.colts.com/team/depth-chart",
+    "file": "official-ind-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:23.038951+00:00",
+    "sha256": "6d9f40ba9ef3f1b710e9952bbc0fc1271c7267000a4f3f57cf621d538f470748",
+    "bytes": 341591
+  },
+  {
+    "team": "JAX",
+    "kind": "coaches",
+    "url": "https://www.jaguars.com/team/coaches-roster/",
+    "final_url": "https://www.jaguars.com/team/coaches-roster/",
+    "file": "official-jax-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:23.255546+00:00",
+    "sha256": "49f18ef1770ad4d3560ca587b38bc8710af83a096fa05c27763babb8c13e68f4",
+    "bytes": 353734
+  },
+  {
+    "team": "JAX",
+    "kind": "depth",
+    "url": "https://www.jaguars.com/team/depth-chart",
+    "final_url": "https://www.jaguars.com/team/depth-chart",
+    "file": "official-jax-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:23.534055+00:00",
+    "sha256": "8a11b77430abf7e5d33ebaf603884f96869497c07933c7167594a310971521bd",
+    "bytes": 303780
+  },
+  {
+    "team": "KC",
+    "kind": "coaches",
+    "url": "https://www.chiefs.com/team/coaches-roster/",
+    "final_url": "https://www.chiefs.com/team/coaches-roster/",
+    "file": "official-kc-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:23.187243+00:00",
+    "sha256": "15e5eeada92f274cc21900286d11281c06c804246a10c67ded831e1e797bdec9",
+    "bytes": 345825
+  },
+  {
+    "team": "KC",
+    "kind": "depth",
+    "url": "https://www.chiefs.com/team/depth-chart",
+    "final_url": "https://www.chiefs.com/team/depth-chart",
+    "file": "official-kc-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:23.432221+00:00",
+    "sha256": "5fb863c7c4b3dc0a0ab2bcc3e13acf671c3ea7fcc70beb740baa5c38970d6dcb",
+    "bytes": 295257
+  },
+  {
+    "team": "LV",
+    "kind": "coaches",
+    "url": "https://www.raiders.com/team/coaches-roster/",
+    "final_url": "https://www.raiders.com/team/coaches-roster/",
+    "file": "official-lv-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:23.527057+00:00",
+    "sha256": "db1877cb51622a3d3280a6a30af743c4a192e31d72e438e98c7d82153e6bd236",
+    "bytes": 356663
+  },
+  {
+    "team": "LV",
+    "kind": "depth",
+    "url": "https://www.raiders.com/team/depth-chart",
+    "final_url": "https://www.raiders.com/team/depth-chart",
+    "file": "official-lv-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:23.711499+00:00",
+    "sha256": "ea3acc7b46dcf0e7569ce3f2ae504bbd473608f0d0b2e1be8ef44f29958bfca6",
+    "bytes": 290534
+  },
+  {
+    "team": "LAC",
+    "kind": "coaches",
+    "url": "https://www.chargers.com/team/coaches-roster/",
+    "final_url": "https://www.chargers.com/team/coaches-roster/",
+    "file": "official-lac-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:23.619649+00:00",
+    "sha256": "b96538487aeac99a0093bebd3fbe511f47f9fe29f77413c2577b9f4a550fa6ff",
+    "bytes": 350980
+  },
+  {
+    "team": "LAC",
+    "kind": "depth",
+    "url": "https://www.chargers.com/team/depth-chart",
+    "final_url": "https://www.chargers.com/team/depth-chart",
+    "file": "official-lac-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:24.793409+00:00",
+    "sha256": "734169546fdd96dd22d71f7f8e37731da61a134b857cbd99f9ea2d9c61e317eb",
+    "bytes": 353010
+  },
+  {
+    "team": "LA",
+    "kind": "coaches",
+    "url": "https://www.therams.com/team/coaches-roster/",
+    "final_url": "https://www.therams.com/team/coaches-roster/",
+    "file": "official-la-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:23.908776+00:00",
+    "sha256": "cb503f83ff98dbc5be48f6be2134462c4a17d232d3575ef8bc68c94c490a27fc",
+    "bytes": 327710
+  },
+  {
+    "team": "LA",
+    "kind": "depth",
+    "url": "https://www.therams.com/team/depth-chart",
+    "final_url": "https://www.therams.com/team/depth-chart",
+    "file": "official-la-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:24.951243+00:00",
+    "sha256": "dd788d8f4fadc9fe840c8d6b00beea79818d5f28bd58740bb56ab6295967d9df",
+    "bytes": 283289
+  },
+  {
+    "team": "MIA",
+    "kind": "coaches",
+    "url": "https://www.miamidolphins.com/team/coaches-roster/",
+    "final_url": "https://www.miamidolphins.com/team/coaches-roster/",
+    "file": "official-mia-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:24.283494+00:00",
+    "sha256": "74186dbe03b53180ea493160ce4f7c4404ba40deba9010174b3f66cf7bfb889b",
+    "bytes": 330191
+  },
+  {
+    "team": "MIA",
+    "kind": "depth",
+    "url": "https://www.miamidolphins.com/team/depth-chart",
+    "final_url": "https://www.miamidolphins.com/team/depth-chart",
+    "file": "official-mia-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:25.112568+00:00",
+    "sha256": "b8df24a8462f6a7ab40f1e01321032729bc01671ac3e3c0f9388734c4f11c34d",
+    "bytes": 278652
+  },
+  {
+    "team": "MIN",
+    "kind": "coaches",
+    "url": "https://www.vikings.com/team/coaches-roster/",
+    "final_url": "https://www.vikings.com/team/coaches-roster/",
+    "file": "official-min-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:24.444767+00:00",
+    "sha256": "3b9549bb99587cc06cb12811bfc3542cf03ce9f26ec24be0eb66c1881f9fc035",
+    "bytes": 341386
+  },
+  {
+    "team": "MIN",
+    "kind": "depth",
+    "url": "https://www.vikings.com/team/depth-chart",
+    "final_url": "https://www.vikings.com/team/depth-chart",
+    "file": "official-min-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:25.067881+00:00",
+    "sha256": "7af47c9f5147e21421df4632d0f82b2065ab0b3078207abc9882ecfa967c070e",
+    "bytes": 301181
+  },
+  {
+    "team": "NE",
+    "kind": "coaches",
+    "url": "https://www.patriots.com/team/coaches-roster/",
+    "final_url": "https://www.patriots.com/team/coaches-roster/",
+    "file": "official-ne-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:24.639925+00:00",
+    "sha256": "88fce3a9edb8fd814d379ca8ae1d5908cb5aa5b2bc1acf70b2b28f988998ba4f",
+    "bytes": 391583
+  },
+  {
+    "team": "NE",
+    "kind": "depth",
+    "url": "https://www.patriots.com/team/depth-chart",
+    "final_url": "https://www.patriots.com/team/depth-chart",
+    "file": "official-ne-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:25.363896+00:00",
+    "sha256": "7fa8740f5bd950d9cd494e9d5ce1cc6cd66e31234e5fa493b477e657b2cb7f5a",
+    "bytes": 348350
+  },
+  {
+    "team": "NO",
+    "kind": "coaches",
+    "url": "https://www.neworleanssaints.com/team/coaches-roster/",
+    "final_url": "https://www.neworleanssaints.com/team/coaches-roster/",
+    "file": "official-no-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:24.639925+00:00",
+    "sha256": "333e8087ffdc36ee0d924fd30cedcce413c986a9a62342b67448b753cb1d5b42",
+    "bytes": 332573
+  },
+  {
+    "team": "NO",
+    "kind": "depth",
+    "url": "https://www.neworleanssaints.com/team/depth-chart",
+    "final_url": "https://www.neworleanssaints.com/team/depth-chart",
+    "file": "official-no-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:25.394082+00:00",
+    "sha256": "3a195e5017d0222c62ad7148f8c444a52ace56d2050f2b32a675784abc1cbc0c",
+    "bytes": 501711
+  },
+  {
+    "team": "NYG",
+    "kind": "coaches",
+    "url": "https://www.giants.com/team/coaches-roster/",
+    "final_url": "https://www.giants.com/team/coaches-roster/",
+    "file": "official-nyg-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:24.490023+00:00",
+    "sha256": "c5504e032c1f01a008ad7b47a55af60f68feb6d3cf8a27da0ea1d04ccece9736",
+    "bytes": 354788
+  },
+  {
+    "team": "NYG",
+    "kind": "depth",
+    "url": "https://www.giants.com/team/depth-chart",
+    "final_url": "https://www.giants.com/team/depth-chart",
+    "file": "official-nyg-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:25.126230+00:00",
+    "sha256": "370ef7431f3eed2b65ca368399354db5985824f9ccde95f60a7fe18d246795cb",
+    "bytes": 289052
+  },
+  {
+    "team": "NYJ",
+    "kind": "coaches",
+    "url": "https://www.newyorkjets.com/team/coaches-roster/",
+    "final_url": "https://www.newyorkjets.com/team/coaches-roster/",
+    "file": "official-nyj-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:24.943244+00:00",
+    "sha256": "4ad688b9b6031b4d52f93224d0132b272c263d73c28f57aefc6b584def97e821",
+    "bytes": 325670
+  },
+  {
+    "team": "NYJ",
+    "kind": "depth",
+    "url": "https://www.newyorkjets.com/team/depth-chart",
+    "final_url": "https://www.newyorkjets.com/team/depth-chart",
+    "file": "official-nyj-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:25.335673+00:00",
+    "sha256": "57b8eaaca04e5e48e8a893f57f3135044a576ddfa3559328de80618475019da0",
+    "bytes": 286613
+  },
+  {
+    "team": "PHI",
+    "kind": "coaches",
+    "url": "https://www.philadelphiaeagles.com/team/coaches-roster/",
+    "final_url": "https://www.philadelphiaeagles.com/team/coaches/",
+    "file": "official-phi-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:25.808727+00:00",
+    "sha256": "6fa960c0f14ec38ec7fbc077570f00a4904a607dc894a8a283ef9ea1392e1249",
+    "bytes": 336774
+  },
+  {
+    "team": "PHI",
+    "kind": "depth",
+    "url": "https://www.philadelphiaeagles.com/team/depth-chart",
+    "final_url": "https://www.philadelphiaeagles.com/team/depth-chart",
+    "file": "official-phi-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:25.995498+00:00",
+    "sha256": "a2930c2b9c45fcebf973d739ed55c3e79807e16326477d050412768ae478961c",
+    "bytes": 351834
+  },
+  {
+    "team": "PIT",
+    "kind": "coaches",
+    "url": "https://www.steelers.com/team/coaches-roster/",
+    "final_url": "https://www.steelers.com/team/coaches-roster/",
+    "file": "official-pit-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:25.667640+00:00",
+    "sha256": "e4da635c46f583999031a805feb6a20999ab763b195f26bd1dc07b28c74ec00f",
+    "bytes": 354572
+  },
+  {
+    "team": "PIT",
+    "kind": "depth",
+    "url": "https://www.steelers.com/team/depth-chart",
+    "final_url": "https://www.steelers.com/team/depth-chart/",
+    "file": "official-pit-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:26.218989+00:00",
+    "sha256": "26e3adac83e39a3b1410807a62ebf9bc8ea73f111b4151d9d3a54bb525ed342e",
+    "bytes": 303509
+  },
+  {
+    "team": "SF",
+    "kind": "coaches",
+    "url": "https://www.49ers.com/team/coaches-roster/",
+    "final_url": "https://www.49ers.com/team/coaches-roster/",
+    "file": "official-sf-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:25.454902+00:00",
+    "sha256": "add65c92567cce66b51953ca83b2dec7d404a3e897801e5e246e70a2ac129676",
+    "bytes": 342557
+  },
+  {
+    "team": "SF",
+    "kind": "depth",
+    "url": "https://www.49ers.com/team/depth-chart",
+    "final_url": "https://www.49ers.com/team/depth-chart",
+    "file": "official-sf-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:25.732237+00:00",
+    "sha256": "9b268a26874bd30c7702c9c8aab7ed64fadd4bf34c6a2944bd036c0a7d04658f",
+    "bytes": 282670
+  },
+  {
+    "team": "SEA",
+    "kind": "coaches",
+    "url": "https://www.seahawks.com/team/coaches-roster/",
+    "final_url": "https://www.seahawks.com/team/coaches-roster/",
+    "file": "official-sea-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:25.754013+00:00",
+    "sha256": "847bda7f91f657d4c81dddc82e2487a0dbda7da58b762524dc556c08671410e9",
+    "bytes": 359463
+  },
+  {
+    "team": "SEA",
+    "kind": "depth",
+    "url": "https://www.seahawks.com/team/depth-chart",
+    "final_url": "https://www.seahawks.com/team/depth-chart/",
+    "file": "official-sea-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:26.273989+00:00",
+    "sha256": "ec2270234fb2e48ba42a7b4f1c8e67f3b1616d117c4ba03e99b6d2a7030e885d",
+    "bytes": 304787
+  },
+  {
+    "team": "TB",
+    "kind": "coaches",
+    "url": "https://www.buccaneers.com/team/coaches-roster/",
+    "final_url": "https://www.buccaneers.com/team/coaches-roster/",
+    "file": "official-tb-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:25.667640+00:00",
+    "sha256": "9d2a722ef84aa17c613338329200db25c7577c6ddebc942d18e823475fe8489d",
+    "bytes": 327373
+  },
+  {
+    "team": "TB",
+    "kind": "depth",
+    "url": "https://www.buccaneers.com/team/depth-chart",
+    "final_url": "https://www.buccaneers.com/team/depth-chart",
+    "file": "official-tb-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:26.023655+00:00",
+    "sha256": "86656cb7ae569afaff04f7f069b968d77b42ca96ad7b3bfc314404efdc64a76e",
+    "bytes": 288399
+  },
+  {
+    "team": "TEN",
+    "kind": "coaches",
+    "url": "https://www.tennesseetitans.com/team/coaches-roster/",
+    "final_url": "https://www.tennesseetitans.com/team/coaches-roster/",
+    "file": "official-ten-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:25.840721+00:00",
+    "sha256": "6debc9d136c9c14f99e7b2b33aae74aa7a000bc6352c29df88a211da250595e0",
+    "bytes": 344705
+  },
+  {
+    "team": "TEN",
+    "kind": "depth",
+    "url": "https://www.tennesseetitans.com/team/depth-chart",
+    "final_url": "https://www.tennesseetitans.com/team/depth-chart",
+    "file": "official-ten-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:26.219991+00:00",
+    "sha256": "eada3aac08701ac7f48ee14f72b90d3dfeca748fbf608db96f84262f89473865",
+    "bytes": 296709
+  },
+  {
+    "team": "WAS",
+    "kind": "coaches",
+    "url": "https://www.commanders.com/team/coaches-roster/",
+    "final_url": "https://www.commanders.com/team/coaches-roster/",
+    "file": "official-was-coaches-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:25.882479+00:00",
+    "sha256": "0912ee48eab093a262771d0aace746844e7e092daa30c3e787b9dead6dd2008b",
+    "bytes": 341563
+  },
+  {
+    "team": "WAS",
+    "kind": "depth",
+    "url": "https://www.commanders.com/team/depth-chart",
+    "final_url": "https://www.commanders.com/team/depth-chart",
+    "file": "official-was-depth-2026-10-03.html",
+    "retrieved_at": "2026-10-03T15:44:26.319003+00:00",
+    "sha256": "c3f8dd8a3e427504adaa8ba2da9c8648fb9ba6b7119d547a236aa1118849eea0",
+    "bytes": 296632
+  }
+]

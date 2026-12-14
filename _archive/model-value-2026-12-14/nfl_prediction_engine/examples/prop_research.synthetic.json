@@ -1,0 +1,73 @@
+{
+  "reports": [
+    {
+      "player": "FICTIONAL possession receiver — demonstration only",
+      "stat": "receptions",
+      "season": 2026,
+      "current_role": "starting slot with QB1",
+      "as_of": "2026-10-11T11:00:00-04:00",
+      "thresholds": [2, 3, 4, 5],
+      "games": [
+        {"game_id": "fictional-w5", "completed_at": "2026-10-04T16:30:00-04:00", "season": 2026, "role": "starting slot with QB1", "stats": {"receptions": 4, "receiving_yards": 41, "targets": 6, "routes": 27}, "evidence": {"ref": "Fictional completed-game fixture; not real sports data", "kind": "observed", "as_of": "2026-10-04T18:00:00-04:00"}},
+        {"game_id": "fictional-w4", "completed_at": "2026-09-27T16:30:00-04:00", "season": 2026, "role": "starting slot with QB1", "stats": {"receptions": 5, "receiving_yards": 58, "targets": 7, "routes": 30}, "evidence": {"ref": "Fictional completed-game fixture; not real sports data", "kind": "observed", "as_of": "2026-09-27T18:00:00-04:00"}},
+        {"game_id": "fictional-w3", "completed_at": "2026-09-20T16:30:00-04:00", "season": 2026, "role": "starting slot with QB1", "stats": {"receptions": 3, "receiving_yards": 27, "targets": 6, "routes": 28}, "evidence": {"ref": "Fictional completed-game fixture; not real sports data", "kind": "observed", "as_of": "2026-09-20T18:00:00-04:00"}},
+        {"game_id": "fictional-w2", "completed_at": "2026-09-13T16:30:00-04:00", "season": 2026, "role": "starting slot with QB1", "stats": {"receptions": 6, "receiving_yards": 61, "targets": 8, "routes": 31}, "evidence": {"ref": "Fictional completed-game fixture; not real sports data", "kind": "observed", "as_of": "2026-09-13T18:00:00-04:00"}},
+        {"game_id": "fictional-w1", "completed_at": "2026-09-06T16:30:00-04:00", "season": 2026, "role": "rotational slot with QB1", "stats": {"receptions": 0, "receiving_yards": 0, "targets": 2, "routes": 12}, "evidence": {"ref": "Fictional completed-game fixture; not real sports data", "kind": "observed", "as_of": "2026-09-06T18:00:00-04:00"}}
+      ],
+      "analyst_view": {
+        "selection": "3+ receptions, conditional on role confirmation and an acceptable price",
+        "stance": "recommend",
+        "reason": "Illustration: the four starts have 3–6 catches on 6–8 targets. Investigate the lower alternate threshold while retaining the earlier zero in the broader sample.",
+        "counterargument": "Four comparable games are a small sample; reduced passing volume or a crowded target distribution could break the pattern.",
+        "falsifier": "The receiver rotates out or the expected targets fall materially.",
+        "conditions": ["Demonstration only. A real recommendation requires current role, availability and actual price checks."],
+        "evidence": [{"ref": "Fictional game-log fixture above", "kind": "observed", "as_of": "2026-10-11T10:30:00-04:00"}]
+      },
+      "forecast": {
+        "mean": 4,
+        "distribution": "negbin",
+        "sd": 2.3,
+        "method": "Illustrative 6.5 targets × 61.54% catch rate ≈ 4 catches; SD 2.3 is a baseline assumption, used only to demonstrate report behavior. Not fitted or validated accuracy.",
+        "model_status": "baseline",
+        "evidence": [{"ref": "Fictional opportunity/rate assumptions; not a fitted forecast", "kind": "assumption", "as_of": "2026-10-11T10:30:00-04:00"}]
+      },
+      "offers": [
+        {"game_id": "fictional-next", "side": "over", "line": 2.5, "odds": -160, "book": "Fictional book", "evidence": {"ref": "Fictional one-sided alternate quote", "kind": "observed", "as_of": "2026-10-11T10:55:00-04:00"}},
+        {"game_id": "fictional-next", "side": "over", "line": 3.5, "odds": -110, "other_side_odds": -110, "book": "Fictional book", "evidence": {"ref": "Fictional paired quote", "kind": "observed", "as_of": "2026-10-11T10:55:00-04:00"}}
+      ],
+      "critical_inputs": [{"name": "Fictional QB and receiver role", "status": "confirmed", "detail": "Synthetic fixture only", "evidence": {"ref": "Fictional availability fixture", "kind": "observed", "as_of": "2026-10-11T10:00:00-04:00"}}],
+      "market_gap_explanation": "Illustrative role change; this example deliberately does not establish model-qualified value."
+    },
+    {
+      "player": "FICTIONAL starting QB — demonstration only",
+      "stat": "passing_yards",
+      "season": 2026,
+      "current_role": "full-game starter",
+      "as_of": "2026-10-11T11:00:00-04:00",
+      "thresholds": [200, 225, 250, 275],
+      "games": [
+        {"game_id": "fictional-qb-w5", "completed_at": "2026-10-04T16:30:00-04:00", "season": 2026, "role": "full-game starter", "stats": {"passing_yards": 278, "passing_attempts": 38}, "evidence": {"ref": "Fictional QB results", "kind": "observed", "as_of": "2026-10-04T18:00:00-04:00"}},
+        {"game_id": "fictional-qb-w4", "completed_at": "2026-09-27T16:30:00-04:00", "season": 2026, "role": "full-game starter", "stats": {"passing_yards": 212, "passing_attempts": 29}, "evidence": {"ref": "Fictional QB results", "kind": "observed", "as_of": "2026-09-27T18:00:00-04:00"}},
+        {"game_id": "fictional-qb-w3", "completed_at": "2026-09-20T16:30:00-04:00", "season": 2026, "role": "full-game starter", "stats": {"passing_yards": 302, "passing_attempts": 40}, "evidence": {"ref": "Fictional QB results", "kind": "observed", "as_of": "2026-09-20T18:00:00-04:00"}}
+      ],
+      "analyst_view": {
+        "selection": "Over 249.5 passing yards at the fictional -110 quote",
+        "stance": "lean",
+        "reason": "Demonstrates a separate analyst view and a reviewed large model gap; this is not a real betting recommendation.",
+        "counterargument": "The assumed efficiency and workload could be too high, and only three completed-game fixtures are included.",
+        "falsifier": "The lower-attempt script becomes the central case.",
+        "evidence": [{"ref": "Fictional QB fixture", "kind": "observed", "as_of": "2026-10-11T10:30:00-04:00"}]
+      },
+      "forecast": {"mean": 275, "sd": 70, "distribution": "normal", "model_status": "baseline", "method": "Synthetic policy test: 36.67 attempts × 7.5 yards/attempt ≈ 275. Baseline assumptions are not fitted or validated accuracy.", "evidence": [{"ref": "Fictional independent workload/efficiency assumptions", "kind": "assumption", "as_of": "2026-10-11T10:30:00-04:00"}]},
+      "offers": [{"game_id": "fictional-qb-next", "side": "over", "line": 249.5, "odds": -110, "other_side_odds": -110, "book": "Fictional book", "evidence": {"ref": "Fictional QB paired quote", "kind": "observed", "as_of": "2026-10-11T10:55:00-04:00"}}],
+      "critical_inputs": [{"name": "Fictional QB and relevant availability", "status": "confirmed", "detail": "Synthetic fixture only", "evidence": {"ref": "Fictional availability fixture", "kind": "observed", "as_of": "2026-10-11T10:00:00-04:00"}}],
+      "disagreement_review": {
+        "explanation": "Synthetic demonstration that a reviewed gap is not a permanent veto. No real matchup claim.",
+        "quote_check": "Fixture line 249.5 and both -110 prices match; integer yardage settlement used.",
+        "input_check": "Synthetic workload, efficiency, full-game role and availability inputs identified.",
+        "distribution_check": "Normal integer approximation with SD 70; 270 and 280 mean sensitivity remains price-positive at the same weight. Baseline is not validated.",
+        "evidence": [{"ref": "Synthetic fixture and offline policy tests", "kind": "observed", "as_of": "2026-10-11T10:30:00-04:00"}]
+      }
+    }
+  ]
+}

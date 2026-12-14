@@ -1,0 +1,277 @@
+{
+  "model": "nfl_team_ratings_v1",
+  "generated_at": "2026-10-11T16:52:07.664289+00:00",
+  "params": {
+    "lam_off": 300,
+    "lam_def": 600,
+    "rho_off": 0.5,
+    "rho_def": 0.6,
+    "points_per_epa": 45.82034314914781,
+    "hfa": 2.1462530697301947,
+    "total_intercept": 46.03205869534383,
+    "total_per_epa": 36.05713182280509
+  },
+  "note": "current_method = raw EPA to date through nfl_projection defaults (w_off 0.25, w_def 0.15, hfa 1.7): the league-average shrink. Market = nflverse spread_line (home margin).",
+  "fit_season_2025": {
+    "window": "2025 weeks 1-18 (hyperparameters fitted on 2025 EPA; mapping on 2025 results)",
+    "new_model_all_games": {
+      "games": 272,
+      "corr_with_market": 0.852,
+      "mean_abs_model": 4.6,
+      "mean_abs_market": 5.38,
+      "favourite_shorter_or_flipped": "184/272",
+      "mean_abs_gap_to_market": 2.35,
+      "anchor_failures": "125/272",
+      "by_market_size": {
+        "0-3": {
+          "games": 70,
+          "mean_abs_model": 1.87,
+          "mean_abs_market": 2.03
+        },
+        "3-7": {
+          "games": 119,
+          "mean_abs_model": 3.93,
+          "mean_abs_market": 4.32
+        },
+        "7-+": {
+          "games": 83,
+          "mean_abs_model": 7.86,
+          "mean_abs_market": 9.73
+        }
+      },
+      "results": 272,
+      "rmse_vs_result": 13.09,
+      "market_rmse_vs_result": 12.27
+    },
+    "same_games_as_current_method": {
+      "new_model": {
+        "games": 256,
+        "corr_with_market": 0.852,
+        "mean_abs_model": 4.72,
+        "mean_abs_market": 5.48,
+        "favourite_shorter_or_flipped": "172/256",
+        "mean_abs_gap_to_market": 2.37,
+        "anchor_failures": "119/256",
+        "by_market_size": {
+          "0-3": {
+            "games": 63,
+            "mean_abs_model": 1.91,
+            "mean_abs_market": 2.06
+          },
+          "3-7": {
+            "games": 112,
+            "mean_abs_model": 4.03,
+            "mean_abs_market": 4.31
+          },
+          "7-+": {
+            "games": 81,
+            "mean_abs_model": 7.85,
+            "mean_abs_market": 9.76
+          }
+        },
+        "results": 256,
+        "rmse_vs_result": 13.32,
+        "market_rmse_vs_result": 12.47
+      },
+      "current_method": {
+        "games": 256,
+        "corr_with_market": 0.748,
+        "mean_abs_model": 2.42,
+        "mean_abs_market": 5.48,
+        "favourite_shorter_or_flipped": "241/256",
+        "mean_abs_gap_to_market": 3.88,
+        "anchor_failures": "180/256",
+        "by_market_size": {
+          "0-3": {
+            "games": 63,
+            "mean_abs_model": 1.51,
+            "mean_abs_market": 2.06
+          },
+          "3-7": {
+            "games": 112,
+            "mean_abs_model": 2.08,
+            "mean_abs_market": 4.31
+          },
+          "7-+": {
+            "games": 81,
+            "mean_abs_model": 3.59,
+            "mean_abs_market": 9.76
+          }
+        },
+        "results": 256,
+        "rmse_vs_result": 13.8,
+        "market_rmse_vs_result": 12.47
+      }
+    },
+    "totals": {
+      "games": 272,
+      "mean_model": 46.03,
+      "mean_market": 44.88,
+      "anchor_failures": "80/272"
+    }
+  },
+  "heldout_2026": {
+    "window": "2026 weeks 1-5 (held out)",
+    "new_model_all_games": {
+      "games": 79,
+      "corr_with_market": 0.774,
+      "mean_abs_model": 4.0,
+      "mean_abs_market": 4.6,
+      "favourite_shorter_or_flipped": "55/79",
+      "mean_abs_gap_to_market": 2.62,
+      "anchor_failures": "40/79",
+      "by_market_size": {
+        "0-3": {
+          "games": 18,
+          "mean_abs_model": 2.57,
+          "mean_abs_market": 2.06
+        },
+        "3-7": {
+          "games": 42,
+          "mean_abs_model": 3.35,
+          "mean_abs_market": 3.96
+        },
+        "7-+": {
+          "games": 19,
+          "mean_abs_model": 6.79,
+          "mean_abs_market": 8.42
+        }
+      },
+      "results": 65,
+      "rmse_vs_result": 12.7,
+      "market_rmse_vs_result": 12.38
+    },
+    "same_games_as_current_method": {
+      "new_model": {
+        "games": 63,
+        "corr_with_market": 0.803,
+        "mean_abs_model": 4.17,
+        "mean_abs_market": 4.73,
+        "favourite_shorter_or_flipped": "43/63",
+        "mean_abs_gap_to_market": 2.58,
+        "anchor_failures": "31/63",
+        "by_market_size": {
+          "0-3": {
+            "games": 14,
+            "mean_abs_model": 2.6,
+            "mean_abs_market": 2.14
+          },
+          "3-7": {
+            "games": 33,
+            "mean_abs_model": 3.44,
+            "mean_abs_market": 4.0
+          },
+          "7-+": {
+            "games": 16,
+            "mean_abs_model": 7.04,
+            "mean_abs_market": 8.5
+          }
+        },
+        "results": 49,
+        "rmse_vs_result": 12.02,
+        "market_rmse_vs_result": 12.0
+      },
+      "current_method": {
+        "games": 63,
+        "corr_with_market": 0.459,
+        "mean_abs_model": 3.16,
+        "mean_abs_market": 4.73,
+        "favourite_shorter_or_flipped": "54/63",
+        "mean_abs_gap_to_market": 3.86,
+        "anchor_failures": "45/63",
+        "by_market_size": {
+          "0-3": {
+            "games": 14,
+            "mean_abs_model": 2.2,
+            "mean_abs_market": 2.14
+          },
+          "3-7": {
+            "games": 33,
+            "mean_abs_model": 2.62,
+            "mean_abs_market": 4.0
+          },
+          "7-+": {
+            "games": 16,
+            "mean_abs_model": 5.11,
+            "mean_abs_market": 8.5
+          }
+        },
+        "results": 49,
+        "rmse_vs_result": 12.64,
+        "market_rmse_vs_result": 12.0
+      }
+    },
+    "totals": {
+      "games": 79,
+      "mean_model": 45.99,
+      "mean_market": 44.92,
+      "anchor_failures": "35/79"
+    }
+  },
+  "qb_changes_2026": {
+    "ATL": {
+      "previous": "Michael Penix",
+      "first_start": "Cooper Rush"
+    },
+    "CLE": {
+      "previous": "Shedeur Sanders",
+      "first_start": "Deshaun Watson"
+    },
+    "LV": {
+      "previous": "Geno Smith",
+      "first_start": "Kirk Cousins"
+    },
+    "MIA": {
+      "previous": "Tua Tagovailoa",
+      "first_start": "Malik Willis"
+    },
+    "MIN": {
+      "previous": "J.J. McCarthy",
+      "first_start": "Kyler Murray"
+    },
+    "NYJ": {
+      "previous": "Tyrod Taylor",
+      "first_start": "Geno Smith"
+    }
+  },
+  "heldout_capture": {
+    "key": "nflverse-pbp",
+    "manifest": "week5-source-manifest.json",
+    "file": "nflverse-pbp-2026-10-06.csv",
+    "sha256": "9789312b0fa22aa94a5103c1b047b331681e4b2b375fbc4012ba4286312f1bda",
+    "retrieved_at": "2026-10-06T14:42:17.583592+00:00",
+    "completed_games_missing": [
+      "2026_05_TB_DAL"
+    ]
+  },
+  "sources": [
+    {
+      "key": "nflverse-pbp-2024",
+      "manifest": "ratings-source-manifest.json",
+      "file": "nflverse-pbp-2024-2026-10-11.csv.gz",
+      "sha256": "23370d5d10f8104d80d46a1fc5e61f4f6f5a3263fe96fe2dd629913cfcb08c06",
+      "retrieved_at": "2026-10-11T16:46:41.777821+00:00"
+    },
+    {
+      "key": "nflverse-pbp-2025",
+      "manifest": "ratings-source-manifest.json",
+      "file": "nflverse-pbp-2025-2026-10-11.csv.gz",
+      "sha256": "2f135887790a013fd004e609e37096bb4816d5cc80b9f19122e1bad478961978",
+      "retrieved_at": "2026-10-11T16:46:41.794533+00:00"
+    },
+    {
+      "key": "nflverse-pbp",
+      "manifest": "week5-source-manifest.json",
+      "file": "nflverse-pbp-2026-10-06.csv",
+      "sha256": "9789312b0fa22aa94a5103c1b047b331681e4b2b375fbc4012ba4286312f1bda",
+      "retrieved_at": "2026-10-06T14:42:17.583592+00:00"
+    },
+    {
+      "key": "nflverse-games",
+      "manifest": "ratings-source-manifest.json",
+      "file": "nflverse-games-2026-10-11.csv",
+      "sha256": "a40bb159d68a39449969d7d7e98faf0eafae2562ec96a4227e67f24e3fe1d65f",
+      "retrieved_at": "2026-10-11T16:46:37.368797+00:00"
+    }
+  ]
+}

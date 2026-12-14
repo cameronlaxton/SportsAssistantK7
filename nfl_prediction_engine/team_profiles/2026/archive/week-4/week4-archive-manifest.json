@@ -1,0 +1,137 @@
+{
+  "archived_at": "2026-10-06T14:59:56.075007+00:00",
+  "files": [
+    {
+      "file": "arizona-cardinals.md",
+      "sha256": "fd5ecae3a30ca08317c40701c51c91dc261208b128501069e5f2d7835423f0a6"
+    },
+    {
+      "file": "atlanta-falcons.md",
+      "sha256": "cfe7a3cdbec8bdce57386f40586984badfb1d47170ce457f5e251a32dd74f089"
+    },
+    {
+      "file": "baltimore-ravens.md",
+      "sha256": "a7c1643cb256cc22d0132c3e9a2fe42daff060b7cb94d1b3aa85a78cf11f6b8f"
+    },
+    {
+      "file": "buffalo-bills.md",
+      "sha256": "c9c31f55bcf22549f5edad9b71bcf3419c2ec47faef6a241e367659b12b26b8d"
+    },
+    {
+      "file": "carolina-panthers.md",
+      "sha256": "5c37523bfc1f946cf5655009c243708bc0a57eabf41b4ebc47d13dd7699e5b5b"
+    },
+    {
+      "file": "chicago-bears.md",
+      "sha256": "7d0ae686618a7d70ddb3a5998e33350aade9627db4182d79a6332b6705b9d572"
+    },
+    {
+      "file": "cincinnati-bengals.md",
+      "sha256": "e4fd99925f94a94f4991dc53d783dc5adc474dd0d5d972a023d69e072a0d7b20"
+    },
+    {
+      "file": "cleveland-browns.md",
+      "sha256": "896b594f1b87cce842bd1376730d064f3430dd445d5fdaacb6aaf6e58d28fa48"
+    },
+    {
+      "file": "dallas-cowboys.md",
+      "sha256": "d8493deef308a3e07e2198bed9dbb0924a2571616b0bd10ff55609afa75ed2ed"
+    },
+    {
+      "file": "denver-broncos.md",
+      "sha256": "3df4b9315939f41889d2f8482315e155ed9d51626414c2fd323e83b3da93a3fe"
+    },
+    {
+      "file": "detroit-lions.md",
+      "sha256": "8426eb6d1f2148bcd6cbb28605ca4e0b4783b0173ad41e2d18f5b09694e13a4f"
+    },
+    {
+      "file": "green-bay-packers.md",
+      "sha256": "c604c6091c4159a4fc175407d68608124ac20db14ec96226e32a5e59bc8705e1"
+    },
+    {
+      "file": "houston-texans.md",
+      "sha256": "34765363fd3fb1a91289c4382e39f1795568604238227702f09b32b879a54617"
+    },
+    {
+      "file": "indianapolis-colts.md",
+      "sha256": "1234ff2541ed75b69636cce7673435d72189852654007f67d4def1ee01b6a593"
+    },
+    {
+      "file": "jacksonville-jaguars.md",
+      "sha256": "22c91858231b9d54358ecec7ec99ff7e834dbc89ccfd7df4d857f7bb4689be3a"
+    },
+    {
+      "file": "kansas-city-chiefs.md",
+      "sha256": "8a4b6cfd88cd0e6307a3232c61ec3e8109dfb243f5424dd8c2e0143a831c1966"
+    },
+    {
+      "file": "las-vegas-raiders.md",
+      "sha256": "d7284fe749f0cb6876d30291dadfbbff600efc3eaa29f579f2281926a4c38720"
+    },
+    {
+      "file": "los-angeles-chargers.md",
+      "sha256": "e62ab946adac900774484e610b1d911e3ee21e2be3da7dcddaeb7c95e0018df0"
+    },
+    {
+      "file": "los-angeles-rams.md",
+      "sha256": "7b81fea9096426eaf7e2ec5726913530fa29dc048f5c568c07f75a8115ed18d6"
+    },
+    {
+      "file": "miami-dolphins.md",
+      "sha256": "51e4bb6ede6a3769cd25b3795a56878558024f22aabf94e6f537795fcafa7c36"
+    },
+    {
+      "file": "minnesota-vikings.md",
+      "sha256": "c7222783c2f2a99c0e341d0ffbf1364af581135d2700ca74a6b048ec1f9b563f"
+    },
+    {
+      "file": "new-england-patriots.md",
+      "sha256": "bfb28c88c19f453b3f3cbaf537564b485726782f5daef6680e2ebf556b6aeb2f"
+    },
+    {
+      "file": "new-orleans-saints.md",
+      "sha256": "7e427d58b4704b502ff2d5b91467f770de2f340d815164ab0e0450ae585b065b"
+    },
+    {
+      "file": "new-york-giants.md",
+      "sha256": "43061ba352f5253c060a44b2ea31c7b74b1cc6ae100b4198f3835ad22644f623"
+    },
+    {
+      "file": "new-york-jets.md",
+      "sha256": "55c342239e60b09906297d7df857a67d0bcafe63bef8b4ae6bed59e71777ff60"
+    },
+    {
+      "file": "philadelphia-eagles.md",
+      "sha256": "fd974635f044053d877616987183c3ead2024323863aa8b66395d1c5ba344c47"
+    },
+    {
+      "file": "pittsburgh-steelers.md",
+      "sha256": "73230c6394f32dad27ebd6f72fa16cdd3228f6d79c04ee49c9fce105ce91b9ea"
+    },
+    {
+      "file": "san-francisco-49ers.md",
+      "sha256": "022536c7ee026ab5be839eae1a5d446ee54bf76693819e92d7b3f5716be6fa8f"
+    },
+    {
+      "file": "seattle-seahawks.md",
+      "sha256": "7cd82a5e1512c0c77d067c8c981cccd54247861d1d7091f4eccf1751994e4951"
+    },
+    {
+      "file": "tampa-bay-buccaneers.md",
+      "sha256": "0ff3b4bd61d436f4b56917e85c635705be60527899113af9018532b6dfb32edb"
+    },
+    {
+      "file": "tennessee-titans.md",
+      "sha256": "099c70f9d05c9c1632602096e4e32fb83812fe9467c52cbcee1e63b2575d777e"
+    },
+    {
+      "file": "washington-commanders.md",
+      "sha256": "a020ca1c62432beb3264046dc5618f2d8c5dd2ecd1586c20c0dbede186396bee"
+    },
+    {
+      "file": "README.md",
+      "sha256": "2d95c1816e8107cb059fe49e1ee9d98d6dfbc082ec317748aa089f05a029217c"
+    }
+  ]
+}

@@ -1,0 +1,2250 @@
+{
+  "reports": [
+    {
+      "report_version": "1.0.0",
+      "player": "J.K. Dobbins",
+      "stat": "rushing_yards",
+      "season": 2026,
+      "current_role": "2026 Denver lead running back with Bo Nix",
+      "as_of": "2026-10-13T15:08:45.056621-04:00",
+      "analyst_view": {
+        "selection": "Under 49.5 preferred; under 47.5 requires a stronger price case",
+        "stance": "watch",
+        "reason": "Four of five 2026 games below 50; Seattle Weeks 1-4 run EPA allowed -0.18 (5th), a dated contextual baseline.",
+        "counterargument": "Latest game was 18 carries for 68 yards; 2025 lead-back efficiency and production were materially stronger.",
+        "falsifier": "Denver establishes a lead and gives Dobbins a workload near his latest 18 carries, or Seattle loses important run defenders.",
+        "evidence": [
+          {
+            "ref": "https://www.denverbroncos.com/team/players-roster/j-k-dobbins/logs/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        ],
+        "conditions": [
+          "Named sportsbook prop price not verified. Aggregator quotes must be confirmed at the book.",
+          "Recheck Leonard Williams ankle and other Seattle defensive availability."
+        ]
+      },
+      "forecast": null,
+      "windows": {
+        "last_5": {
+          "games": 5,
+          "observed": 5,
+          "missing": 0,
+          "values": [
+            68,
+            40,
+            49,
+            36,
+            36
+          ],
+          "game_ids": [
+            "2026-Dobbins-2026-10-11",
+            "2026-Dobbins-2026-10-04",
+            "2026-Dobbins-2026-09-27",
+            "2026-Dobbins-2026-09-20",
+            "2026-Dobbins-2026-09-14"
+          ],
+          "seasons": [
+            2026
+          ],
+          "mean": 45.8,
+          "median": 40.0,
+          "historical_p20": 36,
+          "historical_p80": 49,
+          "minimum": 36,
+          "zeros": 0
+        },
+        "last_10": {
+          "games": 10,
+          "observed": 10,
+          "missing": 0,
+          "values": [
+            68,
+            40,
+            49,
+            36,
+            36,
+            77,
+            61,
+            111,
+            81,
+            40
+          ],
+          "game_ids": [
+            "2026-Dobbins-2026-10-11",
+            "2026-Dobbins-2026-10-04",
+            "2026-Dobbins-2026-09-27",
+            "2026-Dobbins-2026-09-20",
+            "2026-Dobbins-2026-09-14",
+            "2025-Dobbins-2025-11-06",
+            "2025-Dobbins-2025-11-02",
+            "2025-Dobbins-2025-10-26",
+            "2025-Dobbins-2025-10-19",
+            "2025-Dobbins-2025-10-12"
+          ],
+          "seasons": [
+            2025,
+            2026
+          ],
+          "mean": 59.9,
+          "median": 55.0,
+          "historical_p20": 36,
+          "historical_p80": 77,
+          "minimum": 36,
+          "zeros": 0
+        },
+        "season": {
+          "games": 5,
+          "observed": 5,
+          "missing": 0,
+          "values": [
+            68,
+            40,
+            49,
+            36,
+            36
+          ],
+          "game_ids": [
+            "2026-Dobbins-2026-10-11",
+            "2026-Dobbins-2026-10-04",
+            "2026-Dobbins-2026-09-27",
+            "2026-Dobbins-2026-09-20",
+            "2026-Dobbins-2026-09-14"
+          ],
+          "seasons": [
+            2026
+          ],
+          "mean": 45.8,
+          "median": 40.0,
+          "historical_p20": 36,
+          "historical_p80": 49,
+          "minimum": 36,
+          "zeros": 0
+        },
+        "current_role": {
+          "games": 5,
+          "observed": 5,
+          "missing": 0,
+          "values": [
+            68,
+            40,
+            49,
+            36,
+            36
+          ],
+          "game_ids": [
+            "2026-Dobbins-2026-10-11",
+            "2026-Dobbins-2026-10-04",
+            "2026-Dobbins-2026-09-27",
+            "2026-Dobbins-2026-09-20",
+            "2026-Dobbins-2026-09-14"
+          ],
+          "seasons": [
+            2026
+          ],
+          "mean": 45.8,
+          "median": 40.0,
+          "historical_p20": 36,
+          "historical_p80": 49,
+          "minimum": 36,
+          "zeros": 0
+        }
+      },
+      "thresholds": [
+        {
+          "at_least": 40,
+          "windows": {
+            "last_5": {
+              "hits": 3,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.6
+            },
+            "last_10": {
+              "hits": 8,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.8
+            },
+            "season": {
+              "hits": 3,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.6
+            },
+            "current_role": {
+              "hits": 3,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.6
+            }
+          }
+        },
+        {
+          "at_least": 48,
+          "windows": {
+            "last_5": {
+              "hits": 2,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.4
+            },
+            "last_10": {
+              "hits": 6,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.6
+            },
+            "season": {
+              "hits": 2,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.4
+            },
+            "current_role": {
+              "hits": 2,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.4
+            }
+          }
+        },
+        {
+          "at_least": 50,
+          "windows": {
+            "last_5": {
+              "hits": 1,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.2
+            },
+            "last_10": {
+              "hits": 5,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            },
+            "season": {
+              "hits": 1,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.2
+            },
+            "current_role": {
+              "hits": 1,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.2
+            }
+          }
+        },
+        {
+          "at_least": 60,
+          "windows": {
+            "last_5": {
+              "hits": 1,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.2
+            },
+            "last_10": {
+              "hits": 5,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            },
+            "season": {
+              "hits": 1,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.2
+            },
+            "current_role": {
+              "hits": 1,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.2
+            }
+          }
+        },
+        {
+          "at_least": 70,
+          "windows": {
+            "last_5": {
+              "hits": 0,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.0
+            },
+            "last_10": {
+              "hits": 3,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.3
+            },
+            "season": {
+              "hits": 0,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.0
+            },
+            "current_role": {
+              "hits": 0,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.0
+            }
+          }
+        }
+      ],
+      "opportunity": {
+        "rushing_attempts": {
+          "last_5": {
+            "games": 5,
+            "observed": 5,
+            "missing": 0,
+            "values": [
+              18,
+              11,
+              17,
+              10,
+              8
+            ],
+            "game_ids": [
+              "2026-Dobbins-2026-10-11",
+              "2026-Dobbins-2026-10-04",
+              "2026-Dobbins-2026-09-27",
+              "2026-Dobbins-2026-09-20",
+              "2026-Dobbins-2026-09-14"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 12.8,
+            "median": 11.0,
+            "historical_p20": 8,
+            "historical_p80": 17,
+            "minimum": 8,
+            "zeros": 0
+          },
+          "last_10": {
+            "games": 10,
+            "observed": 10,
+            "missing": 0,
+            "values": [
+              18,
+              11,
+              17,
+              10,
+              8,
+              18,
+              15,
+              15,
+              14,
+              14
+            ],
+            "game_ids": [
+              "2026-Dobbins-2026-10-11",
+              "2026-Dobbins-2026-10-04",
+              "2026-Dobbins-2026-09-27",
+              "2026-Dobbins-2026-09-20",
+              "2026-Dobbins-2026-09-14",
+              "2025-Dobbins-2025-11-06",
+              "2025-Dobbins-2025-11-02",
+              "2025-Dobbins-2025-10-26",
+              "2025-Dobbins-2025-10-19",
+              "2025-Dobbins-2025-10-12"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 14.0,
+            "median": 14.5,
+            "historical_p20": 10,
+            "historical_p80": 17,
+            "minimum": 8,
+            "zeros": 0
+          },
+          "season": {
+            "games": 5,
+            "observed": 5,
+            "missing": 0,
+            "values": [
+              18,
+              11,
+              17,
+              10,
+              8
+            ],
+            "game_ids": [
+              "2026-Dobbins-2026-10-11",
+              "2026-Dobbins-2026-10-04",
+              "2026-Dobbins-2026-09-27",
+              "2026-Dobbins-2026-09-20",
+              "2026-Dobbins-2026-09-14"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 12.8,
+            "median": 11.0,
+            "historical_p20": 8,
+            "historical_p80": 17,
+            "minimum": 8,
+            "zeros": 0
+          },
+          "current_role": {
+            "games": 5,
+            "observed": 5,
+            "missing": 0,
+            "values": [
+              18,
+              11,
+              17,
+              10,
+              8
+            ],
+            "game_ids": [
+              "2026-Dobbins-2026-10-11",
+              "2026-Dobbins-2026-10-04",
+              "2026-Dobbins-2026-09-27",
+              "2026-Dobbins-2026-09-20",
+              "2026-Dobbins-2026-09-14"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 12.8,
+            "median": 11.0,
+            "historical_p20": 8,
+            "historical_p80": 17,
+            "minimum": 8,
+            "zeros": 0
+          }
+        }
+      },
+      "offers": [],
+      "excluded": [],
+      "sources": [
+        {
+          "game_id": "2026-Dobbins-2026-10-11",
+          "completed_at": "2026-10-11T23:59:59-04:00",
+          "season": 2026,
+          "role": "2026 Denver lead running back with Bo Nix",
+          "evidence": {
+            "ref": "https://www.denverbroncos.com/team/players-roster/j-k-dobbins/logs/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        },
+        {
+          "game_id": "2026-Dobbins-2026-10-04",
+          "completed_at": "2026-10-04T23:59:59-04:00",
+          "season": 2026,
+          "role": "2026 Denver lead running back with Bo Nix",
+          "evidence": {
+            "ref": "https://www.denverbroncos.com/team/players-roster/j-k-dobbins/logs/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        },
+        {
+          "game_id": "2026-Dobbins-2026-09-27",
+          "completed_at": "2026-09-27T23:59:59-04:00",
+          "season": 2026,
+          "role": "2026 Denver lead running back with Bo Nix",
+          "evidence": {
+            "ref": "https://www.denverbroncos.com/team/players-roster/j-k-dobbins/logs/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        },
+        {
+          "game_id": "2026-Dobbins-2026-09-20",
+          "completed_at": "2026-09-20T23:59:59-04:00",
+          "season": 2026,
+          "role": "2026 Denver lead running back with Bo Nix",
+          "evidence": {
+            "ref": "https://www.denverbroncos.com/team/players-roster/j-k-dobbins/logs/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        },
+        {
+          "game_id": "2026-Dobbins-2026-09-14",
+          "completed_at": "2026-09-14T23:59:59-04:00",
+          "season": 2026,
+          "role": "2026 Denver lead running back with Bo Nix",
+          "evidence": {
+            "ref": "https://www.denverbroncos.com/team/players-roster/j-k-dobbins/logs/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        },
+        {
+          "game_id": "2025-Dobbins-2025-11-06",
+          "completed_at": "2025-11-06T23:59:59-04:00",
+          "season": 2025,
+          "role": "2025 Denver lead back before foot injury",
+          "evidence": {
+            "ref": "https://www.nfl.com/players/j-k-dobbins/stats/logs/2025/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        },
+        {
+          "game_id": "2025-Dobbins-2025-11-02",
+          "completed_at": "2025-11-02T23:59:59-04:00",
+          "season": 2025,
+          "role": "2025 Denver lead back before foot injury",
+          "evidence": {
+            "ref": "https://www.nfl.com/players/j-k-dobbins/stats/logs/2025/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        },
+        {
+          "game_id": "2025-Dobbins-2025-10-26",
+          "completed_at": "2025-10-26T23:59:59-04:00",
+          "season": 2025,
+          "role": "2025 Denver lead back before foot injury",
+          "evidence": {
+            "ref": "https://www.nfl.com/players/j-k-dobbins/stats/logs/2025/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        },
+        {
+          "game_id": "2025-Dobbins-2025-10-19",
+          "completed_at": "2025-10-19T23:59:59-04:00",
+          "season": 2025,
+          "role": "2025 Denver lead back before foot injury",
+          "evidence": {
+            "ref": "https://www.nfl.com/players/j-k-dobbins/stats/logs/2025/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        },
+        {
+          "game_id": "2025-Dobbins-2025-10-12",
+          "completed_at": "2025-10-12T23:59:59-04:00",
+          "season": 2025,
+          "role": "2025 Denver lead back before foot injury",
+          "evidence": {
+            "ref": "https://www.nfl.com/players/j-k-dobbins/stats/logs/2025/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        }
+      ],
+      "notes": [
+        "Historical counts and percentiles describe this sample; they are not forecast probabilities or guaranteed minimums.",
+        "Candidates are retained regardless of sample size, analyst stance or model verdict.",
+        "No quote supplied: analyst selections are watchlist or conditional ideas until an actual line and price are checked."
+      ]
+    },
+    {
+      "report_version": "1.0.0",
+      "player": "Bo Nix",
+      "stat": "passing_yards",
+      "season": 2026,
+      "current_role": "2026 Denver full-game starting quarterback",
+      "as_of": "2026-10-13T15:08:45.056621-04:00",
+      "analyst_view": {
+        "selection": "Under 204.5 or higher, price dependent",
+        "stance": "watch",
+        "reason": "Three of five games below 200; five-game attempts and efficiency show limited consistent downfield production; Seattle Weeks 1-4 pass EPA allowed -0.18 (4th), dated context.",
+        "counterargument": "Two 2026 games exceed 204.5; prior-season production and trailing volume are stronger countercases.",
+        "falsifier": "Seattle creates a substantial early lead and Denver must throw at volume, or Seattle's coverage/protection matchup is materially weakened.",
+        "evidence": [
+          {
+            "ref": "https://www.denverbroncos.com/team/players-roster/bo-nix/logs/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        ],
+        "conditions": [
+          "Named sportsbook prop price not verified.",
+          "Do not treat last-five observed hit counts as a next-game probability."
+        ]
+      },
+      "forecast": null,
+      "windows": {
+        "last_5": {
+          "games": 5,
+          "observed": 5,
+          "missing": 0,
+          "values": [
+            123,
+            214,
+            186,
+            288,
+            131
+          ],
+          "game_ids": [
+            "2026-Nix-2026-10-11",
+            "2026-Nix-2026-10-04",
+            "2026-Nix-2026-09-27",
+            "2026-Nix-2026-09-20",
+            "2026-Nix-2026-09-14"
+          ],
+          "seasons": [
+            2026
+          ],
+          "mean": 188.4,
+          "median": 186.0,
+          "historical_p20": 123,
+          "historical_p80": 214,
+          "minimum": 123,
+          "zeros": 0
+        },
+        "last_10": {
+          "games": 10,
+          "observed": 10,
+          "missing": 0,
+          "values": [
+            123,
+            214,
+            186,
+            288,
+            131,
+            279,
+            141,
+            182,
+            352,
+            302
+          ],
+          "game_ids": [
+            "2026-Nix-2026-10-11",
+            "2026-Nix-2026-10-04",
+            "2026-Nix-2026-09-27",
+            "2026-Nix-2026-09-20",
+            "2026-Nix-2026-09-14",
+            "2025-Nix-2026-01-17",
+            "2025-Nix-2026-01-04",
+            "2025-Nix-2025-12-25",
+            "2025-Nix-2025-12-21",
+            "2025-Nix-2025-12-14"
+          ],
+          "seasons": [
+            2025,
+            2026
+          ],
+          "mean": 219.8,
+          "median": 200.0,
+          "historical_p20": 131,
+          "historical_p80": 288,
+          "minimum": 123,
+          "zeros": 0
+        },
+        "season": {
+          "games": 5,
+          "observed": 5,
+          "missing": 0,
+          "values": [
+            123,
+            214,
+            186,
+            288,
+            131
+          ],
+          "game_ids": [
+            "2026-Nix-2026-10-11",
+            "2026-Nix-2026-10-04",
+            "2026-Nix-2026-09-27",
+            "2026-Nix-2026-09-20",
+            "2026-Nix-2026-09-14"
+          ],
+          "seasons": [
+            2026
+          ],
+          "mean": 188.4,
+          "median": 186.0,
+          "historical_p20": 123,
+          "historical_p80": 214,
+          "minimum": 123,
+          "zeros": 0
+        },
+        "current_role": {
+          "games": 5,
+          "observed": 5,
+          "missing": 0,
+          "values": [
+            123,
+            214,
+            186,
+            288,
+            131
+          ],
+          "game_ids": [
+            "2026-Nix-2026-10-11",
+            "2026-Nix-2026-10-04",
+            "2026-Nix-2026-09-27",
+            "2026-Nix-2026-09-20",
+            "2026-Nix-2026-09-14"
+          ],
+          "seasons": [
+            2026
+          ],
+          "mean": 188.4,
+          "median": 186.0,
+          "historical_p20": 123,
+          "historical_p80": 214,
+          "minimum": 123,
+          "zeros": 0
+        }
+      },
+      "thresholds": [
+        {
+          "at_least": 175,
+          "windows": {
+            "last_5": {
+              "hits": 3,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.6
+            },
+            "last_10": {
+              "hits": 7,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.7
+            },
+            "season": {
+              "hits": 3,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.6
+            },
+            "current_role": {
+              "hits": 3,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.6
+            }
+          }
+        },
+        {
+          "at_least": 200,
+          "windows": {
+            "last_5": {
+              "hits": 2,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.4
+            },
+            "last_10": {
+              "hits": 5,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            },
+            "season": {
+              "hits": 2,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.4
+            },
+            "current_role": {
+              "hits": 2,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.4
+            }
+          }
+        },
+        {
+          "at_least": 205,
+          "windows": {
+            "last_5": {
+              "hits": 2,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.4
+            },
+            "last_10": {
+              "hits": 5,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            },
+            "season": {
+              "hits": 2,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.4
+            },
+            "current_role": {
+              "hits": 2,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.4
+            }
+          }
+        },
+        {
+          "at_least": 207,
+          "windows": {
+            "last_5": {
+              "hits": 2,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.4
+            },
+            "last_10": {
+              "hits": 5,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            },
+            "season": {
+              "hits": 2,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.4
+            },
+            "current_role": {
+              "hits": 2,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.4
+            }
+          }
+        },
+        {
+          "at_least": 225,
+          "windows": {
+            "last_5": {
+              "hits": 1,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.2
+            },
+            "last_10": {
+              "hits": 4,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.4
+            },
+            "season": {
+              "hits": 1,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.2
+            },
+            "current_role": {
+              "hits": 1,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.2
+            }
+          }
+        },
+        {
+          "at_least": 250,
+          "windows": {
+            "last_5": {
+              "hits": 1,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.2
+            },
+            "last_10": {
+              "hits": 4,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.4
+            },
+            "season": {
+              "hits": 1,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.2
+            },
+            "current_role": {
+              "hits": 1,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.2
+            }
+          }
+        }
+      ],
+      "opportunity": {
+        "passing_attempts": {
+          "last_5": {
+            "games": 5,
+            "observed": 5,
+            "missing": 0,
+            "values": [
+              27,
+              42,
+              34,
+              31,
+              28
+            ],
+            "game_ids": [
+              "2026-Nix-2026-10-11",
+              "2026-Nix-2026-10-04",
+              "2026-Nix-2026-09-27",
+              "2026-Nix-2026-09-20",
+              "2026-Nix-2026-09-14"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 32.4,
+            "median": 31.0,
+            "historical_p20": 27,
+            "historical_p80": 34,
+            "minimum": 27,
+            "zeros": 0
+          },
+          "last_10": {
+            "games": 10,
+            "observed": 10,
+            "missing": 0,
+            "values": [
+              27,
+              42,
+              34,
+              31,
+              28,
+              46,
+              23,
+              38,
+              47,
+              34
+            ],
+            "game_ids": [
+              "2026-Nix-2026-10-11",
+              "2026-Nix-2026-10-04",
+              "2026-Nix-2026-09-27",
+              "2026-Nix-2026-09-20",
+              "2026-Nix-2026-09-14",
+              "2025-Nix-2026-01-17",
+              "2025-Nix-2026-01-04",
+              "2025-Nix-2025-12-25",
+              "2025-Nix-2025-12-21",
+              "2025-Nix-2025-12-14"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 35.0,
+            "median": 34.0,
+            "historical_p20": 27,
+            "historical_p80": 42,
+            "minimum": 23,
+            "zeros": 0
+          },
+          "season": {
+            "games": 5,
+            "observed": 5,
+            "missing": 0,
+            "values": [
+              27,
+              42,
+              34,
+              31,
+              28
+            ],
+            "game_ids": [
+              "2026-Nix-2026-10-11",
+              "2026-Nix-2026-10-04",
+              "2026-Nix-2026-09-27",
+              "2026-Nix-2026-09-20",
+              "2026-Nix-2026-09-14"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 32.4,
+            "median": 31.0,
+            "historical_p20": 27,
+            "historical_p80": 34,
+            "minimum": 27,
+            "zeros": 0
+          },
+          "current_role": {
+            "games": 5,
+            "observed": 5,
+            "missing": 0,
+            "values": [
+              27,
+              42,
+              34,
+              31,
+              28
+            ],
+            "game_ids": [
+              "2026-Nix-2026-10-11",
+              "2026-Nix-2026-10-04",
+              "2026-Nix-2026-09-27",
+              "2026-Nix-2026-09-20",
+              "2026-Nix-2026-09-14"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 32.4,
+            "median": 31.0,
+            "historical_p20": 27,
+            "historical_p80": 34,
+            "minimum": 27,
+            "zeros": 0
+          }
+        }
+      },
+      "offers": [],
+      "excluded": [],
+      "sources": [
+        {
+          "game_id": "2026-Nix-2026-10-11",
+          "completed_at": "2026-10-11T23:59:59-04:00",
+          "season": 2026,
+          "role": "2026 Denver full-game starting quarterback",
+          "evidence": {
+            "ref": "https://www.denverbroncos.com/team/players-roster/bo-nix/logs/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        },
+        {
+          "game_id": "2026-Nix-2026-10-04",
+          "completed_at": "2026-10-04T23:59:59-04:00",
+          "season": 2026,
+          "role": "2026 Denver full-game starting quarterback",
+          "evidence": {
+            "ref": "https://www.denverbroncos.com/team/players-roster/bo-nix/logs/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        },
+        {
+          "game_id": "2026-Nix-2026-09-27",
+          "completed_at": "2026-09-27T23:59:59-04:00",
+          "season": 2026,
+          "role": "2026 Denver full-game starting quarterback",
+          "evidence": {
+            "ref": "https://www.denverbroncos.com/team/players-roster/bo-nix/logs/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        },
+        {
+          "game_id": "2026-Nix-2026-09-20",
+          "completed_at": "2026-09-20T23:59:59-04:00",
+          "season": 2026,
+          "role": "2026 Denver full-game starting quarterback",
+          "evidence": {
+            "ref": "https://www.denverbroncos.com/team/players-roster/bo-nix/logs/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        },
+        {
+          "game_id": "2026-Nix-2026-09-14",
+          "completed_at": "2026-09-14T23:59:59-04:00",
+          "season": 2026,
+          "role": "2026 Denver full-game starting quarterback",
+          "evidence": {
+            "ref": "https://www.denverbroncos.com/team/players-roster/bo-nix/logs/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        },
+        {
+          "game_id": "2025-Nix-2026-01-17",
+          "completed_at": "2026-01-17T23:59:59-04:00",
+          "season": 2025,
+          "role": "2025 Denver starter",
+          "evidence": {
+            "ref": "https://www.denverbroncos.com/team/players-roster/bo-nix/logs/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        },
+        {
+          "game_id": "2025-Nix-2026-01-04",
+          "completed_at": "2026-01-04T23:59:59-04:00",
+          "season": 2025,
+          "role": "2025 Denver starter",
+          "evidence": {
+            "ref": "https://www.nfl.com/players/bo-nix/stats/logs/2025/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        },
+        {
+          "game_id": "2025-Nix-2025-12-25",
+          "completed_at": "2025-12-25T23:59:59-04:00",
+          "season": 2025,
+          "role": "2025 Denver starter",
+          "evidence": {
+            "ref": "https://www.nfl.com/players/bo-nix/stats/logs/2025/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        },
+        {
+          "game_id": "2025-Nix-2025-12-21",
+          "completed_at": "2025-12-21T23:59:59-04:00",
+          "season": 2025,
+          "role": "2025 Denver starter",
+          "evidence": {
+            "ref": "https://www.nfl.com/players/bo-nix/stats/logs/2025/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        },
+        {
+          "game_id": "2025-Nix-2025-12-14",
+          "completed_at": "2025-12-14T23:59:59-04:00",
+          "season": 2025,
+          "role": "2025 Denver starter",
+          "evidence": {
+            "ref": "https://www.nfl.com/players/bo-nix/stats/logs/2025/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        }
+      ],
+      "notes": [
+        "Historical counts and percentiles describe this sample; they are not forecast probabilities or guaranteed minimums.",
+        "Candidates are retained regardless of sample size, analyst stance or model verdict.",
+        "No quote supplied: analyst selections are watchlist or conditional ideas until an actual line and price are checked."
+      ]
+    },
+    {
+      "report_version": "1.0.0",
+      "player": "Jaxon Smith-Njigba",
+      "stat": "receiving_yards",
+      "season": 2026,
+      "current_role": "2026 Seattle featured WR with Darnold full-game starter (Weeks 3-5)",
+      "as_of": "2026-10-13T15:08:45.056621-04:00",
+      "analyst_view": {
+        "selection": "75+ receiving yards as an alternate watchlist; compare price with main 89.5-90.5",
+        "stance": "watch",
+        "reason": "At least 75 yards in all five 2026 games; high historical target share in profile; Denver secondary has Monday injury uncertainties.",
+        "counterargument": "Ankle limited estimate; Surtain could return. Postseason low-output games remain in the last-ten sample.",
+        "falsifier": "Limited routes or ankle impairment; Denver regains healthy coverage and Seattle successfully runs at low pass volume.",
+        "evidence": [
+          {
+            "ref": "https://www.seahawks.com/team/players-roster/jaxon-smith-njigba/logs/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        ],
+        "conditions": [
+          "Require JSN active with normal workload expected.",
+          "Lower alternate price not verified; no executable recommendation.",
+          "No assumption that Surtain/Hufanga are ruled out."
+        ]
+      },
+      "forecast": null,
+      "windows": {
+        "last_5": {
+          "games": 5,
+          "observed": 5,
+          "missing": 0,
+          "values": [
+            102,
+            76,
+            128,
+            155,
+            122
+          ],
+          "game_ids": [
+            "2026-JSN-2026-10-11",
+            "2026-JSN-2026-10-04",
+            "2026-JSN-2026-09-27",
+            "2026-JSN-2026-09-20",
+            "2026-JSN-2026-09-09"
+          ],
+          "seasons": [
+            2026
+          ],
+          "mean": 116.6,
+          "median": 122.0,
+          "historical_p20": 76,
+          "historical_p80": 128,
+          "minimum": 76,
+          "zeros": 0
+        },
+        "last_10": {
+          "games": 10,
+          "observed": 10,
+          "missing": 0,
+          "values": [
+            102,
+            76,
+            128,
+            155,
+            122,
+            27,
+            153,
+            19,
+            84,
+            72
+          ],
+          "game_ids": [
+            "2026-JSN-2026-10-11",
+            "2026-JSN-2026-10-04",
+            "2026-JSN-2026-09-27",
+            "2026-JSN-2026-09-20",
+            "2026-JSN-2026-09-09",
+            "2025-JSN-2026-02-08",
+            "2025-JSN-2026-01-25",
+            "2025-JSN-2026-01-17",
+            "2025-JSN-2026-01-03",
+            "2025-JSN-2025-12-28"
+          ],
+          "seasons": [
+            2025,
+            2026
+          ],
+          "mean": 93.8,
+          "median": 93.0,
+          "historical_p20": 27,
+          "historical_p80": 128,
+          "minimum": 19,
+          "zeros": 0
+        },
+        "season": {
+          "games": 5,
+          "observed": 5,
+          "missing": 0,
+          "values": [
+            102,
+            76,
+            128,
+            155,
+            122
+          ],
+          "game_ids": [
+            "2026-JSN-2026-10-11",
+            "2026-JSN-2026-10-04",
+            "2026-JSN-2026-09-27",
+            "2026-JSN-2026-09-20",
+            "2026-JSN-2026-09-09"
+          ],
+          "seasons": [
+            2026
+          ],
+          "mean": 116.6,
+          "median": 122.0,
+          "historical_p20": 76,
+          "historical_p80": 128,
+          "minimum": 76,
+          "zeros": 0
+        },
+        "current_role": {
+          "games": 3,
+          "observed": 3,
+          "missing": 0,
+          "values": [
+            102,
+            76,
+            128
+          ],
+          "game_ids": [
+            "2026-JSN-2026-10-11",
+            "2026-JSN-2026-10-04",
+            "2026-JSN-2026-09-27"
+          ],
+          "seasons": [
+            2026
+          ],
+          "mean": 102.0,
+          "median": 102.0,
+          "historical_p20": 76,
+          "historical_p80": 102,
+          "minimum": 76,
+          "zeros": 0
+        }
+      },
+      "thresholds": [
+        {
+          "at_least": 60,
+          "windows": {
+            "last_5": {
+              "hits": 5,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 1.0
+            },
+            "last_10": {
+              "hits": 8,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.8
+            },
+            "season": {
+              "hits": 5,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 1.0
+            },
+            "current_role": {
+              "hits": 3,
+              "observed": 3,
+              "missing": 0,
+              "historical_hit_rate": 1.0
+            }
+          }
+        },
+        {
+          "at_least": 75,
+          "windows": {
+            "last_5": {
+              "hits": 5,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 1.0
+            },
+            "last_10": {
+              "hits": 7,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.7
+            },
+            "season": {
+              "hits": 5,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 1.0
+            },
+            "current_role": {
+              "hits": 3,
+              "observed": 3,
+              "missing": 0,
+              "historical_hit_rate": 1.0
+            }
+          }
+        },
+        {
+          "at_least": 90,
+          "windows": {
+            "last_5": {
+              "hits": 4,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.8
+            },
+            "last_10": {
+              "hits": 5,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            },
+            "season": {
+              "hits": 4,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.8
+            },
+            "current_role": {
+              "hits": 2,
+              "observed": 3,
+              "missing": 0,
+              "historical_hit_rate": 0.6666666666666666
+            }
+          }
+        },
+        {
+          "at_least": 100,
+          "windows": {
+            "last_5": {
+              "hits": 4,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.8
+            },
+            "last_10": {
+              "hits": 5,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            },
+            "season": {
+              "hits": 4,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.8
+            },
+            "current_role": {
+              "hits": 2,
+              "observed": 3,
+              "missing": 0,
+              "historical_hit_rate": 0.6666666666666666
+            }
+          }
+        },
+        {
+          "at_least": 125,
+          "windows": {
+            "last_5": {
+              "hits": 2,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.4
+            },
+            "last_10": {
+              "hits": 3,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.3
+            },
+            "season": {
+              "hits": 2,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.4
+            },
+            "current_role": {
+              "hits": 1,
+              "observed": 3,
+              "missing": 0,
+              "historical_hit_rate": 0.3333333333333333
+            }
+          }
+        }
+      ],
+      "opportunity": {
+        "targets": {
+          "last_5": {
+            "games": 5,
+            "observed": 4,
+            "missing": 1,
+            "values": [
+              null,
+              6,
+              14,
+              11,
+              11
+            ],
+            "game_ids": [
+              "2026-JSN-2026-10-11",
+              "2026-JSN-2026-10-04",
+              "2026-JSN-2026-09-27",
+              "2026-JSN-2026-09-20",
+              "2026-JSN-2026-09-09"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 10.5,
+            "median": 11.0,
+            "historical_p20": 6,
+            "historical_p80": 11,
+            "minimum": 6,
+            "zeros": 0
+          },
+          "last_10": {
+            "games": 10,
+            "observed": 4,
+            "missing": 6,
+            "values": [
+              null,
+              6,
+              14,
+              11,
+              11,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "game_ids": [
+              "2026-JSN-2026-10-11",
+              "2026-JSN-2026-10-04",
+              "2026-JSN-2026-09-27",
+              "2026-JSN-2026-09-20",
+              "2026-JSN-2026-09-09",
+              "2025-JSN-2026-02-08",
+              "2025-JSN-2026-01-25",
+              "2025-JSN-2026-01-17",
+              "2025-JSN-2026-01-03",
+              "2025-JSN-2025-12-28"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 10.5,
+            "median": 11.0,
+            "historical_p20": 6,
+            "historical_p80": 11,
+            "minimum": 6,
+            "zeros": 0
+          },
+          "season": {
+            "games": 5,
+            "observed": 4,
+            "missing": 1,
+            "values": [
+              null,
+              6,
+              14,
+              11,
+              11
+            ],
+            "game_ids": [
+              "2026-JSN-2026-10-11",
+              "2026-JSN-2026-10-04",
+              "2026-JSN-2026-09-27",
+              "2026-JSN-2026-09-20",
+              "2026-JSN-2026-09-09"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 10.5,
+            "median": 11.0,
+            "historical_p20": 6,
+            "historical_p80": 11,
+            "minimum": 6,
+            "zeros": 0
+          },
+          "current_role": {
+            "games": 3,
+            "observed": 2,
+            "missing": 1,
+            "values": [
+              null,
+              6,
+              14
+            ],
+            "game_ids": [
+              "2026-JSN-2026-10-11",
+              "2026-JSN-2026-10-04",
+              "2026-JSN-2026-09-27"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 10.0,
+            "median": 10.0,
+            "historical_p20": 6,
+            "historical_p80": 6,
+            "minimum": 6,
+            "zeros": 0
+          }
+        }
+      },
+      "offers": [],
+      "excluded": [],
+      "sources": [
+        {
+          "game_id": "2026-JSN-2026-10-11",
+          "completed_at": "2026-10-11T23:59:59-04:00",
+          "season": 2026,
+          "role": "2026 Seattle featured WR with Darnold full-game starter (Weeks 3-5)",
+          "evidence": {
+            "ref": "https://www.seahawks.com/team/players-roster/jaxon-smith-njigba/logs/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        },
+        {
+          "game_id": "2026-JSN-2026-10-04",
+          "completed_at": "2026-10-04T23:59:59-04:00",
+          "season": 2026,
+          "role": "2026 Seattle featured WR with Darnold full-game starter (Weeks 3-5)",
+          "evidence": {
+            "ref": "https://www.seahawks.com/team/players-roster/jaxon-smith-njigba/logs/ ; nfl_prediction_engine/team_profiles/2026/sources/nflverse-pbp-2026-10-06.csv",
+            "kind": "derived",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted. Targets for Weeks 1-4 derive from the release-bound nflverse capture; Week 5 targets missing."
+          }
+        },
+        {
+          "game_id": "2026-JSN-2026-09-27",
+          "completed_at": "2026-09-27T23:59:59-04:00",
+          "season": 2026,
+          "role": "2026 Seattle featured WR with Darnold full-game starter (Weeks 3-5)",
+          "evidence": {
+            "ref": "https://www.seahawks.com/team/players-roster/jaxon-smith-njigba/logs/ ; nfl_prediction_engine/team_profiles/2026/sources/nflverse-pbp-2026-10-06.csv",
+            "kind": "derived",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted. Targets for Weeks 1-4 derive from the release-bound nflverse capture; Week 5 targets missing."
+          }
+        },
+        {
+          "game_id": "2026-JSN-2026-09-20",
+          "completed_at": "2026-09-20T23:59:59-04:00",
+          "season": 2026,
+          "role": "2026 Seattle featured WR; mixed/Drew Lock QB regime",
+          "evidence": {
+            "ref": "https://www.seahawks.com/team/players-roster/jaxon-smith-njigba/logs/ ; nfl_prediction_engine/team_profiles/2026/sources/nflverse-pbp-2026-10-06.csv",
+            "kind": "derived",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted. Targets for Weeks 1-4 derive from the release-bound nflverse capture; Week 5 targets missing."
+          }
+        },
+        {
+          "game_id": "2026-JSN-2026-09-09",
+          "completed_at": "2026-09-09T23:59:59-04:00",
+          "season": 2026,
+          "role": "2026 Seattle featured WR; mixed/Drew Lock QB regime",
+          "evidence": {
+            "ref": "https://www.seahawks.com/team/players-roster/jaxon-smith-njigba/logs/ ; nfl_prediction_engine/team_profiles/2026/sources/nflverse-pbp-2026-10-06.csv",
+            "kind": "derived",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted. Targets for Weeks 1-4 derive from the release-bound nflverse capture; Week 5 targets missing."
+          }
+        },
+        {
+          "game_id": "2025-JSN-2026-02-08",
+          "completed_at": "2026-02-08T23:59:59-04:00",
+          "season": 2025,
+          "role": "2025 Seattle featured WR with Darnold; prior OC",
+          "evidence": {
+            "ref": "https://www.nfl.com/players/jaxon-smith-njigba/stats/logs/2025/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        },
+        {
+          "game_id": "2025-JSN-2026-01-25",
+          "completed_at": "2026-01-25T23:59:59-04:00",
+          "season": 2025,
+          "role": "2025 Seattle featured WR with Darnold; prior OC",
+          "evidence": {
+            "ref": "https://www.nfl.com/players/jaxon-smith-njigba/stats/logs/2025/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        },
+        {
+          "game_id": "2025-JSN-2026-01-17",
+          "completed_at": "2026-01-17T23:59:59-04:00",
+          "season": 2025,
+          "role": "2025 Seattle featured WR with Darnold; prior OC",
+          "evidence": {
+            "ref": "https://www.nfl.com/players/jaxon-smith-njigba/stats/logs/2025/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        },
+        {
+          "game_id": "2025-JSN-2026-01-03",
+          "completed_at": "2026-01-03T23:59:59-04:00",
+          "season": 2025,
+          "role": "2025 Seattle featured WR with Darnold; prior OC",
+          "evidence": {
+            "ref": "https://www.nfl.com/players/jaxon-smith-njigba/stats/logs/2025/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        },
+        {
+          "game_id": "2025-JSN-2025-12-28",
+          "completed_at": "2025-12-28T23:59:59-04:00",
+          "season": 2025,
+          "role": "2025 Seattle featured WR with Darnold; prior OC",
+          "evidence": {
+            "ref": "https://www.nfl.com/players/jaxon-smith-njigba/stats/logs/2025/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        }
+      ],
+      "notes": [
+        "Historical counts and percentiles describe this sample; they are not forecast probabilities or guaranteed minimums.",
+        "Candidates are retained regardless of sample size, analyst stance or model verdict.",
+        "Fewer than five comparable-role appearances: discuss the small sample and use sourced longer-term context.",
+        "Derived game results require the upstream source and transformation in their evidence notes.",
+        "No quote supplied: analyst selections are watchlist or conditional ideas until an actual line and price are checked."
+      ]
+    },
+    {
+      "report_version": "1.0.0",
+      "player": "Jaxon Smith-Njigba",
+      "stat": "receptions",
+      "season": 2026,
+      "current_role": "2026 Seattle featured WR with Darnold full-game starter (Weeks 3-5)",
+      "as_of": "2026-10-13T15:08:45.056621-04:00",
+      "analyst_view": {
+        "selection": "5+ receptions alternate watchlist; avoid blindly paying for 7+",
+        "stance": "watch",
+        "reason": "All five 2026 games have at least five catches, but latest two are exactly five.",
+        "counterargument": "Lower pass volume and ankle risk; lower alternate may be too expensive; current Darnold-role sample only three games.",
+        "falsifier": "Routes or targets reduced by ankle; low-volume Seattle passing script.",
+        "evidence": [
+          {
+            "ref": "https://www.seahawks.com/team/players-roster/jaxon-smith-njigba/logs/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        ],
+        "conditions": [
+          "No verified price on 5+ alternate."
+        ]
+      },
+      "forecast": null,
+      "windows": {
+        "last_5": {
+          "games": 5,
+          "observed": 5,
+          "missing": 0,
+          "values": [
+            5,
+            5,
+            10,
+            9,
+            8
+          ],
+          "game_ids": [
+            "2026-JSN-2026-10-11",
+            "2026-JSN-2026-10-04",
+            "2026-JSN-2026-09-27",
+            "2026-JSN-2026-09-20",
+            "2026-JSN-2026-09-09"
+          ],
+          "seasons": [
+            2026
+          ],
+          "mean": 7.4,
+          "median": 8.0,
+          "historical_p20": 5,
+          "historical_p80": 9,
+          "minimum": 5,
+          "zeros": 0
+        },
+        "last_10": {
+          "games": 10,
+          "observed": 10,
+          "missing": 0,
+          "values": [
+            5,
+            5,
+            10,
+            9,
+            8,
+            4,
+            10,
+            3,
+            6,
+            9
+          ],
+          "game_ids": [
+            "2026-JSN-2026-10-11",
+            "2026-JSN-2026-10-04",
+            "2026-JSN-2026-09-27",
+            "2026-JSN-2026-09-20",
+            "2026-JSN-2026-09-09",
+            "2025-JSN-2026-02-08",
+            "2025-JSN-2026-01-25",
+            "2025-JSN-2026-01-17",
+            "2025-JSN-2026-01-03",
+            "2025-JSN-2025-12-28"
+          ],
+          "seasons": [
+            2025,
+            2026
+          ],
+          "mean": 6.9,
+          "median": 7.0,
+          "historical_p20": 4,
+          "historical_p80": 9,
+          "minimum": 3,
+          "zeros": 0
+        },
+        "season": {
+          "games": 5,
+          "observed": 5,
+          "missing": 0,
+          "values": [
+            5,
+            5,
+            10,
+            9,
+            8
+          ],
+          "game_ids": [
+            "2026-JSN-2026-10-11",
+            "2026-JSN-2026-10-04",
+            "2026-JSN-2026-09-27",
+            "2026-JSN-2026-09-20",
+            "2026-JSN-2026-09-09"
+          ],
+          "seasons": [
+            2026
+          ],
+          "mean": 7.4,
+          "median": 8.0,
+          "historical_p20": 5,
+          "historical_p80": 9,
+          "minimum": 5,
+          "zeros": 0
+        },
+        "current_role": {
+          "games": 3,
+          "observed": 3,
+          "missing": 0,
+          "values": [
+            5,
+            5,
+            10
+          ],
+          "game_ids": [
+            "2026-JSN-2026-10-11",
+            "2026-JSN-2026-10-04",
+            "2026-JSN-2026-09-27"
+          ],
+          "seasons": [
+            2026
+          ],
+          "mean": 6.666666666666667,
+          "median": 5.0,
+          "historical_p20": 5,
+          "historical_p80": 5,
+          "minimum": 5,
+          "zeros": 0
+        }
+      },
+      "thresholds": [
+        {
+          "at_least": 4,
+          "windows": {
+            "last_5": {
+              "hits": 5,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 1.0
+            },
+            "last_10": {
+              "hits": 9,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.9
+            },
+            "season": {
+              "hits": 5,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 1.0
+            },
+            "current_role": {
+              "hits": 3,
+              "observed": 3,
+              "missing": 0,
+              "historical_hit_rate": 1.0
+            }
+          }
+        },
+        {
+          "at_least": 5,
+          "windows": {
+            "last_5": {
+              "hits": 5,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 1.0
+            },
+            "last_10": {
+              "hits": 8,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.8
+            },
+            "season": {
+              "hits": 5,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 1.0
+            },
+            "current_role": {
+              "hits": 3,
+              "observed": 3,
+              "missing": 0,
+              "historical_hit_rate": 1.0
+            }
+          }
+        },
+        {
+          "at_least": 6,
+          "windows": {
+            "last_5": {
+              "hits": 3,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.6
+            },
+            "last_10": {
+              "hits": 6,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.6
+            },
+            "season": {
+              "hits": 3,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.6
+            },
+            "current_role": {
+              "hits": 1,
+              "observed": 3,
+              "missing": 0,
+              "historical_hit_rate": 0.3333333333333333
+            }
+          }
+        },
+        {
+          "at_least": 7,
+          "windows": {
+            "last_5": {
+              "hits": 3,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.6
+            },
+            "last_10": {
+              "hits": 5,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            },
+            "season": {
+              "hits": 3,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.6
+            },
+            "current_role": {
+              "hits": 1,
+              "observed": 3,
+              "missing": 0,
+              "historical_hit_rate": 0.3333333333333333
+            }
+          }
+        },
+        {
+          "at_least": 8,
+          "windows": {
+            "last_5": {
+              "hits": 3,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.6
+            },
+            "last_10": {
+              "hits": 5,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            },
+            "season": {
+              "hits": 3,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.6
+            },
+            "current_role": {
+              "hits": 1,
+              "observed": 3,
+              "missing": 0,
+              "historical_hit_rate": 0.3333333333333333
+            }
+          }
+        }
+      ],
+      "opportunity": {
+        "targets": {
+          "last_5": {
+            "games": 5,
+            "observed": 4,
+            "missing": 1,
+            "values": [
+              null,
+              6,
+              14,
+              11,
+              11
+            ],
+            "game_ids": [
+              "2026-JSN-2026-10-11",
+              "2026-JSN-2026-10-04",
+              "2026-JSN-2026-09-27",
+              "2026-JSN-2026-09-20",
+              "2026-JSN-2026-09-09"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 10.5,
+            "median": 11.0,
+            "historical_p20": 6,
+            "historical_p80": 11,
+            "minimum": 6,
+            "zeros": 0
+          },
+          "last_10": {
+            "games": 10,
+            "observed": 4,
+            "missing": 6,
+            "values": [
+              null,
+              6,
+              14,
+              11,
+              11,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "game_ids": [
+              "2026-JSN-2026-10-11",
+              "2026-JSN-2026-10-04",
+              "2026-JSN-2026-09-27",
+              "2026-JSN-2026-09-20",
+              "2026-JSN-2026-09-09",
+              "2025-JSN-2026-02-08",
+              "2025-JSN-2026-01-25",
+              "2025-JSN-2026-01-17",
+              "2025-JSN-2026-01-03",
+              "2025-JSN-2025-12-28"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 10.5,
+            "median": 11.0,
+            "historical_p20": 6,
+            "historical_p80": 11,
+            "minimum": 6,
+            "zeros": 0
+          },
+          "season": {
+            "games": 5,
+            "observed": 4,
+            "missing": 1,
+            "values": [
+              null,
+              6,
+              14,
+              11,
+              11
+            ],
+            "game_ids": [
+              "2026-JSN-2026-10-11",
+              "2026-JSN-2026-10-04",
+              "2026-JSN-2026-09-27",
+              "2026-JSN-2026-09-20",
+              "2026-JSN-2026-09-09"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 10.5,
+            "median": 11.0,
+            "historical_p20": 6,
+            "historical_p80": 11,
+            "minimum": 6,
+            "zeros": 0
+          },
+          "current_role": {
+            "games": 3,
+            "observed": 2,
+            "missing": 1,
+            "values": [
+              null,
+              6,
+              14
+            ],
+            "game_ids": [
+              "2026-JSN-2026-10-11",
+              "2026-JSN-2026-10-04",
+              "2026-JSN-2026-09-27"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 10.0,
+            "median": 10.0,
+            "historical_p20": 6,
+            "historical_p80": 6,
+            "minimum": 6,
+            "zeros": 0
+          }
+        }
+      },
+      "offers": [],
+      "excluded": [],
+      "sources": [
+        {
+          "game_id": "2026-JSN-2026-10-11",
+          "completed_at": "2026-10-11T23:59:59-04:00",
+          "season": 2026,
+          "role": "2026 Seattle featured WR with Darnold full-game starter (Weeks 3-5)",
+          "evidence": {
+            "ref": "https://www.seahawks.com/team/players-roster/jaxon-smith-njigba/logs/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        },
+        {
+          "game_id": "2026-JSN-2026-10-04",
+          "completed_at": "2026-10-04T23:59:59-04:00",
+          "season": 2026,
+          "role": "2026 Seattle featured WR with Darnold full-game starter (Weeks 3-5)",
+          "evidence": {
+            "ref": "https://www.seahawks.com/team/players-roster/jaxon-smith-njigba/logs/ ; nfl_prediction_engine/team_profiles/2026/sources/nflverse-pbp-2026-10-06.csv",
+            "kind": "derived",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted. Targets for Weeks 1-4 derive from the release-bound nflverse capture; Week 5 targets missing."
+          }
+        },
+        {
+          "game_id": "2026-JSN-2026-09-27",
+          "completed_at": "2026-09-27T23:59:59-04:00",
+          "season": 2026,
+          "role": "2026 Seattle featured WR with Darnold full-game starter (Weeks 3-5)",
+          "evidence": {
+            "ref": "https://www.seahawks.com/team/players-roster/jaxon-smith-njigba/logs/ ; nfl_prediction_engine/team_profiles/2026/sources/nflverse-pbp-2026-10-06.csv",
+            "kind": "derived",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted. Targets for Weeks 1-4 derive from the release-bound nflverse capture; Week 5 targets missing."
+          }
+        },
+        {
+          "game_id": "2026-JSN-2026-09-20",
+          "completed_at": "2026-09-20T23:59:59-04:00",
+          "season": 2026,
+          "role": "2026 Seattle featured WR; mixed/Drew Lock QB regime",
+          "evidence": {
+            "ref": "https://www.seahawks.com/team/players-roster/jaxon-smith-njigba/logs/ ; nfl_prediction_engine/team_profiles/2026/sources/nflverse-pbp-2026-10-06.csv",
+            "kind": "derived",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted. Targets for Weeks 1-4 derive from the release-bound nflverse capture; Week 5 targets missing."
+          }
+        },
+        {
+          "game_id": "2026-JSN-2026-09-09",
+          "completed_at": "2026-09-09T23:59:59-04:00",
+          "season": 2026,
+          "role": "2026 Seattle featured WR; mixed/Drew Lock QB regime",
+          "evidence": {
+            "ref": "https://www.seahawks.com/team/players-roster/jaxon-smith-njigba/logs/ ; nfl_prediction_engine/team_profiles/2026/sources/nflverse-pbp-2026-10-06.csv",
+            "kind": "derived",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted. Targets for Weeks 1-4 derive from the release-bound nflverse capture; Week 5 targets missing."
+          }
+        },
+        {
+          "game_id": "2025-JSN-2026-02-08",
+          "completed_at": "2026-02-08T23:59:59-04:00",
+          "season": 2025,
+          "role": "2025 Seattle featured WR with Darnold; prior OC",
+          "evidence": {
+            "ref": "https://www.nfl.com/players/jaxon-smith-njigba/stats/logs/2025/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        },
+        {
+          "game_id": "2025-JSN-2026-01-25",
+          "completed_at": "2026-01-25T23:59:59-04:00",
+          "season": 2025,
+          "role": "2025 Seattle featured WR with Darnold; prior OC",
+          "evidence": {
+            "ref": "https://www.nfl.com/players/jaxon-smith-njigba/stats/logs/2025/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        },
+        {
+          "game_id": "2025-JSN-2026-01-17",
+          "completed_at": "2026-01-17T23:59:59-04:00",
+          "season": 2025,
+          "role": "2025 Seattle featured WR with Darnold; prior OC",
+          "evidence": {
+            "ref": "https://www.nfl.com/players/jaxon-smith-njigba/stats/logs/2025/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        },
+        {
+          "game_id": "2025-JSN-2026-01-03",
+          "completed_at": "2026-01-03T23:59:59-04:00",
+          "season": 2025,
+          "role": "2025 Seattle featured WR with Darnold; prior OC",
+          "evidence": {
+            "ref": "https://www.nfl.com/players/jaxon-smith-njigba/stats/logs/2025/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        },
+        {
+          "game_id": "2025-JSN-2025-12-28",
+          "completed_at": "2025-12-28T23:59:59-04:00",
+          "season": 2025,
+          "role": "2025 Seattle featured WR with Darnold; prior OC",
+          "evidence": {
+            "ref": "https://www.nfl.com/players/jaxon-smith-njigba/stats/logs/2025/",
+            "kind": "observed",
+            "as_of": "2026-10-13T15:08:45.056621-04:00",
+            "note": "Completed_at is a conservative end-of-calendar-day ordering bound, not a claimed final-whistle timestamp. Official stats inspected October 13. Missing ancillary stats remain omitted."
+          }
+        }
+      ],
+      "notes": [
+        "Historical counts and percentiles describe this sample; they are not forecast probabilities or guaranteed minimums.",
+        "Candidates are retained regardless of sample size, analyst stance or model verdict.",
+        "Fewer than five comparable-role appearances: discuss the small sample and use sourced longer-term context.",
+        "Derived game results require the upstream source and transformation in their evidence notes.",
+        "No quote supplied: analyst selections are watchlist or conditional ideas until an actual line and price are checked."
+      ]
+    }
+  ],
+  "scope_notes": [
+    "Last ten includes postseason and crosses 2025/2026. Inactive games are not appearances. Dobbins missed the 2025 postseason on IR.",
+    "Recent official 2026 logs supersede the previous derived PBP attempt discrepancy for Nix Week 3 (34 official vs 36 derived).",
+    "No independent forecast or model-value verdict supplied. No historical hit rate used as a forecast."
+  ]
+}

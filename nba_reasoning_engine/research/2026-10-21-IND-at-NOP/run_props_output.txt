@@ -1,0 +1,42 @@
+Hali AST 8.5 @30m        DK       proj   8.24 sd  2.96 negbin  min 30.0 | model O 0.440 mkt O 0.507 gap 0.067 | under        edge 2.35% EV -0.022
+Hali AST 8.5 @26m        DK       proj   7.14 sd  3.09 negbin  min 26.0 | model O 0.304 mkt O 0.507 gap 0.203 | under        edge 7.10% EV +0.068
+Hali AST 8.5 @33m        DK       proj   9.06 sd  3.12 negbin  min 33.0 | model O 0.548 mkt O 0.507 gap 0.041 | slight over  edge 1.43% EV -0.037
+Hali PTS 19.5 @30m       DK       proj  16.64 sd  6.41 normal  min 30.0 | model O 0.328 mkt O 0.484 gap 0.156 | under        edge 5.48% EV +0.046
+Hali PTS 18.5 FD @30m    FD       proj  16.64 sd  6.41 normal  min 30.0 | model O 0.386 mkt O 0.511 gap 0.125 | under        edge 4.39% EV +0.017
+Hali 3PM 2.5 @30m        DK       proj   2.67 sd  1.56 poisson min 30.0 | model O 0.499 mkt O 0.581 gap 0.082 | under        edge 2.87% EV -0.019
+Hali PRA 31.5 @30m       DK       proj  28.03 sd  7.72 normal  min 30.0 | model O 0.327 mkt O 0.510 gap 0.183 | under        edge 6.42% EV +0.058
+Hali PRA 31.5 @26m       DK       proj  24.30 sd  7.13 normal  min 26.0 | model O 0.156 mkt O 0.510 gap 0.354 | under        edge 12.39% EV +0.172
+Siakam PTS 20.5 raw      DK       proj  22.77 sd  6.48 normal  min 31.5 | model O 0.637 mkt O 0.486 gap 0.150 | over         edge 5.26% EV +0.043
+Siakam PTS 20.5 role     DK       proj  19.53 sd  6.00 normal  min 31.5 | model O 0.436 mkt O 0.486 gap 0.050 | slight under edge 1.76% EV -0.022
+Siakam PTS 20.5 half     DK       proj  21.17 sd  6.25 normal  min 31.5 | model O 0.543 mkt O 0.486 gap 0.056 | slight over  edge 1.98% EV -0.021
+Siakam REB 6.5 role      DK       proj   6.69 sd  2.41 poisson min 31.5 | model O 0.503 mkt O 0.442 gap 0.061 | over         edge 2.14% EV -0.031
+Siakam PRA 30.5 role     DK       proj  29.42 sd  7.44 normal  min 31.5 | model O 0.442 mkt O 0.490 gap 0.048 | slight under edge 1.67% EV -0.030
+Nembhard AST 6.5 raw     DK       proj   7.43 sd  3.33 negbin  min 30.3 | model O 0.573 mkt O 0.425 gap 0.148 | over         edge 5.19% EV +0.034
+Nembhard AST 6.5 role    DK       proj   5.26 sd  2.80 negbin  min 30.3 | model O 0.295 mkt O 0.425 gap 0.130 | under        edge 4.55% EV +0.024
+Nembhard AST 6.5 mid     DK       proj   6.31 sd  3.07 negbin  min 30.3 | model O 0.433 mkt O 0.425 gap 0.008 | none         edge 0.28% EV -0.072
+Nembhard PTS 13.5 role   DK       proj  10.54 sd  5.41 normal  min 30.3 | model O 0.292 mkt O 0.518 gap 0.226 | under        edge 7.92% EV +0.100
+Nembhard PTS 13.5 mid    DK       proj  13.46 sd  6.11 normal  min 30.3 | model O 0.498 mkt O 0.518 gap 0.021 | none         edge 0.73% EV -0.041
+Zubac REB 10.5           DK       proj   9.72 sd  3.85 negbin  min 27.6 | model O 0.387 mkt O 0.549 gap 0.161 | under        edge 5.65% EV +0.041
+Zubac REB 11.5 FD        FD       proj   9.72 sd  3.85 negbin  min 27.6 | model O 0.297 mkt O 0.456 gap 0.158 | under        edge 5.53% EV +0.041
+Zubac REB 10.5 ctx       DK       proj  10.21 sd  3.94 negbin  min 27.6 | model O 0.436 mkt O 0.549 gap 0.112 | under        edge 3.92% EV +0.006
+Zubac PTS 14.5           DK       proj  12.93 sd  6.35 normal  min 27.6 | model O 0.403 mkt O 0.509 gap 0.107 | under        edge 3.73% EV +0.013
+Oubre PTS 12.5           DK       proj  13.23 sd  6.23 normal  min 29.5 | model O 0.547 mkt O 0.488 gap 0.059 | over         edge 2.07% EV -0.025
+Walker PTS 9.5           DK       proj  13.25 sd  4.18 normal  min 29.4 | model O 0.816 mkt O 0.493 gap 0.322 | over         edge 11.28% EV +0.157
+Toppin PTS 10.5          DK       proj  12.15 sd  5.06 normal  min 18.5 | model O 0.628 mkt O 0.529 gap 0.098 | over         edge 3.44% EV +0.008
+Zion PTS 21.5            DK       proj  21.10 sd  5.07 normal  min 29.8 | model O 0.469 mkt O 0.485 gap 0.016 | none         edge 0.57% EV -0.038
+Zion PTS 20.5 FD         FD       proj  21.10 sd  5.07 normal  min 29.8 | model O 0.547 mkt O 0.527 gap 0.021 | none         edge 0.72% EV -0.049
+Zion REB 5.5             DK       proj   5.72 sd  2.50 negbin  min 29.8 | model O 0.503 mkt O 0.525 gap 0.021 | none         edge 0.74% EV -0.057
+Murphy PTS 19.5          DK       proj  21.37 sd  8.09 normal  min 35.2 | model O 0.591 mkt O 0.499 gap 0.093 | over         edge 3.24% EV +0.001
+Murphy 3PM 2.5           DK       proj   3.22 sd  2.09 negbin  min 35.2 | model O 0.586 mkt O 0.592 gap 0.006 | none         edge 0.20% EV -0.078
+Murray PTS 16.5 @26      DK       proj  15.62 sd  6.93 normal  min 26.0 | model O 0.450 mkt O 0.491 gap 0.041 | slight under edge 1.44% EV -0.029
+Murray AST 6.5 @26       DK       proj   5.94 sd  2.90 negbin  min 26.0 | model O 0.384 mkt O 0.512 gap 0.128 | under        edge 4.48% EV +0.012
+Murray AST 6.5 @30       DK       proj   6.86 sd  3.19 negbin  min 30.0 | model O 0.503 mkt O 0.512 gap 0.009 | none         edge 0.31% EV -0.067
+Murray REB 5.5 @26       DK       proj   5.01 sd  1.96 poisson min 26.0 | model O 0.385 mkt O 0.553 gap 0.167 | under        edge 5.86% EV +0.047
+Missi REB 7.5            DK       proj   6.68 sd  2.46 poisson min 22.3 | model O 0.354 mkt O 0.457 gap 0.104 | under        edge 3.63% EV +0.011
+Missi REB 7.5 @26        DK       proj   7.79 sd  2.84 negbin  min 26.0 | model O 0.515 mkt O 0.457 gap 0.057 | over         edge 2.01% EV -0.026
+HJones PTS 8.5           DK       proj   8.35 sd  4.46 normal  min 26.8 | model O 0.487 mkt O 0.472 gap 0.015 | none         edge 0.53% EV -0.051
+Fears PTS 11.5           DK       proj  16.33 sd  6.49 normal  min 29.5 | model O 0.772 mkt O 0.478 gap 0.293 | over         edge 10.26% EV +0.140
+Fears PTS 11.5 @25       DK       proj  13.84 sd  6.11 normal  min 25.0 | model O 0.649 mkt O 0.478 gap 0.171 | over         edge 5.97% EV +0.056
+Mathurin PTS 13.5        DK       proj  16.94 sd  7.74 normal  min 28.8 | model O 0.672 mkt O 0.486 gap 0.185 | over         edge 6.49% EV +0.066
+Mathurin PTS 13.5 @21    DK       proj  12.34 sd  5.97 normal  min 21.0 | model O 0.423 mkt O 0.486 gap 0.063 | under        edge 2.22% EV -0.014
+Bey PTS 10.5 HR @20      HardRock proj  11.32 sd  5.72 normal  min 20.0 | model O 0.557 mkt O 0.500 gap 0.057 | slight over  edge 2.00% EV -0.028

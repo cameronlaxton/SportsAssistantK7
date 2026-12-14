@@ -1,0 +1,38 @@
+[
+  {
+    "key": "nflverse-pbp-2024",
+    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2024.csv.gz",
+    "batch": "20261011T164636Z",
+    "retrieved_at": "2026-10-11T16:46:41.777821+00:00",
+    "bytes": 19362351,
+    "sha256": "23370d5d10f8104d80d46a1fc5e61f4f6f5a3263fe96fe2dd629913cfcb08c06",
+    "file": "nflverse-pbp-2024-2026-10-11.csv.gz"
+  },
+  {
+    "key": "nflverse-pbp-2025",
+    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2025.csv.gz",
+    "batch": "20261019T161441Z",
+    "retrieved_at": "2026-10-19T16:14:42.795833+00:00",
+    "bytes": 19105296,
+    "sha256": "2f135887790a013fd004e609e37096bb4816d5cc80b9f19122e1bad478961978",
+    "file": "nflverse-pbp-2025-2026-10-19.csv.gz"
+  },
+  {
+    "key": "nflverse-pbp-2026",
+    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+    "batch": "20261019T161441Z",
+    "retrieved_at": "2026-10-19T16:14:42.198303+00:00",
+    "bytes": 6370287,
+    "sha256": "be65623c6898746a35c49da1aced55460a7c472cfdde250976bf02e6d3d37054",
+    "file": "nflverse-pbp-2026-2026-10-19.csv.gz"
+  },
+  {
+    "key": "nflverse-games",
+    "url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+    "batch": "20261019T161441Z",
+    "retrieved_at": "2026-10-19T16:14:42.080312+00:00",
+    "bytes": 2185304,
+    "sha256": "22cd4f2a93c08eb860a85efc1fdc9b296579088b927e4209125d6b8d965ace38",
+    "file": "nflverse-games-2026-10-19.csv"
+  }
+]

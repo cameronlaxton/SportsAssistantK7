@@ -1,0 +1,77 @@
+{
+  "observed_date": "2026-10-02",
+  "sample_window": "2026 regular season Weeks 1–3",
+  "metric": "PFR season target share = player targets / PFR team receiving-table Team Totals targets; this is not SumerSports provider target share.",
+  "players": {
+    "Xavier Legette": {
+      "team": "Carolina Panthers",
+      "player_targets": 6,
+      "team_targets": 108,
+      "player_games": 2,
+      "team_games": 3,
+      "target_share_pct": 5.56,
+      "source_url": "https://www.pro-football-reference.com/teams/car/2026.htm"
+    },
+    "Ryan Flournoy": {
+      "team": "Dallas Cowboys",
+      "player_targets": 18,
+      "team_targets": 101,
+      "player_games": 3,
+      "team_games": 3,
+      "target_share_pct": 17.82,
+      "source_url": "https://www.pro-football-reference.com/teams/dal/2026_advanced.htm"
+    },
+    "Puka Nacua": {
+      "team": "Los Angeles Rams",
+      "player_targets": 9,
+      "team_targets": 106,
+      "player_games": 1,
+      "team_games": 3,
+      "target_share_pct": 8.49,
+      "source_url": "https://www.pro-football-reference.com/teams/ram/2026_advanced.htm"
+    },
+    "Malik Nabers": {
+      "team": "New York Giants",
+      "player_targets": 19,
+      "team_targets": 82,
+      "player_games": 3,
+      "team_games": 3,
+      "target_share_pct": 23.17,
+      "source_url": "https://www.pro-football-reference.com/teams/nyg/2026.htm"
+    },
+    "Emeka Egbuka": {
+      "team": "Tampa Bay Buccaneers",
+      "player_targets": 20,
+      "team_targets": 95,
+      "player_games": 3,
+      "team_games": 3,
+      "target_share_pct": 21.05,
+      "source_url": "https://www.pro-football-reference.com/teams/tam/2026.htm"
+    },
+    "Chris Godwin": {
+      "team": "Tampa Bay Buccaneers",
+      "player_targets": 11,
+      "team_targets": 95,
+      "player_games": 3,
+      "team_games": 3,
+      "target_share_pct": 11.58,
+      "source_url": "https://www.pro-football-reference.com/teams/tam/2026.htm"
+    },
+    "Darnell Mooney": {
+      "team": "New York Giants",
+      "player_targets": 8,
+      "team_targets": 82,
+      "player_games": 3,
+      "team_games": 3,
+      "target_share_pct": 9.76,
+      "source_url": "https://www.pro-football-reference.com/teams/nyg/2026.htm"
+    }
+  },
+  "unresolved": {
+    "Wan'Dale Robinson": {
+      "profile_team": "New York Giants",
+      "reason": "PFR 2026 receiving table lists him with Tennessee Titans, so Giants target share is not applicable.",
+      "source_url": "https://www.pro-football-reference.com/years/2026/receiving_advanced.htm"
+    }
+  }
+}

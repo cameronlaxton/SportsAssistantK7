@@ -1,0 +1,366 @@
+[
+  {
+    "team": "Baltimore Ravens",
+    "name": "Zay Flowers",
+    "position": "WR",
+    "target_share": "30.14%",
+    "route_share": "UNVERIFIED",
+    "yprr": "UNVERIFIED",
+    "routes": 56,
+    "sumer": {
+      "name": "Zay Flowers",
+      "team": "Baltimore Ravens",
+      "position": "WR",
+      "cells": [
+        "8 BLT Zay Flowers Z. Flowers",
+        "56",
+        "18",
+        "352",
+        "30.14%",
+        "2",
+        "165",
+        "10.18",
+        "81.82%",
+        "27.71",
+        "0.39",
+        "6.29",
+        "",
+        ""
+      ]
+    },
+    "nflverse": {
+      "ids": [
+        "00-0039064"
+      ],
+      "receptions": 18,
+      "yards": 352.0,
+      "explosive": 6,
+      "plays": [
+        {
+          "game_id": "2026_01_BAL_IND",
+          "play_id": "325",
+          "yards": 49.0
+        },
+        {
+          "game_id": "2026_01_BAL_IND",
+          "play_id": "877",
+          "yards": 17.0
+        },
+        {
+          "game_id": "2026_01_BAL_IND",
+          "play_id": "983",
+          "yards": 18.0
+        },
+        {
+          "game_id": "2026_01_BAL_IND",
+          "play_id": "1460",
+          "yards": 54.0
+        },
+        {
+          "game_id": "2026_01_BAL_IND",
+          "play_id": "1623",
+          "yards": 12.0
+        },
+        {
+          "game_id": "2026_03_BAL_DAL",
+          "play_id": "789",
+          "yards": 22.0
+        },
+        {
+          "game_id": "2026_03_BAL_DAL",
+          "play_id": "1160",
+          "yards": 7.0
+        },
+        {
+          "game_id": "2026_03_BAL_DAL",
+          "play_id": "3956",
+          "yards": 14.0
+        },
+        {
+          "game_id": "2026_03_BAL_DAL",
+          "play_id": "4025",
+          "yards": 14.0
+        },
+        {
+          "game_id": "2026_03_BAL_DAL",
+          "play_id": "4569",
+          "yards": 27.0
+        },
+        {
+          "game_id": "2026_04_TEN_BAL",
+          "play_id": "120",
+          "yards": 23.0
+        },
+        {
+          "game_id": "2026_04_TEN_BAL",
+          "play_id": "173",
+          "yards": 6.0
+        },
+        {
+          "game_id": "2026_04_TEN_BAL",
+          "play_id": "882",
+          "yards": 8.0
+        },
+        {
+          "game_id": "2026_04_TEN_BAL",
+          "play_id": "1018",
+          "yards": 19.0
+        },
+        {
+          "game_id": "2026_04_TEN_BAL",
+          "play_id": "1551",
+          "yards": 52.0
+        },
+        {
+          "game_id": "2026_04_TEN_BAL",
+          "play_id": "2143",
+          "yards": 11.0
+        },
+        {
+          "game_id": "2026_04_TEN_BAL",
+          "play_id": "2368",
+          "yards": 5.0
+        },
+        {
+          "game_id": "2026_04_TEN_BAL",
+          "play_id": "2923",
+          "yards": -6.0
+        }
+      ]
+    },
+    "issues": [
+      "route exposure remains independently unverified after prior anomaly"
+    ]
+  },
+  {
+    "team": "Buffalo Bills",
+    "name": "Khalil Shakir",
+    "position": "WR",
+    "target_share": "20.54%",
+    "route_share": "UNVERIFIED",
+    "yprr": "UNVERIFIED",
+    "routes": 94,
+    "sumer": {
+      "name": "Khalil Shakir",
+      "team": "Buffalo Bills",
+      "position": "WR",
+      "cells": [
+        "49 BUF Khalil Shakir K. Shakir",
+        "94",
+        "15",
+        "176",
+        "20.54%",
+        "0",
+        "103",
+        "6.61",
+        "65.22%",
+        "8.70",
+        "0.24",
+        "1.87",
+        "",
+        ""
+      ]
+    },
+    "nflverse": {
+      "ids": [
+        "00-0037261"
+      ],
+      "receptions": 15,
+      "yards": 166.0,
+      "explosive": 1,
+      "plays": [
+        {
+          "game_id": "2026_01_BUF_HOU",
+          "play_id": "839",
+          "yards": 19.0
+        },
+        {
+          "game_id": "2026_01_BUF_HOU",
+          "play_id": "952",
+          "yards": 16.0
+        },
+        {
+          "game_id": "2026_01_BUF_HOU",
+          "play_id": "2431",
+          "yards": 3.0
+        },
+        {
+          "game_id": "2026_01_BUF_HOU",
+          "play_id": "2874",
+          "yards": 2.0
+        },
+        {
+          "game_id": "2026_02_DET_BUF",
+          "play_id": "74",
+          "yards": 9.0
+        },
+        {
+          "game_id": "2026_02_DET_BUF",
+          "play_id": "243",
+          "yards": 13.0
+        },
+        {
+          "game_id": "2026_02_DET_BUF",
+          "play_id": "4014",
+          "yards": 16.0
+        },
+        {
+          "game_id": "2026_03_LAC_BUF",
+          "play_id": "3385",
+          "yards": 6.0
+        },
+        {
+          "game_id": "2026_04_NE_BUF",
+          "play_id": "95",
+          "yards": 1.0
+        },
+        {
+          "game_id": "2026_04_NE_BUF",
+          "play_id": "674",
+          "yards": 4.0
+        },
+        {
+          "game_id": "2026_04_NE_BUF",
+          "play_id": "767",
+          "yards": 5.0
+        },
+        {
+          "game_id": "2026_04_NE_BUF",
+          "play_id": "937",
+          "yards": 7.0
+        },
+        {
+          "game_id": "2026_04_NE_BUF",
+          "play_id": "1736",
+          "yards": 51.0
+        },
+        {
+          "game_id": "2026_04_NE_BUF",
+          "play_id": "2179",
+          "yards": 8.0
+        },
+        {
+          "game_id": "2026_04_NE_BUF",
+          "play_id": "3252",
+          "yards": 6.0
+        }
+      ]
+    },
+    "issues": [
+      "Sumer and nflverse receiving totals differ"
+    ]
+  },
+  {
+    "team": "San Francisco 49ers",
+    "name": "Deebo Samuel",
+    "position": "WR",
+    "target_share": "15.45%",
+    "route_share": "UNVERIFIED",
+    "yprr": "UNVERIFIED",
+    "routes": 86,
+    "sumer": {
+      "name": "Deebo Samuel",
+      "team": "San Francisco 49ers",
+      "position": "WR",
+      "cells": [
+        "44 SF Deebo Samuel D. Samuel",
+        "86",
+        "14",
+        "185",
+        "15.45%",
+        "3",
+        "150",
+        "2.94",
+        "82.35%",
+        "12.40",
+        "0.20",
+        "2.15",
+        "",
+        ""
+      ]
+    },
+    "nflverse": {
+      "ids": [
+        "00-0035719"
+      ],
+      "receptions": 14,
+      "yards": 105.0,
+      "explosive": 1,
+      "plays": [
+        {
+          "game_id": "2026_01_SF_LA",
+          "play_id": "271",
+          "yards": 9.0
+        },
+        {
+          "game_id": "2026_01_SF_LA",
+          "play_id": "450",
+          "yards": 2.0
+        },
+        {
+          "game_id": "2026_01_SF_LA",
+          "play_id": "2138",
+          "yards": 3.0
+        },
+        {
+          "game_id": "2026_01_SF_LA",
+          "play_id": "2733",
+          "yards": 13.0
+        },
+        {
+          "game_id": "2026_01_SF_LA",
+          "play_id": "2854",
+          "yards": 6.0
+        },
+        {
+          "game_id": "2026_01_SF_LA",
+          "play_id": "2928",
+          "yards": 15.0
+        },
+        {
+          "game_id": "2026_02_MIA_SF",
+          "play_id": "318",
+          "yards": 2.0
+        },
+        {
+          "game_id": "2026_02_MIA_SF",
+          "play_id": "2235",
+          "yards": 21.0
+        },
+        {
+          "game_id": "2026_02_MIA_SF",
+          "play_id": "2934",
+          "yards": 8.0
+        },
+        {
+          "game_id": "2026_04_DEN_SF",
+          "play_id": "197",
+          "yards": 7.0
+        },
+        {
+          "game_id": "2026_04_DEN_SF",
+          "play_id": "875",
+          "yards": 4.0
+        },
+        {
+          "game_id": "2026_04_DEN_SF",
+          "play_id": "2901",
+          "yards": 6.0
+        },
+        {
+          "game_id": "2026_04_DEN_SF",
+          "play_id": "2957",
+          "yards": 1.0
+        },
+        {
+          "game_id": "2026_04_DEN_SF",
+          "play_id": "3475",
+          "yards": 8.0
+        }
+      ]
+    },
+    "issues": [
+      "Sumer and nflverse receiving totals differ"
+    ]
+  }
+]

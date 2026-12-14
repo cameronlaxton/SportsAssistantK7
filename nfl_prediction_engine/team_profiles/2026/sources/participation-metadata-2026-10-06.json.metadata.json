@@ -1,0 +1,9 @@
+{
+  "key": "participation-metadata",
+  "url": "https://api.github.com/repos/nflverse/nflverse-data/releases/tags/pbp_participation",
+  "file": "participation-metadata-2026-10-06.json",
+  "final_url": "https://api.github.com/repos/nflverse/nflverse-data/releases/tags/pbp_participation",
+  "retrieved_at": "2026-10-06T14:43:29.938175+00:00",
+  "bytes": 68828,
+  "sha256": "84841269640597e042f173b0cc8b547e91f1216f2150749f94fc6f32c55d2289"
+}

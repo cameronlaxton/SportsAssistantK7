@@ -1,0 +1,241 @@
+{
+  "status": "Provisional judgment-based projections; not calibrated betting edges",
+  "fetched": "2026-09-19 13:10 ET",
+  "projections": {
+    "Taylor": {
+      "carries": 19.5,
+      "yards_per_carry": 4.4,
+      "rush_yards": 85.80000000000001,
+      "targets": 4.0,
+      "catch_rate": 0.75,
+      "receptions": 3.0
+    },
+    "Walker": {
+      "carries": 20.5,
+      "yards_per_carry": 4.5,
+      "rush_yards": 92.25,
+      "targets": 4.5,
+      "catch_rate": 0.72,
+      "receptions": 3.2399999999999998
+    },
+    "Warren": {
+      "targets": 6.4,
+      "catch_rate": 0.69,
+      "receptions": 4.4159999999999995
+    },
+    "Rice": {
+      "targets": 7.5,
+      "catch_rate": 0.68,
+      "receptions": 5.1000000000000005
+    },
+    "Daniel Jones": {
+      "attempts": 32,
+      "completion_rate": 0.64,
+      "completions": 20.48,
+      "yards_per_attempt": 6.6,
+      "pass_yards": 211.2,
+      "pass_TD": 1.2,
+      "interceptions": 0.8,
+      "rush_yards": 8
+    },
+    "Patrick Mahomes": {
+      "attempts": 32,
+      "completion_rate": 0.66,
+      "completions": 21.12,
+      "yards_per_attempt": 7.25,
+      "pass_yards": 232.0,
+      "pass_TD": 1.8,
+      "interceptions": 0.7,
+      "rush_yards": 21
+    }
+  },
+  "assumptions": "Carries: continuity-corrected Normal SD 5.5 (sensitivity 4.5-6.5); receptions: NB variance 1.3*mean. Weight .25. Normal negligible negative mass at these parameters.",
+  "prices": {
+    "Walker": [
+      "bet365 published article",
+      18.5,
+      -120,
+      -110
+    ],
+    "Warren": [
+      "ParlayBuilder secondary FanDuel quote",
+      4.5,
+      -130,
+      -102
+    ]
+  },
+  "pricing": {
+    "Walker over": {
+      "raw": 0.6419352155722173,
+      "market": 0.5112040114787568,
+      "post_shrink": 0.5438868125021219,
+      "edge": 0.03268280102336507,
+      "ev": -0.002874177079443152,
+      "break_even": 0.5454545454545454,
+      "fair_decimal": 1.838617846605903
+    },
+    "Walker under": {
+      "raw": 0.35806478442778267,
+      "market": 0.4887959885212434,
+      "post_shrink": 0.4561131874978782,
+      "edge": -0.03268280102336518,
+      "ev": -0.12923846023132335,
+      "break_even": 0.5238095238095238,
+      "fair_decimal": 2.192438253069918
+    },
+    "Warren over": {
+      "raw": 0.4410387057469244,
+      "market": 0.5312123494364492,
+      "post_shrink": 0.508668938514068,
+      "edge": -0.022543410922381213,
+      "ev": -0.10004726262895658,
+      "break_even": 0.5652173913043478,
+      "fair_decimal": 1.965915203946237
+    },
+    "Warren under": {
+      "raw": 0.5589612942530756,
+      "market": 0.46878765056355093,
+      "post_shrink": 0.4913310614859321,
+      "edge": 0.022543410922381157,
+      "ev": -0.02697181941021287,
+      "break_even": 0.504950495049505,
+      "fair_decimal": 2.035287565528019
+    }
+  },
+  "sensitivity": {
+    "Walker": [
+      {
+        "mean": 19,
+        "sd": 4.5,
+        "raw": 0.5442358810453114,
+        "market": 0.5112040114787568,
+        "post_shrink": 0.5194619788703955,
+        "edge": 0.008257967391638643,
+        "ev": -0.04765303873760818,
+        "break_even": 0.5454545454545454,
+        "fair_decimal": 1.92506870700059
+      },
+      {
+        "mean": 19,
+        "sd": 5.5,
+        "raw": 0.5362175866968943,
+        "market": 0.5112040114787568,
+        "post_shrink": 0.5174574052832912,
+        "edge": 0.0062533938045343795,
+        "ev": -0.05132809031396601,
+        "break_even": 0.5454545454545454,
+        "fair_decimal": 1.9325262133460672
+      },
+      {
+        "mean": 19,
+        "sd": 6.5,
+        "raw": 0.5306576303966125,
+        "market": 0.5112040114787568,
+        "post_shrink": 0.5160674162082207,
+        "edge": 0.004863404729463894,
+        "ev": -0.05387640361826196,
+        "break_even": 0.5454545454545454,
+        "fair_decimal": 1.937731328490858
+      },
+      {
+        "mean": 20.5,
+        "sd": 4.5,
+        "raw": 0.6716393567181148,
+        "market": 0.5112040114787568,
+        "post_shrink": 0.5513128477885963,
+        "edge": 0.040108836309839524,
+        "ev": 0.010740220945760104,
+        "break_even": 0.5454545454545454,
+        "fair_decimal": 1.8138521603680366
+      },
+      {
+        "mean": 20.5,
+        "sd": 5.5,
+        "raw": 0.6419352155722173,
+        "market": 0.5112040114787568,
+        "post_shrink": 0.5438868125021219,
+        "edge": 0.03268280102336507,
+        "ev": -0.002874177079443152,
+        "break_even": 0.5454545454545454,
+        "fair_decimal": 1.838617846605903
+      },
+      {
+        "mean": 20.5,
+        "sd": 6.5,
+        "raw": 0.6208417632368548,
+        "market": 0.5112040114787568,
+        "post_shrink": 0.5386134494182813,
+        "edge": 0.02740943793952444,
+        "ev": -0.012542009399817644,
+        "break_even": 0.5454545454545454,
+        "fair_decimal": 1.856619067125097
+      },
+      {
+        "mean": 22,
+        "sd": 4.5,
+        "raw": 0.7816499846386211,
+        "market": 0.5112040114787568,
+        "post_shrink": 0.5788155047687229,
+        "edge": 0.06761149328996607,
+        "ev": 0.06116175874265872,
+        "break_even": 0.5454545454545454,
+        "fair_decimal": 1.727666228290774
+      },
+      {
+        "mean": 22,
+        "sd": 5.5,
+        "raw": 0.7377302817823435,
+        "market": 0.5112040114787568,
+        "post_shrink": 0.5678355790546534,
+        "edge": 0.0566315675758966,
+        "ev": 0.04103189493353132,
+        "break_even": 0.5454545454545454,
+        "fair_decimal": 1.7610731642860853
+      },
+      {
+        "mean": 22,
+        "sd": 6.5,
+        "raw": 0.704870774342614,
+        "market": 0.5112040114787568,
+        "post_shrink": 0.5596207021947212,
+        "edge": 0.04841669071596433,
+        "ev": 0.025971287356988837,
+        "break_even": 0.5454545454545454,
+        "fair_decimal": 1.7869246010345914
+      }
+    ],
+    "Warren": [
+      {
+        "mean": 3.9,
+        "raw": 0.35288660658985493,
+        "market": 0.5312123494364492,
+        "post_shrink": 0.4866309137248007,
+        "edge": -0.04458143571164852,
+        "ev": -0.1390376141791988,
+        "break_even": 0.5652173913043478,
+        "fair_decimal": 2.054945487013428
+      },
+      {
+        "mean": 4.416,
+        "raw": 0.4410387057469246,
+        "market": 0.5312123494364492,
+        "post_shrink": 0.5086689385140681,
+        "edge": -0.022543410922381102,
+        "ev": -0.10004726262895636,
+        "break_even": 0.5652173913043478,
+        "fair_decimal": 1.9659152039462366
+      },
+      {
+        "mean": 4.9,
+        "raw": 0.5208591373590783,
+        "market": 0.5312123494364492,
+        "post_shrink": 0.5286240464171066,
+        "edge": -0.0025883030193426526,
+        "ev": -0.06474207172358071,
+        "break_even": 0.5652173913043478,
+        "fair_decimal": 1.8917035779544504
+      }
+    ]
+  },
+  "verdict": "PASS both; Walker over lean is sensitive to mean/variance and does not cover offered juice at central assumptions. Warren neither side has central positive EV."
+}

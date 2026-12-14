@@ -1,0 +1,10 @@
+{
+  "key": "official-was-injuries",
+  "url": "https://www.commanders.com/team/injury-report/",
+  "batch": "20261019T161225Z",
+  "final_url": "https://www.commanders.com/team/injury-report/",
+  "retrieved_at": "2026-10-19T16:12:28.094449+00:00",
+  "bytes": 348320,
+  "sha256": "2569a8fae257261a5c31630307dfcb9423827b1d957dc0f74f4f214cdc23e13c",
+  "file": "official-was-injuries-2026-10-19.html"
+}

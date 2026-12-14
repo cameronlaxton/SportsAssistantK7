@@ -1,0 +1,10 @@
+{
+  "key": "nfl-injuries",
+  "url": "https://www.nfl.com/injuries/",
+  "batch": "20261019T161225Z",
+  "final_url": "https://www.nfl.com/injuries/",
+  "retrieved_at": "2026-10-19T16:12:27.566779+00:00",
+  "bytes": 403960,
+  "sha256": "f6884f46ba9307d777cb526284f05786e2d620d2c2d6682b7ee1c71499318d40",
+  "file": "nfl-injuries-2026-10-19.html"
+}

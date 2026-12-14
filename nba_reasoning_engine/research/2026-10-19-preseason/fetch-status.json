@@ -1,0 +1,34 @@
+[
+  {
+    "name": "teams_base",
+    "retrieved_at": "2026-10-19T12:10:44.789281-04:00",
+    "season": "2026-27",
+    "season_type": "Pre Season",
+    "status": "ok",
+    "rows": 31
+  },
+  {
+    "name": "teams_advanced",
+    "retrieved_at": "2026-10-19T12:10:45.099723-04:00",
+    "season": "2026-27",
+    "season_type": "Pre Season",
+    "status": "ok",
+    "rows": 31
+  },
+  {
+    "name": "players_base",
+    "retrieved_at": "2026-10-19T12:10:45.280753-04:00",
+    "season": "2026-27",
+    "season_type": "Pre Season",
+    "status": "ok",
+    "rows": 577
+  },
+  {
+    "name": "players_advanced",
+    "retrieved_at": "2026-10-19T12:10:45.574607-04:00",
+    "season": "2026-27",
+    "season_type": "Pre Season",
+    "status": "ok",
+    "rows": 577
+  }
+]

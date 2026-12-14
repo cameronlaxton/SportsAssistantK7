@@ -1,0 +1,298 @@
+{
+  "source_url": "https://www.pro-football-reference.com/years/2026/opp.htm#advanced_defense",
+  "definition_url": "https://www.pro-football-reference.com/about/advanced_stats.htm",
+  "captured_at_utc": "2026-10-03T01:04:26+00:00",
+  "pressure_definition": "PFR/Sportradar QB pressures = hurries + knockdowns + sack plays; sack plays include sacks and assists.",
+  "derived_rate_definition": "PFR Team Advanced Defense Sk / PFR Team Advanced Defense Prss x 100, rounded to 2 decimals; no mixing with another provider's pressure denominator.",
+  "caveat": "Live PFR table already includes Oct 1 Week 4 CLE-PIT game. Its page banner saying through Week 3 is stale; G determines the usable window. Week 1-3 rates for CLE and PIT are unresolved, not derived from these G=4 rows.",
+  "teams": [
+    {
+      "team": "Atlanta Falcons",
+      "G": 3,
+      "Sk": 5,
+      "Prss": 34,
+      "Prss_pct_published": 25.0,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 14.71
+    },
+    {
+      "team": "Buffalo Bills",
+      "G": 3,
+      "Sk": 9,
+      "Prss": 36,
+      "Prss_pct_published": 29.0,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 25.0
+    },
+    {
+      "team": "Carolina Panthers",
+      "G": 3,
+      "Sk": 7,
+      "Prss": 38,
+      "Prss_pct_published": 32.8,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 18.42
+    },
+    {
+      "team": "Chicago Bears",
+      "G": 3,
+      "Sk": 7,
+      "Prss": 32,
+      "Prss_pct_published": 32.7,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 21.88
+    },
+    {
+      "team": "Cincinnati Bengals",
+      "G": 3,
+      "Sk": 10,
+      "Prss": 38,
+      "Prss_pct_published": 27.9,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 26.32
+    },
+    {
+      "team": "Cleveland Browns",
+      "G": 4,
+      "Sk": 12,
+      "Prss": 27,
+      "Prss_pct_published": 16.9,
+      "sample_window": "2026 regular season Weeks 1-4 (Thursday game included)",
+      "weeks_1_3_sack_conversion_pct": null
+    },
+    {
+      "team": "Indianapolis Colts",
+      "G": 3,
+      "Sk": 7,
+      "Prss": 18,
+      "Prss_pct_published": 16.1,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 38.89
+    },
+    {
+      "team": "Arizona Cardinals",
+      "G": 3,
+      "Sk": 4,
+      "Prss": 20,
+      "Prss_pct_published": 22.2,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 20.0
+    },
+    {
+      "team": "Dallas Cowboys",
+      "G": 3,
+      "Sk": 2,
+      "Prss": 20,
+      "Prss_pct_published": 20.6,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 10.0
+    },
+    {
+      "team": "Denver Broncos",
+      "G": 3,
+      "Sk": 8,
+      "Prss": 28,
+      "Prss_pct_published": 22.6,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 28.57
+    },
+    {
+      "team": "Detroit Lions",
+      "G": 3,
+      "Sk": 12,
+      "Prss": 35,
+      "Prss_pct_published": 24.1,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 34.29
+    },
+    {
+      "team": "Green Bay Packers",
+      "G": 3,
+      "Sk": 7,
+      "Prss": 27,
+      "Prss_pct_published": 26.0,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 25.93
+    },
+    {
+      "team": "Houston Texans",
+      "G": 3,
+      "Sk": 11,
+      "Prss": 23,
+      "Prss_pct_published": 21.3,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 47.83
+    },
+    {
+      "team": "Jacksonville Jaguars",
+      "G": 3,
+      "Sk": 8,
+      "Prss": 24,
+      "Prss_pct_published": 24.5,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 33.33
+    },
+    {
+      "team": "Kansas City Chiefs",
+      "G": 3,
+      "Sk": 4,
+      "Prss": 22,
+      "Prss_pct_published": 20.2,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 18.18
+    },
+    {
+      "team": "Miami Dolphins",
+      "G": 3,
+      "Sk": 0,
+      "Prss": 14,
+      "Prss_pct_published": 17.3,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 0.0
+    },
+    {
+      "team": "Minnesota Vikings",
+      "G": 3,
+      "Sk": 14,
+      "Prss": 54,
+      "Prss_pct_published": 40.3,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 25.93
+    },
+    {
+      "team": "New Orleans Saints",
+      "G": 3,
+      "Sk": 7,
+      "Prss": 28,
+      "Prss_pct_published": 24.1,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 25.0
+    },
+    {
+      "team": "New England Patriots",
+      "G": 3,
+      "Sk": 7,
+      "Prss": 24,
+      "Prss_pct_published": 22.9,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 29.17
+    },
+    {
+      "team": "New York Giants",
+      "G": 3,
+      "Sk": 1,
+      "Prss": 11,
+      "Prss_pct_published": 10.5,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 9.09
+    },
+    {
+      "team": "New York Jets",
+      "G": 3,
+      "Sk": 8,
+      "Prss": 25,
+      "Prss_pct_published": 23.4,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 32.0
+    },
+    {
+      "team": "Tennessee Titans",
+      "G": 3,
+      "Sk": 6,
+      "Prss": 21,
+      "Prss_pct_published": 22.3,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 28.57
+    },
+    {
+      "team": "Philadelphia Eagles",
+      "G": 3,
+      "Sk": 3,
+      "Prss": 17,
+      "Prss_pct_published": 17.5,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 17.65
+    },
+    {
+      "team": "Pittsburgh Steelers",
+      "G": 4,
+      "Sk": 10,
+      "Prss": 24,
+      "Prss_pct_published": 18.5,
+      "sample_window": "2026 regular season Weeks 1-4 (Thursday game included)",
+      "weeks_1_3_sack_conversion_pct": null
+    },
+    {
+      "team": "Las Vegas Raiders",
+      "G": 3,
+      "Sk": 10,
+      "Prss": 41,
+      "Prss_pct_published": 36.3,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 24.39
+    },
+    {
+      "team": "Los Angeles Rams",
+      "G": 3,
+      "Sk": 3,
+      "Prss": 22,
+      "Prss_pct_published": 21.0,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 13.64
+    },
+    {
+      "team": "Baltimore Ravens",
+      "G": 3,
+      "Sk": 6,
+      "Prss": 23,
+      "Prss_pct_published": 19.5,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 26.09
+    },
+    {
+      "team": "Los Angeles Chargers",
+      "G": 3,
+      "Sk": 7,
+      "Prss": 25,
+      "Prss_pct_published": 24.5,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 28.0
+    },
+    {
+      "team": "Seattle Seahawks",
+      "G": 3,
+      "Sk": 7,
+      "Prss": 33,
+      "Prss_pct_published": 30.6,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 21.21
+    },
+    {
+      "team": "San Francisco 49ers",
+      "G": 3,
+      "Sk": 6,
+      "Prss": 28,
+      "Prss_pct_published": 25.2,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 21.43
+    },
+    {
+      "team": "Tampa Bay Buccaneers",
+      "G": 3,
+      "Sk": 6,
+      "Prss": 23,
+      "Prss_pct_published": 21.7,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 26.09
+    },
+    {
+      "team": "Washington Commanders",
+      "G": 3,
+      "Sk": 5,
+      "Prss": 37,
+      "Prss_pct_published": 32.2,
+      "sample_window": "2026 regular season Weeks 1-3",
+      "weeks_1_3_sack_conversion_pct": 13.51
+    }
+  ]
+}

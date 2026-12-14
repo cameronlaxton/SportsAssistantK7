@@ -1,0 +1,25 @@
+Hali PTS 19.5 DK @26         proj  14.42 sd  6.48 min 26.0 | model O 0.217 mkt O 0.484 gap 0.267 | under        edge 9.36% EV +0.117
+Hali PTS 19.5 DK @28         proj  15.53 sd  6.38 min 28.0 | model O 0.267 mkt O 0.484 gap 0.217 | under        edge 7.61% EV +0.085
+Hali PTS 19.5 DK @30         proj  16.64 sd  6.41 min 30.0 | model O 0.328 mkt O 0.484 gap 0.156 | under        edge 5.48% EV +0.046
+Hali PTS 19.5 DK @32         proj  17.75 sd  6.68 min 32.0 | model O 0.396 mkt O 0.484 gap 0.088 | under        edge 3.07% EV +0.002
+Hali PTS 19.5 DK @34         proj  18.86 sd  5.97 min 34.0 | model O 0.457 mkt O 0.484 gap 0.027 | none         edge 0.95% EV -0.037
+Hali PRA 31.5 DK @26         proj  24.30 sd  7.13 min 26.0 | model O 0.156 mkt O 0.510 gap 0.354 | under        edge 12.39% EV +0.172
+Hali PRA 31.5 DK @28         proj  26.17 sd  7.49 min 28.0 | model O 0.238 mkt O 0.510 gap 0.272 | under        edge 9.51% EV +0.117
+Hali PRA 31.5 DK @30         proj  28.03 sd  7.72 min 30.0 | model O 0.327 mkt O 0.510 gap 0.183 | under        edge 6.42% EV +0.058
+Hali PRA 31.5 DK @32         proj  29.90 sd  7.96 min 32.0 | model O 0.421 mkt O 0.510 gap 0.090 | under        edge 3.13% EV -0.005
+Hali PRA 31.5 DK @34         proj  31.77 sd  7.13 min 34.0 | model O 0.515 mkt O 0.510 gap 0.005 | none         edge 0.18% EV -0.058
+Hali AST 8.5 DK @28          proj   7.69 sd  2.84 min 28.0 | model O 0.365 mkt O 0.507 gap 0.142 | under        edge 4.95% EV +0.027
+Hali AST 8.5 DK @32          proj   8.79 sd  3.06 min 32.0 | model O 0.513 mkt O 0.507 gap 0.006 | none         edge 0.22% EV -0.060
+Hali PTS 19.5 DK default     proj  17.82 sd  6.69 min 32.1 | model O 0.401 mkt O 0.484 gap 0.083 | under        edge 2.91% EV -0.001
+    0.6 x last 10 (31.2) + 0.4 x season (33.6), 2024-25 game-log SD over 38 games within 25% of projected minutes, scaled to the mean
+Walker PTS 9.5 DK @20        proj   9.02 sd  5.11 min 20.0 | model O 0.463 mkt O 0.493 gap 0.031 | slight under edge 1.07% EV -0.036
+Walker PTS 9.5 DK @22        proj   9.92 sd  3.51 min 22.0 | model O 0.548 mkt O 0.493 gap 0.055 | slight over  edge 1.91% EV -0.022
+Walker PTS 9.5 DK @25        proj  11.28 sd  3.72 min 25.0 | model O 0.683 mkt O 0.493 gap 0.190 | over         edge 6.66% EV +0.069
+Fears PTS 11.5 DK @20        proj  11.07 sd  4.37 min 20.0 | model O 0.461 mkt O 0.478 gap 0.018 | none         edge 0.62% EV -0.043
+Fears PTS 11.5 DK @22        proj  12.18 sd  5.89 min 22.0 | model O 0.546 mkt O 0.478 gap 0.067 | over         edge 2.36% EV -0.015
+Fears PTS 11.5 DK @25        proj  13.84 sd  6.11 min 25.0 | model O 0.649 mkt O 0.478 gap 0.171 | over         edge 5.97% EV +0.056
+Zubac REB 10.5 DK @24        proj   8.44 sd  1.73 min 24.0 | model O 0.230 mkt O 0.549 gap 0.318 | under        edge 11.13% EV +0.154
+Zubac REB 10.5 DK @28        proj   9.85 sd  3.92 min 28.0 | model O 0.400 mkt O 0.549 gap 0.149 | under        edge 5.20% EV +0.032
+Zubac REB 10.5 DK @31        proj  10.91 sd  3.95 min 31.0 | model O 0.510 mkt O 0.549 gap 0.039 | slight under edge 1.36% EV -0.047
+Murray REB 5.5 DK @26        proj   5.01 sd  1.96 min 26.0 | model O 0.385 mkt O 0.553 gap 0.167 | under        edge 5.86% EV +0.047
+Murray REB 5.5 DK @30        proj   5.78 sd  2.18 min 30.0 | model O 0.518 mkt O 0.553 gap 0.035 | slight under edge 1.22% EV -0.049

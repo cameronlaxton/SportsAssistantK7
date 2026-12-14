@@ -1,0 +1,119 @@
+[
+ {
+  "market": "Purdy 100+ pass yds each half (+105)",
+  "n": 14,
+  "raw": 0.357,
+  "scaled": 0.357,
+  "scale": 0.95,
+  "break_even": 0.488,
+  "ev_per_unit": -0.268
+ },
+ {
+  "market": "Purdy 30+ pass yds each quarter (+125)",
+  "n": 14,
+  "raw": 0.5,
+  "scaled": 0.5,
+  "scale": 0.95,
+  "break_even": 0.444,
+  "ev_per_unit": 0.125
+ },
+ {
+  "market": "Daniels 25+ pass yds each quarter (+140)",
+  "n": 9,
+  "raw": 0.111,
+  "scaled": 0.111,
+  "scale": 1.09,
+  "break_even": 0.417,
+  "ev_per_unit": -0.734
+ },
+ {
+  "market": "Purdy & Daniels each 15+ pass yds each quarter (+115)",
+  "parts": [
+   {
+    "market": "Purdy 15+ each quarter",
+    "n": 14,
+    "raw": 0.857,
+    "scaled": 0.857,
+    "scale": 0.95
+   },
+   {
+    "market": "Daniels 15+ each quarter",
+    "n": 9,
+    "raw": 0.556,
+    "scaled": 0.556,
+    "scale": 1.09
+   }
+  ],
+  "scaled": 0.476,
+  "break_even": 0.465,
+  "ev_per_unit": 0.024
+ },
+ {
+  "market": "Purdy and Daniels complete 1st pass attempt (-105)",
+  "purdy": "9/14",
+  "daniels": "8/9",
+  "scaled": 0.571,
+  "break_even": 0.512,
+  "ev_per_unit": 0.116
+ },
+ {
+  "market": "Purdy + Daniels combine 500+ pass yds (+155)",
+  "mean": 419.2,
+  "sd": 100.7,
+  "scaled": 0.213,
+  "break_even": 0.392,
+  "ev_per_unit": -0.458
+ },
+ {
+  "market": "CMC 25+ rush yds each half (+150)",
+  "n": 22,
+  "raw": 0.318,
+  "scaled": 0.318,
+  "scale": 0.81,
+  "break_even": 0.4,
+  "ev_per_unit": -0.205
+ },
+ {
+  "market": "CMC 5+ rush yds each quarter (+145)",
+  "n": 22,
+  "raw": 0.409,
+  "scaled": 0.227,
+  "scale": 0.81,
+  "break_even": 0.408,
+  "ev_per_unit": -0.444
+ },
+ {
+  "market": "Kittle 25+ rec yds each half (+150) [Evans active]",
+  "n": 16,
+  "raw": 0.25,
+  "scaled": 0.25,
+  "scale": 1.07,
+  "break_even": 0.4,
+  "ev_per_unit": -0.375
+ },
+ {
+  "market": "Kittle 25+ rec yds each half (+150) [Evans out]",
+  "n": 16,
+  "raw": 0.25,
+  "scaled": 0.375,
+  "scale": 1.31,
+  "break_even": 0.4,
+  "ev_per_unit": -0.062
+ },
+ {
+  "market": "Evans 25+ rec yds each half (+130) [if active]",
+  "n": 13,
+  "raw": 0.308,
+  "scaled": 0.385,
+  "scale": 1.15,
+  "break_even": 0.435,
+  "ev_per_unit": -0.115
+ },
+ {
+  "market": "Evans 1+ rec each quarter (+180) [if active]",
+  "n": 13,
+  "raw": 0.231,
+  "break_even": 0.357,
+  "ev_per_unit": -0.354
+ }
+]

@@ -1,0 +1,64 @@
+{
+  "reports": [
+    {
+      "player": "FICTIONAL possession receiver — demonstration only",
+      "stat": "receptions",
+      "season": 2026,
+      "current_role": "starting slot with QB1",
+      "as_of": "2026-10-11T11:00:00-04:00",
+      "thresholds": [3, 4, 5],
+      "situations": {"opponent": "FIC", "prime_time": true, "spread_role": "underdog"},
+      "projection": {"volume_stat": "targets"},
+      "games": [
+        {"game_id": "fictional-w5", "completed_at": "2026-10-04T20:30:00-04:00", "season": 2026, "role": "starting slot with QB1", "stats": {"receptions": 4, "receiving_yards": 41, "targets": 6, "routes": 27}, "context": {"opponent": "AAA", "venue": "home", "prime_time": false, "spread_role": "favorite"}, "evidence": {"ref": "Fictional completed-game fixture; not real sports data", "kind": "observed", "as_of": "2026-10-04T22:00:00-04:00"}},
+        {"game_id": "fictional-w4", "completed_at": "2026-09-29T23:30:00-04:00", "season": 2026, "role": "starting slot with QB1", "stats": {"receptions": 5, "receiving_yards": 58, "targets": 7, "routes": 30}, "context": {"opponent": "BBB", "venue": "away", "prime_time": true, "spread_role": "underdog"}, "evidence": {"ref": "Fictional completed-game fixture; not real sports data", "kind": "observed", "as_of": "2026-09-30T01:00:00-04:00"}},
+        {"game_id": "fictional-w3", "completed_at": "2026-09-20T16:30:00-04:00", "season": 2026, "role": "starting slot with QB1", "stats": {"receptions": 3, "receiving_yards": 27, "targets": 6, "routes": 28}, "context": {"opponent": "CCC", "venue": "home", "prime_time": false, "spread_role": "favorite"}, "evidence": {"ref": "Fictional completed-game fixture; not real sports data", "kind": "observed", "as_of": "2026-09-20T18:00:00-04:00"}},
+        {"game_id": "fictional-w2", "completed_at": "2026-09-13T16:30:00-04:00", "season": 2026, "role": "starting slot with QB1", "stats": {"receptions": 6, "receiving_yards": 61, "targets": 8, "routes": 31}, "context": {"opponent": "FIC", "venue": "away", "prime_time": false, "spread_role": "underdog"}, "evidence": {"ref": "Fictional completed-game fixture; not real sports data", "kind": "observed", "as_of": "2026-09-13T18:00:00-04:00"}},
+        {"game_id": "fictional-w1", "completed_at": "2026-09-06T16:30:00-04:00", "season": 2026, "role": "rotational slot with QB1", "stats": {"receptions": 0, "receiving_yards": 0, "targets": 2, "routes": 12}, "context": {"opponent": "DDD", "venue": "home", "prime_time": false, "spread_role": "favorite"}, "evidence": {"ref": "Fictional completed-game fixture; not real sports data", "kind": "observed", "as_of": "2026-09-06T18:00:00-04:00"}},
+        {"game_id": "fictional-2025-w14", "completed_at": "2025-12-08T23:30:00-05:00", "season": 2025, "role": "rotational slot with QB2", "stats": {"receptions": 2, "receiving_yards": 19, "targets": 3, "routes": 15}, "context": {"opponent": "FIC", "venue": "home", "prime_time": true, "spread_role": "underdog"}, "evidence": {"ref": "Fictional completed-game fixture; not real sports data", "kind": "observed", "as_of": "2025-12-09T01:00:00-05:00"}}
+      ],
+      "analyst_view": {
+        "selection": "Over 3.5 receptions, conditional on the starting role and the price",
+        "stance": "solid",
+        "reason": "Illustration: the four starts in the current role have 3–6 catches on 6–8 targets, and the one prior game against this opponent in that role was 6 catches.",
+        "context": ["Fictional opponent plays heavy zone coverage that concedes short middle targets.", "As an underdog, the offense is expected to throw more late."],
+        "counterargument": "Four comparable games are a small sample; the 2025 prime-time game against this opponent came in a different role with a backup QB.",
+        "falsifier": "The receiver rotates out of the slot or expected pass volume drops (a lead-protecting script).",
+        "conditions": ["Demonstration only. A real call requires current role, availability and actual price checks."],
+        "evidence": [{"ref": "Fictional game-log fixture above", "kind": "observed", "as_of": "2026-10-11T10:30:00-04:00"}]
+      },
+      "offers": [
+        {"game_id": "fictional-next", "side": "over", "line": 2.5, "odds": -160, "book": "Fictional book", "evidence": {"ref": "Fictional one-sided alternate quote", "kind": "observed", "as_of": "2026-10-11T10:55:00-04:00"}},
+        {"game_id": "fictional-next", "side": "over", "line": 3.5, "odds": -110, "other_side_odds": -110, "book": "Fictional book", "evidence": {"ref": "Fictional paired quote", "kind": "observed", "as_of": "2026-10-11T10:55:00-04:00"}}
+      ],
+      "critical_inputs": [{"name": "Fictional QB and receiver role", "status": "confirmed", "detail": "Synthetic fixture only", "evidence": {"ref": "Fictional availability fixture", "kind": "observed", "as_of": "2026-10-11T10:00:00-04:00"}}]
+    },
+    {
+      "player": "FICTIONAL NBA scorer — demonstration only",
+      "stat": "points",
+      "season": "2026-27",
+      "current_role": "IND starter",
+      "as_of": "2026-12-01T12:00:00-05:00",
+      "situations": {"venue": "away", "back_to_back": true, "with:Fictional Star": false},
+      "reference_lines": [{"label": "Fictional book line seen without a price", "line": 22.5, "source": "demonstration"}],
+      "projection": {"volume_stat": "minutes"},
+      "games": [
+        {"game_id": "fic-nba-5", "completed_at": "2026-11-29T22:30:00-05:00", "season": "2026-27", "role": "IND starter", "stats": {"points": 27, "minutes": 35.0}, "context": {"opponent": "BOS", "venue": "away", "back_to_back": false, "with:Fictional Star": true}, "evidence": {"ref": "Fictional NBA fixture; not real data", "kind": "observed", "as_of": "2026-11-30T06:00:00-05:00"}},
+        {"game_id": "fic-nba-4", "completed_at": "2026-11-27T22:30:00-05:00", "season": "2026-27", "role": "IND starter", "stats": {"points": 31, "minutes": 37.5}, "context": {"opponent": "NYK", "venue": "away", "back_to_back": true, "with:Fictional Star": false}, "evidence": {"ref": "Fictional NBA fixture; not real data", "kind": "observed", "as_of": "2026-11-28T06:00:00-05:00"}},
+        {"game_id": "fic-nba-3", "completed_at": "2026-11-26T21:30:00-05:00", "season": "2026-27", "role": "IND starter", "stats": {"points": 19, "minutes": 31.0}, "context": {"opponent": "MIA", "venue": "home", "back_to_back": false, "with:Fictional Star": true}, "evidence": {"ref": "Fictional NBA fixture; not real data", "kind": "observed", "as_of": "2026-11-27T06:00:00-05:00"}},
+        {"game_id": "fic-nba-2", "completed_at": "2026-11-23T21:30:00-05:00", "season": "2026-27", "role": "IND starter", "stats": {"points": 24, "minutes": 33.0}, "context": {"opponent": "CHI", "venue": "home", "back_to_back": false, "with:Fictional Star": true}, "evidence": {"ref": "Fictional NBA fixture; not real data", "kind": "observed", "as_of": "2026-11-24T06:00:00-05:00"}},
+        {"game_id": "fic-nba-1", "completed_at": "2026-11-21T22:30:00-05:00", "season": "2026-27", "role": "IND starter", "stats": {"points": 28, "minutes": 36.0}, "context": {"opponent": "ATL", "venue": "away", "back_to_back": true, "with:Fictional Star": false}, "evidence": {"ref": "Fictional NBA fixture; not real data", "kind": "observed", "as_of": "2026-11-22T06:00:00-05:00"}}
+      ],
+      "analyst_view": {
+        "selection": "Watch: over 22.5 points if the fictional star sits",
+        "stance": "watch",
+        "reason": "Illustration of the shared tool on NBA-style records: both games without the star cleared the line on 36+ minutes.",
+        "context": ["Usage concentrates on the scorer when the primary creator sits."],
+        "counterargument": "Two games without the star is a tiny split, and back-to-back minutes can be trimmed.",
+        "falsifier": "The star is confirmed active, or a minutes limit is reported.",
+        "conditions": ["Demonstration only; no price was checked, so this stays on the watchlist."],
+        "evidence": [{"ref": "Fictional NBA fixture above", "kind": "observed", "as_of": "2026-12-01T11:00:00-05:00"}]
+      }
+    }
+  ]
+}

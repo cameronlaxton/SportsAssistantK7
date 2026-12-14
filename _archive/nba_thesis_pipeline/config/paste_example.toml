@@ -1,0 +1,76 @@
+# Per-game paste file for nba-thesis (docs/ARCHITECTURE.md §3).
+# Copy to data/inputs/<date>_<AWAY>-at-<HOME>.toml and fill in what you have; every block except
+# [game] is optional, but a missing block makes the dependent checks PASS rather than guess.
+#
+# Every timestamp needs a UTC offset (e.g. -04:00). One without is rejected, not guessed, and a
+# timestamp in the future is rejected too. `as_of` is the source's own time (report issue time,
+# quote time); `retrieved_at` (optional) is when you collected it.
+#
+# The names, lines and prices below are placeholders that show the format.
+
+[game]
+date = 2026-10-27
+away = "BOS"
+home = "NYK"
+tipoff = 2026-10-27T19:30:00-04:00
+
+[injuries]
+as_of = 2026-10-27T13:30:00-04:00
+source = "NBA official injury report, 1:30 PM ET"
+# url = "..."             # where you read it
+# teams = ["BOS", "NYK"]  # teams the report covers; default is both
+
+[[injuries.players]]
+team = "BOS"
+player = "Jayson Tatum"
+status = "questionable"   # available | probable | questionable | doubtful | out
+minutes_restriction = "about 28 minutes"
+note = "injury management"
+
+[[injuries.players]]
+team = "NYK"
+player = "Example Player"
+status = "out"
+
+# Add only once starters are confirmed (usually ~30 minutes before tip).
+# [lineups]
+# as_of = 2026-10-27T19:00:00-04:00
+# source = "team announcement"
+# [[lineups.teams]]
+# team = "BOS"
+# starters = ["A", "B", "C", "D", "E"]
+
+[market]
+as_of = 2026-10-27T15:05:00-04:00
+book = "ExampleBook"
+source = "user paste from sportsbook app"
+
+[[market.lines]]
+market = "spread"         # spread | total | moneyline | player_prop
+subject = "BOS"           # team for spread/moneyline, "game" for totals, player for props
+line = -2.5
+price = -110
+
+[[market.lines]]
+market = "total"
+subject = "game"
+side = "over"             # over | under
+line = 221.5
+price = -108
+
+[[market.lines]]
+market = "player_prop"
+subject = "Sam Hauser"
+stat = "threes"
+side = "over"
+line = 2.5
+price = 115
+book = "OtherBook"        # per-quote overrides of book and quote_time are allowed
+quote_time = 2026-10-27T15:20:00-04:00
+
+[[notes]]
+as_of = 2026-10-27T12:10:00-04:00
+source = "Celtics beat report"
+team = "BOS"
+text = "Coach said the starting lineup is unchanged from the last game."
+verified = false          # true only when the source directly states it

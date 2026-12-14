@@ -1,0 +1,2917 @@
+{
+  "reports": [
+    {
+      "report_version": "1.0.0",
+      "player": "Sam LaPorta",
+      "stat": "receptions",
+      "season": 2026,
+      "current_role": "2026 DET featured role; QB per game",
+      "as_of": "2026-10-11T20:18:17.215695+00:00",
+      "analyst_view": {
+        "selection": "over 4.5 receptions",
+        "stance": "watch",
+        "reason": "20.13 percent team target share and favorable Arizona pass-defense matchup; five catches in three of four current-season games.",
+        "counterargument": "Current price needs 60 percent to break even; last week had 52 Goff attempts, and Amon-Ra and Gibbs compete for targets.",
+        "falsifier": "At the quoted -150 price, keep this below the first two props; a better price would merit reassessment.",
+        "evidence": [
+          {
+            "ref": "https://legionreport.com/lions-vs-cardinals-player-props/",
+            "kind": "observed",
+            "as_of": "2026-10-11T20:16:32.054535+00:00",
+            "note": "Public listed book quote; retrieval time, not guaranteed bookmaker tick time; direct account quote not verified."
+          }
+        ],
+        "conditions": [
+          "Prices are public-source snapshots. Historical hit rates are not forecast probabilities."
+        ]
+      },
+      "forecast": null,
+      "windows": {
+        "last_5": {
+          "games": 5,
+          "observed": 5,
+          "missing": 0,
+          "values": [
+            8,
+            3,
+            6,
+            5,
+            5
+          ],
+          "game_ids": [
+            "2026_04_DET_CAR",
+            "2026_03_NYJ_DET",
+            "2026_02_DET_BUF",
+            "2026_01_NO_DET",
+            "2025_10_DET_WAS"
+          ],
+          "seasons": [
+            2025,
+            2026
+          ],
+          "mean": 5.4,
+          "median": 5.0,
+          "historical_p20": 3,
+          "historical_p80": 6,
+          "minimum": 3,
+          "zeros": 0
+        },
+        "last_10": {
+          "games": 10,
+          "observed": 10,
+          "missing": 0,
+          "values": [
+            8,
+            3,
+            6,
+            5,
+            5,
+            6,
+            3,
+            5,
+            5,
+            3
+          ],
+          "game_ids": [
+            "2026_04_DET_CAR",
+            "2026_03_NYJ_DET",
+            "2026_02_DET_BUF",
+            "2026_01_NO_DET",
+            "2025_10_DET_WAS",
+            "2025_09_MIN_DET",
+            "2025_07_TB_DET",
+            "2025_06_DET_KC",
+            "2025_05_DET_CIN",
+            "2025_04_CLE_DET"
+          ],
+          "seasons": [
+            2025,
+            2026
+          ],
+          "mean": 4.9,
+          "median": 5.0,
+          "historical_p20": 3,
+          "historical_p80": 6,
+          "minimum": 3,
+          "zeros": 0
+        },
+        "season": {
+          "games": 4,
+          "observed": 4,
+          "missing": 0,
+          "values": [
+            8,
+            3,
+            6,
+            5
+          ],
+          "game_ids": [
+            "2026_04_DET_CAR",
+            "2026_03_NYJ_DET",
+            "2026_02_DET_BUF",
+            "2026_01_NO_DET"
+          ],
+          "seasons": [
+            2026
+          ],
+          "mean": 5.5,
+          "median": 5.5,
+          "historical_p20": 3,
+          "historical_p80": 6,
+          "minimum": 3,
+          "zeros": 0
+        },
+        "current_role": {
+          "games": 4,
+          "observed": 4,
+          "missing": 0,
+          "values": [
+            8,
+            3,
+            6,
+            5
+          ],
+          "game_ids": [
+            "2026_04_DET_CAR",
+            "2026_03_NYJ_DET",
+            "2026_02_DET_BUF",
+            "2026_01_NO_DET"
+          ],
+          "seasons": [
+            2026
+          ],
+          "mean": 5.5,
+          "median": 5.5,
+          "historical_p20": 3,
+          "historical_p80": 6,
+          "minimum": 3,
+          "zeros": 0
+        }
+      },
+      "thresholds": [
+        {
+          "at_least": 3,
+          "windows": {
+            "last_5": {
+              "hits": 5,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 1.0
+            },
+            "last_10": {
+              "hits": 10,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 1.0
+            },
+            "season": {
+              "hits": 4,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 1.0
+            },
+            "current_role": {
+              "hits": 4,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 1.0
+            }
+          }
+        },
+        {
+          "at_least": 4,
+          "windows": {
+            "last_5": {
+              "hits": 4,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.8
+            },
+            "last_10": {
+              "hits": 7,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.7
+            },
+            "season": {
+              "hits": 3,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 0.75
+            },
+            "current_role": {
+              "hits": 3,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 0.75
+            }
+          }
+        },
+        {
+          "at_least": 5,
+          "windows": {
+            "last_5": {
+              "hits": 4,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.8
+            },
+            "last_10": {
+              "hits": 7,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.7
+            },
+            "season": {
+              "hits": 3,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 0.75
+            },
+            "current_role": {
+              "hits": 3,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 0.75
+            }
+          }
+        },
+        {
+          "at_least": 6,
+          "windows": {
+            "last_5": {
+              "hits": 2,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.4
+            },
+            "last_10": {
+              "hits": 3,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.3
+            },
+            "season": {
+              "hits": 2,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            },
+            "current_role": {
+              "hits": 2,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            }
+          }
+        },
+        {
+          "at_least": 7,
+          "windows": {
+            "last_5": {
+              "hits": 1,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.2
+            },
+            "last_10": {
+              "hits": 1,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.1
+            },
+            "season": {
+              "hits": 1,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 0.25
+            },
+            "current_role": {
+              "hits": 1,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 0.25
+            }
+          }
+        },
+        {
+          "at_least": 8,
+          "windows": {
+            "last_5": {
+              "hits": 1,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.2
+            },
+            "last_10": {
+              "hits": 1,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.1
+            },
+            "season": {
+              "hits": 1,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 0.25
+            },
+            "current_role": {
+              "hits": 1,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 0.25
+            }
+          }
+        }
+      ],
+      "opportunity": {
+        "targets": {
+          "last_5": {
+            "games": 5,
+            "observed": 5,
+            "missing": 0,
+            "values": [
+              13,
+              4,
+              7,
+              8,
+              5
+            ],
+            "game_ids": [
+              "2026_04_DET_CAR",
+              "2026_03_NYJ_DET",
+              "2026_02_DET_BUF",
+              "2026_01_NO_DET",
+              "2025_10_DET_WAS"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 7.4,
+            "median": 7.0,
+            "historical_p20": 4,
+            "historical_p80": 8,
+            "minimum": 4,
+            "zeros": 0
+          },
+          "last_10": {
+            "games": 10,
+            "observed": 10,
+            "missing": 0,
+            "values": [
+              13,
+              4,
+              7,
+              8,
+              5,
+              8,
+              3,
+              6,
+              6,
+              4
+            ],
+            "game_ids": [
+              "2026_04_DET_CAR",
+              "2026_03_NYJ_DET",
+              "2026_02_DET_BUF",
+              "2026_01_NO_DET",
+              "2025_10_DET_WAS",
+              "2025_09_MIN_DET",
+              "2025_07_TB_DET",
+              "2025_06_DET_KC",
+              "2025_05_DET_CIN",
+              "2025_04_CLE_DET"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 6.4,
+            "median": 6.0,
+            "historical_p20": 4,
+            "historical_p80": 8,
+            "minimum": 3,
+            "zeros": 0
+          },
+          "season": {
+            "games": 4,
+            "observed": 4,
+            "missing": 0,
+            "values": [
+              13,
+              4,
+              7,
+              8
+            ],
+            "game_ids": [
+              "2026_04_DET_CAR",
+              "2026_03_NYJ_DET",
+              "2026_02_DET_BUF",
+              "2026_01_NO_DET"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 8.0,
+            "median": 7.5,
+            "historical_p20": 4,
+            "historical_p80": 8,
+            "minimum": 4,
+            "zeros": 0
+          },
+          "current_role": {
+            "games": 4,
+            "observed": 4,
+            "missing": 0,
+            "values": [
+              13,
+              4,
+              7,
+              8
+            ],
+            "game_ids": [
+              "2026_04_DET_CAR",
+              "2026_03_NYJ_DET",
+              "2026_02_DET_BUF",
+              "2026_01_NO_DET"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 8.0,
+            "median": 7.5,
+            "historical_p20": 4,
+            "historical_p80": 8,
+            "minimum": 4,
+            "zeros": 0
+          }
+        },
+        "passing_attempts": {
+          "last_5": {
+            "games": 5,
+            "observed": 5,
+            "missing": 0,
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "game_ids": [
+              "2026_04_DET_CAR",
+              "2026_03_NYJ_DET",
+              "2026_02_DET_BUF",
+              "2026_01_NO_DET",
+              "2025_10_DET_WAS"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 0.0,
+            "median": 0.0,
+            "historical_p20": 0,
+            "historical_p80": 0,
+            "minimum": 0,
+            "zeros": 5
+          },
+          "last_10": {
+            "games": 10,
+            "observed": 10,
+            "missing": 0,
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "game_ids": [
+              "2026_04_DET_CAR",
+              "2026_03_NYJ_DET",
+              "2026_02_DET_BUF",
+              "2026_01_NO_DET",
+              "2025_10_DET_WAS",
+              "2025_09_MIN_DET",
+              "2025_07_TB_DET",
+              "2025_06_DET_KC",
+              "2025_05_DET_CIN",
+              "2025_04_CLE_DET"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 0.0,
+            "median": 0.0,
+            "historical_p20": 0,
+            "historical_p80": 0,
+            "minimum": 0,
+            "zeros": 10
+          },
+          "season": {
+            "games": 4,
+            "observed": 4,
+            "missing": 0,
+            "values": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "game_ids": [
+              "2026_04_DET_CAR",
+              "2026_03_NYJ_DET",
+              "2026_02_DET_BUF",
+              "2026_01_NO_DET"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 0.0,
+            "median": 0.0,
+            "historical_p20": 0,
+            "historical_p80": 0,
+            "minimum": 0,
+            "zeros": 4
+          },
+          "current_role": {
+            "games": 4,
+            "observed": 4,
+            "missing": 0,
+            "values": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "game_ids": [
+              "2026_04_DET_CAR",
+              "2026_03_NYJ_DET",
+              "2026_02_DET_BUF",
+              "2026_01_NO_DET"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 0.0,
+            "median": 0.0,
+            "historical_p20": 0,
+            "historical_p80": 0,
+            "minimum": 0,
+            "zeros": 4
+          }
+        },
+        "rushing_attempts": {
+          "last_5": {
+            "games": 5,
+            "observed": 5,
+            "missing": 0,
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "game_ids": [
+              "2026_04_DET_CAR",
+              "2026_03_NYJ_DET",
+              "2026_02_DET_BUF",
+              "2026_01_NO_DET",
+              "2025_10_DET_WAS"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 0.0,
+            "median": 0.0,
+            "historical_p20": 0,
+            "historical_p80": 0,
+            "minimum": 0,
+            "zeros": 5
+          },
+          "last_10": {
+            "games": 10,
+            "observed": 10,
+            "missing": 0,
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "game_ids": [
+              "2026_04_DET_CAR",
+              "2026_03_NYJ_DET",
+              "2026_02_DET_BUF",
+              "2026_01_NO_DET",
+              "2025_10_DET_WAS",
+              "2025_09_MIN_DET",
+              "2025_07_TB_DET",
+              "2025_06_DET_KC",
+              "2025_05_DET_CIN",
+              "2025_04_CLE_DET"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 0.0,
+            "median": 0.0,
+            "historical_p20": 0,
+            "historical_p80": 0,
+            "minimum": 0,
+            "zeros": 10
+          },
+          "season": {
+            "games": 4,
+            "observed": 4,
+            "missing": 0,
+            "values": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "game_ids": [
+              "2026_04_DET_CAR",
+              "2026_03_NYJ_DET",
+              "2026_02_DET_BUF",
+              "2026_01_NO_DET"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 0.0,
+            "median": 0.0,
+            "historical_p20": 0,
+            "historical_p80": 0,
+            "minimum": 0,
+            "zeros": 4
+          },
+          "current_role": {
+            "games": 4,
+            "observed": 4,
+            "missing": 0,
+            "values": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "game_ids": [
+              "2026_04_DET_CAR",
+              "2026_03_NYJ_DET",
+              "2026_02_DET_BUF",
+              "2026_01_NO_DET"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 0.0,
+            "median": 0.0,
+            "historical_p20": 0,
+            "historical_p80": 0,
+            "minimum": 0,
+            "zeros": 4
+          }
+        }
+      },
+      "offers": [
+        {
+          "side": "over",
+          "line": 4.5,
+          "odds": -150,
+          "book": "BetMGM",
+          "game_id": "2026_05_DET_ARI",
+          "evidence": {
+            "ref": "https://legionreport.com/lions-vs-cardinals-player-props/",
+            "kind": "observed",
+            "as_of": "2026-10-11T20:16:32.054535+00:00",
+            "note": "Public listed book quote; retrieval time, not guaranteed bookmaker tick time; direct account quote not verified."
+          },
+          "other_side_odds": null,
+          "break_even": 0.6,
+          "historical": {
+            "last_5": {
+              "wins": 4,
+              "pushes": 0,
+              "losses": 1,
+              "observed": 5,
+              "missing": 0
+            },
+            "last_10": {
+              "wins": 7,
+              "pushes": 0,
+              "losses": 3,
+              "observed": 10,
+              "missing": 0
+            },
+            "season": {
+              "wins": 3,
+              "pushes": 0,
+              "losses": 1,
+              "observed": 4,
+              "missing": 0
+            },
+            "current_role": {
+              "wins": 3,
+              "pushes": 0,
+              "losses": 1,
+              "observed": 4,
+              "missing": 0
+            }
+          },
+          "forecast_settlement": null,
+          "model_evaluation": null,
+          "unresolved": [
+            "No independent forecast supplied; historical hits are not substituted for a model.",
+            "Opposite price at the same book and line unavailable; no clean two-way devig or model-value verdict."
+          ]
+        }
+      ],
+      "excluded": [],
+      "sources": [
+        {
+          "game_id": "2026_04_DET_CAR",
+          "completed_at": "2026-10-06T00:00:00+00:00",
+          "season": 2026,
+          "role": "2026 DET featured role; QB per game",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2026-10-06.csv",
+            "kind": "observed",
+            "as_of": "2026-10-06T14:42:17.583592+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2026_03_NYJ_DET",
+          "completed_at": "2026-09-29T00:00:00+00:00",
+          "season": 2026,
+          "role": "2026 DET featured role; QB per game",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2026-10-06.csv",
+            "kind": "observed",
+            "as_of": "2026-10-06T14:42:17.583592+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2026_02_DET_BUF",
+          "completed_at": "2026-09-19T00:00:00+00:00",
+          "season": 2026,
+          "role": "2026 DET featured role; QB per game",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2026-10-06.csv",
+            "kind": "observed",
+            "as_of": "2026-10-06T14:42:17.583592+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2026_01_NO_DET",
+          "completed_at": "2026-09-15T00:00:00+00:00",
+          "season": 2026,
+          "role": "2026 DET featured role; QB per game",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2026-10-06.csv",
+            "kind": "observed",
+            "as_of": "2026-10-06T14:42:17.583592+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_10_DET_WAS",
+          "completed_at": "2025-11-11T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_09_MIN_DET",
+          "completed_at": "2025-11-04T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_07_TB_DET",
+          "completed_at": "2025-10-22T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_06_DET_KC",
+          "completed_at": "2025-10-14T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_05_DET_CIN",
+          "completed_at": "2025-10-07T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_04_CLE_DET",
+          "completed_at": "2025-09-30T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_03_DET_BAL",
+          "completed_at": "2025-09-24T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_02_CHI_DET",
+          "completed_at": "2025-09-16T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_01_DET_GB",
+          "completed_at": "2025-09-09T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        }
+      ],
+      "notes": [
+        "Historical counts and percentiles describe this sample; they are not forecast probabilities or guaranteed minimums.",
+        "Candidates are retained regardless of sample size, analyst stance or model verdict.",
+        "Fewer than five comparable-role appearances: discuss the small sample and use sourced longer-term context."
+      ]
+    },
+    {
+      "report_version": "1.0.0",
+      "player": "Jaxon Smith-Njigba",
+      "stat": "receptions",
+      "season": 2026,
+      "current_role": "2026 SEA featured receiver with Darnold full start",
+      "as_of": "2026-10-11T20:18:17.215695+00:00",
+      "analyst_view": {
+        "selection": "over 7.5 receptions",
+        "stance": "lean",
+        "reason": "36.52 percent team target share; SF has suppressed downfield completions, supporting receptions as a cleaner expression than 95.5 receiving yards.",
+        "counterargument": "Slow run-first Seattle and only six targets last game; with Darnold full starts the current sample is only two games and eight catches hit once.",
+        "falsifier": "A plan projecting fewer than roughly ten targets, role limitation, or a loss of the plus-money payout removes the appeal.",
+        "evidence": [
+          {
+            "ref": "https://legionreport.com/49ers-vs-seahawks-player-props/",
+            "kind": "observed",
+            "as_of": "2026-10-11T20:10:41.666083+00:00",
+            "note": "Public listed book quote; retrieval time, not guaranteed bookmaker tick time; direct account quote not verified."
+          }
+        ],
+        "conditions": [
+          "Prices are public-source snapshots. Historical hit rates are not forecast probabilities."
+        ]
+      },
+      "forecast": null,
+      "windows": {
+        "last_5": {
+          "games": 5,
+          "observed": 5,
+          "missing": 0,
+          "values": [
+            5,
+            10,
+            9,
+            8,
+            4
+          ],
+          "game_ids": [
+            "2026_04_LAC_SEA",
+            "2026_03_SEA_WAS",
+            "2026_02_SEA_ARI",
+            "2026_01_NE_SEA",
+            "2025_22_SEA_NE"
+          ],
+          "seasons": [
+            2025,
+            2026
+          ],
+          "mean": 7.2,
+          "median": 8.0,
+          "historical_p20": 4,
+          "historical_p80": 9,
+          "minimum": 4,
+          "zeros": 0
+        },
+        "last_10": {
+          "games": 10,
+          "observed": 10,
+          "missing": 0,
+          "values": [
+            5,
+            10,
+            9,
+            8,
+            4,
+            10,
+            3,
+            6,
+            9,
+            8
+          ],
+          "game_ids": [
+            "2026_04_LAC_SEA",
+            "2026_03_SEA_WAS",
+            "2026_02_SEA_ARI",
+            "2026_01_NE_SEA",
+            "2025_22_SEA_NE",
+            "2025_21_LA_SEA",
+            "2025_20_SF_SEA",
+            "2025_18_SEA_SF",
+            "2025_17_SEA_CAR",
+            "2025_16_LA_SEA"
+          ],
+          "seasons": [
+            2025,
+            2026
+          ],
+          "mean": 7.2,
+          "median": 8.0,
+          "historical_p20": 4,
+          "historical_p80": 9,
+          "minimum": 3,
+          "zeros": 0
+        },
+        "season": {
+          "games": 4,
+          "observed": 4,
+          "missing": 0,
+          "values": [
+            5,
+            10,
+            9,
+            8
+          ],
+          "game_ids": [
+            "2026_04_LAC_SEA",
+            "2026_03_SEA_WAS",
+            "2026_02_SEA_ARI",
+            "2026_01_NE_SEA"
+          ],
+          "seasons": [
+            2026
+          ],
+          "mean": 8.0,
+          "median": 8.5,
+          "historical_p20": 5,
+          "historical_p80": 9,
+          "minimum": 5,
+          "zeros": 0
+        },
+        "current_role": {
+          "games": 2,
+          "observed": 2,
+          "missing": 0,
+          "values": [
+            5,
+            10
+          ],
+          "game_ids": [
+            "2026_04_LAC_SEA",
+            "2026_03_SEA_WAS"
+          ],
+          "seasons": [
+            2026
+          ],
+          "mean": 7.5,
+          "median": 7.5,
+          "historical_p20": 5,
+          "historical_p80": 5,
+          "minimum": 5,
+          "zeros": 0
+        }
+      },
+      "thresholds": [
+        {
+          "at_least": 3,
+          "windows": {
+            "last_5": {
+              "hits": 5,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 1.0
+            },
+            "last_10": {
+              "hits": 10,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 1.0
+            },
+            "season": {
+              "hits": 4,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 1.0
+            },
+            "current_role": {
+              "hits": 2,
+              "observed": 2,
+              "missing": 0,
+              "historical_hit_rate": 1.0
+            }
+          }
+        },
+        {
+          "at_least": 4,
+          "windows": {
+            "last_5": {
+              "hits": 5,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 1.0
+            },
+            "last_10": {
+              "hits": 9,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.9
+            },
+            "season": {
+              "hits": 4,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 1.0
+            },
+            "current_role": {
+              "hits": 2,
+              "observed": 2,
+              "missing": 0,
+              "historical_hit_rate": 1.0
+            }
+          }
+        },
+        {
+          "at_least": 5,
+          "windows": {
+            "last_5": {
+              "hits": 4,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.8
+            },
+            "last_10": {
+              "hits": 8,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.8
+            },
+            "season": {
+              "hits": 4,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 1.0
+            },
+            "current_role": {
+              "hits": 2,
+              "observed": 2,
+              "missing": 0,
+              "historical_hit_rate": 1.0
+            }
+          }
+        },
+        {
+          "at_least": 6,
+          "windows": {
+            "last_5": {
+              "hits": 3,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.6
+            },
+            "last_10": {
+              "hits": 7,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.7
+            },
+            "season": {
+              "hits": 3,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 0.75
+            },
+            "current_role": {
+              "hits": 1,
+              "observed": 2,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            }
+          }
+        },
+        {
+          "at_least": 7,
+          "windows": {
+            "last_5": {
+              "hits": 3,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.6
+            },
+            "last_10": {
+              "hits": 6,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.6
+            },
+            "season": {
+              "hits": 3,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 0.75
+            },
+            "current_role": {
+              "hits": 1,
+              "observed": 2,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            }
+          }
+        },
+        {
+          "at_least": 8,
+          "windows": {
+            "last_5": {
+              "hits": 3,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.6
+            },
+            "last_10": {
+              "hits": 6,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.6
+            },
+            "season": {
+              "hits": 3,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 0.75
+            },
+            "current_role": {
+              "hits": 1,
+              "observed": 2,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            }
+          }
+        }
+      ],
+      "opportunity": {
+        "targets": {
+          "last_5": {
+            "games": 5,
+            "observed": 5,
+            "missing": 0,
+            "values": [
+              6,
+              14,
+              11,
+              11,
+              10
+            ],
+            "game_ids": [
+              "2026_04_LAC_SEA",
+              "2026_03_SEA_WAS",
+              "2026_02_SEA_ARI",
+              "2026_01_NE_SEA",
+              "2025_22_SEA_NE"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 10.4,
+            "median": 11.0,
+            "historical_p20": 6,
+            "historical_p80": 11,
+            "minimum": 6,
+            "zeros": 0
+          },
+          "last_10": {
+            "games": 10,
+            "observed": 10,
+            "missing": 0,
+            "values": [
+              6,
+              14,
+              11,
+              11,
+              10,
+              12,
+              4,
+              8,
+              12,
+              13
+            ],
+            "game_ids": [
+              "2026_04_LAC_SEA",
+              "2026_03_SEA_WAS",
+              "2026_02_SEA_ARI",
+              "2026_01_NE_SEA",
+              "2025_22_SEA_NE",
+              "2025_21_LA_SEA",
+              "2025_20_SF_SEA",
+              "2025_18_SEA_SF",
+              "2025_17_SEA_CAR",
+              "2025_16_LA_SEA"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 10.1,
+            "median": 11.0,
+            "historical_p20": 6,
+            "historical_p80": 12,
+            "minimum": 4,
+            "zeros": 0
+          },
+          "season": {
+            "games": 4,
+            "observed": 4,
+            "missing": 0,
+            "values": [
+              6,
+              14,
+              11,
+              11
+            ],
+            "game_ids": [
+              "2026_04_LAC_SEA",
+              "2026_03_SEA_WAS",
+              "2026_02_SEA_ARI",
+              "2026_01_NE_SEA"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 10.5,
+            "median": 11.0,
+            "historical_p20": 6,
+            "historical_p80": 11,
+            "minimum": 6,
+            "zeros": 0
+          },
+          "current_role": {
+            "games": 2,
+            "observed": 2,
+            "missing": 0,
+            "values": [
+              6,
+              14
+            ],
+            "game_ids": [
+              "2026_04_LAC_SEA",
+              "2026_03_SEA_WAS"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 10.0,
+            "median": 10.0,
+            "historical_p20": 6,
+            "historical_p80": 6,
+            "minimum": 6,
+            "zeros": 0
+          }
+        },
+        "passing_attempts": {
+          "last_5": {
+            "games": 5,
+            "observed": 5,
+            "missing": 0,
+            "values": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "game_ids": [
+              "2026_04_LAC_SEA",
+              "2026_03_SEA_WAS",
+              "2026_02_SEA_ARI",
+              "2026_01_NE_SEA",
+              "2025_22_SEA_NE"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 0.2,
+            "median": 0.0,
+            "historical_p20": 0,
+            "historical_p80": 0,
+            "minimum": 0,
+            "zeros": 4
+          },
+          "last_10": {
+            "games": 10,
+            "observed": 10,
+            "missing": 0,
+            "values": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "game_ids": [
+              "2026_04_LAC_SEA",
+              "2026_03_SEA_WAS",
+              "2026_02_SEA_ARI",
+              "2026_01_NE_SEA",
+              "2025_22_SEA_NE",
+              "2025_21_LA_SEA",
+              "2025_20_SF_SEA",
+              "2025_18_SEA_SF",
+              "2025_17_SEA_CAR",
+              "2025_16_LA_SEA"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 0.1,
+            "median": 0.0,
+            "historical_p20": 0,
+            "historical_p80": 0,
+            "minimum": 0,
+            "zeros": 9
+          },
+          "season": {
+            "games": 4,
+            "observed": 4,
+            "missing": 0,
+            "values": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "game_ids": [
+              "2026_04_LAC_SEA",
+              "2026_03_SEA_WAS",
+              "2026_02_SEA_ARI",
+              "2026_01_NE_SEA"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 0.25,
+            "median": 0.0,
+            "historical_p20": 0,
+            "historical_p80": 0,
+            "minimum": 0,
+            "zeros": 3
+          },
+          "current_role": {
+            "games": 2,
+            "observed": 2,
+            "missing": 0,
+            "values": [
+              0,
+              1
+            ],
+            "game_ids": [
+              "2026_04_LAC_SEA",
+              "2026_03_SEA_WAS"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 0.5,
+            "median": 0.5,
+            "historical_p20": 0,
+            "historical_p80": 0,
+            "minimum": 0,
+            "zeros": 1
+          }
+        },
+        "rushing_attempts": {
+          "last_5": {
+            "games": 5,
+            "observed": 5,
+            "missing": 0,
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "game_ids": [
+              "2026_04_LAC_SEA",
+              "2026_03_SEA_WAS",
+              "2026_02_SEA_ARI",
+              "2026_01_NE_SEA",
+              "2025_22_SEA_NE"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 0.0,
+            "median": 0.0,
+            "historical_p20": 0,
+            "historical_p80": 0,
+            "minimum": 0,
+            "zeros": 5
+          },
+          "last_10": {
+            "games": 10,
+            "observed": 10,
+            "missing": 0,
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "game_ids": [
+              "2026_04_LAC_SEA",
+              "2026_03_SEA_WAS",
+              "2026_02_SEA_ARI",
+              "2026_01_NE_SEA",
+              "2025_22_SEA_NE",
+              "2025_21_LA_SEA",
+              "2025_20_SF_SEA",
+              "2025_18_SEA_SF",
+              "2025_17_SEA_CAR",
+              "2025_16_LA_SEA"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 0.0,
+            "median": 0.0,
+            "historical_p20": 0,
+            "historical_p80": 0,
+            "minimum": 0,
+            "zeros": 10
+          },
+          "season": {
+            "games": 4,
+            "observed": 4,
+            "missing": 0,
+            "values": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "game_ids": [
+              "2026_04_LAC_SEA",
+              "2026_03_SEA_WAS",
+              "2026_02_SEA_ARI",
+              "2026_01_NE_SEA"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 0.0,
+            "median": 0.0,
+            "historical_p20": 0,
+            "historical_p80": 0,
+            "minimum": 0,
+            "zeros": 4
+          },
+          "current_role": {
+            "games": 2,
+            "observed": 2,
+            "missing": 0,
+            "values": [
+              0,
+              0
+            ],
+            "game_ids": [
+              "2026_04_LAC_SEA",
+              "2026_03_SEA_WAS"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 0.0,
+            "median": 0.0,
+            "historical_p20": 0,
+            "historical_p80": 0,
+            "minimum": 0,
+            "zeros": 2
+          }
+        }
+      },
+      "offers": [
+        {
+          "side": "over",
+          "line": 7.5,
+          "odds": 125,
+          "book": "BetMGM",
+          "game_id": "2026_05_SF_SEA",
+          "evidence": {
+            "ref": "https://legionreport.com/49ers-vs-seahawks-player-props/",
+            "kind": "observed",
+            "as_of": "2026-10-11T20:10:41.666083+00:00",
+            "note": "Public listed book quote; retrieval time, not guaranteed bookmaker tick time; direct account quote not verified."
+          },
+          "other_side_odds": null,
+          "break_even": 0.4444444444444444,
+          "historical": {
+            "last_5": {
+              "wins": 3,
+              "pushes": 0,
+              "losses": 2,
+              "observed": 5,
+              "missing": 0
+            },
+            "last_10": {
+              "wins": 6,
+              "pushes": 0,
+              "losses": 4,
+              "observed": 10,
+              "missing": 0
+            },
+            "season": {
+              "wins": 3,
+              "pushes": 0,
+              "losses": 1,
+              "observed": 4,
+              "missing": 0
+            },
+            "current_role": {
+              "wins": 1,
+              "pushes": 0,
+              "losses": 1,
+              "observed": 2,
+              "missing": 0
+            }
+          },
+          "forecast_settlement": null,
+          "model_evaluation": null,
+          "unresolved": [
+            "No independent forecast supplied; historical hits are not substituted for a model.",
+            "Opposite price at the same book and line unavailable; no clean two-way devig or model-value verdict."
+          ]
+        }
+      ],
+      "excluded": [],
+      "sources": [
+        {
+          "game_id": "2026_04_LAC_SEA",
+          "completed_at": "2026-10-06T00:00:00+00:00",
+          "season": 2026,
+          "role": "2026 SEA featured receiver with Darnold full start",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2026-10-06.csv",
+            "kind": "observed",
+            "as_of": "2026-10-06T14:42:17.583592+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2026_03_SEA_WAS",
+          "completed_at": "2026-09-29T00:00:00+00:00",
+          "season": 2026,
+          "role": "2026 SEA featured receiver with Darnold full start",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2026-10-06.csv",
+            "kind": "observed",
+            "as_of": "2026-10-06T14:42:17.583592+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2026_02_SEA_ARI",
+          "completed_at": "2026-09-22T00:00:00+00:00",
+          "season": 2026,
+          "role": "2026 SEA featured receiver; Lock or mixed QB",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2026-10-06.csv",
+            "kind": "observed",
+            "as_of": "2026-10-06T14:42:17.583592+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2026_01_NE_SEA",
+          "completed_at": "2026-09-11T00:00:00+00:00",
+          "season": 2026,
+          "role": "2026 SEA featured receiver; Lock or mixed QB",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2026-10-06.csv",
+            "kind": "observed",
+            "as_of": "2026-10-06T14:42:17.583592+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_22_SEA_NE",
+          "completed_at": "2026-02-10T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_21_LA_SEA",
+          "completed_at": "2026-01-27T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_20_SF_SEA",
+          "completed_at": "2026-01-19T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_18_SEA_SF",
+          "completed_at": "2026-01-05T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_17_SEA_CAR",
+          "completed_at": "2025-12-30T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_16_LA_SEA",
+          "completed_at": "2025-12-20T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_15_IND_SEA",
+          "completed_at": "2025-12-16T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_14_SEA_ATL",
+          "completed_at": "2025-12-09T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_13_MIN_SEA",
+          "completed_at": "2025-12-02T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_12_SEA_TEN",
+          "completed_at": "2025-11-25T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_11_SEA_LA",
+          "completed_at": "2025-11-18T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_10_ARI_SEA",
+          "completed_at": "2025-11-11T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_09_SEA_WAS",
+          "completed_at": "2025-11-04T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_07_HOU_SEA",
+          "completed_at": "2025-10-22T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_06_SEA_JAX",
+          "completed_at": "2025-10-14T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_05_TB_SEA",
+          "completed_at": "2025-10-07T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_04_SEA_ARI",
+          "completed_at": "2025-09-27T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_03_NO_SEA",
+          "completed_at": "2025-09-23T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_02_SEA_PIT",
+          "completed_at": "2025-09-16T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_01_SF_SEA",
+          "completed_at": "2025-09-09T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        }
+      ],
+      "notes": [
+        "Historical counts and percentiles describe this sample; they are not forecast probabilities or guaranteed minimums.",
+        "Candidates are retained regardless of sample size, analyst stance or model verdict.",
+        "Fewer than five comparable-role appearances: discuss the small sample and use sourced longer-term context."
+      ]
+    },
+    {
+      "report_version": "1.0.0",
+      "player": "Jahmyr Gibbs",
+      "stat": "rushing_yards",
+      "season": 2026,
+      "current_role": "2026 DET featured role; QB per game",
+      "as_of": "2026-10-11T20:18:17.215695+00:00",
+      "analyst_view": {
+        "selection": "under 90.5 rushing_yards",
+        "stance": "recommend",
+        "reason": "Arizona rush defense EPA rank 3 versus pass defense rank 30 supports Detroit leaning into passing. Gibbs can be productive through receiving without clearing 90 rushing yards.",
+        "counterargument": "Current featured workload averages 20 carries and two of four 2026 games cleared this line; a lead and explosive rush can beat the under.",
+        "falsifier": "Credible workload news implying roughly 25-plus carries, or a materially lower line, weakens this view.",
+        "evidence": [
+          {
+            "ref": "https://legionreport.com/lions-vs-cardinals-player-props/",
+            "kind": "observed",
+            "as_of": "2026-10-11T20:16:32.054535+00:00",
+            "note": "Public listed book quote; retrieval time, not guaranteed bookmaker tick time; direct account quote not verified."
+          }
+        ],
+        "conditions": [
+          "Prices are public-source snapshots. Historical hit rates are not forecast probabilities."
+        ]
+      },
+      "forecast": null,
+      "windows": {
+        "last_5": {
+          "games": 5,
+          "observed": 5,
+          "missing": 0,
+          "values": [
+            46.0,
+            99.0,
+            52.0,
+            156.0,
+            80.0
+          ],
+          "game_ids": [
+            "2026_04_DET_CAR",
+            "2026_03_NYJ_DET",
+            "2026_02_DET_BUF",
+            "2026_01_NO_DET",
+            "2025_18_DET_CHI"
+          ],
+          "seasons": [
+            2025,
+            2026
+          ],
+          "mean": 86.6,
+          "median": 80.0,
+          "historical_p20": 46.0,
+          "historical_p80": 99.0,
+          "minimum": 46.0,
+          "zeros": 0
+        },
+        "last_10": {
+          "games": 10,
+          "observed": 10,
+          "missing": 0,
+          "values": [
+            46.0,
+            99.0,
+            52.0,
+            156.0,
+            80.0,
+            41.0,
+            2.0,
+            38.0,
+            43.0,
+            68.0
+          ],
+          "game_ids": [
+            "2026_04_DET_CAR",
+            "2026_03_NYJ_DET",
+            "2026_02_DET_BUF",
+            "2026_01_NO_DET",
+            "2025_18_DET_CHI",
+            "2025_17_DET_MIN",
+            "2025_16_PIT_DET",
+            "2025_15_DET_LA",
+            "2025_14_DAL_DET",
+            "2025_13_GB_DET"
+          ],
+          "seasons": [
+            2025,
+            2026
+          ],
+          "mean": 62.5,
+          "median": 49.0,
+          "historical_p20": 38.0,
+          "historical_p80": 80.0,
+          "minimum": 2.0,
+          "zeros": 0
+        },
+        "season": {
+          "games": 4,
+          "observed": 4,
+          "missing": 0,
+          "values": [
+            46.0,
+            99.0,
+            52.0,
+            156.0
+          ],
+          "game_ids": [
+            "2026_04_DET_CAR",
+            "2026_03_NYJ_DET",
+            "2026_02_DET_BUF",
+            "2026_01_NO_DET"
+          ],
+          "seasons": [
+            2026
+          ],
+          "mean": 88.25,
+          "median": 75.5,
+          "historical_p20": 46.0,
+          "historical_p80": 99.0,
+          "minimum": 46.0,
+          "zeros": 0
+        },
+        "current_role": {
+          "games": 4,
+          "observed": 4,
+          "missing": 0,
+          "values": [
+            46.0,
+            99.0,
+            52.0,
+            156.0
+          ],
+          "game_ids": [
+            "2026_04_DET_CAR",
+            "2026_03_NYJ_DET",
+            "2026_02_DET_BUF",
+            "2026_01_NO_DET"
+          ],
+          "seasons": [
+            2026
+          ],
+          "mean": 88.25,
+          "median": 75.5,
+          "historical_p20": 46.0,
+          "historical_p80": 99.0,
+          "minimum": 46.0,
+          "zeros": 0
+        }
+      },
+      "thresholds": [
+        {
+          "at_least": 70,
+          "windows": {
+            "last_5": {
+              "hits": 3,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.6
+            },
+            "last_10": {
+              "hits": 3,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.3
+            },
+            "season": {
+              "hits": 2,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            },
+            "current_role": {
+              "hits": 2,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            }
+          }
+        },
+        {
+          "at_least": 80,
+          "windows": {
+            "last_5": {
+              "hits": 3,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.6
+            },
+            "last_10": {
+              "hits": 3,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.3
+            },
+            "season": {
+              "hits": 2,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            },
+            "current_role": {
+              "hits": 2,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            }
+          }
+        },
+        {
+          "at_least": 90,
+          "windows": {
+            "last_5": {
+              "hits": 2,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.4
+            },
+            "last_10": {
+              "hits": 2,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.2
+            },
+            "season": {
+              "hits": 2,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            },
+            "current_role": {
+              "hits": 2,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            }
+          }
+        },
+        {
+          "at_least": 91,
+          "windows": {
+            "last_5": {
+              "hits": 2,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.4
+            },
+            "last_10": {
+              "hits": 2,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.2
+            },
+            "season": {
+              "hits": 2,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            },
+            "current_role": {
+              "hits": 2,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 0.5
+            }
+          }
+        },
+        {
+          "at_least": 100,
+          "windows": {
+            "last_5": {
+              "hits": 1,
+              "observed": 5,
+              "missing": 0,
+              "historical_hit_rate": 0.2
+            },
+            "last_10": {
+              "hits": 1,
+              "observed": 10,
+              "missing": 0,
+              "historical_hit_rate": 0.1
+            },
+            "season": {
+              "hits": 1,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 0.25
+            },
+            "current_role": {
+              "hits": 1,
+              "observed": 4,
+              "missing": 0,
+              "historical_hit_rate": 0.25
+            }
+          }
+        }
+      ],
+      "opportunity": {
+        "targets": {
+          "last_5": {
+            "games": 5,
+            "observed": 5,
+            "missing": 0,
+            "values": [
+              7,
+              8,
+              8,
+              5,
+              5
+            ],
+            "game_ids": [
+              "2026_04_DET_CAR",
+              "2026_03_NYJ_DET",
+              "2026_02_DET_BUF",
+              "2026_01_NO_DET",
+              "2025_18_DET_CHI"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 6.6,
+            "median": 7.0,
+            "historical_p20": 5,
+            "historical_p80": 8,
+            "minimum": 5,
+            "zeros": 0
+          },
+          "last_10": {
+            "games": 10,
+            "observed": 10,
+            "missing": 0,
+            "values": [
+              7,
+              8,
+              8,
+              5,
+              5,
+              3,
+              13,
+              7,
+              7,
+              4
+            ],
+            "game_ids": [
+              "2026_04_DET_CAR",
+              "2026_03_NYJ_DET",
+              "2026_02_DET_BUF",
+              "2026_01_NO_DET",
+              "2025_18_DET_CHI",
+              "2025_17_DET_MIN",
+              "2025_16_PIT_DET",
+              "2025_15_DET_LA",
+              "2025_14_DAL_DET",
+              "2025_13_GB_DET"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 6.7,
+            "median": 7.0,
+            "historical_p20": 4,
+            "historical_p80": 8,
+            "minimum": 3,
+            "zeros": 0
+          },
+          "season": {
+            "games": 4,
+            "observed": 4,
+            "missing": 0,
+            "values": [
+              7,
+              8,
+              8,
+              5
+            ],
+            "game_ids": [
+              "2026_04_DET_CAR",
+              "2026_03_NYJ_DET",
+              "2026_02_DET_BUF",
+              "2026_01_NO_DET"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 7.0,
+            "median": 7.5,
+            "historical_p20": 5,
+            "historical_p80": 8,
+            "minimum": 5,
+            "zeros": 0
+          },
+          "current_role": {
+            "games": 4,
+            "observed": 4,
+            "missing": 0,
+            "values": [
+              7,
+              8,
+              8,
+              5
+            ],
+            "game_ids": [
+              "2026_04_DET_CAR",
+              "2026_03_NYJ_DET",
+              "2026_02_DET_BUF",
+              "2026_01_NO_DET"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 7.0,
+            "median": 7.5,
+            "historical_p20": 5,
+            "historical_p80": 8,
+            "minimum": 5,
+            "zeros": 0
+          }
+        },
+        "passing_attempts": {
+          "last_5": {
+            "games": 5,
+            "observed": 5,
+            "missing": 0,
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "game_ids": [
+              "2026_04_DET_CAR",
+              "2026_03_NYJ_DET",
+              "2026_02_DET_BUF",
+              "2026_01_NO_DET",
+              "2025_18_DET_CHI"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 0.0,
+            "median": 0.0,
+            "historical_p20": 0,
+            "historical_p80": 0,
+            "minimum": 0,
+            "zeros": 5
+          },
+          "last_10": {
+            "games": 10,
+            "observed": 10,
+            "missing": 0,
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "game_ids": [
+              "2026_04_DET_CAR",
+              "2026_03_NYJ_DET",
+              "2026_02_DET_BUF",
+              "2026_01_NO_DET",
+              "2025_18_DET_CHI",
+              "2025_17_DET_MIN",
+              "2025_16_PIT_DET",
+              "2025_15_DET_LA",
+              "2025_14_DAL_DET",
+              "2025_13_GB_DET"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 0.0,
+            "median": 0.0,
+            "historical_p20": 0,
+            "historical_p80": 0,
+            "minimum": 0,
+            "zeros": 10
+          },
+          "season": {
+            "games": 4,
+            "observed": 4,
+            "missing": 0,
+            "values": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "game_ids": [
+              "2026_04_DET_CAR",
+              "2026_03_NYJ_DET",
+              "2026_02_DET_BUF",
+              "2026_01_NO_DET"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 0.0,
+            "median": 0.0,
+            "historical_p20": 0,
+            "historical_p80": 0,
+            "minimum": 0,
+            "zeros": 4
+          },
+          "current_role": {
+            "games": 4,
+            "observed": 4,
+            "missing": 0,
+            "values": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "game_ids": [
+              "2026_04_DET_CAR",
+              "2026_03_NYJ_DET",
+              "2026_02_DET_BUF",
+              "2026_01_NO_DET"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 0.0,
+            "median": 0.0,
+            "historical_p20": 0,
+            "historical_p80": 0,
+            "minimum": 0,
+            "zeros": 4
+          }
+        },
+        "rushing_attempts": {
+          "last_5": {
+            "games": 5,
+            "observed": 5,
+            "missing": 0,
+            "values": [
+              15,
+              20,
+              16,
+              29,
+              19
+            ],
+            "game_ids": [
+              "2026_04_DET_CAR",
+              "2026_03_NYJ_DET",
+              "2026_02_DET_BUF",
+              "2026_01_NO_DET",
+              "2025_18_DET_CHI"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 19.8,
+            "median": 19.0,
+            "historical_p20": 15,
+            "historical_p80": 20,
+            "minimum": 15,
+            "zeros": 0
+          },
+          "last_10": {
+            "games": 10,
+            "observed": 10,
+            "missing": 0,
+            "values": [
+              15,
+              20,
+              16,
+              29,
+              19,
+              17,
+              7,
+              13,
+              12,
+              20
+            ],
+            "game_ids": [
+              "2026_04_DET_CAR",
+              "2026_03_NYJ_DET",
+              "2026_02_DET_BUF",
+              "2026_01_NO_DET",
+              "2025_18_DET_CHI",
+              "2025_17_DET_MIN",
+              "2025_16_PIT_DET",
+              "2025_15_DET_LA",
+              "2025_14_DAL_DET",
+              "2025_13_GB_DET"
+            ],
+            "seasons": [
+              2025,
+              2026
+            ],
+            "mean": 16.8,
+            "median": 16.5,
+            "historical_p20": 12,
+            "historical_p80": 20,
+            "minimum": 7,
+            "zeros": 0
+          },
+          "season": {
+            "games": 4,
+            "observed": 4,
+            "missing": 0,
+            "values": [
+              15,
+              20,
+              16,
+              29
+            ],
+            "game_ids": [
+              "2026_04_DET_CAR",
+              "2026_03_NYJ_DET",
+              "2026_02_DET_BUF",
+              "2026_01_NO_DET"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 20.0,
+            "median": 18.0,
+            "historical_p20": 15,
+            "historical_p80": 20,
+            "minimum": 15,
+            "zeros": 0
+          },
+          "current_role": {
+            "games": 4,
+            "observed": 4,
+            "missing": 0,
+            "values": [
+              15,
+              20,
+              16,
+              29
+            ],
+            "game_ids": [
+              "2026_04_DET_CAR",
+              "2026_03_NYJ_DET",
+              "2026_02_DET_BUF",
+              "2026_01_NO_DET"
+            ],
+            "seasons": [
+              2026
+            ],
+            "mean": 20.0,
+            "median": 18.0,
+            "historical_p20": 15,
+            "historical_p80": 20,
+            "minimum": 15,
+            "zeros": 0
+          }
+        }
+      },
+      "offers": [
+        {
+          "side": "under",
+          "line": 90.5,
+          "odds": -110,
+          "book": "DraftKings",
+          "game_id": "2026_05_DET_ARI",
+          "evidence": {
+            "ref": "https://legionreport.com/lions-vs-cardinals-player-props/",
+            "kind": "observed",
+            "as_of": "2026-10-11T20:16:32.054535+00:00",
+            "note": "Public listed book quote; retrieval time, not guaranteed bookmaker tick time; direct account quote not verified."
+          },
+          "other_side_odds": null,
+          "break_even": 0.5238095238095238,
+          "historical": {
+            "last_5": {
+              "wins": 3,
+              "pushes": 0,
+              "losses": 2,
+              "observed": 5,
+              "missing": 0
+            },
+            "last_10": {
+              "wins": 8,
+              "pushes": 0,
+              "losses": 2,
+              "observed": 10,
+              "missing": 0
+            },
+            "season": {
+              "wins": 2,
+              "pushes": 0,
+              "losses": 2,
+              "observed": 4,
+              "missing": 0
+            },
+            "current_role": {
+              "wins": 2,
+              "pushes": 0,
+              "losses": 2,
+              "observed": 4,
+              "missing": 0
+            }
+          },
+          "forecast_settlement": null,
+          "model_evaluation": null,
+          "unresolved": [
+            "No independent forecast supplied; historical hits are not substituted for a model.",
+            "Opposite price at the same book and line unavailable; no clean two-way devig or model-value verdict."
+          ]
+        }
+      ],
+      "excluded": [],
+      "sources": [
+        {
+          "game_id": "2026_04_DET_CAR",
+          "completed_at": "2026-10-06T00:00:00+00:00",
+          "season": 2026,
+          "role": "2026 DET featured role; QB per game",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2026-10-06.csv",
+            "kind": "observed",
+            "as_of": "2026-10-06T14:42:17.583592+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2026_03_NYJ_DET",
+          "completed_at": "2026-09-29T00:00:00+00:00",
+          "season": 2026,
+          "role": "2026 DET featured role; QB per game",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2026-10-06.csv",
+            "kind": "observed",
+            "as_of": "2026-10-06T14:42:17.583592+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2026_02_DET_BUF",
+          "completed_at": "2026-09-19T00:00:00+00:00",
+          "season": 2026,
+          "role": "2026 DET featured role; QB per game",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2026-10-06.csv",
+            "kind": "observed",
+            "as_of": "2026-10-06T14:42:17.583592+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2026_01_NO_DET",
+          "completed_at": "2026-09-15T00:00:00+00:00",
+          "season": 2026,
+          "role": "2026 DET featured role; QB per game",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2026-10-06.csv",
+            "kind": "observed",
+            "as_of": "2026-10-06T14:42:17.583592+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_18_DET_CHI",
+          "completed_at": "2026-01-06T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_17_DET_MIN",
+          "completed_at": "2025-12-27T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_16_PIT_DET",
+          "completed_at": "2025-12-23T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_15_DET_LA",
+          "completed_at": "2025-12-16T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_14_DAL_DET",
+          "completed_at": "2025-12-06T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_13_GB_DET",
+          "completed_at": "2025-11-29T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_12_NYG_DET",
+          "completed_at": "2025-11-25T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_11_DET_PHI",
+          "completed_at": "2025-11-18T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_10_DET_WAS",
+          "completed_at": "2025-11-11T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_09_MIN_DET",
+          "completed_at": "2025-11-04T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_07_TB_DET",
+          "completed_at": "2025-10-22T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_06_DET_KC",
+          "completed_at": "2025-10-14T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_05_DET_CIN",
+          "completed_at": "2025-10-07T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_04_CLE_DET",
+          "completed_at": "2025-09-30T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_03_DET_BAL",
+          "completed_at": "2025-09-24T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_02_CHI_DET",
+          "completed_at": "2025-09-16T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        },
+        {
+          "game_id": "2025_01_DET_GB",
+          "completed_at": "2025-09-09T00:00:00+00:00",
+          "season": 2025,
+          "role": "2025 historical role; different personnel/coaching may apply",
+          "evidence": {
+            "ref": "C:\\Users\\camer\\Documents\\betting-kb\\nfl_prediction_engine\\team_profiles\\2026\\sources\\nflverse-pbp-2025-2026-10-11.csv.gz",
+            "kind": "observed",
+            "as_of": "2026-10-11T16:46:41.794533+00:00",
+            "note": "Derived official stat events from immutable nflverse PBP; no-play and two-point rows excluded, sacks excluded from attempts. completed_at is conservative end-of-next-day bound, not actual end time. Participation established by a recorded offensive event; targetless appearances cannot be inferred solely from PBP."
+          }
+        }
+      ],
+      "notes": [
+        "Historical counts and percentiles describe this sample; they are not forecast probabilities or guaranteed minimums.",
+        "Candidates are retained regardless of sample size, analyst stance or model verdict.",
+        "Fewer than five comparable-role appearances: discuss the small sample and use sourced longer-term context."
+      ]
+    }
+  ]
+}

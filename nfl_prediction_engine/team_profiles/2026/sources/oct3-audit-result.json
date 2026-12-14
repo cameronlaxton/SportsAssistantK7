@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "teams": 32,
+  "games": 48,
+  "team_games": 96,
+  "weapon_rows": 118,
+  "dropbacks": 3522,
+  "raw_pass_flags": 3751,
+  "proe_plays": 5814,
+  "ftn_charted_dropbacks": 3498,
+  "route_share": "UNVERIFIED: compatible current numerator unavailable",
+  "notes": [
+    "Khalil Shakir receiving yardage conflict remains; explosive count agrees.",
+    "Darren Waller incompatible row removed; original preserved.",
+    "Zay Flowers and Deebo Samuel route/YPRR exposure quarantined."
+  ]
+}
