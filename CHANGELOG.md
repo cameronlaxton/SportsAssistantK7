@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-14 — NFL data refresh through Week 14
+
+- **New `nfl_prediction_engine/update_nfl_data.py`:** the NFL counterpart of
+  `update_nba_data.py`. Downloads nflverse play-by-play, `games.csv` and FTN charting into
+  `team_profiles/<season>/sources/` under the capture_lib rules (bytes never replaced, per-file
+  `.metadata.json`, failed fetches recorded with an explicit last-known-good) and writes
+  `nflverse-source-manifest.json` with week-by-week coverage: scheduled, final and present in
+  play-by-play, the latest complete week and games still pending. Signed redirect URLs are not
+  recorded. Offline tests in `tests/test_update_nfl_data.py`.
+- **Captures 2026-12-14 (23:19 UTC):** 2026 play-by-play covers Weeks 1–14 (Week 14 Sunday
+  complete; Monday's PIT at JAX pending). Week 13 is the latest complete week. FTN charting
+  lags (Week 14: 1 game charted). The 2025 play-by-play capture from 2026-10-19 is unchanged.
+- **Team profiles not refreshed:** 30 profiles remain on the Week 5 release (Weeks 1–4), SF and
+  WAS on Weeks 1–5. Their provider inputs (Sumer, Sharp, NFL.com, team sites) are not reachable
+  from the cloud environment; see the PR for options.
+
 ## 2026-12-14 — Performance against the line, shared tools, public repository
 
 ### Why
