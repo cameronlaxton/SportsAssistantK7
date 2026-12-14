@@ -94,3 +94,33 @@ def test_dry_run_writes_nothing(tmp_path):
 def test_default_season_rolls_over_in_march():
     assert up.default_season(datetime(2027, 2, 8, tzinfo=timezone.utc)) == 2026
     assert up.default_season(datetime(2026, 12, 14, tzinfo=timezone.utc)) == 2026
+
+
+def test_truncated_gzip_is_recorded_as_a_failure(tmp_path):
+    bodies = {"play_by_play_2025": pbp("2025_01_AAA_BBB"), "games.csv": GAMES}
+    up.capture_all(2025, tmp_path, fetch=fake_fetch(bodies), now=NOW, ftn=False)
+    bodies["play_by_play_2025"] = bodies["play_by_play_2025"][:-4]
+    result = up.capture_all(2025, tmp_path, fetch=fake_fetch(bodies), now=NOW.replace(hour=18), ftn=False)
+    failed = next(e for e in result["captures"] if e["key"] == "nflverse-pbp-2025")
+    assert "EOFError" in failed["error"] and failed["last_known_good"]["file"] == "nflverse-pbp-2025-2026-01-06.csv.gz"
+    assert result["coverage"] is None and result["errors"][0]["key"] == "nflverse-pbp-2025"
+
+
+def test_skipped_ftn_keeps_its_record_for_a_later_fallback(tmp_path):
+    bodies = {"play_by_play_2025": pbp("2025_01_AAA_BBB"), "games.csv": GAMES, "ftn_charting_2025": b"a,b\n"}
+    up.capture_all(2025, tmp_path, fetch=fake_fetch(bodies), now=NOW)
+    skipped = up.capture_all(2025, tmp_path, fetch=fake_fetch(bodies), now=NOW.replace(hour=18), ftn=False)
+    kept = next(e for e in skipped["captures"] if e["key"] == "ftn-charting")
+    assert kept["retrieved_at"] == NOW.isoformat() and kept["skipped_in_batch"] == "20260106T180000Z"
+    later = up.capture_all(2025, tmp_path, fetch=fake_fetch(bodies, failures={"ftn_charting_2025"}),
+                           now=NOW.replace(hour=20))
+    failed = next(e for e in later["captures"] if e["key"] == "ftn-charting")
+    assert failed["last_known_good"]["file"] == "ftn-charting-2026-01-06.csv"
+
+
+def test_cli_dry_run_creates_no_directory(tmp_path, monkeypatch):
+    monkeypatch.setattr(up, "PROFILES_ROOT", tmp_path)
+    monkeypatch.setattr(up, "http_fetch", fake_fetch({"play_by_play_2031": pbp("2031_01_AAA_BBB"),
+                                                      "games.csv": GAMES}))
+    assert up.main(["--season", "2031", "--no-ftn", "--dry-run"]) == 0
+    assert list(tmp_path.iterdir()) == []

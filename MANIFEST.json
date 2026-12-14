@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T23:19:44.498917+00:00",
-  "inventory_id": "c6c27cb8ddf2b323abcd65909cc76eb6b2010e3ce0d8624511f15211b5f0130b",
+  "generated_at": "2026-12-14T23:30:03.657707+00:00",
+  "inventory_id": "3c1e7e1f1df88f8c664e620bea7d85ebc0221b14d084b8127cffa29be507746b",
   "timezone": "America/Indianapolis",
   "scope": "Active KB, engine guides and code, season profiles/JSON, NBA data/schedule/changes/state and source manifests/verification notes. Excludes archives, raw captures/logs, temporary files, tests and generated inventories themselves.",
   "files": [
@@ -2580,10 +2580,10 @@
     },
     {
       "path": "nfl_prediction_engine/update_nfl_data.py",
-      "modified_at": "2026-12-14T18:18:54.045539-05:00",
-      "mtime_ns": 1797290334045538994,
-      "size_bytes": 10645,
-      "sha256": "fa5c993f4ae55bbe92e9a2458a352912c897add77f411ca2355dbf7de83cc44d",
+      "modified_at": "2026-12-14T18:29:53.280175-05:00",
+      "mtime_ns": 1797290993280174778,
+      "size_bytes": 11297,
+      "sha256": "e683f39e71189d3db021fdc180c8c75a853331967465d9e9a3436846b2dc1e03",
       "season": "N/A — reference/code",
       "content_as_of": "UNVERIFIED — not stated",
       "statistical_window": "N/A — code; runtime inputs determine window",

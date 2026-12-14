@@ -1,7 +1,7 @@
 # File freshness manifest
 
-Generated at: 2026-12-14T23:19:44.498917+00:00
-Inventory ID: `c6c27cb8ddf2b323abcd65909cc76eb6b2010e3ce0d8624511f15211b5f0130b`
+Generated at: 2026-12-14T23:30:03.657707+00:00
+Inventory ID: `3c1e7e1f1df88f8c664e620bea7d85ebc0221b14d084b8127cffa29be507746b`
 
 Scope: Active KB, engine guides and code, season profiles/JSON, NBA data/schedule/changes/state and source manifests/verification notes. Excludes archives, raw captures/logs, temporary files, tests and generated inventories themselves.
 
@@ -205,7 +205,7 @@ Hashes and full metadata are in MANIFEST.json. Recheck the files actually used b
 | nfl_prediction_engine/team_profiles/INSTRUCTIONAL-GUIDE.md | 2026-12-14T18:14:20.607785-05:00 | UNVERIFIED — not stated | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | nfl_prediction_engine/team_profiles/README.md | 2026-12-14T18:14:20.607785-05:00 | UNVERIFIED — not stated | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | nfl_prediction_engine/team_ratings_build.py | 2026-12-14T18:14:20.607785-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
-| nfl_prediction_engine/update_nfl_data.py | 2026-12-14T18:18:54.045539-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
+| nfl_prediction_engine/update_nfl_data.py | 2026-12-14T18:29:53.280175-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/PROP-RESEARCH.md | 2026-12-14T18:19:39.548965-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | shared/prop_research.py | 2026-12-14T18:14:20.612709-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/sim_toolkit.py | 2026-12-14T18:14:20.612709-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |

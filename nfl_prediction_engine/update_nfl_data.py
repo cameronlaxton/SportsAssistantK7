@@ -145,9 +145,10 @@ def coverage(pbp_body: bytes, games_body: bytes, season: int) -> dict:
 # Capture
 # --------------------------------------------------------------------------------------
 
-def capture_all(season: int, sources_dir: Path, *, fetch: Fetch = http_fetch, ftn: bool = True,
+def capture_all(season: int, sources_dir: Path, *, fetch: Fetch | None = None, ftn: bool = True,
                 now: datetime | None = None, dry_run: bool = False) -> dict:
     lib = _capture_lib(sources_dir)
+    fetch = fetch or http_fetch
     fixed_clock = now is not None
     now = now or datetime.now(timezone.utc)
     batch = lib.batch_id(now)
@@ -163,6 +164,8 @@ def capture_all(season: int, sources_dir: Path, *, fetch: Fetch = http_fetch, ft
             body, final_url = fetch(t["url"])
             if not body:
                 raise ValueError("empty response")
+            if t["suffix"] == ".csv.gz":
+                gzip.decompress(body)  # a truncated download fails here, inside the error boundary
         except Exception as error:  # noqa: BLE001 - every failure is recorded, never hidden
             entry = lib.merge_entry(dict(key=t["key"], url=t["url"], batch=batch, retrieved_at=retrieved,
                                          error=f"{type(error).__name__}: {error}"), previous.get(t["key"]))
@@ -179,10 +182,17 @@ def capture_all(season: int, sources_dir: Path, *, fetch: Fetch = http_fetch, ft
             if not meta.exists():
                 lib.atomic_write_text(meta, json.dumps(dict(entry, url=public_url(t["url"])), indent=2) + "\n")
         entries.append(entry)
+    fetched = {e["key"] for e in entries}
+    for key, old in previous.items():  # targets skipped this run (e.g. --no-ftn) keep their record
+        if key not in fetched:
+            entries.append(dict(old, skipped_in_batch=batch))
     cov = None
     pbp_key = f"nflverse-pbp-{season}"
     if pbp_key in bodies and "nflverse-games" in bodies:
-        cov = coverage(bodies[pbp_key], bodies["nflverse-games"], season)
+        try:
+            cov = coverage(bodies[pbp_key], bodies["nflverse-games"], season)
+        except Exception as error:  # noqa: BLE001 - malformed data is reported, not hidden
+            errors.append(dict(key="coverage", required=True, error=f"{type(error).__name__}: {error}"))
     result = dict(season=season, batch=batch, generated_at=now.isoformat(), captures=entries,
                   coverage=cov, errors=errors)
     if not dry_run:
@@ -216,7 +226,8 @@ def main(argv=None) -> int:
     ap.add_argument("--dry-run", action="store_true", help="fetch and report coverage; write nothing")
     args = ap.parse_args(argv)
     sources_dir = PROFILES_ROOT / str(args.season) / "sources"
-    sources_dir.mkdir(parents=True, exist_ok=True)
+    if not args.dry_run:
+        sources_dir.mkdir(parents=True, exist_ok=True)
     result = capture_all(args.season, sources_dir, ftn=not args.no_ftn, dry_run=args.dry_run)
     print(summary(result))
     return 1 if any(e["required"] for e in result["errors"]) else 0
