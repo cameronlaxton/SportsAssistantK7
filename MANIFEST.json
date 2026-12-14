@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T22:11:45.707353+00:00",
-  "inventory_id": "6d7a2aade3594d6500b4e17a3433a3f46b737e8bc1fcdb18427acde61908eec9",
+  "generated_at": "2026-12-14T22:20:14.085418+00:00",
+  "inventory_id": "39fa114236aab6e4c54657fb8ee23116603628c3ce9bd1fee609639f24d282bd",
   "timezone": "America/Indianapolis",
   "scope": "Active KB, engine guides and code, season profiles/JSON, NBA data/schedule/changes/state and source manifests/verification notes. Excludes archives, raw captures/logs, temporary files, tests and generated inventories themselves.",
   "files": [
@@ -141,6 +141,32 @@
       "mtime_ns": 1797286153300424300,
       "size_bytes": 3369,
       "sha256": "466f7d670df752a951a1e8f4eb01ac99fe1d7c4d9e418d78f6bab4e038ffe59f",
+      "season": "N/A — reference/code",
+      "content_as_of": "UNVERIFIED — not stated",
+      "statistical_window": "UNVERIFIED — not stated",
+      "flags": [],
+      "week": null,
+      "provider_windows": null
+    },
+    {
+      "path": "CHANGELOG.md",
+      "modified_at": "2026-12-14T17:19:06.922260-05:00",
+      "mtime_ns": 1797286746922260200,
+      "size_bytes": 5605,
+      "sha256": "7cf9358b5f15cb9f935ef0e89c96141e2bda4cf63a8aeee160af1cd126797b17",
+      "season": "N/A — reference/code",
+      "content_as_of": "UNVERIFIED — not stated",
+      "statistical_window": "UNVERIFIED — not stated",
+      "flags": [],
+      "week": null,
+      "provider_windows": null
+    },
+    {
+      "path": "CLAUDE.md",
+      "modified_at": "2026-12-14T17:19:40.284929-05:00",
+      "mtime_ns": 1797286780284928700,
+      "size_bytes": 125,
+      "sha256": "1a16719c033fcc81da75f8b7f0529c51e3637b81b93e7a0b72cfe4e6d0fab4c1",
       "season": "N/A — reference/code",
       "content_as_of": "UNVERIFIED — not stated",
       "statistical_window": "UNVERIFIED — not stated",
@@ -2524,6 +2550,19 @@
       "season": "N/A — reference/code",
       "content_as_of": "UNVERIFIED — not stated",
       "statistical_window": "N/A — code; runtime inputs determine window",
+      "flags": [],
+      "week": null,
+      "provider_windows": null
+    },
+    {
+      "path": "PROJECT-SETUP.md",
+      "modified_at": "2026-12-14T17:20:08.602014-05:00",
+      "mtime_ns": 1797286808602014100,
+      "size_bytes": 9498,
+      "sha256": "17575d8aa334e381f795342bdd5c796ff255d67258081edb8717906689441768",
+      "season": "N/A — reference/code",
+      "content_as_of": "UNVERIFIED — not stated",
+      "statistical_window": "UNVERIFIED — not stated",
       "flags": [],
       "week": null,
       "provider_windows": null

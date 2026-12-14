@@ -1,7 +1,7 @@
 # File freshness manifest
 
-Generated at: 2026-12-14T22:11:45.707353+00:00
-Inventory ID: `6d7a2aade3594d6500b4e17a3433a3f46b737e8bc1fcdb18427acde61908eec9`
+Generated at: 2026-12-14T22:20:14.085418+00:00
+Inventory ID: `39fa114236aab6e4c54657fb8ee23116603628c3ce9bd1fee609639f24d282bd`
 
 Scope: Active KB, engine guides and code, season profiles/JSON, NBA data/schedule/changes/state and source manifests/verification notes. Excludes archives, raw captures/logs, temporary files, tests and generated inventories themselves.
 
@@ -23,6 +23,8 @@ Hashes and full metadata are in MANIFEST.json. Recheck the files actually used b
 | _core_kb/11-llm-operating-guide.md | 2026-12-14T17:10:19.668867-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — reusable guidance; verify dated examples separately | — |
 | _core_kb/12-file-freshness-and-project-access.md | 2026-10-07T09:05:01.021410-04:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — reusable guidance; verify dated examples separately | — |
 | AGENTS.md | 2026-12-14T17:09:13.300424-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
+| CHANGELOG.md | 2026-12-14T17:19:06.922260-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
+| CLAUDE.md | 2026-12-14T17:19:40.284929-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | freshness_manifest.py | 2026-12-14T17:10:54.566416-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | nba_reasoning_engine/data/nba/2026-27/state.json | 2026-10-19T12:11:54.340000-04:00 | 2026-27 | 2026-10-19T12:11:01-04:00 | 2025-26 regular season; per-team windows in data profiles | no 2026-27 regular-season games found for any team at 2026-10-19T12:11:01-04:00 |
 | nba_reasoning_engine/NBA-OPERATING-GUIDE.md | 2026-12-14T17:09:30.053096-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
@@ -201,6 +203,7 @@ Hashes and full metadata are in MANIFEST.json. Recheck the files actually used b
 | nfl_prediction_engine/team_profiles/INSTRUCTIONAL-GUIDE.md | 2026-10-07T09:06:08.080622-04:00 | UNVERIFIED — not stated | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | nfl_prediction_engine/team_profiles/README.md | 2026-10-07T08:54:17.740916-04:00 | UNVERIFIED — not stated | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | nfl_prediction_engine/team_ratings_build.py | 2026-10-11T12:59:54.464220-04:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
+| PROJECT-SETUP.md | 2026-12-14T17:20:08.602014-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | README.md | 2026-12-14T17:09:13.344601-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | shared/PROP-RESEARCH.md | 2026-12-14T17:09:01.174079-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | shared/prop_research.py | 2026-12-14T17:10:49.857044-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
