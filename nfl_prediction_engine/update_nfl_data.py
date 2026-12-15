@@ -18,8 +18,9 @@ Coverage compares games.csv (games with a final score) with the games present in
 play-by-play, week by week, so a caller can tell which weeks are complete. Games without a
 result (for example tonight's Monday game) are reported as pending, not as zero.
 
-It does not touch team profiles: those also need provider tables, depth charts and injury
-reports (see team_profiles/INSTRUCTIONAL-GUIDE.md).
+After a successful capture it regenerates the team data pages (``team_profiles/<season>/data/``)
+with nfl_team_data.py. The written six-section profiles are not touched: those also need
+provider tables, depth charts and injury reports (see team_profiles/INSTRUCTIONAL-GUIDE.md).
 
 Usage
 -----
@@ -27,6 +28,7 @@ Usage
     python update_nfl_data.py --season 2026
     python update_nfl_data.py --no-ftn         # skip FTN charting
     python update_nfl_data.py --dry-run        # fetch and report coverage, write nothing
+    python update_nfl_data.py --no-pages       # captures only; skip the team data pages
 """
 
 from __future__ import annotations
@@ -224,13 +226,22 @@ def main(argv=None) -> int:
     ap.add_argument("--season", type=int, default=default_season())
     ap.add_argument("--no-ftn", action="store_true", help="skip FTN charting")
     ap.add_argument("--dry-run", action="store_true", help="fetch and report coverage; write nothing")
+    ap.add_argument("--no-pages", action="store_true", help="skip regenerating team data pages")
     args = ap.parse_args(argv)
     sources_dir = PROFILES_ROOT / str(args.season) / "sources"
     if not args.dry_run:
         sources_dir.mkdir(parents=True, exist_ok=True)
     result = capture_all(args.season, sources_dir, ftn=not args.no_ftn, dry_run=args.dry_run)
     print(summary(result))
-    return 1 if any(e["required"] for e in result["errors"]) else 0
+    failed = any(e["required"] for e in result["errors"])
+    if not (failed or args.dry_run or args.no_pages):
+        files = {e["key"]: sources_dir / e["file"] for e in result["captures"] if "error" not in e and "file" in e and "skipped_in_batch" not in e}
+        import nfl_team_data  # noqa: PLC0415
+        data = nfl_team_data.build(files[f"nflverse-pbp-{args.season}"], files["nflverse-games"], args.season,
+                                   files.get("ftn-charting"))
+        written = nfl_team_data.write_pages(data, sources_dir.parent)
+        print(f"  team data pages: {len(written)} written to {written[0].parent}")
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

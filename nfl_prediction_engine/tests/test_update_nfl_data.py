@@ -124,3 +124,12 @@ def test_cli_dry_run_creates_no_directory(tmp_path, monkeypatch):
                                                       "games.csv": GAMES}))
     assert up.main(["--season", "2031", "--no-ftn", "--dry-run"]) == 0
     assert list(tmp_path.iterdir()) == []
+
+
+def test_cli_dry_run_skips_pages(tmp_path, monkeypatch):
+    import nfl_team_data
+    monkeypatch.setattr(up, "PROFILES_ROOT", tmp_path)
+    monkeypatch.setattr(up, "http_fetch", fake_fetch({"play_by_play_2031": pbp("2031_01_AAA_BBB"),
+                                                      "games.csv": GAMES}))
+    monkeypatch.setattr(nfl_team_data, "write_pages", lambda *a, **k: (_ for _ in ()).throw(AssertionError("wrote")))
+    assert up.main(["--season", "2031", "--no-ftn", "--dry-run"]) == 0

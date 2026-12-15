@@ -10,7 +10,7 @@ The tools are the same for every sport:
 
 | Step | NFL | NBA |
 |---|---|---|
-| 1. Fresh data | `nfl_prediction_engine/update_nfl_data.py` (nflverse play-by-play + `games.csv` captures in `team_profiles/<season>/sources/`; prints the latest complete week and pending games) | `nba_reasoning_engine/update_nba_data.py` |
+| 1. Fresh data | `nfl_prediction_engine/update_nfl_data.py` (nflverse play-by-play + `games.csv` captures in `team_profiles/<season>/sources/`; prints the latest complete week and pending games, and rebuilds the team data pages in `team_profiles/<season>/data/`) | `nba_reasoning_engine/update_nba_data.py` |
 | 2. Tagged game logs | `nfl_prediction_engine/nfl_game_logs.py` | `nba_reasoning_engine/nba_game_logs.py` |
 | 3. Performance vs the line | `shared/prop_research.py` | the same `shared/prop_research.py` |
 
