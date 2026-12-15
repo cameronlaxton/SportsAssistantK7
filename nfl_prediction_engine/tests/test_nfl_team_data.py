@@ -9,7 +9,7 @@ import nfl_team_data as td
 
 PBP_COLS = ["game_id", "play_id", "order_sequence", "season_type", "week", "posteam", "defteam", "pass", "rush",
             "epa", "success", "yards_gained", "sack", "interception", "fumble_lost", "pass_oe", "qb_dropback",
-            "pass_attempt", "complete_pass", "passer_id", "passer", "passing_yards", "pass_touchdown", "cpoe",
+            "pass_attempt", "complete_pass", "passer_id", "passer_player_id", "passer", "passing_yards", "pass_touchdown", "cpoe",
             "air_yards", "receiver_player_id", "receiver_player_name", "receiving_yards", "rusher_player_id",
             "rusher_player_name", "rushing_yards", "rush_touchdown", "qtr", "drive", "score_differential",
             "half_seconds_remaining", "game_seconds_remaining", "timeout", "qb_spike", "qb_kneel",
@@ -124,3 +124,20 @@ def test_slugs_match_written_profiles():
     season = td.PROFILES_ROOT / "2026"
     assert all((season / f"{slug}.md").exists() for slug in td.TEAMS.values())
     assert td.team_name("san-francisco-49ers") == "San Francisco 49ers"
+
+
+def test_turnover_counted_once_and_spike_counts_as_attempt(tmp_path):
+    rows = rows_fixture()
+    rows.append(play("2031_02_SEA_SF", 3, "SF", "SEA", "pass", -3.0, secs=2850, rec="WR1",
+                     extra={"interception": 1, "fumble_lost": 1}))
+    spike = play("2031_02_SEA_SF", 4, "SF", "SEA", "pass", -0.1, secs=2840,
+                 extra={"qb_spike": 1, "receiver_player_id": "", "complete_pass": 0, "passer_id": "",
+                        "passer_player_id": "SF-QB"})
+    rows.append(spike)
+    data = build(tmp_path, rows)
+    off = data["teams"]["SF"]["stats"]["season"]["off"]
+    assert off["turnovers_g"] == 0.5 and off["n_dropbacks"] == 5  # spike is not a dropback
+    qb = data["teams"]["SF"]["usage"]["season"]["qbs"]["SF-QB"]
+    assert qb["att"] == 5 and qb["dropbacks"] == 5  # 4 non-sack attempts + spike; 4 dropbacks + interception play
+    page = td.render_team("SF", data)
+    assert "SF.QB 3" in page and "First game without a final score" in page

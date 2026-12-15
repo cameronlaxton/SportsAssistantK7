@@ -4,7 +4,12 @@ from datetime import datetime, timezone
 import gzip
 import json
 
+import sys
+
 import update_nfl_data as up
+
+# capture_lib lives with the 2026 sources; tests that swap PROFILES_ROOT must still import it.
+sys.path.insert(0, str(up.PROFILES_ROOT / "2026" / "sources"))
 
 NOW = datetime(2026, 1, 6, 15, 0, tzinfo=timezone.utc)
 

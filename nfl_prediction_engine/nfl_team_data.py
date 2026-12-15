@@ -162,7 +162,7 @@ class Unit:
         self.plays += 1
         self.epa += epa
         self.success += _i(r.get("success"))
-        self.turnovers += _i(r.get("interception")) + _i(r.get("fumble_lost"))
+        self.turnovers += bool(_i(r.get("interception")) or _i(r.get("fumble_lost")))  # one per play
         yards = _f(r.get("yards_gained")) or 0
         if _i(r.get("pass")) == 1:
             self.dropbacks += 1
@@ -271,7 +271,14 @@ def usage(plays: list[dict], team: str, game_ids: set) -> dict:
     rec = defaultdict(lambda: dict(name=None, targets=0, air=0.0, rec=0, yds=0.0, td=0, explosive=0, games=set()))
     team_targets = team_air = team_carries = 0
     for r in plays:
-        if r["posteam"] != team or r["game_id"] not in game_ids or not is_stat_play(r):
+        if r["posteam"] != team or r["game_id"] not in game_ids:
+            continue
+        spiker = r.get("passer_player_id") or r.get("passer_id")  # nflverse leaves passer_id empty on spikes
+        if (_i(r.get("qb_spike")) and _i(r.get("pass_attempt")) and spiker
+                and not (_i(r.get("play_deleted")) or _i(r.get("two_point_attempt")))):
+            qbs[spiker]["att"] += 1  # spikes are statistical attempts, not dropbacks
+            continue
+        if not is_stat_play(r):
             continue
         if _i(r.get("pass")) == 1 and r.get("passer_id"):
             q = qbs[r["passer_id"]]
@@ -429,6 +436,14 @@ def build(pbp_path: Path, games_path: Path, season: int, ftn_path: Path | None =
     pbp_ids = {r["game_id"] for r in plays}
     missing_pbp = sorted(final_ids - pbp_ids)
     results = game_results([g for g in games if g["game_id"] in pbp_ids])
+    passers = defaultdict(lambda: defaultdict(int))
+    for r in plays:
+        if is_stat_play(r) and _i(r.get("pass")) == 1 and r.get("passer"):
+            passers[(r["game_id"], r["posteam"])][r["passer"]] += 1
+    for team, rows in results.items():
+        for row in rows:
+            by = passers.get((row["game_id"], team), {})
+            row["pbp_passers"] = ", ".join(f"{n} {c}" for n, c in sorted(by.items(), key=lambda kv: -kv[1]))
     upcoming = next_games(games)
     ftn = load_ftn(ftn_path)
 
@@ -539,7 +554,9 @@ def render_team(code: str, data: dict) -> str:
         venue = {"home": "vs.", "away": "at", "neutral": "vs. (neutral site)"}[nxt["venue"]]
         rest = "—" if nxt["rest"] is None else f"{nxt['rest']:g} days"
         opp_rest = "—" if nxt["opp_rest"] is None else f"{nxt['opp_rest']:g} days"
-        out += [f"Week {nxt['week']}: {venue} {nxt['opponent']}, {nxt['weekday']} {nxt['gameday']} "
+        out += [f"First game without a final score in the schedule capture fetched {fetched(data)} "
+                f"(it may have started or finished since).", "",
+                f"Week {nxt['week']}: {venue} {nxt['opponent']}, {nxt['weekday']} {nxt['gameday']} "
                 f"{nxt['gametime'] or 'time TBD'} ET; {nxt['stadium'] or 'stadium UNVERIFIED'} ({nxt['roof'] or 'roof UNVERIFIED'}). "
                 f"Schedule line: {fmt_line(nxt['team_line'])}, total {fmt_num(nxt['total_line'])}. "
                 f"Rest {rest} vs. {opp_rest}{'; division game' if nxt['div_game'] else ''}. "
@@ -552,14 +569,15 @@ def render_team(code: str, data: dict) -> str:
             f"over/under {record(rows, 'ou', 'OUP')} ({len(rows)} games). "
             f"Last {len(last_rows)}: ATS {record(last_rows, 'ats', 'WLP')}, O/U {record(last_rows, 'ou', 'OUP')}. "
             "Past cover counts describe the past; they are not probabilities.", "",
-            "| Wk | Date | Opp | Score | Result | Team line | ATS | Total / line | O/U | Starting QB (schedule) |",
-            "|---|---|---|---|---|---|---|---|---|---|"]
+            "| Wk | Date | Opp | Score | Result | Team line | ATS | Total / line | O/U | Starting QB (schedule) | Dropbacks by passer (pbp) |",
+            "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         opp = ("vs " if r["venue"] == "home" else "at " if r["venue"] == "away" else "n ") + r["opponent"]
         line = "—" if r["team_line"] is None else f"{r['team_line']:+g}"
         out.append(f"| {r['week']} | {r['gameday']} | {opp} | {r['pts']}-{r['opp_pts']} | {r['result']} | {line} | "
-                   f"{r['ats'] or '—'} | {fmt_num(r['total'], 0)} / {fmt_num(r['total_line'])} | {r['ou'] or '—'} | {r['qb'] or '—'} |")
-    out += ["", "Team line = expected margin (positive = favored). nflverse lists the scheduled starter; check play-by-play QB rows below for in-game changes.", ""]
+                   f"{r['ats'] or '—'} | {fmt_num(r['total'], 0)} / {fmt_num(r['total_line'])} | {r['ou'] or '—'} | {r['qb'] or '—'} | {r.get('pbp_passers') or '—'} |")
+    out += ["", "Team line = expected margin (positive = favored). The schedule column is nflverse's listed starter; "
+                "the last column counts each passer's dropbacks in that game from play-by-play, so in-game changes show there.", ""]
 
     def metric_table(side, title, note):
         lines = [f"## {title}", "", note, "",
@@ -626,7 +644,8 @@ def render_team(code: str, data: dict) -> str:
         out.append(f"| {x['name']} | {len(x['games'])} | {x['carries']} | {fmt_pct(x['carries'] / su['team_carries'])} | "
                    f"{fmt_pct(last_share)} | {x['yds']:.0f} | {fmt_num(x['yds'] / x['carries'])} | "
                    f"{fmt_epa(x['epa'] / x['carries'])} | {fmt_pct(x['success'] / x['carries'])} | {x['td']} |")
-    out += ["", f"Team designed runs: season {su['team_carries']}, last {LAST_N} {lu['team_carries']}. "
+    out += ["", f"Credited carries (designed runs with a rusher ID; the share denominator): season {su['team_carries']}, "
+                f"last {LAST_N} {lu['team_carries']}. Designed runs without a rusher ID are excluded here but counted in the offense table. "
                 "A last-4 share of 0.0% means no carries in those team games (injury, inactive or role change: check).", ""]
 
     out += ["## Receiving", "",
