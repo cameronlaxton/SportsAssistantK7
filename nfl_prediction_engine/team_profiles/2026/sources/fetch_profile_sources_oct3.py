@@ -22,8 +22,8 @@ def fetch(item):
             with urllib.request.urlopen(request, timeout=25) as response:
                 body = response.read()
                 final_url = response.url
-            (ROOT / filename).write_bytes(body)
-            results.append(dict(team=code, kind=kind, url=url, final_url=final_url, file=filename,
+            # Keep only attribution and integrity metadata.
+            results.append(dict(team=code, kind=kind, url=url, final_url=final_url, file=filename, storage='memory-only',
                                 retrieved_at=datetime.now(timezone.utc).isoformat(),
                                 sha256=hashlib.sha256(body).hexdigest(), bytes=len(body)))
         except Exception as error:

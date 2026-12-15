@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-14 - Profile retention and NBA form
+
+- Removed local HTML, text copies and screenshots. NFL web captures now live only
+  in process memory. Source references, checksums and structured statistics remain.
+- For the dated Week 5 and Week 6 MNF fetchers, pass `--build` to consume pages in
+  the same process. For separate historical commands, `PROFILE_REPLAY_WEB=1` permits
+  HTTPS retrieval from trusted source manifests. Changed or unavailable pages stop
+  verification. The original web bodies cannot be reconstructed from their hashes.
+  Historical Week 2 and 3 scripts that required manual text dumps cannot replay
+  those inputs. The published profiles and statistical releases remain intact.
+- Added results through December 13 to all 30 NBA identities using Pete Ratings.
+  The NBA API was unreachable. Generated data, rotations, schedule and the tactical
+  reviews below each form summary retain their October evidence dates.
+
 ## 2026-12-14 — Performance against the line, shared tools, public repository
 
 ### Why

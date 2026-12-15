@@ -1,4 +1,15 @@
 # Portland Trail Blazers — Tactical Identity (2026-27)
+
+## Regular-season form through 2026-12-13
+
+**2026-27 regular season, 25 games (15-10).** Last 10 games: 5-5. First 15 games: 10-5. The win rate changed by -16.7 percentage points between those windows.
+
+Scored 114.0 and allowed 110.6 points per game. The approximate scoring margin of **+3.4 per game** ranks 8 of 30 using the displayed averages. These figures include the effects of pace and opponent strength.
+
+[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. Verify current roles, injuries and rotations before using the scouting notes below.
+
+## Historical scouting report
+
 _Data: data/portland-trail-blazers.md fetched 2026-10-19T12:11:01-04:00, stats window 2025-26 regular season, 82 games (42-40). Last reviewed 2026-10-21. Evidence cutoff: 2026-10-19; this is the dated preseason preparation snapshot, not an October 21 availability refresh. Separate evidence: 2026-27 preseason, 4 team games, captured 2026-10-19 at 12:10–12:12 ET (UTC−04:00)._
 
 [Opening-season index](OPENING-SEASON-INDEX.md) · [Generated historical data](data/portland-trail-blazers.md) · [Evidence and source ledger](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md)

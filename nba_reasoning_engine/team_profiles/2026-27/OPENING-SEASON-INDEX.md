@@ -1,5 +1,7 @@
 # 2026-27 NBA opening-season profile index
 
+**December 14 update.** All 30 linked profiles now open with 2026-27 team results through December 13. The opening-season analysis below and the generated data files retain their original dates.
+
 Last reviewed: 2026-10-21; evidence cutoff: 2026-10-19. **30/30 authored profiles complete across six division batches.**
 
 Historical data: 2025-26 regular season, 82 games per team. Roster/coaching snapshot: 2026-10-19T12:11:01-04:00. Preseason captures: 2026-10-19, 12:10–12:12 ET (UTC−04:00). No 2026-27 regular-season games were available at the October 19 cutoff. No October 21 availability or post-opening refresh was performed. These are preseason preparation profiles, not a league-wide opening-night availability clearance.

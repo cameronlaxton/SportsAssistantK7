@@ -1,4 +1,15 @@
 # Cleveland Cavaliers — Tactical Identity (2026-27)
+
+## Regular-season form through 2026-12-13
+
+**2026-27 regular season, 25 games (10-15).** Last 10 games: 2-8. First 15 games: 8-7. The win rate changed by -33.3 percentage points between those windows.
+
+Scored 114.9 and allowed 117.9 points per game. The approximate scoring margin of **-3.0 per game** ranks 21 of 30 using the displayed averages. These figures include the effects of pace and opponent strength.
+
+[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. Verify current roles, injuries and rotations before using the scouting notes below.
+
+## Historical scouting report
+
 _Data: data/cleveland-cavaliers.md fetched 2026-10-19T12:11:01-04:00, stats window 2025-26 regular season, 82 games (52-30). Last reviewed 2026-10-21. Evidence cutoff: 2026-10-19; this is the dated preseason preparation snapshot, not an October 21 availability refresh. Separate evidence: 2026-27 preseason, 3 team games, captured 2026-10-19 at 12:10–12:12 ET (UTC−04:00)._
 
 [Opening-season index](OPENING-SEASON-INDEX.md) · [Generated historical data](data/cleveland-cavaliers.md) · [Evidence and source ledger](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md)

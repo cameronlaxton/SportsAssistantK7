@@ -79,13 +79,19 @@ def inspect_file(path: Path, base: Path) -> dict:
             row["content_as_of"] = f"{times[0]} through {times[-1]} (source retrieval range)"
             row["statistical_window"] = "Mixed source windows; inspect cited reports/profiles"
     else:
-        header = "\n".join(text.splitlines()[:12])
+        header = "\n".join(text.splitlines()[:16])
         row["season"] = match(r"(?:data|Identity)\s*\((\d{4}-\d{2})\)", header) or match(r"Sample Window:\s*(\d{4})", header) or UNKNOWN
         row["content_as_of"] = match(r"fetched\s+([0-9T:+-]+)", header) or match(r"Snapshot:\*\*\s*(.*?)(?:\. Sample Window:|$)", header) or UNKNOWN
         row["statistical_window"] = match(r"\*\*Stats window:\*\*\s*(.+)", header) or match(r"stats window\s+(.+?)(?:\. Last reviewed|$)", header) or match(r"Sample Window:\s*(.+?)(?:\s*\(Record:|$)", header) or UNKNOWN
         review = match(r"Last reviewed\s+([0-9-]+)", header)
         if review:
             row["content_as_of"] += f"; identity reviewed {review}"
+        form = match(r"^## Regular-season form through ([0-9-]+)", header)
+        if form:
+            row["content_as_of"] += f"; team results through {form}"
+            window = match(r"^\*\*(\d{4}-\d{2} regular season, [^*]+)\*\*", header)
+            if window:
+                row["statistical_window"] = window + ". Historical: " + row["statistical_window"]
         schedule = match(r"^# NBA schedule, (.+)$", header)
         if schedule:
             row["statistical_window"] = f"Schedule horizon: {schedule} (not a stats window)"
