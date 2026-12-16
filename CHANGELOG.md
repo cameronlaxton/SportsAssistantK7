@@ -1,5 +1,35 @@
 # Changelog
 
+## 2026-12-16 - Scheduled refreshes and current-season NFL profiles
+
+- Added `nfl_prediction_engine/NFL-OPERATING-GUIDE.md` (§2 weekly profile update) and 32 written current-season
+  profiles in `team_profiles/2026/current/`, built on the `nfl_team_data.py` pages through Week 14. The October
+  release profiles stay as the hash-verified baseline. `freshness_manifest.py` inventories `current/*.md` and
+  lists them in NFL CURRENT.md.
+- Reran `update_nba_data.py` (fetched 2026-12-16T17:23:28-05:00). CHANGES.md flagged no identities, so
+  identities keep their 2026-12-14 review.
+- Cam's PC runs the NBA refresh daily and the NFL refresh weekly (Tuesday) as Claude desktop scheduled tasks;
+  each opens or updates a pull request and never merges.
+
+## 2026-12-16 - NBA data refresh and current-season identities
+
+- Ran `update_nba_data.py` from a home connection (stats.nba.com refuses cloud IPs). The data layer, schedule and CHANGES.md now carry the fetch of 2026-12-14T23:15:52-05:00, covering each team's 23 to 27 games.
+- CHANGES.md flagged all 30 teams. Each identity keeps the Pete Ratings results line, adds current-season offense, defense, rotation, weaknesses (each with a falsifier) and prop notes from that data and the December 14 official injury report, and keeps the October report below for its sourcing.
+- `freshness_manifest.py` labels a results line as companion data when the identity already uses the same season's stats, instead of calling the identity's window historical.
+
+## 2026-12-14 - Profile retention and NBA form
+
+- Removed local HTML, text copies and screenshots. NFL web captures now live only
+  in process memory. Source references, checksums and structured statistics remain.
+- For the dated Week 5 and Week 6 MNF fetchers, pass `--build` to consume pages in
+  the same process. For separate historical commands, `PROFILE_REPLAY_WEB=1` permits
+  HTTPS retrieval from trusted source manifests. Changed or unavailable pages stop
+  verification. The original web bodies cannot be reconstructed from their hashes.
+  Historical Week 2 and 3 scripts that required manual text dumps cannot replay
+  those inputs. The published profiles and statistical releases remain intact.
+- Added results through December 13 to all 30 NBA identities using Pete Ratings.
+  The NBA API was unreachable. Generated data, rotations, schedule and the tactical
+  reviews below each form summary retain their October evidence dates.
 ## 2026-12-14 — NFL data refresh through Week 14
 
 - **New `nfl_prediction_engine/update_nfl_data.py`:** the NFL counterpart of

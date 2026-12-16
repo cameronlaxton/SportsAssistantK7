@@ -1,9 +1,48 @@
 # Phoenix Suns — Tactical Identity (2026-27)
+
+_Data: data/phoenix-suns.md fetched 2026-12-14T23:15:52-05:00, stats window 2026-27 regular season, 24 games (10-14). Last reviewed 2026-12-14._
+
+## Regular-season form through 2026-12-13
+
+**2026-27 regular season, 24 games (10-14).** Last 10 games: 3-7. First 14 games: 7-7. The win rate changed by -20.0 percentage points between those windows.
+
+Scored 112.2 and allowed 115.0 points per game. The approximate scoring margin of **-2.8 per game** ranks 20 of 30 using the displayed averages. These figures include the effects of pace and opponent strength.
+
+[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. The current-season sections below use the NBA API data fetched 2026-12-14T23:15:52-05:00.
+
+## Offensive Philosophy
+
+Booker leads an above-average offense (ORtg 114.5, 12/30): 24.5 points and 5.2 assists at 28.3% usage, now at 37.0 minutes over his last 10. Brooks has become the second scorer (17.4 points; 20.9 over his last 10). Phoenix shoots well (eFG% 54.3%, T-11/30) but takes few threes (3PA share 40.3%, 21/30) and few free throws (FT rate 0.248, 24/30). Spot-ups (1.07, 79th percentile), cuts (1.33, 86th) and isolation (0.98, 76th) work. Putbacks (0.95, 3rd) and roll-man play (1.03, 17th) do not. On December 3 the Suns traded Jalen Green to New Orleans for Dejounte Murray, who has played 11 games for 12.8 points at 52.8% TS.
+
+## Defensive Scheme
+
+The defense is 24/30 (DRtg 117.0). Opponents rebound their misses more than against any other team (opponent ORB% 36.7%, 30/30), and pick-and-roll ball-handlers score 1.00 points per possession (3rd percentile). Isolation defense is good (0.82, 83rd). The rebounding problem fits Mark Williams's absence (no games this season) and a young center group (Maluach, Ighodaro); coverage labels are **UNVERIFIED**.
+
+## Key Rotation
+
+- Minutes: Booker 35.1, Brooks 29.8, Murray 29.1 (11 GP), Bridges 28.9, Gillespie 25.4, Ighodaro 22.9, Goodwin 20.8, Maluach 19.3 (20.5 over his last 10), Kennard 17.2, Dunn 15.4.
+- Last-10 minutes compared with the October snapshot: Maluach 13.5 to 20.5; Kennard 26.0 to 16.9, Dunn 19.3 to 13.4, Fleming 19.4 to 5.3, Spencer 24.2 to 3.5.
+- The December 14 official injury report listed Kennard out (cervical/thoracic sprain), Mark Williams out (left shoulder surgery) and Peat out (left ankle soreness) for ATL@PHX, with Maluach available (left ankle sprain).
+
+## Exploitable Weaknesses
+
+- **Defensive rebounding:** opponent ORB% 36.7% (30/30). **Falsifier:** it falls under 33% over 10 games.
+- **Pick-and-roll ball-handler defense:** 1.00 points per possession allowed (3rd percentile). **Falsifier:** it rises above the 30th percentile.
+- **Free throws:** FT rate 0.248 (24/30). **Falsifier:** it moves into the top 20.
+
+## Prop-relevant notes
+
+Booker's minutes (37.0 over his last 10) and usage are the anchor. Brooks's scoring has risen. Bridges (6.8 rebounds) and Maluach (7.0 over his last 10) lead the rebounding, and opposing centers get many offensive rebounds against Phoenix. Murray's arrival has not moved Gillespie's assists (4.1 over his last 10).
+
+## Preseason scouting report (October 2026)
+
+_Kept for its sourcing and roster history. Where it conflicts with the current-season sections above, the sections above win._
+
 _Data: data/phoenix-suns.md fetched 2026-10-19T12:11:01-04:00, stats window 2025-26 regular season, 82 games (45-37). Last reviewed 2026-10-21. Evidence cutoff: 2026-10-19; this is the dated preseason preparation snapshot, not an October 21 availability refresh. Separate evidence: 2026-27 preseason, 5 team games, captured 2026-10-19 at 12:10–12:12 ET (UTC−04:00)._
 
 [Opening-season index](OPENING-SEASON-INDEX.md) · [Generated historical data](data/phoenix-suns.md) · [Evidence and source ledger](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md)
 
-## Offensive Philosophy
+### Offensive Philosophy
 
 Booker/Brooks/Jalen Green remain the scorer reference while Bridges/Kennard replace Allen/O’Neale functions. Historical offensive rebounding and three-point volume did not yield elite offense when eFG% and foul generation were modest. The present hypothesis is several scoring options with uncertain first/second actions, not a fixed summed-usage budget. A high ORB% describes extra chances; it does not prove those chances become efficient points.
 
@@ -41,11 +80,11 @@ Booker/Brooks/Jalen Green remain the scorer reference while Bridges/Kennard repl
 
 Five games show strong offensive rebounding but weak ORtg, with 21.4% turnovers and modest eFG%. That is evidence of distinct strengths and weaknesses rather than one improving attack. Maluach’s five-game minutes and rebounds make the center question material beside Ighodaro’s passing. Booker/Green/Brooks attempts cannot settle a permanent scoring order given different appearance counts and changing support groups.
 
-## Defensive Scheme
+### Defensive Scheme
 
 Head coach: **Jordan Ott**, from the 2026-10-19T12:11:01-04:00 NBA roster/coaching capture. Current coverage is **UNVERIFIED**. Historical strong forced turnovers and reasonable opponent eFG% coexisted with poor defensive rebounding and fouling; an opportunistic interpretation is plausible, but the statistics do not name the tactics. Improved offensive rebounding is not evidence that opponent misses are secured. Maluach/Ighodaro need group-level containment and rebound checks rather than assumed improvement from size.
 
-## Key Rotation
+### Key Rotation
 
 Williams had no captured appearance. The earlier shoulder/surgery timeline lead was inaccessible, so this profile does not repeat a verified diagnosis or duration from it. Maluach and Ighodaro are observed alternatives, with Reath a different spacing option. Booker, Green, Brooks, Bridges, Kennard, Gillespie and Dunn offer multiple perimeter balances; Bridges’ lower exhibition workload does not establish a permanent demotion. Remove the old non-roster Highsmith listing.
 
@@ -65,13 +104,13 @@ Williams had no captured appearance. The earlier shoulder/surgery timeline lead 
 
 Current-roster players with **no preseason appearance in this capture**: Mark Williams. Rates are unavailable, not 0.0; this does not identify an injury or establish opening availability.
 
-## Exploitable Weaknesses
+### Exploitable Weaknesses
 
 - **Lost possessions:** preseason TOV% 21.4% wastes some of the strong offensive-rebound work. **Falsifier:** intended regular groups secure first actions and secondary outlets without sacrificing shot quality.
 - **Defensive glass:** historical opponent ORB% 32.3% (27/30) remains a concrete target independent of own ORB%. **Falsifier:** available big/wing units consistently box out and collect against credible crashers.
 - **Limited foul generation:** historical FT rate 0.225 (28/30) leaves shooting as a larger efficiency dependency. **Falsifier:** the actual scorer mix repeatedly creates paint/FT chances against set defenses.
 
-## Prop-relevant notes
+### Prop-relevant notes
 
 Compare Maluach rebound opportunity with Ighodaro’s passing and the actual center split; a missing Williams sample does not assign every minute to one replacement. Booker/Green/Brooks scoring and Kennard/Gillespie shooting depend on overlap and initiation. No opponent rebound recommendation follows solely from a roster absence or an unverified timeline.
 
@@ -79,6 +118,9 @@ Compare Maluach rebound opportunity with Ighodaro’s passing and the actual cen
 
 ## Sources
 
+- [Generated team data](data/phoenix-suns.md), NBA API via update_nba_data.py, fetched 2026-12-14T23:15:52-05:00: 2026-27 team metrics, Synergy play types, player lines and last-10 minutes; roster and minutes changes from CHANGES.md.
+- [Spotrac NBA transactions](https://www.spotrac.com/nba/transactions), checked 2026-12-14: December 3 trade sending Jalen Green to New Orleans for Dejounte Murray and two second-round picks.
+- [NBA official injury report, 2026-12-14 8:00 PM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_08_00PM.pdf): Kennard, Mark Williams and Peat out, Maluach available for ATL@PHX.
 - [Generated team data](data/phoenix-suns.md), NBA API, fetched 2026-10-19T12:11:01-04:00: historical window above; roster, departures and coach captured for 2026-27. This generated file was not hand-edited.
 - [NBA Stats preseason captures and log provenance](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md), retrieved 2026-10-19 at 12:10:44–12:11:58 ET (UTC−04:00): 2026-27 `Pre Season` team/player dashboards and game logs; exact timestamps, parameters and hashes retained.
 

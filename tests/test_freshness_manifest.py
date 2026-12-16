@@ -32,6 +32,23 @@ class FreshnessTests(unittest.TestCase):
         self.assertEqual(row["flags"], [])
         self.assertEqual(row["content_as_of"], "2026-10-06T15:14:44-04:00")
 
+    def test_identity_results_line_labels_by_season(self):
+        form = ("## Regular-season form through 2026-12-13\n\n"
+                "**2026-27 regular season, 24 games (15-9).** Last 10 games: 7-3.\n")
+        old = self.put("nba_reasoning_engine/team_profiles/2026-27/old.md",
+                       "# Old — Tactical Identity (2026-27)\n\n" + form +
+                       "_Data: data/old.md fetched 2026-10-19T12:11:01-04:00, stats window 2025-26 regular season, "
+                       "82 games (46-36). Last reviewed 2026-10-21._\n")
+        new = self.put("nba_reasoning_engine/team_profiles/2026-27/new.md",
+                       "# New — Tactical Identity (2026-27)\n\n"
+                       "_Data: data/new.md fetched 2026-12-14T23:15:52-05:00, stats window 2026-27 regular season, "
+                       "25 games (16-9). Last reviewed 2026-12-14._\n\n" + form)
+        old_row, new_row = fm.inspect_file(old, self.root), fm.inspect_file(new, self.root)
+        self.assertTrue(old_row["statistical_window"].startswith("2026-27 regular season, 24 games (15-9). Historical: 2025-26"))
+        self.assertTrue(new_row["statistical_window"].startswith("2026-27 regular season, 25 games (16-9)"))
+        self.assertIn("Results line: 2026-27 regular season, 24 games (15-9)", new_row["statistical_window"])
+        self.assertNotIn("Historical", new_row["statistical_window"])
+
     def test_nfl_pair_and_release_mismatch_are_visible(self):
         md = self.put("2026/team.md", "profile")
         profile = dict(team="Test", season=2026, source_sha256="wrong",

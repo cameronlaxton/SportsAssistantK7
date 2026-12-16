@@ -1,0 +1,87 @@
+# Washington Wizards — Tactical Identity (2026-27)
+_Data: data/washington-wizards.md fetched 2026-10-19T12:11:01-04:00, stats window 2025-26 regular season, 82 games (17-65). Last reviewed 2026-10-21. Evidence cutoff: 2026-10-19; this is the dated preseason preparation snapshot, not an October 21 availability refresh. Separate evidence: 2026-27 preseason, 4 team games, captured 2026-10-19 at 12:10–12:12 ET (UTC−04:00)._
+
+[Opening-season index](OPENING-SEASON-INDEX.md) · [Generated historical data](data/washington-wizards.md) · [Evidence and source ledger](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md)
+
+## Offensive Philosophy
+
+The old profile overstated Washington experience: Young played five Wizards games last season; Davis none [S10]. Their generated historical aggregate lines are not team-specific Washington samples. Young/Davis now work with Dybantsa and Ayton plus Sarr, George and the returning young perimeter players. Young as first organizer with George as a secondary connector is a plausible interpretation of the observed assists [S11], not a finalized touch hierarchy.
+
+**Historical baseline — 2025-26 regular season, 82 games (17-65).** These are the old team's outcomes, not 2026-27 regular-season results. Quality rank 1 is best; style rank 1 is highest. Historical incoming-player lines can span multiple teams and are not automatically samples with this team.
+
+| Metric | 2025-26 value | League rank | Type |
+|---|---|---|---|
+| Pace (possessions/48) | 102.5 | 6/30 | style |
+| Offensive rating (pts/100 poss) | 109.7 | 29/30 | quality |
+| Defensive rating (pts allowed/100 poss) | 121.5 | 30/30 | quality |
+| Net rating | -11.8 | 30/30 | quality |
+| eFG% | 53.5% | 21/30 | quality |
+| TOV% (turnovers per possession) | 15.2% | 24/30 | quality |
+| ORB% | 28.5% | T-23/30 | quality |
+| FT rate (FTA/FGA, ratio) | 0.235 | 26/30 | quality |
+| 3PA share of FGA | 40.3% | 21/30 | style |
+| AST% (share of made FGs assisted) | 59.9% | 24/30 | style |
+| Opponent eFG% | 56.3% | 27/30 | quality |
+| Opponent TOV% (forced) | 13.4% | 22/30 | quality |
+| Opponent ORB% | 33.6% | 29/30 | quality |
+| Opponent FT rate (ratio) | 0.292 | T-28/30 | quality |
+| Opponent 3PA share of FGA | 40.4% | 23/30 | style |
+
+**Preseason evidence — 4 team games, full captured sample.** Ranks below are recomputed among the 30 NBA teams: 1 = highest except DRtg/TOV%, where 1 = lowest. Ties use competition ranks on the source values. Ratings are points per 100 possessions; pace is possessions per 48. These samples are not adjusted for opponent, lineup strength or garbage time. London is excluded from the rank population, but Portland's London exhibition stays in Portland's disclosed totals.
+
+| Metric | 2026-27 preseason value | NBA-team rank |
+|---|---:|---:|
+| ORtg | 105.1 | 22/30 |
+| DRtg | 106.1 | 7/30 |
+| Pace /48 | 104.77 | 7/30 |
+| eFG% | 53.5% | 16/30 |
+| TOV% | 22.5% | 29/30 |
+| ORB% | 34.4% | 9/30 |
+| AST% | 66.2% | 17/30 |
+
+The four-game sample combines 22.5% turnovers with poor overall offense despite adequate raw shooting. That makes getting to a shot a central concern; it cannot be explained away by naming talented scorers. Young’s assists, George’s attempts and the Davis/Sarr/Ayton rebound samples supply distinct opportunities. No one is assigned every old guard or center minute, and Sarr is not removed from the role discussion because Ayton arrived.
+
+## Defensive Scheme
+
+Head coach: **Brian Keefe**, from the 2026-10-19T12:11:01-04:00 NBA roster/coaching capture. Current coverage is **UNVERIFIED**. The historical worst DRtg, weak opponent eFG%, poor defensive rebounding and fouling describe an earlier, unstable roster. Improved exhibition DRtg is real counterevidence but does not establish that the new frontcourt fixes everything. Davis/Ayton/Sarr overlap can change rim support, spacing and recovery demands; individual size is not a measurement of the resulting five-man defense.
+
+## Key Rotation
+
+Young, Davis, George, Coulibaly, Dybantsa, Sarr and Ayton generate multiple plausible first groups rather than one confirmed opening five. Sportsnet/AP reported Dybantsa’s left ankle sprain in the finale and reevaluation before the opener [S12]. That is not clearance. Carrington, Tre Johnson, Riley and Middleton are different alternatives if wing/creation minutes change. No current diagnosis is assigned to absent Watkins or Vukcevic from participation alone.
+
+**Observed opportunity, not an opening depth chart.** Selected current-roster participants below; per-game rates are NBA dashboard values over each player's GP. Exact three-point totals are separately summed from captured player logs. † marks unresolved dashboard/log disagreements, not a blended statistic; unmarked counts agree within source rounding. Full current/removed-player tables and every captured appearance are in the [supporting evidence](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md#reproducible-supporting-tables). Selection combines the seven highest preseason MPG with players material to the team-specific questions; no performance cutoff is applied.
+
+| Current-roster player | GP | MPG | PTS/g | FGA/g | 3PA/g | REB/g | AST/g | 3PM/3PA totals |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Trae Young | 4 | 24.1 | 8.8 | 6.8 | 4.8 | 2.3 | 7.5 | 5/19 |
+| Kyshawn George | 4 | 24.0 | 15.3 | 7.3 | 3.3 | 3.5 | 2.5 | 8/13 |
+| Alex Sarr | 3 | 22.8 | 8.7 | 7.3 | 2.3 | 6.3 | 0.0 | 1/7 |
+| Anthony Davis | 3 | 22.0 | 13.3 | 11.0 | 2.0 | 9.7 | 2.3 | 2/6 |
+| AJ Dybantsa | 4 | 21.7 | 12.8 | 10.3 | 2.8 | 3.8 | 1.8 | 2/11 |
+| Bilal Coulibaly | 4 | 19.2 | 6.8 | 5.5 | 3.0 | 3.3 | 1.0 | 4/12 |
+| Tre Johnson | 4 | 18.8 | 10.0 | 7.8 | 5.3 | 0.8 | 1.5 | 10/21 |
+| Deandre Ayton | 4 | 18.0 | 4.0 | 2.8 | 0.0 | 6.8 | 1.5 | 0/0 |
+| Bub Carrington | 4 | 14.1 | 7.5 | 5.3 | 3.5 | 1.5 | 1.0 | 6/14 |
+
+Current-roster players with **no preseason appearance in this capture**: Jamir Watkins, Tristan Vukcevic. Rates are unavailable, not 0.0; this does not identify an injury or establish opening availability.
+
+## Exploitable Weaknesses
+
+- **Lost possessions:** preseason TOV% 22.5% can prevent the new talent from reaching efficient shots. **Falsifier:** regular Young-led groups preserve the ball against pressure while maintaining purposeful secondary passing.
+- **Ending stops:** historical opponent ORB% 33.6% (29/30) is a concrete test for the new frontcourt, not proof the same weakness persists. **Falsifier:** actual big combinations secure misses without sacrificing recovery to shooters.
+- **Fit under availability changes:** Dybantsa’s unresolved status and several overlapping frontcourt roles complicate spacing. **Falsifier:** a verified available lineup establishes consistent creators, screeners and floor balance.
+
+## Prop-relevant notes
+
+Young assist chances need finisher minutes and converted shots; a historical aggregate cannot supply a Washington baseline by itself. George’s secondary passing deserves explicit monitoring, while Sarr/Ayton/Davis rebound and shot opportunities depend on overlap. Dybantsa branches change wing minutes and creation; do not redistribute his entire role before the official update.
+
+**Opening checks retained from the October 19 cutoff:** Recheck Dybantsa’s ankle, Davis workload and the Sarr–Ayton–Davis alignment; identify George’s shared-lineup role. These checks were not refreshed on October 21. Preseason participation is evidence of an appearance, not unrestricted clearance; absence alone supplies no diagnosis. No opening-night official injury report or confirmed closing lineup is established by this profile.
+
+## Sources
+
+- [Generated team data](data/washington-wizards.md), NBA API, fetched 2026-10-19T12:11:01-04:00: historical window above; roster, departures and coach captured for 2026-27. This generated file was not hand-edited.
+- [NBA Stats preseason captures and log provenance](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md), retrieved 2026-10-19 at 12:10:44–12:11:58 ET (UTC−04:00): 2026-27 `Pre Season` team/player dashboards and game logs; exact timestamps, parameters and hashes retained.
+- [NBA Wizards preview, updated 2026-10-03](https://www.nba.com/news/2026-27-season-preview-was): historical team attribution [S10].
+- [SI Wizards, 2026-10-19](https://www.si.com/nba/wizards/onsi/5-winners-and-5-losers-from-the-wizards-complete-preseason-slate-01m58hg1f444): passing and frontcourt questions [S11].
+- [Sportsnet / AP, 2026-10-17](https://www.sportsnet.ca/nba/article/wizards-no-1-pick-aj-dybantsa-sprains-ankle-in-pre-season-finale/): finale injury and pending reevaluation [S12].
+- Reporting was inspected in the 2026-10-19 research session; exact web access times were not recorded. Synthesis and conditional mechanisms above are analyst interpretations. Unsourced coverage labels remain UNVERIFIED. This identity contains no forecast, pick or claim about market value.

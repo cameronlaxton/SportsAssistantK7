@@ -1,5 +1,6 @@
 """Reproducible Week 4 enrichment; raw providers stay separate and traceable."""
 from __future__ import annotations
+from capture_lib import page_for, load_json
 import collections
 import csv
 import hashlib
@@ -44,7 +45,10 @@ def main():
     assert len(ftn)==len(ftn_rows)
 
     injuries={}
-    content=(ROOT/'nfl-injuries-week4-2026-10-03.html').read_text(encoding='utf-8')
+    pages = {r['file']: r for source in ('official-pages-2026-10-03.json', 'oct3-supplemental-source-manifest.json')
+             for r in load_json(ROOT / source) if 'file' in r and 'error' not in r}
+    injury = 'nfl-injuries-week4-2026-10-03.html'
+    content = page_for(ROOT, dict(load_json(ROOT / (injury + '.metadata.json')), file=injury)).read_text()
     for m in re.finditer(r'<div class="d3-o-section-sub-title"><span>(.*?)</span></div></div><div[^>]*><table.*?</table>', content, re.S):
         injuries[clean(m[1])]=[dict(zip(('name','position','injury','practice','game_status'),r)) for r in table_rows(m[0]) if len(r)==5 and r[0]!='Player']
     assert len(injuries)==32
@@ -123,7 +127,7 @@ def main():
                 conflicts.append(dict(team=team,**weapon))
             entry['weapons'].append(weapon)
         depth_file=ROOT/f'official-{code.lower()}-depth-2026-10-03.html'
-        all_depth=table_rows(depth_file.read_text(encoding='utf-8'))
+        all_depth=table_rows(page_for(ROOT, pages[depth_file.name]).read_text())
         if code=='HOU':
             # Manually transcribed after viewing the official chart image dated Sep 29.
             all_depth=[['LT','Aireontae Ersery','Nate Thomas'],['LG','Keylan Rutledge','Wyatt Teller'],
@@ -156,8 +160,8 @@ def main():
             rate=100*sum(f['n_pass_rushers']=='4' for r,f in usable)/len(usable),
             plays=[dict(game_id=r['game_id'],play_id=r['play_id'],n_pass_rushers=int(f['n_pass_rushers'])) for r,f in usable])
         coach_file=ROOT/f'official-{code.lower()}-coaches-2026-10-03.html'
-        if coach_file.exists():
-            lines=text_lines(coach_file.read_text(encoding='utf-8'))
+        if coach_file.name in pages:
+            lines=text_lines(page_for(ROOT, pages[coach_file.name]).read_text())
             entry['coach_context']=[lines[max(0,i-1):i+3] for i,line in enumerate(lines) if line.lower() in ('head coach','offensive coordinator','defensive coordinator')]
         result[slug]=entry
     (ROOT/'oct3-refresh-evidence.json').write_text(json.dumps(result,indent=2,ensure_ascii=False),encoding='utf-8')

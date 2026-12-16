@@ -1,37 +1,37 @@
 {
   "season": 2026,
-  "batch": "20261214T231915Z",
-  "generated_at": "2026-12-14T23:19:15.242093+00:00",
+  "batch": "20261216T224426Z",
+  "generated_at": "2026-12-16T22:44:26.092698+00:00",
   "captures": [
     {
       "key": "nflverse-pbp-2026",
       "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "batch": "20261214T231915Z",
+      "batch": "20261216T224426Z",
       "final_host": "release-assets.githubusercontent.com",
-      "retrieved_at": "2026-12-14T23:19:15.242176+00:00",
-      "bytes": 14481806,
-      "sha256": "028b04da14d78922b9c16c9d721e2a0dca84f4ee738ebe3a23e0ac6729b20c52",
-      "file": "nflverse-pbp-2026-2026-12-14.csv.gz"
+      "retrieved_at": "2026-12-16T22:44:26.093208+00:00",
+      "bytes": 14545238,
+      "sha256": "b4a25e9ab660f2bd4d1574ba2ce68342e76fe455b4d6453142affbbcc384a2fb",
+      "file": "nflverse-pbp-2026-2026-12-16.csv.gz"
     },
     {
       "key": "nflverse-games",
       "url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
-      "batch": "20261214T231915Z",
+      "batch": "20261216T224426Z",
       "final_host": "raw.githubusercontent.com",
-      "retrieved_at": "2026-12-14T23:19:16.338467+00:00",
-      "bytes": 2195220,
-      "sha256": "8c4cbab585b3ca98b3bf7a0ccc94acaea707b80b98e2f3044985bb1a8f4da09a",
-      "file": "nflverse-games-2026-12-14.csv"
+      "retrieved_at": "2026-12-16T22:44:30.484508+00:00",
+      "bytes": 2195706,
+      "sha256": "fcef4f67c351e6f560d9ee070771c9ffddcd9fe901f030fd0cefaf10b52372d3",
+      "file": "nflverse-games-2026-12-16.csv"
     },
     {
       "key": "ftn-charting",
       "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.csv",
-      "batch": "20261214T231915Z",
+      "batch": "20261216T224426Z",
       "final_host": "release-assets.githubusercontent.com",
-      "retrieved_at": "2026-12-14T23:19:16.602087+00:00",
-      "bytes": 5626396,
-      "sha256": "5fff591f2af82c39c0609f8cdf90370334889213013d1b5a7bc5364997d4784b",
-      "file": "ftn-charting-2026-12-14.csv"
+      "retrieved_at": "2026-12-16T22:44:31.895253+00:00",
+      "bytes": 6037148,
+      "sha256": "55bc6bc52d875cd20aaaa697b85177019b6e880f18edd43f633cd2db0cca6377",
+      "file": "ftn-charting-2026-12-16.csv"
     }
   ],
   "coverage": {
@@ -144,10 +144,10 @@
       "14": {
         "game_type": "REG",
         "scheduled": 15,
-        "final": 14,
-        "in_pbp": 14,
-        "last_gameday": "2026-12-13",
-        "complete": false
+        "final": 15,
+        "in_pbp": 15,
+        "last_gameday": "2026-12-14",
+        "complete": true
       },
       "15": {
         "game_type": "REG",
@@ -182,16 +182,10 @@
         "complete": false
       }
     },
-    "latest_complete_week": 13,
+    "latest_complete_week": 14,
     "latest_week_with_results": 14,
     "final_games_missing_from_pbp": [],
-    "pending_in_started_weeks": [
-      {
-        "game_id": "2026_14_PIT_JAX",
-        "week": "14",
-        "gameday": "2026-12-14"
-      }
-    ]
+    "pending_in_started_weeks": []
   },
   "errors": []
 }

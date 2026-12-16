@@ -14,7 +14,7 @@ import json
 import sys
 import urllib.request
 
-from capture_lib import atomic_write_text, batch_id, merge_entry, sha256_bytes, write_capture
+from capture_lib import is_web, atomic_write_text, batch_id, merge_entry, sha256_bytes, write_capture
 
 ROOT = Path(__file__).resolve().parent
 MANIFEST = ROOT / 'week6-mnf-source-manifest.json'
@@ -68,6 +68,8 @@ def fetch(item):
             entry['final_url'] = response.url
         entry.update(retrieved_at=datetime.now(timezone.utc).isoformat(), bytes=len(body), sha256=sha256_bytes(body))
         entry['file'] = write_capture(ROOT, f'{key}-{DATE}{suffix(key, url)}', body, BATCH)
+        if is_web(entry['file']):
+            entry['storage'] = 'memory-only'
         write_capture(ROOT, entry['file'] + '.metadata.json', json.dumps(entry, indent=2).encode('utf-8'), BATCH)
     except Exception as error:
         entry.update(error=str(error), retrieved_at=datetime.now(timezone.utc).isoformat())
@@ -75,6 +77,9 @@ def fetch(item):
 
 
 if __name__ == '__main__':
+    build = '--build' in sys.argv
+    if build:
+        sys.argv.remove('--build')
     args = [a for a in sys.argv[1:]]
     extra = {}
     while '--extra' in args:
@@ -91,3 +96,7 @@ if __name__ == '__main__':
     atomic_write_text(MANIFEST, text)
     print(json.dumps({'batch': BATCH, 'captured': sum('error' not in r for r in records),
                       'failed': [r for r in records if 'error' in r]}, indent=2))
+
+    if build:
+        from build_week6_mnf_refresh import main
+        main()

@@ -20,6 +20,44 @@ import hashlib
 import json
 import os
 import tempfile
+import urllib.request
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class MemoryPage:
+    name: str
+    body: bytes
+
+    def read_text(self, encoding="utf-8"):
+        return self.body.decode(encoding)
+
+
+# Never serialize web bodies. Separate commands can only replay identical bytes.
+_pages: dict[Path, MemoryPage] = {}
+
+
+def page_for(root: Path, entry: dict) -> MemoryPage:
+    path = Path(root) / entry['file']
+    page = _pages.get(path)
+    if page is None:
+        if os.getenv("PROFILE_REPLAY_WEB") != "1" or not entry.get("url", "").startswith("https://"):
+            raise CaptureError(f"{path.name}: web body not retained. Fetch and build together or enable PROFILE_REPLAY_WEB=1 for verified replay")
+        request = urllib.request.Request(entry['url'], headers={'User-Agent': 'Mozilla/5.0'})
+        try:
+            with urllib.request.urlopen(request, timeout=35) as response:
+                page = MemoryPage(path.name, response.read())
+        except OSError as exc:
+            raise CaptureError(f"{path.name}: replay failed: {exc}") from exc
+    if len(page.body) != entry['bytes'] or sha256_bytes(page.body) != entry['sha256']:
+        raise CaptureError(f"{path.name}: replay does not match its manifest bytes/hash")
+    _pages[path] = page
+    return page
+
+
+def is_web(filename: str) -> bool:
+    return Path(filename).suffix.lower() not in {'.csv', '.json'} and not filename.lower().endswith('.csv.gz')
+
 
 
 class CaptureError(RuntimeError):
@@ -58,6 +96,20 @@ def atomic_write_text(path: Path, text: str) -> None:
 def write_capture(root: Path, filename: str, body: bytes, batch: str) -> str:
     """Store a capture without ever replacing different bytes; return the file name used."""
     target = Path(root) / filename
+    if target.name != filename:
+        raise CaptureError('Expected a plain capture filename')
+    if is_web(filename):
+        if target in _pages and _pages[target].body != body:
+            filename = f'{target.stem}-{batch}{target.suffix}'
+            target = Path(root) / filename
+        if target in _pages and _pages[target].body != body:
+            raise CaptureError(f'{filename} already exists with different content')
+        _pages[target] = MemoryPage(filename, body)
+        return filename
+    prefix = body[:4096].lstrip().lower()
+    if (any(tag in prefix for tag in (b'<!doctype html', b'<html', b'<head>', b'<body'))
+            or prefix.startswith((b'\x89png', b'\xff\xd8', b'gif8', b'%pdf-'))):
+        raise CaptureError('Unexpected web response for a data file')
     if target.exists():
         if sha256_file(target) == sha256_bytes(body):
             return filename
@@ -80,7 +132,7 @@ def merge_entry(new: dict, previous: dict | None) -> dict:
     return new
 
 
-def resolve_capture(manifest: list | dict, key: str, root: Path, allow_last_known_good: bool = False) -> Path:
+def resolve_capture(manifest: list | dict, key: str, root: Path, allow_last_known_good: bool = False) -> Path | MemoryPage:
     """Path of a verified capture for ``key``, or raise CaptureError.
 
     An entry recording a fetch error is refused unless ``allow_last_known_good`` is
@@ -97,6 +149,8 @@ def resolve_capture(manifest: list | dict, key: str, root: Path, allow_last_know
             raise CaptureError(f"{key}: latest fetch failed ({entry['error']}); no verified capture"
                                + ('; a last-known-good capture exists but was not allowed' if fallback else ''))
         entry = fallback
+    if is_web(entry['file']):
+        return page_for(root, entry)
     path = Path(root) / entry['file']
     if not path.exists():
         raise CaptureError(f'{key}: {entry["file"]} is missing')
