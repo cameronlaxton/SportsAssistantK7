@@ -1,0 +1,3 @@
+# Keep LF line endings in every checkout, Windows included. Profile Markdown is hash-bound
+# (active-release.json, MANIFEST.json), and a CRLF checkout changes those hashes.
+* text=auto eol=lf
