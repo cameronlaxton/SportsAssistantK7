@@ -1,0 +1,12 @@
+# Check out every text file with LF line endings on every OS.
+# Several tests and manifests bind files by SHA-256 of their bytes; Windows
+# core.autocrlf=true would otherwise rewrite them to CRLF and break the hashes.
+* text=auto eol=lf
+
+# Binary captures: never convert.
+*.gz binary
+*.zip binary
+*.parquet binary
+*.png binary
+*.jpg binary
+*.pdf binary
