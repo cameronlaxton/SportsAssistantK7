@@ -1,9 +1,48 @@
 # Atlanta Hawks — Tactical Identity (2026-27)
+
+_Data: data/atlanta-hawks.md fetched 2026-12-14T23:15:52-05:00, stats window 2026-27 regular season, 24 games (15-9). Last reviewed 2026-12-14._
+
+## Regular-season form through 2026-12-13
+
+**2026-27 regular season, 24 games (15-9).** Last 10 games: 7-3. First 14 games: 8-6. The win rate changed by +12.9 percentage points between those windows.
+
+Scored 114.5 and allowed 111.7 points per game. The approximate scoring margin of **+2.8 per game** ranks 10 of 30 using the displayed averages. These figures include the effects of pace and opponent strength.
+
+[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. The current-season sections below use the NBA API data fetched 2026-12-14T23:15:52-05:00.
+
+## Offensive Philosophy
+
+Atlanta plays the fastest pace in the league (101.7, 1/30) and shares the ball (AST% 70.0%, T-2/30), but the offense is below average: ORtg 112.0 (23/30), eFG% 52.4% (T-25/30) and FT rate 0.224 (30/30). Transition is nearly as common as spot-ups (26.7 against 28.5 possessions a game) yet scores only 1.08 points each (34th percentile). Isolation barely exists and fails when used (0.66, 0th percentile). Roll-man play is excellent but rare (1.31, 100th percentile, 3.9 a game). Alexander-Walker is the volume scorer (20.5 points, 9.4 three-point attempts) and Johnson the hub (19.7 points, 8.9 rebounds, 6.2 assists). The October reading of a fast, shared-ball offense holds; the shooting has not.
+
+## Defensive Scheme
+
+The defense carries the team: DRtg 109.4 (5/30) and forced TOV% 17.4% (4/30). Transition defense (1.03, 90th percentile) and pick-and-roll ball-handler defense (0.83, 79th) are strong. Daniels (8.0 rebounds, 5.5 assists in 32.4 minutes) is the disruptor. The gaps are inside: putbacks allowed score 1.24 (3rd percentile), roll men 1.17 (21st), cutters 1.35 (21st). Pressure that gives up the rim behind it would fit, but the coverage is **UNVERIFIED**.
+
+## Key Rotation
+
+- Minutes: Johnson 33.1 (21 GP), Daniels 32.4, Alexander-Walker 31.8, Okongwu 30.9, McCollum 26.4 (14 GP), Wiggins 26.2, Dort 24.4, Flemings 24.1.
+- Last-10 minutes compared with the October snapshot: Wiggins 15.6 to 26.9; Finney-Smith 16.1 to 4.1.
+- The December 14 official injury report listed Johnson (left ankle sprain), McCollum (left calf strain), Newell (left great toe surgery), Veesaar (right ACL repair) and Gueye (left foot fracture) out for ATL@PHX. Dort was available (left shoulder AC joint sprain).
+
+## Exploitable Weaknesses
+
+- **Shooting and free throws:** eFG% 52.4% (T-25/30) and FT rate 0.224 (30/30). **Falsifier:** eFG% rises above 54% over 10 games.
+- **Interior defense:** 1.24 points per putback and 1.35 per cut allowed. **Falsifier:** both rise above the 40th percentile.
+- **Transition offense efficiency:** 26.7 possessions a game at the 34th percentile. **Falsifier:** it rises above the 60th percentile.
+
+## Prop-relevant notes
+
+With Johnson out, Daniels (5.5 assists) and Flemings (5.6 assists over his last 10) take the playmaking, and Okongwu's rebounds (8.0) matter more. Alexander-Walker's three-point volume (9.4 attempts) is the most stable shooting role. Wiggins has become a 2.8-made-threes player in 26.9 minutes. The league-fastest pace lifts counting stats for both teams.
+
+## Preseason scouting report (October 2026)
+
+_Kept for its sourcing and roster history. Where it conflicts with the current-season sections above, the sections above win._
+
 _Data: data/atlanta-hawks.md fetched 2026-10-19T12:11:01-04:00, stats window 2025-26 regular season, 82 games (46-36). Last reviewed 2026-10-21. Evidence cutoff: 2026-10-19; this is the dated preseason preparation snapshot, not an October 21 availability refresh. Separate evidence: 2026-27 preseason, 5 team games, captured 2026-10-19 at 12:10–12:12 ET (UTC−04:00)._
 
 [Opening-season index](OPENING-SEASON-INDEX.md) · [Generated historical data](data/atlanta-hawks.md) · [Evidence and source ledger](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md)
 
-## Offensive Philosophy
+### Offensive Philosophy
 
 Johnson remains a plausible connective hub beside Daniels, Alexander-Walker and Okongwu, with Dort/Aaron Wiggins/Finney-Smith replacing the Kuminga/Risacher wing mix. Historical pace and AST% support an early-action, shared-finishing interpretation; high catch-and-shoot conversion can also raise assist share without proving a motion scheme. Flemings’ five-game opportunity means the creation picture cannot be reduced to the returning veterans alone.
 
@@ -41,11 +80,11 @@ Johnson remains a plausible connective hub beside Daniels, Alexander-Walker and 
 
 The five-game turnover rate is low alongside productive offense, supporting a ball-security hypothesis more directly than a claim about precise play types. Johnson’s rebounds, Flemings’ assists and Alexander-Walker’s three-point attempts describe different roles. Their samples do not establish that departed wing minutes transfer in fixed blocks. Opponent strength, trial groups and small-sample conversion remain countercases to treating the offense as settled.
 
-## Defensive Scheme
+### Defensive Scheme
 
 Head coach: **Quin Snyder**, from the 2026-10-19T12:11:01-04:00 NBA roster/coaching capture. The AJC October 10 game account observed pressure and a Dort start with Alexander-Walker absent [S7]. That supports a specific pressure observation, not a season-long trapping/switching frequency. Exact coverage remains **UNVERIFIED**. Historical forced turnovers were strong but opponent eFG% much less so; disruption and first-shot resistance were distinct. New wing defenders are a plausible adjustment, not proof of repaired isolation or transition outcomes.
 
-## Key Rotation
+### Key Rotation
 
 Do not read Dort’s October 10 trial as permanent displacement of Alexander-Walker. Johnson, Daniels, Okongwu, Alexander-Walker, McCollum and the new wings supply multiple configurations. Flemings and Newell had substantive exhibition opportunity; Landale remains a separate center option. No current source in this package verifies the old season-long Veesaar injury assertion, so his no-appearance status is kept without repeating that diagnosis.
 
@@ -66,13 +105,13 @@ Do not read Dort’s October 10 trial as permanent displacement of Alexander-Wal
 
 Current-roster players with **no preseason appearance in this capture**: Mouhamed Gueye, Henri Veesaar. Rates are unavailable, not 0.0; this does not identify an injury or establish opening availability.
 
-## Exploitable Weaknesses
+### Exploitable Weaknesses
 
 - **Limited historical foul generation:** FT rate 0.234 (27/30) leaves less fallback when jumpers fail. **Falsifier:** the current handlers create sustained paint/FT chances against set defenses.
 - **Pressure versus containment:** forced TOV% 15.6% (6/30) coexisted with opponent eFG% 54.6% (T-18/30). **Falsifier:** the intended wing groups retain disruption while denying second-side efficient shots.
 - **Bench creation transfer:** rookie assists in exhibitions may not persist against established units. **Falsifier:** Flemings or another secondary handler reliably organizes the actual second unit without turnover/spacing deterioration.
 
-## Prop-relevant notes
+### Prop-relevant notes
 
 Johnson’s all-category opportunity must be read with Flemings/McCollum guard initiation and Okongwu’s passing, rather than giving every category to one hub. Alexander-Walker, Dort and Aaron Wiggins have distinct three-point/minute samples. Landale versus Okongwu changes both rebound and assist opportunity; observe the split instead of assuming an exclusive role.
 
@@ -80,6 +119,8 @@ Johnson’s all-category opportunity must be read with Flemings/McCollum guard i
 
 ## Sources
 
+- [Generated team data](data/atlanta-hawks.md), NBA API via update_nba_data.py, fetched 2026-12-14T23:15:52-05:00: 2026-27 team metrics, Synergy play types, player lines and last-10 minutes; roster and minutes changes from CHANGES.md.
+- [NBA official injury report, 2026-12-14 8:00 PM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_08_00PM.pdf): Johnson, McCollum, Newell, Veesaar and Gueye out, Dort available for ATL@PHX.
 - [Generated team data](data/atlanta-hawks.md), NBA API, fetched 2026-10-19T12:11:01-04:00: historical window above; roster, departures and coach captured for 2026-27. This generated file was not hand-edited.
 - [NBA Stats preseason captures and log provenance](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md), retrieved 2026-10-19 at 12:10:44–12:11:58 ET (UTC−04:00): 2026-27 `Pre Season` team/player dashboards and game logs; exact timestamps, parameters and hashes retained.
 - [Atlanta Journal-Constitution, October 2026; October 10 game (exact publication day not recorded)](https://www.ajc.com/sports/2026/10/hawks-edge-pacers-in-exhibition-action/): Dort trial start, absent teammate and pressure observation [S7].

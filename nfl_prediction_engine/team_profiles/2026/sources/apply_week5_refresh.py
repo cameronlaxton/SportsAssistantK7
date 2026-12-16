@@ -18,6 +18,7 @@ from statistics import mean
 import csv
 import hashlib
 import json
+from capture_lib import page_for
 import os
 import re
 import shutil
@@ -237,7 +238,7 @@ def news_lines(e):
         result.append(f"- **Week 4 Game Injury Follow-up:** {SUNDAY[e['code']]} [NFL October 4 report]({url}). Week 5 practice/designations are pending; these are completed-game observations.")
     for key,message in NEWS.get(e['code'],[]):
         source=MANIFEST['nfl-news-'+key]
-        t=(ROOT/source['file']).read_text(encoding='utf-8');published=re.search(r'"datePublished"\s*:\s*"([^"]+)"',t)[1]
+        t=page_for(ROOT, source).read_text();published=re.search(r'"datePublished"\s*:\s*"([^"]+)"',t)[1]
         local_date=datetime.fromisoformat(published.replace('Z','+00:00')).astimezone(timezone(timedelta(hours=-4))).date().isoformat()
         result.append(f'- **Personnel Update ({local_date} ET):** {message} [NFL report]({source["url"]}).')
     return result
@@ -251,7 +252,7 @@ def metrics_line(e,side):
 def profile(e,now,baselines):
     slug=e['team'].lower().replace(' ','-');code=e['code'];old=(ARCHIVE/f'{slug}.md').read_text(encoding='utf-8');domain=DOMAINS[code]
     staff=e['prior_staff'].split('. Revalidated')[0]
-    ctx=' '.join(text_lines((ROOT/MANIFEST[f'official-{code.lower()}-coaches']['file']).read_text(encoding='utf-8'))).replace('’',"'")
+    ctx=' '.join(text_lines(page_for(ROOT, MANIFEST[f'official-{code.lower()}-coaches']).read_text())).replace('’',"'")
     for name in staff.split(': ',1)[1].split(' / '):
         if name.startswith('no separate'):continue
         assert name.replace('’',"'") in ctx,(code,name,'staff not revalidated')

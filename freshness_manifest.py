@@ -79,13 +79,23 @@ def inspect_file(path: Path, base: Path) -> dict:
             row["content_as_of"] = f"{times[0]} through {times[-1]} (source retrieval range)"
             row["statistical_window"] = "Mixed source windows; inspect cited reports/profiles"
     else:
-        header = "\n".join(text.splitlines()[:12])
+        header = "\n".join(text.splitlines()[:16])
         row["season"] = match(r"(?:data|Identity)\s*\((\d{4}-\d{2})\)", header) or match(r"Sample Window:\s*(\d{4})", header) or UNKNOWN
         row["content_as_of"] = match(r"fetched\s+([0-9T:+-]+)", header) or match(r"Snapshot:\*\*\s*(.*?)(?:\. Sample Window:|$)", header) or UNKNOWN
         row["statistical_window"] = match(r"\*\*Stats window:\*\*\s*(.+)", header) or match(r"stats window\s+(.+?)(?:\. Last reviewed|$)", header) or match(r"Sample Window:\s*(.+?)(?:\s*\(Record:|$)", header) or UNKNOWN
         review = match(r"Last reviewed\s+([0-9-]+)", header)
         if review:
             row["content_as_of"] += f"; identity reviewed {review}"
+        form = match(r"^## Regular-season form through ([0-9-]+)", header)
+        if form:
+            row["content_as_of"] += f"; team results through {form}"
+            window = match(r"^\*\*(\d{4}-\d{2} regular season, [^*]+)\*\*", header)
+            if window:
+                if row["statistical_window"].startswith(window.split(",")[0]):
+                    # Identity already reviewed on this season's data: the results line is a companion.
+                    row["statistical_window"] += f". Results line: {window}"
+                else:
+                    row["statistical_window"] = window + ". Historical: " + row["statistical_window"]
         schedule = match(r"^# NBA schedule, (.+)$", header)
         if schedule:
             row["statistical_window"] = f"Schedule horizon: {schedule} (not a stats window)"
@@ -171,6 +181,17 @@ def write_nfl_current(season_dir: Path) -> None:
     missing = [r["path"] for r in rows if r["path"].endswith(".md") and Path(r["path"]).with_suffix(".json").as_posix() not in {x["path"] for x in profiles}]
     if missing:
         lines += ["", "Profiles without recognized JSON metadata: " + ", ".join(missing) + ". Inspect directly; no week inferred."]
+    current = sorted((season_dir / "current").glob("*.md"))
+    lines += ["", "## Current-season profiles", "",
+              "Written weekly from the generated data/<team>.md (NFL-OPERATING-GUIDE.md §2); the release profiles above stay as the October baseline.", ""]
+    if current:
+        lines += ["| Profile | Data line |", "|---|---|"]
+        for path in current:
+            head = path.read_text(encoding="utf-8").splitlines()[:4]
+            data_line = next((l.strip("_ ") for l in head if l.startswith("_Data:")), "UNVERIFIED: no _Data line")
+            lines.append(f"| [{path.stem}](current/{path.name}) | {clean(data_line)} |")
+    else:
+        lines.append("- None yet.")
     lines += ["", "## Provider windows stated in profiles", ""]
     grouped = {}
     for row in profiles:
@@ -205,7 +226,7 @@ def active_files(root: Path):
         for season in sorted((engine / "team_profiles").glob("*")):
             if not season.is_dir() or not re.fullmatch(r"\d{4}(?:-\d{2})?", season.name):
                 continue
-            for pattern in ("*.md", "*.json", "data/*.md", "ratings/*.json", "ratings/*.md",
+            for pattern in ("*.md", "*.json", "data/*.md", "current/*.md", "ratings/*.json", "ratings/*.md",
                             "sources/*manifest*.json", "sources/*VERIFICATION.md"):
                 yield from season.glob(pattern)
             if engine_name == "nba_reasoning_engine":

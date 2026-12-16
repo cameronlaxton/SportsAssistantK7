@@ -48,3 +48,10 @@ live slate or running an analysis startup sequence.
 - Run focused tests for changed logic, then the relevant engine suite. Use fictional or
   explicitly historical fixtures when validating behavior without a live recommendation.
 - Regenerate the root freshness inventory after changing active guidance or engine code.
+
+## Profile source retention
+
+Read third-party pages in memory only. Never save page bodies, text copies, screenshots
+or paywalled charts. Keep original scouting analysis, extracted facts, source URLs,
+effective and retrieval dates, byte counts and hashes. Structured statistical feeds
+remain separate. A web filename in a manifest is a provenance label only.

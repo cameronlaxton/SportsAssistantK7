@@ -10,13 +10,16 @@ __pycache__/
 
 # NBA raw data is re-fetched by update_nba_data.py; see nba_reasoning_engine/.gitignore
 
-# Saved copies of third-party web pages and screenshots stay local (copyright / site terms).
-# Their hashes, retrieval metadata and the facts extracted from them are committed.
-nfl_prediction_engine/team_profiles/*/sources/*.html
-nfl_prediction_engine/team_profiles/*/sources/*.htm
-nfl_prediction_engine/team_profiles/*/sources/*.png
-nfl_prediction_engine/team_profiles/*/sources/*.jpg
-nfl_prediction_engine/team_profiles/*/sources/web-*.txt
+# Backstop against manual web captures in either sport. Keep metadata sidecars.
+**/team_profiles/**/sources/**/*.html
+**/team_profiles/**/sources/**/*.htm
+**/team_profiles/**/sources/**/*.txt
+**/team_profiles/**/sources/**/*.png
+**/team_profiles/**/sources/**/*.jpg
+**/team_profiles/**/sources/**/*.jpeg
+**/team_profiles/**/sources/**/*.gif
+**/team_profiles/**/sources/**/*.webp
+**/team_profiles/**/sources/**/*.pdf
 
-# Suggestion ledger data (picks) stays local unless the user asks to commit it
+# Suggestion ledger data (picks) never goes in this public repository
 ledger_data/

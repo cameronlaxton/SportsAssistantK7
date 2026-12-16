@@ -13,7 +13,7 @@ import urllib.request
 import sys
 import re
 from fetch_profile_sources_oct3 import DOMAINS
-from capture_lib import atomic_write_text, batch_id, merge_entry, resolve_capture, sha256_bytes, write_capture
+from capture_lib import is_web, atomic_write_text, batch_id, merge_entry, resolve_capture, sha256_bytes, write_capture
 
 ROOT = Path(__file__).resolve().parent
 DATE = '2026-10-06'
@@ -65,20 +65,44 @@ def fetch(item):
             entry['final_url'] = response.url
         entry.update(retrieved_at=datetime.now(timezone.utc).isoformat(), bytes=len(body), sha256=sha256_bytes(body))
         entry['file'] = write_capture(ROOT, f'{key}-{DATE}{suffix}', body, BATCH)
+        if is_web(entry['file']):
+            entry['storage'] = 'memory-only'
         write_capture(ROOT, entry['file'] + '.metadata.json', json.dumps(entry, indent=2).encode('utf-8'), BATCH)
     except Exception as error:
         entry.update(error=str(error), retrieved_at=datetime.now(timezone.utc).isoformat())
     return entry
 
+def select_sources(urls, args, build, fetched=()):
+    """Keys to fetch. Explicit keys win. ``--news`` adds the discovered nfl-news-* pages; with
+    ``--build`` the base build inputs (Sumer, Sharp, nflverse, official pages) are fetched too,
+    because a same-process build can only read web bodies fetched in this process."""
+    keys = [a for a in args if not a.startswith('--')]
+    news = '--news' in args
+    def wanted(key):
+        if key in fetched:
+            return False
+        if keys:
+            return key in keys or (news and key.startswith('nfl-news-'))
+        if key.startswith('nfl-news-'):
+            return news
+        return build or not news
+    return {k: v for k, v in urls.items() if wanted(k)}
+
+
 if __name__ == '__main__':
+    build = '--build' in sys.argv
+    if build:
+        sys.argv.remove('--build')
     if '--news' in sys.argv:
-        manifest = json.loads((ROOT / 'week5-source-manifest.json').read_text(encoding='utf-8'))
+        manifest = [fetch(('nfl-injuries', URLS['nfl-injuries']))]
         content = resolve_capture(manifest, 'nfl-injuries', ROOT).read_text(encoding='utf-8')
         links = list(dict.fromkeys(re.findall(r'href="(/news/[^"?#]+)"', content)))
         URLS.update({f'nfl-news-{i:02d}': 'https://www.nfl.com'+link for i,link in enumerate(links)})
+    news_records = manifest if '--news' in sys.argv else []
+    selected = select_sources(URLS, sys.argv[1:], build, fetched={r['key'] for r in news_records})
     with ThreadPoolExecutor(max_workers=8) as pool:
-        selected = {k:v for k,v in URLS.items() if not sys.argv[1:] or k in sys.argv[1:] or ('--news' in sys.argv and k.startswith('nfl-news-'))}
-        records = list(pool.map(fetch, selected.items()))
+        records = news_records + list(pool.map(fetch, selected.items()))
+    selected = dict(selected, **{r['key']: r['url'] for r in news_records})
     active = ROOT / 'week5-source-manifest.json'
     old = {r['key']: r for r in json.loads(active.read_text(encoding='utf-8'))} if active.exists() else {}
     records = [merge_entry(r, old.get(r['key'])) for r in records]
@@ -87,3 +111,7 @@ if __name__ == '__main__':
     atomic_write_text(ROOT / f'week5-source-manifest-{BATCH}.json', text)
     atomic_write_text(active, text)
     print(json.dumps({'batch':BATCH,'captured':sum('error' not in r for r in records),'failed':[r for r in records if 'error' in r]},indent=2))
+
+    if build:
+        from build_week5_refresh import main
+        main()
