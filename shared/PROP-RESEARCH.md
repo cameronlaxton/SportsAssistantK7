@@ -182,6 +182,8 @@ python shared/bet_ledger.py settle --stat <id>=27 --score "2026-12-16:BOS@IND=11
 python shared/bet_ledger.py report --markdown ledger_report.md
 ```
 
+- In `close`, `--odds` is the closing price of the side we picked and `--other-odds` the opposite
+  side's; swapping them reverses the price CLV. `--ledger PATH` goes before the command.
 - The ledger is an append-only JSON Lines file of events (suggest, close, settle, void). Its
   default home, `ledger_data/ledger.jsonl`, is git-ignored: picks are not committed unless the
   user asks. Set `BET_LEDGER` or `--ledger` for another location.

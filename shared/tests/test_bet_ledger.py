@@ -144,7 +144,7 @@ def test_add_settle_parlay_report(tmp_path):
                for e in st.values()}
     assert results == {"Alpha One": "win", "Beta Two": "win", "Gamma Three": "void", "parlay": "win"}
     p = next(e for e in st.values() if e["kind"] == "parlay")
-    assert bl._profit(p) == pytest.approx(2.6)
+    assert bl._profit(p, st) == pytest.approx(2.6)
 
     md = tmp_path / "r.md"
     assert run(tmp_path, "report", "--markdown", str(md)) == 0
@@ -167,7 +167,7 @@ def test_parlay_with_void_leg_reprices_and_loss_dominates(tmp_path):
         "--source", "fictional box score", "--source-at", SEEN)
     p = next(e for e in state(tmp_path).values() if e["kind"] == "parlay")
     assert p["settlement"]["result"] == "win" and p["settlement"]["graded_decimal"] == pytest.approx(4.0)
-    assert bl._profit(p) == pytest.approx(3.0)
+    assert bl._profit(p, state(tmp_path)) == pytest.approx(3.0)
     assert bl.grade_parlay(dict(legs=ids), {ids[0]: dict(settlement=dict(result="loss")),
                                             ids[1]: dict(settlement=dict(result="win")),
                                             ids[2]: dict(voided=dict(reason="x"))})["result"] == "loss"
@@ -240,3 +240,58 @@ def test_regrade_flows_through_logs_and_parlays(tmp_path):
     st = state(tmp_path)
     assert st[ids[0]]["settlement"]["result"] == "loss"
     assert next(e for e in st.values() if e["kind"] == "parlay")["settlement"]["result"] == "loss"
+
+
+def test_numeric_inputs_are_finite_and_canonical(tmp_path):
+    assert bl.entry_id(bl.validate_single(prop(line=20))) == bl.entry_id(bl.validate_single(prop(line=20.0)))
+    with pytest.raises(bl.LedgerError):
+        bl.validate_single(prop(line=float("nan")))
+    with pytest.raises(bl.LedgerError):
+        bl.validate_single(prop(line=True))
+    run(tmp_path, "add", write_board(tmp_path, [prop()]))
+    eid = next(iter(state(tmp_path)))
+    assert run(tmp_path, "settle", "--stat", f"{eid}=nan", "--source", "box") == 2
+    assert state(tmp_path)[eid]["settlement"] is None
+
+
+def test_parlay_status_rules_and_outcome_independent_units(tmp_path):
+    a = prop(player="A", odds=+100, other=-120)
+    b = prop(player="B", odds=None, game=dict(date="2026-01-10", away="CCC", home="DDD"))
+    run(tmp_path, "add", write_board(tmp_path, [a, b]))
+    ids = list(state(tmp_path))
+    unpriced = bl.validate_parlay(dict(legs=ids, stance="lean", reason="r", counterargument="c"), state(tmp_path))
+    assert unpriced["status"] == "watchlist"
+    with pytest.raises(bl.LedgerError):
+        bl.validate_parlay(dict(legs=ids, stance="lean", reason="r", counterargument="c", status="conditional"),
+                           state(tmp_path))
+    st = state(tmp_path)
+    parlay = dict(unpriced, settlement=dict(result="loss", legs={ids[0]: "loss", ids[1]: "win"}, graded_decimal=None))
+    assert bl._profit(parlay, st) is None                 # an unpriced leg: no units, win or loss
+    st[ids[1]]["price"] = dict(odds=+100)
+    assert bl._profit(parlay, st) == -1.0
+
+
+def test_substring_names_do_not_settle_and_neutral_scores_do():
+    e = bl.validate_single(prop(player="Smith"))
+    g = bl.validate_single(game_bet("total", "over", 40.5))
+    logs = {"players": {"J.Smithson": {"name": "J.Smithson", "gaps": [], "games": [
+        {"game_id": "g1", "completed_at": "2026-01-11T03:00:00+00:00", "stats": {"points": 30},
+         "context": {"team": "AAA", "opponent": "BBB", "venue": "neutral", "team_points": 21, "opponent_points": 24}}]}}}
+    props, scores, _ = bl.results_from_logs(logs, {e["id"]: e})
+    assert props == {}
+    assert scores[bl.game_key(g)] == (21, 24) and scores["2026-01-10:BBB@AAA"] == (24, 21)
+
+
+def test_void_leg_refreshes_parlay_and_note_only_clv_not_counted(tmp_path):
+    a = prop(player="A", odds=+100, other=-120)
+    b = prop(player="B", odds=+100, other=-120, game=dict(date="2026-01-10", away="CCC", home="DDD"))
+    run(tmp_path, "add", write_board(tmp_path, [a, b]))
+    ids = list(state(tmp_path))
+    run(tmp_path, "add", write_board(tmp_path, [dict(kind="parlay", legs=ids, stance="lean", reason="r",
+                                                     counterargument="c")], "p.json"))
+    run(tmp_path, "settle", "--stat", f"{ids[0]}=25", "--stat", f"{ids[1]}=25", "--source", "box")
+    run(tmp_path, "void", "--entry", ids[1], "--reason", "fictional late scratch")
+    p = next(e for e in state(tmp_path).values() if e["kind"] == "parlay")
+    assert p["settlement"]["legs"][ids[1]] == "void" and p["settlement"]["graded_decimal"] == pytest.approx(2.0)
+    run(tmp_path, "close", "--entry", ids[0], "--book", "B", "--seen-at", SEEN, "--source", "x", "--odds", "-110")
+    assert bl.summarize(state(tmp_path))["all singles"]["beat_close"] is None
