@@ -1,6 +1,6 @@
 # File freshness manifest
 
-Generated at: 2026-12-16T22:47:56.955608+00:00
+Generated at: 2026-12-16T22:51:35.259789+00:00
 Inventory ID: `13cabf4b74e3e301a074c4955ca2cb390e6167503b04d008709ebdec183f709e`
 
 Scope: Active KB, engine guides and code, season profiles/JSON, NBA data/schedule/changes/state and source manifests/verification notes. Excludes archives, raw captures/logs, temporary files, tests and generated inventories themselves.
