@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-16 - Scheduled refreshes
+
+- Added `nfl_prediction_engine/update_nfl_data.py`, the NFL counterpart of `update_nba_data.py` for the raw
+  nflverse captures (play-by-play and games.csv), with tests. Unchanged captures are not saved again.
+- Reran `update_nba_data.py` (fetched 2026-12-16T17:23:28-05:00). CHANGES.md flagged no identities, so
+  identities keep their 2026-12-14 review.
+- Cam's PC runs the NBA refresh daily and the NFL capture refresh weekly as Claude desktop scheduled tasks;
+  each opens or updates a pull request and never merges.
+
 ## 2026-12-16 - NBA data refresh and current-season identities
 
 - Ran `update_nba_data.py` from a home connection (stats.nba.com refuses cloud IPs). The data layer, schedule and CHANGES.md now carry the fetch of 2026-12-14T23:15:52-05:00, covering each team's 23 to 27 games.

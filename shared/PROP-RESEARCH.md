@@ -10,7 +10,7 @@ The tools are the same for every sport:
 
 | Step | NFL | NBA |
 |---|---|---|
-| 1. Fresh data | nflverse captures in `nfl_prediction_engine/team_profiles/<season>/sources/` (play-by-play + `games.csv`) | `nba_reasoning_engine/update_nba_data.py` |
+| 1. Fresh data | `nfl_prediction_engine/update_nfl_data.py` (nflverse play-by-play + `games.csv` captures in `team_profiles/<season>/sources/`) | `nba_reasoning_engine/update_nba_data.py` |
 | 2. Tagged game logs | `nfl_prediction_engine/nfl_game_logs.py` | `nba_reasoning_engine/nba_game_logs.py` |
 | 3. Performance vs the line | `shared/prop_research.py` | the same `shared/prop_research.py` |
 
@@ -54,7 +54,8 @@ python nfl_game_logs.py --pbp team_profiles/2026/sources/nflverse-pbp-2025-<date
 
 Player selectors are play-by-play names (`G.Kittle`), `NAME@TEAM` when a name is shared, or a gsis
 id. Add older play-by-play seasons for a longer same-opponent history. Refresh the captures first
-if they predate the latest completed games (free nflverse releases; KBA 10).
+if they predate the latest completed games: `python update_nfl_data.py` from `nfl_prediction_engine/`
+(free nflverse releases; KBA 10). It skips a capture whose bytes have not changed.
 
 **NBA** (from `nba_reasoning_engine/`, after `update_nba_data.py`):
 
