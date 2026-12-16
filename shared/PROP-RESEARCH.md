@@ -168,6 +168,35 @@ season, role); at-least counts; recent results and opportunity; prices; key inpu
   guaranteed minimums. The projection is a reference point computed in code, not a probability.
 - **Do not cherry-pick.** Never choose windows, exclude games or pick splits to force an answer.
 
+## Step 4: log and grade every suggestion (`shared/bet_ledger.py`)
+
+Every pick, conditional pick and watchlist idea goes into the suggestion ledger, and is graded
+after the game as a **shadow evaluation**: the record exists to learn which kinds of calls hold
+up, not to size stakes. One tool covers both sports, props, game bets and parlays.
+
+```powershell
+python shared/bet_ledger.py add <slate>.json            # entries: line, side, price if seen, stance, reason, counterargument, falsifier
+python shared/bet_ledger.py close --entry <id> --line 24.5 --odds -115 --other-odds -105 --book DK --seen-at <ISO time> --source "<where>"
+python shared/bet_ledger.py settle --logs <builder output>.json        # props and final scores from nba/nfl_game_logs.py
+python shared/bet_ledger.py settle --stat <id>=27 --score "2026-12-16:BOS@IND=112-108" --dnp <id> --source "<box score>" --source-at <ISO time>
+python shared/bet_ledger.py report --markdown ledger_report.md
+```
+
+- The ledger is an append-only JSON Lines file of events (suggest, close, settle, void). Its
+  default home, `ledger_data/ledger.jsonl`, is git-ignored: picks are not committed unless the
+  user asks. Set `BET_LEDGER` or `--ledger` for another location.
+- An entry without a price is a watchlist entry; a conditional entry carries its conditions.
+  Each needs the reason, the strongest counterargument and what would change the view.
+- A parlay is logged only from legs that are already logged singles (each must stand on its
+  own); same-game legs need a correlation note. Parlays are graded from their legs and reported
+  apart from singles; void or push legs drop out and the price is recomputed from the rest.
+- A prop on a game the player missed is void, never a zero. An entry without a result stays open.
+- Closing-line value (line points and, at an unchanged line, the devigged closing probability
+  against the price taken) is computed only inside the grading report. It never appears with a
+  pick or ranks one.
+- Flat 1-unit profit in the report is bookkeeping for comparing call types, not a stake size.
+  Historical results describe the past; thresholds come later, slowly, from this graded record.
+
 ## Optional price math (only when the user asks)
 
 Setting `value_check: true` with a `forecast` and both sides' prices runs

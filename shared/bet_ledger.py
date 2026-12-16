@@ -1,0 +1,695 @@
+"""bet_ledger.py: the suggestion ledger for NBA and NFL (props, game bets, parlays).
+
+Every suggestion the assistant makes is logged here and graded after the game as a SHADOW
+evaluation: the record exists to learn which kinds of calls hold up, never to size stakes.
+The ledger is an append-only JSON Lines file of events; the current state of an entry is the
+fold of its events, so nothing is overwritten and every change keeps its time and source.
+
+    suggest   a new entry (single or parlay), with line, side, price if seen, stance, context
+    close     the closing line and closing prices of both sides, with source and time
+    settle    the result: an actual stat (props) or a final score (game bets), or void
+    void      an entry withdrawn before the game (with the reason)
+
+Commands (sport-agnostic; run from anywhere):
+
+    python bet_ledger.py add slate.json [--ledger PATH]
+    python bet_ledger.py close --entry ID --line 24.5 --odds -115 --other-odds -105 \\
+        --book DK --seen-at 2026-12-16T23:55:00-05:00 --source "DK app"
+    python bet_ledger.py settle --logs nba_logs.json [--logs nfl_logs.json]   # props + scores
+    python bet_ledger.py settle --stat ID=27 --score "2026-12-16:BOS@IND=112-108" --dnp ID \\
+        --source "nba.com box score" --source-at 2026-12-17T01:30:00-05:00
+    python bet_ledger.py report [--markdown out.md] [--since 2026-12-01]
+    python bet_ledger.py list [--open]
+
+Default ledger path: $BET_LEDGER, else ledger_data/ledger.jsonl at the repository root
+(git-ignored: picks are not committed unless the user asks).
+
+Grading rules:
+  * Props: over/under at the line against the actual stat; equal is a push. A game the player
+    did not play (a builder `gap` or participated=false) voids the prop. Missing data never
+    becomes zero: an entry with no result stays open.
+  * Spread: team margin + line (>0 win, 0 push). Total: points vs line. Moneyline: margin > 0
+    wins, a tie pushes. Team total: team points vs line.
+  * Parlays are graded only from their legs: any losing leg loses; void and push legs drop out
+    and the price is recomputed from the remaining legs; all legs void/push is a push.
+    Parlays are reported separately from singles.
+  * Flat 1-unit shadow profit is bookkeeping for comparing call types, not a stake size.
+    It needs a price; unpriced (watchlist) entries are graded win/loss only.
+
+Closing-line value (shadow grading only; never shown in picks):
+  * Line CLV: points gained against the closing line in the bet's favour.
+  * Price CLV: only when the closing line equals the taken line and both closing prices are
+    known: the power-devigged closing probability of our side minus the raw implied
+    probability of the price taken. This devig math lives here and nowhere in the pick flow.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import statistics
+import sys
+from collections import defaultdict
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+try:
+    from sports_sim import american_to_decimal, american_to_prob, devig
+except ImportError:
+    from sim_toolkit import american_to_decimal, american_to_prob, devig  # type: ignore
+
+LEDGER_VERSION = "1.0.0"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_LEDGER = REPO_ROOT / "ledger_data" / "ledger.jsonl"
+
+SPORTS = ("nba", "nfl")
+GAME_MARKETS = ("spread", "total", "moneyline", "team_total")
+MARKETS = ("player_prop",) + GAME_MARKETS
+STANCES = ("strong", "solid", "lean", "watch", "pass")
+STATUSES = ("suggested", "conditional", "watchlist")
+SIDES = {"player_prop": ("over", "under"), "total": ("over", "under"),
+         "team_total": ("over", "under"), "spread": ("team",), "moneyline": ("team",)}
+RESULTS = ("win", "loss", "push", "void")
+
+
+class LedgerError(ValueError):
+    """Invalid entry or event; never silently accepted."""
+
+
+# ---------------------------------------------------------------- time and identity
+
+def _aware(value, name) -> str:
+    if not value:
+        raise LedgerError(f"{name} is required (ISO time with a timezone)")
+    try:
+        dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError as err:
+        raise LedgerError(f"{name}: {err}") from None
+    if dt.tzinfo is None:
+        raise LedgerError(f"{name} needs a timezone: {value!r}")
+    return dt.isoformat()
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def game_key(entry_or_game) -> str:
+    g = entry_or_game.get("game", entry_or_game)
+    return f"{g['date']}:{g['away']}@{g['home']}"
+
+
+def entry_id(entry: dict) -> str:
+    sel = entry.get("selection", {})
+    if entry["kind"] == "parlay":
+        basis = "|".join(sorted(leg if isinstance(leg, str) else entry_id(leg) for leg in entry["legs"]))
+        body = f"parlay|{basis}"
+    else:
+        body = "|".join(str(x) for x in (entry["sport"], game_key(entry), entry["market"],
+                                         sel.get("player", ""), sel.get("stat", ""),
+                                         sel.get("team", ""), sel.get("side", ""), sel.get("line", "")))
+    digest = hashlib.sha1(body.lower().encode()).hexdigest()[:8]
+    prefix = entry.get("sport", "multi") if entry["kind"] == "single" else "parlay"
+    return f"{prefix}-{entry.get('slate_date', entry.get('game', {}).get('date', 'x'))}-{digest}"
+
+
+# ---------------------------------------------------------------- validation
+
+def _odds(value, name):
+    if value is None:
+        return None
+    try:
+        american_to_prob(value)
+    except Exception as err:  # noqa: BLE001 - re-raised with context
+        raise LedgerError(f"{name}: {err}") from None
+    return value
+
+
+def validate_single(entry: dict) -> dict:
+    e = dict(entry)
+    e["kind"] = "single"
+    if e.get("sport") not in SPORTS:
+        raise LedgerError(f"sport must be one of {SPORTS}: {e.get('sport')!r}")
+    if e.get("market") not in MARKETS:
+        raise LedgerError(f"market must be one of {MARKETS}: {e.get('market')!r}")
+    g = e.get("game") or {}
+    for k in ("date", "away", "home"):
+        if not g.get(k):
+            raise LedgerError(f"game.{k} is required")
+    date.fromisoformat(g["date"])
+    e["slate_date"] = e.get("slate_date") or g["date"]
+    sel = dict(e.get("selection") or {})
+    market = e["market"]
+    if sel.get("side") not in SIDES[market]:
+        raise LedgerError(f"{market} side must be one of {SIDES[market]}: {sel.get('side')!r}")
+    if market == "player_prop":
+        if not sel.get("player") or not sel.get("stat"):
+            raise LedgerError("player_prop needs selection.player and selection.stat")
+    if market in ("spread", "moneyline", "team_total"):
+        if sel.get("team") not in (g["away"], g["home"]):
+            raise LedgerError(f"selection.team must be {g['away']} or {g['home']}: {sel.get('team')!r}")
+    if market == "moneyline":
+        sel["line"] = None
+    elif not isinstance(sel.get("line"), (int, float)):
+        raise LedgerError(f"{market} needs a numeric selection.line")
+    e["selection"] = sel
+    price = e.get("price")
+    if price:
+        price = dict(price)
+        _odds(price.get("odds"), "price.odds")
+        _odds(price.get("other_side_odds"), "price.other_side_odds")
+        if price.get("odds") is not None:
+            price["seen_at"] = _aware(price.get("seen_at"), "price.seen_at")
+            if not price.get("book"):
+                raise LedgerError("price.book is required with price.odds")
+        e["price"] = price
+    status = e.get("status") or ("suggested" if price and price.get("odds") is not None else "watchlist")
+    if status not in STATUSES:
+        raise LedgerError(f"status must be one of {STATUSES}")
+    if status == "suggested" and not (price and price.get("odds") is not None):
+        raise LedgerError("a suggested entry needs a price; use status watchlist without one")
+    if status == "conditional" and not e.get("conditions"):
+        raise LedgerError("a conditional entry needs its conditions")
+    e["status"] = status
+    if e.get("stance") not in STANCES:
+        raise LedgerError(f"stance must be one of {STANCES}")
+    for k in ("reason", "counterargument", "falsifier"):
+        if not e.get(k):
+            raise LedgerError(f"{k} is required (the pick standard asks for it)")
+    e["created_at"] = _aware(e.get("created_at") or _now(), "created_at")
+    e["id"] = e.get("id") or entry_id(e)
+    return e
+
+
+def validate_parlay(entry: dict, known: dict) -> dict:
+    e = dict(entry)
+    e["kind"] = "parlay"
+    legs = e.get("legs") or []
+    if len(legs) < 2:
+        raise LedgerError("a parlay needs at least two legs")
+    ids = []
+    for leg in legs:
+        lid = leg if isinstance(leg, str) else leg.get("id") or entry_id(validate_single(leg))
+        if lid not in known:
+            raise LedgerError(f"parlay leg {lid} is not a logged single; log each leg as a single first")
+        ids.append(lid)
+    if len(set(ids)) != len(ids):
+        raise LedgerError("parlay repeats a leg")
+    e["legs"] = ids
+    e["sports"] = sorted({known[i]["sport"] for i in ids})
+    e["slate_date"] = e.get("slate_date") or min(known[i]["slate_date"] for i in ids)
+    games = defaultdict(int)
+    for i in ids:
+        games[game_key(known[i])] += 1
+    e["same_game_legs"] = any(n > 1 for n in games.values())
+    if e["same_game_legs"] and not e.get("correlation_note"):
+        raise LedgerError("same-game legs need a correlation_note (how the legs move together)")
+    price = e.get("price")
+    if price and price.get("odds") is not None:
+        _odds(price["odds"], "parlay price.odds")
+        price["seen_at"] = _aware(price.get("seen_at"), "parlay price.seen_at")
+    if e.get("stance") not in STANCES:
+        raise LedgerError(f"stance must be one of {STANCES}")
+    for k in ("reason", "counterargument"):
+        if not e.get(k):
+            raise LedgerError(f"parlay {k} is required")
+    e["status"] = e.get("status") or "suggested"
+    e["created_at"] = _aware(e.get("created_at") or _now(), "created_at")
+    e["id"] = e.get("id") or entry_id(e)
+    return e
+
+
+# ---------------------------------------------------------------- storage
+
+def ledger_path(arg=None) -> Path:
+    return Path(arg or os.environ.get("BET_LEDGER") or DEFAULT_LEDGER)
+
+
+def read_events(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    out = []
+    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if line.strip():
+            try:
+                out.append(json.loads(line))
+            except json.JSONDecodeError as err:
+                raise LedgerError(f"{path}:{n}: {err}") from None
+    return out
+
+
+def append_events(path: Path, events: list[dict]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as fh:
+        for ev in events:
+            fh.write(json.dumps(ev, sort_keys=True) + "\n")
+
+
+def fold(events: list[dict]) -> dict[str, dict]:
+    """Current state of every entry, in creation order."""
+    state: dict[str, dict] = {}
+    for ev in events:
+        kind, eid = ev.get("event"), ev.get("id")
+        if kind == "suggest":
+            if eid in state:
+                raise LedgerError(f"duplicate entry {eid}")
+            state[eid] = dict(ev["entry"], close=None, settlement=None, voided=None)
+        elif eid not in state:
+            raise LedgerError(f"{kind} event for unknown entry {eid}")
+        elif kind == "close":
+            state[eid]["close"] = ev["close"]
+        elif kind == "settle":
+            state[eid]["settlement"] = ev["settlement"]
+        elif kind == "void":
+            state[eid]["voided"] = ev["void"]
+        else:
+            raise LedgerError(f"unknown event {kind!r}")
+    return state
+
+
+# ---------------------------------------------------------------- grading
+
+def grade_value(side: str, line: float, actual: float) -> str:
+    diff = actual - line
+    if diff == 0:
+        return "push"
+    return "win" if (diff > 0) == (side == "over") else "loss"
+
+
+def grade_game(entry: dict, away_pts: float, home_pts: float) -> str:
+    g, sel, market = entry["game"], entry["selection"], entry["market"]
+    if market == "total":
+        return grade_value(sel["side"], sel["line"], away_pts + home_pts)
+    mine, theirs = (away_pts, home_pts) if sel["team"] == g["away"] else (home_pts, away_pts)
+    if market == "team_total":
+        return grade_value(sel["side"], sel["line"], mine)
+    margin = mine - theirs + (sel["line"] if market == "spread" else 0)
+    return "push" if margin == 0 else "win" if margin > 0 else "loss"
+
+
+def grade_parlay(parlay: dict, singles: dict) -> dict | None:
+    results = []
+    for lid in parlay["legs"]:
+        s = singles[lid]
+        res = "void" if s.get("voided") else (s.get("settlement") or {}).get("result")
+        if res is None:
+            return None
+        results.append((lid, res))
+    if any(r == "loss" for _, r in results):
+        result = "loss"
+    elif all(r in ("void", "push") for _, r in results):
+        result = "push"
+    else:
+        result = "win"
+    live = [lid for lid, r in results if r == "win"]
+    decimal = None
+    prices = [(singles[lid].get("price") or {}).get("odds") for lid in live]
+    if result == "win" and all(p is not None for p in prices):
+        decimal = 1.0
+        for p in prices:
+            decimal *= american_to_decimal(p)
+    return dict(result=result, legs={lid: r for lid, r in results}, graded_decimal=decimal)
+
+
+def _profit(entry: dict) -> float | None:
+    """Flat 1-unit shadow profit; None when no price makes it computable."""
+    s = entry.get("settlement") or {}
+    res = "void" if entry.get("voided") else s.get("result")
+    if res in ("push", "void"):
+        return 0.0
+    odds = (entry.get("price") or {}).get("odds")
+    if res == "loss":
+        return -1.0 if odds is not None else None
+    if res != "win":
+        return None
+    if entry["kind"] == "parlay":
+        if all(r == "win" for r in s.get("legs", {}).values()) and odds is not None:
+            return american_to_decimal(odds) - 1.0        # every leg hit: the quoted parlay price
+        return None if s.get("graded_decimal") is None else s["graded_decimal"] - 1.0
+    return None if odds is None else american_to_decimal(odds) - 1.0
+
+
+def clv(entry: dict) -> dict | None:
+    """Closing-line value of a single. Shadow grading only; never shown with picks."""
+    close, sel = entry.get("close"), entry["selection"]
+    if not close or entry["kind"] != "single":
+        return None
+    out = {}
+    taken_line, close_line = sel.get("line"), close.get("line")
+    if entry["market"] != "moneyline" and taken_line is not None and close_line is not None:
+        if sel["side"] == "over":
+            out["line_points"] = round(close_line - taken_line, 2)
+        else:   # under, or a team's spread: a lower closing number means we got the better one
+            out["line_points"] = round(taken_line - close_line, 2)
+    taken = (entry.get("price") or {}).get("odds")
+    same_line = entry["market"] == "moneyline" or taken_line == close_line
+    if taken is not None and same_line and close.get("odds") is not None and close.get("other_side_odds") is not None:
+        try:
+            fair = float(devig([close["odds"], close["other_side_odds"]], "power")[0])
+        except ValueError as err:
+            out["price_note"] = f"closing prices not usable: {err}"
+        else:
+            out["close_fair_prob"] = round(fair, 4)
+            out["price_prob"] = round(fair - american_to_prob(taken), 4)
+    elif taken is not None and not same_line:
+        out["price_note"] = "closing line moved off the taken line; line CLV only"
+    return out or None
+
+
+# ---------------------------------------------------------------- settle from builder logs
+
+def _norm(s: str) -> str:
+    return "".join(ch for ch in s.lower() if ch.isalnum())
+
+
+def _game_day(game: dict) -> str | None:
+    """US calendar date of a builder game from its completed_at (UTC).
+
+    Builders set completed_at to kickoff + 4 h (NFL), tip + 3 h (NBA) or, without a schedule,
+    game day + 33 h (NBA). Ten hours back lands on the game's US date for every slot from a
+    9:30 am ET London kickoff to a 10:30 pm ET tip, in standard and daylight time.
+    """
+    if game.get("date"):
+        return game["date"][:10]
+    done = datetime.fromisoformat(game["completed_at"]).astimezone(timezone.utc)
+    return (done - timedelta(hours=10)).date().isoformat()
+
+
+def _player_match(players: dict, entry: dict):
+    sel = entry["selection"]
+    want = _norm(sel["player"])
+    hits = [k for k, v in players.items()
+            if want in (_norm(k), _norm(v.get("name") or ""))
+            or (sel.get("log_key") and k == sel["log_key"])]
+    if not hits:
+        hits = [k for k, v in players.items() if want in _norm(v.get("name") or k)]
+    return players[hits[0]] if len(hits) == 1 else None
+
+
+def results_from_logs(logs: dict, entries: dict) -> tuple[dict, dict, list[str]]:
+    """Return ({entry_id: (result, actual)}, {game_key: (away, home)}, notes) from builder output."""
+    players = logs.get("players", {})
+    props, scores, notes = {}, {}, []
+    for p in players.values():
+        for g in p.get("games", []):
+            c, day = g.get("context", {}), _game_day(g)
+            if c.get("team_points") is None or c.get("opponent_points") is None or not day:
+                continue
+            if c.get("venue") == "home":
+                scores[f"{day}:{c['opponent']}@{c['team']}"] = (c["opponent_points"], c["team_points"])
+            elif c.get("venue") == "away":
+                scores[f"{day}:{c['team']}@{c['opponent']}"] = (c["team_points"], c["opponent_points"])
+    for eid, e in entries.items():
+        if e["kind"] != "single" or e["market"] != "player_prop" or e.get("settlement") or e.get("voided"):
+            continue
+        p = _player_match(players, e)
+        if p is None:
+            continue
+        g_ = e["game"]
+        teams = {g_["away"], g_["home"]}
+        match = [g for g in p.get("games", [])
+                 if (e["game"].get("game_id") and g["game_id"] == e["game"]["game_id"])
+                 or (_game_day(g) == g_["date"] and {g["context"].get("team"), g["context"].get("opponent")} == teams)]
+        gap = [x for x in p.get("gaps", []) if x.get("date") == g_["date"] and x.get("team") in teams]
+        if match:
+            g = match[0]
+            if g.get("participated") is False:
+                props[eid] = ("void", None)
+                continue
+            actual = g["stats"].get(e["selection"]["stat"])
+            if actual is None:
+                notes.append(f"{eid}: stat {e['selection']['stat']} missing in logs; left open")
+                continue
+            props[eid] = (grade_value(e["selection"]["side"], e["selection"]["line"], actual), actual)
+        elif gap:
+            props[eid] = ("void", None)
+    return props, scores, notes
+
+
+# ---------------------------------------------------------------- reporting
+
+def summarize(state: dict, since: str | None = None) -> dict:
+    singles = {k: v for k, v in state.items() if v["kind"] == "single"}
+    rows = defaultdict(lambda: dict(n=0, win=0, loss=0, push=0, void=0, open=0,
+                                    priced=0, units=0.0, clv_pts=[], clv_prob=[], beat_close=0, clv_n=0))
+
+    def add(key, e):
+        r = rows[key]
+        r["n"] += 1
+        res = "void" if e.get("voided") else (e.get("settlement") or {}).get("result")
+        r[res or "open"] += 1
+        p = _profit(e)
+        if p is not None and res in ("win", "loss"):
+            r["priced"] += 1
+            r["units"] += p
+        c = clv(e) if e["kind"] == "single" else None
+        if c:
+            if "line_points" in c:
+                r["clv_pts"].append(c["line_points"])
+            if "price_prob" in c:
+                r["clv_prob"].append(c["price_prob"])
+            beat = c.get("line_points", 0) > 0 or (c.get("line_points", 0) == 0 and c.get("price_prob", 0) > 0)
+            r["clv_n"] += 1
+            r["beat_close"] += int(beat)
+
+    for e in state.values():
+        if since and e["slate_date"] < since:
+            continue
+        if e["kind"] == "single":
+            for key in (("all singles",), ("sport", e["sport"]), ("market", e["sport"], e["market"]),
+                        ("stance", e["stance"]), ("status", e["status"])):
+                add(key, e)
+        else:
+            add(("parlays", "same-game" if e["same_game_legs"] else "multi-game"), e)
+            add(("parlays",), e)
+    out = {}
+    for key, r in rows.items():
+        decided = r["win"] + r["loss"]
+        out[" / ".join(key)] = dict(
+            entries=r["n"], win=r["win"], loss=r["loss"], push=r["push"], void=r["void"], open=r["open"],
+            hit_rate=round(r["win"] / decided, 3) if decided else None,
+            flat_units=round(r["units"], 2) if r["priced"] else None, priced_decided=r["priced"],
+            clv_line_pts_mean=round(statistics.mean(r["clv_pts"]), 2) if r["clv_pts"] else None,
+            clv_prob_mean=round(statistics.mean(r["clv_prob"]), 4) if r["clv_prob"] else None,
+            beat_close=f"{r['beat_close']}/{r['clv_n']}" if r["clv_n"] else None)
+    return out
+
+
+def render_markdown(summary: dict, state: dict) -> str:
+    lines = ["# Suggestion ledger (shadow grading)", "",
+             "Historical results describe the past; they are not probabilities. Flat units are a "
+             "1-unit bookkeeping convention, not a stake size. CLV is grading data only.", "",
+             "| Group | Entries | W-L-P | Void | Open | Hit rate | Flat units (priced n) | CLV pts | CLV prob | Beat close |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
+    for k in sorted(summary):
+        r = summary[k]
+        lines.append(f"| {k} | {r['entries']} | {r['win']}-{r['loss']}-{r['push']} | {r['void']} | {r['open']} | "
+                     f"{'' if r['hit_rate'] is None else r['hit_rate']} | "
+                     f"{'' if r['flat_units'] is None else r['flat_units']} ({r['priced_decided']}) | "
+                     f"{'' if r['clv_line_pts_mean'] is None else r['clv_line_pts_mean']} | "
+                     f"{'' if r['clv_prob_mean'] is None else r['clv_prob_mean']} | {r['beat_close'] or ''} |")
+    lines += ["", "## Entries", "", "| Id | Slate | Pick | Stance | Status | Result | Actual |", "|---|---|---|---|---|---|---|"]
+    for eid, e in state.items():
+        s = e.get("settlement") or {}
+        res = "void" if e.get("voided") else s.get("result", "open")
+        lines.append(f"| {eid} | {e['slate_date']} | {describe(e, state)} | {e['stance']} | {e['status']} | {res} | "
+                     f"{'' if s.get('actual') is None else s['actual']} |")
+    return "\n".join(lines) + "\n"
+
+
+def describe(e: dict, state: dict | None = None) -> str:
+    if e["kind"] == "parlay":
+        return "Parlay: " + " + ".join(describe(state[i]) if state else i for i in e["legs"])
+    sel, g = e["selection"], e["game"]
+    odds = (e.get("price") or {}).get("odds")
+    price = f" ({odds:+d})" if isinstance(odds, int) else ""
+    if e["market"] == "player_prop":
+        return f"{sel['player']} {sel['side']} {sel['line']} {sel['stat']}{price}"
+    if e["market"] == "total":
+        return f"{g['away']}@{g['home']} {sel['side']} {sel['line']}{price}"
+    if e["market"] == "team_total":
+        return f"{sel['team']} team total {sel['side']} {sel['line']}{price}"
+    if e["market"] == "spread":
+        return f"{sel['team']} {sel['line']:+g}{price}"
+    return f"{sel['team']} ML{price}"
+
+
+# ---------------------------------------------------------------- commands
+
+def cmd_add(args) -> int:
+    path = ledger_path(args.ledger)
+    state = fold(read_events(path))
+    board = json.loads(Path(args.board).read_text(encoding="utf-8"))
+    items = board.get("entries", board) if isinstance(board, dict) else board
+    new, known = [], {k: v for k, v in state.items() if v["kind"] == "single"}
+    for raw in items:
+        kind = raw.get("kind", "single")
+        e = validate_parlay(raw, known) if kind == "parlay" else validate_single(raw)
+        if e["id"] in state or any(n["id"] == e["id"] for n in new):
+            print(f"skip (already logged): {e['id']} {describe(e, {**known})}")
+            continue
+        e["ledger_version"] = LEDGER_VERSION
+        new.append(e)
+        if kind != "parlay":
+            known[e["id"]] = e
+    append_events(path, [dict(event="suggest", id=e["id"], at=_now(), entry=e) for e in new])
+    for e in new:
+        print(f"logged {e['id']}: {describe(e, known)} [{e['stance']}, {e['status']}]")
+    return 0
+
+
+def cmd_close(args) -> int:
+    path = ledger_path(args.ledger)
+    state = fold(read_events(path))
+    if args.entry not in state or state[args.entry]["kind"] != "single":
+        raise LedgerError(f"no single entry {args.entry}")
+    close = dict(line=args.line, odds=_odds(args.odds, "--odds"), other_side_odds=_odds(args.other_odds, "--other-odds"),
+                 book=args.book, seen_at=_aware(args.seen_at, "--seen-at"), source=args.source)
+    append_events(path, [dict(event="close", id=args.entry, at=_now(), close=close)])
+    print(json.dumps(dict(id=args.entry, clv=clv(dict(state[args.entry], close=close))), indent=1))
+    return 0
+
+
+def _settlement(result, actual, source, source_at, how):
+    return dict(result=result, actual=actual, source=source, source_at=source_at, method=how, graded_at=_now())
+
+
+def cmd_settle(args) -> int:
+    path = ledger_path(args.ledger)
+    state = fold(read_events(path))
+    source_at = _aware(args.source_at, "--source-at") if args.source_at else None
+    events, notes = [], []
+    scores = {}
+    for item in args.score or []:
+        key, _, val = item.partition("=")
+        a, _, h = val.partition("-")
+        scores[key] = (float(a), float(h))
+    settled = {}
+    for lf in args.logs or []:
+        logs = json.loads(Path(lf).read_text(encoding="utf-8"))
+        props, sc, n = results_from_logs(logs, state)
+        notes += n
+        for k, v in sc.items():
+            scores.setdefault(k, v)
+        ref = f"{lf} (generated {logs.get('generated_at', 'unknown')})"
+        for eid, (res, actual) in props.items():
+            settled[eid] = _settlement(res, actual, ref, logs.get("generated_at"), "builder logs")
+    for item in args.stat or []:
+        eid, _, val = item.partition("=")
+        e = state.get(eid)
+        if not e or e["market"] != "player_prop":
+            raise LedgerError(f"--stat: {eid} is not a player prop")
+        actual = float(val)
+        settled[eid] = _settlement(grade_value(e["selection"]["side"], e["selection"]["line"], actual), actual,
+                                   args.source, source_at, "manual stat")
+    for eid in args.dnp or []:
+        settled[eid] = _settlement("void", None, args.source, source_at, "did not play")
+    for eid, e in state.items():
+        if e["kind"] == "single" and e["market"] in GAME_MARKETS and eid not in settled:
+            key = game_key(e)
+            if key in scores:
+                a, h = scores[key]
+                settled[eid] = _settlement(grade_game(e, a, h), f"{a:g}-{h:g}",
+                                           args.source or "builder logs", source_at, "final score")
+    if (args.stat or args.dnp or args.score) and not args.source:
+        raise LedgerError("manual results need --source (where the box score or final came from)")
+    for eid, s in settled.items():
+        if eid not in state:
+            raise LedgerError(f"unknown entry {eid}")
+        cur = state[eid].get("settlement")
+        if cur and cur["result"] == s["result"] and cur.get("actual") == s.get("actual"):
+            continue
+        if cur and not args.regrade:
+            notes.append(f"{eid}: already settled {cur['result']}; pass --regrade to change it")
+            continue
+        events.append(dict(event="settle", id=eid, at=_now(), settlement=s))
+        state[eid]["settlement"] = s
+    for eid, e in state.items():
+        if e["kind"] == "parlay" and not e.get("settlement"):
+            g = grade_parlay(e, state)
+            if g:
+                s = dict(g, actual=None, method="from legs", graded_at=_now())
+                events.append(dict(event="settle", id=eid, at=_now(), settlement=s))
+                state[eid]["settlement"] = s
+    append_events(path, events)
+    for ev in events:
+        print(f"settled {ev['id']}: {ev['settlement']['result']} ({describe(state[ev['id']], state)})")
+    for n in notes:
+        print(f"note: {n}")
+    open_ = [eid for eid, e in state.items() if not e.get("settlement") and not e.get("voided")]
+    print(f"{len(events)} settled now; {len(open_)} open")
+    return 0
+
+
+def cmd_void(args) -> int:
+    path = ledger_path(args.ledger)
+    state = fold(read_events(path))
+    if args.entry not in state:
+        raise LedgerError(f"no entry {args.entry}")
+    append_events(path, [dict(event="void", id=args.entry, at=_now(), void=dict(reason=args.reason))])
+    print(f"voided {args.entry}")
+    return 0
+
+
+def cmd_report(args) -> int:
+    state = fold(read_events(ledger_path(args.ledger)))
+    summary = summarize(state, args.since)
+    if args.markdown:
+        Path(args.markdown).write_text(render_markdown(summary, state), encoding="utf-8")
+    print(json.dumps(summary, indent=1))
+    return 0
+
+
+def cmd_list(args) -> int:
+    state = fold(read_events(ledger_path(args.ledger)))
+    for eid, e in state.items():
+        s = e.get("settlement") or {}
+        res = "void" if e.get("voided") else s.get("result", "open")
+        if args.open and res != "open":
+            continue
+        print(f"{eid}  {e['slate_date']}  {res:5}  {e['stance']:6} {e['status']:11} {describe(e, state)}")
+    return 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--ledger", help="Ledger file (default $BET_LEDGER or ledger_data/ledger.jsonl)")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    a = sub.add_parser("add", help="Log suggestions from a JSON board")
+    a.add_argument("board")
+    c = sub.add_parser("close", help="Record the closing line and prices of a single")
+    c.add_argument("--entry", required=True)
+    c.add_argument("--line", type=float)
+    c.add_argument("--odds", type=int)
+    c.add_argument("--other-odds", type=int)
+    c.add_argument("--book", required=True)
+    c.add_argument("--seen-at", required=True)
+    c.add_argument("--source", required=True)
+    s = sub.add_parser("settle", help="Grade entries from builder logs or manual results")
+    s.add_argument("--logs", action="append", help="nba_game_logs.py / nfl_game_logs.py output; repeatable")
+    s.add_argument("--stat", action="append", metavar="ID=VALUE")
+    s.add_argument("--score", action="append", metavar="DATE:AWAY@HOME=AWAY_PTS-HOME_PTS")
+    s.add_argument("--dnp", action="append", metavar="ID")
+    s.add_argument("--source", help="Where manual results came from")
+    s.add_argument("--source-at", help="Time of that source (ISO with timezone)")
+    s.add_argument("--regrade", action="store_true", help="Replace an existing settlement")
+    v = sub.add_parser("void", help="Withdraw an entry before its game")
+    v.add_argument("--entry", required=True)
+    v.add_argument("--reason", required=True)
+    r = sub.add_parser("report", help="Shadow grading summary")
+    r.add_argument("--markdown")
+    r.add_argument("--since", help="Only slates on or after this date")
+    li = sub.add_parser("list", help="List entries")
+    li.add_argument("--open", action="store_true")
+    args = ap.parse_args(argv)
+    try:
+        return dict(add=cmd_add, close=cmd_close, settle=cmd_settle, void=cmd_void,
+                    report=cmd_report, list=cmd_list)[args.cmd](args)
+    except LedgerError as err:
+        print(f"error: {err}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

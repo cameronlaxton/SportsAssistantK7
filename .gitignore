@@ -17,3 +17,6 @@ nfl_prediction_engine/team_profiles/*/sources/*.htm
 nfl_prediction_engine/team_profiles/*/sources/*.png
 nfl_prediction_engine/team_profiles/*/sources/*.jpg
 nfl_prediction_engine/team_profiles/*/sources/web-*.txt
+
+# Suggestion ledger data (picks) stays local unless the user asks to commit it
+ledger_data/

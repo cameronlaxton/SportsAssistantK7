@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-16 — Suggestion ledger
+
+- New `shared/bet_ledger.py` (both sports): logs every pick, conditional pick and watchlist idea
+  (props, spreads, totals, moneylines, team totals) and anchor/multi-leg parlays built from logged
+  singles; settles them from `nba_game_logs.py` / `nfl_game_logs.py` output or a sourced box
+  score; records closing lines; reports shadow results by sport, market, stance and status, with
+  parlays apart from singles.
+- Closing-line value, including the power devig of closing prices, lives only in the grading
+  report (approved 2026-12-14); it never appears with a pick.
+- Ledger data defaults to the git-ignored `ledger_data/`; picks stay out of the public repo.
+- Guide: `shared/PROP-RESEARCH.md` Step 4. Tests: `shared/tests/test_bet_ledger.py` (fictional).
+
 ## 2026-12-14 — Performance against the line, shared tools, public repository
 
 ### Why
