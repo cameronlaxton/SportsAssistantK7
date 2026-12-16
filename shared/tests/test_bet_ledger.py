@@ -244,6 +244,8 @@ def test_regrade_flows_through_logs_and_parlays(tmp_path):
 
 def test_numeric_inputs_are_finite_and_canonical(tmp_path):
     assert bl.entry_id(bl.validate_single(prop(line=20))) == bl.entry_id(bl.validate_single(prop(line=20.0)))
+    assert bl.entry_id(bl.validate_single(prop(line=-0.0))) == bl.entry_id(bl.validate_single(prop(line=0.0)))
+    assert bl.entry_id(bl.validate_single(prop(line=20.00001))) != bl.entry_id(bl.validate_single(prop(line=20.00002)))
     with pytest.raises(bl.LedgerError):
         bl.validate_single(prop(line=float("nan")))
     with pytest.raises(bl.LedgerError):

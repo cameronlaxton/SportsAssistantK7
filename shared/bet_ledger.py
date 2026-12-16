@@ -132,7 +132,8 @@ def _num(value, name) -> float:
 
 
 def _line_key(value) -> str:
-    return "" if value in (None, "") else f"{float(value):g}"
+    """Lossless canonical text for a numeric line: 20 == 20.0 and -0.0 == 0.0, 20.00001 != 20.00002."""
+    return "" if value in (None, "") else repr(float(value) + 0.0)
 
 
 def _odds(value, name):
