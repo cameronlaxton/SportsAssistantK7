@@ -1,7 +1,7 @@
 # File freshness manifest
 
-Generated at: 2026-12-16T22:48:02.201777+00:00
-Inventory ID: `e46d814cbe7144bd9cabce61f102e8d56fb02d869e33d0126b53c7f1fc9586b3`
+Generated at: 2026-12-16T22:56:12.195993+00:00
+Inventory ID: `5b47b3b1676ed63ca41ba0beaeadd8b6665f644e191991b0964cdf93989ebdfe`
 
 Scope: Active KB, engine guides and code, season profiles/JSON, NBA data/schedule/changes/state and source manifests/verification notes. Excludes archives, raw captures/logs, temporary files, tests and generated inventories themselves.
 
@@ -204,7 +204,7 @@ Hashes and full metadata are in MANIFEST.json. Recheck the files actually used b
 | nfl_prediction_engine/team_profiles/INSTRUCTIONAL-GUIDE.md | 2026-12-16T17:18:55.327132-05:00 | UNVERIFIED — not stated | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | nfl_prediction_engine/team_profiles/README.md | 2026-12-16T17:18:55.327132-05:00 | UNVERIFIED — not stated | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | nfl_prediction_engine/team_ratings_build.py | 2026-12-16T17:18:55.327132-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
-| shared/PROP-RESEARCH.md | 2026-12-16T17:47:54.950952-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
+| shared/PROP-RESEARCH.md | 2026-12-16T17:56:12.062098-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | shared/bet_ledger.py | 2026-12-16T17:46:30.868273-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/prop_research.py | 2026-12-16T17:18:55.333241-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/settle_ledger.py | 2026-12-16T17:47:24.473178-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |

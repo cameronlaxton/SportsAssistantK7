@@ -185,8 +185,9 @@ python shared/bet_ledger.py report --markdown ledger_report.md
 - In `close`, `--odds` is the closing price of the side we picked and `--other-odds` the opposite
   side's; swapping them reverses the price CLV. `--ledger PATH` goes before the command.
 - The ledger is an append-only JSON Lines file of events (suggest, close, settle, void). Its
-  default home, `ledger_data/ledger.jsonl`, is git-ignored: picks are not committed unless the
-  user asks. Set `BET_LEDGER` or `--ledger` for another location.
+  default home, `ledger_data/ledger.jsonl`, is git-ignored: picks never go in this public
+  repository. The canonical ledger lives in the user's private ledger repository; point
+  `BET_LEDGER` or `--ledger` at its `ledger.jsonl`, pull before writing and push right after.
 - **Log every call in the same turn it is given.** Every pick, lean, conditional pick and
   watchlist idea given in answer to any prompt goes into the ledger before the reply is sent; a
   pass is not logged. The thread says which entry ids it logged.
