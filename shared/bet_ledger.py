@@ -144,6 +144,12 @@ def _num(value, name) -> float:
     return x
 
 
+def _finite(value) -> bool:
+    """True for a finite real number that is not a bool (builder-log values are checked, not trusted)."""
+    return (isinstance(value, (int, float)) and not isinstance(value, bool)
+            and math.isfinite(value))
+
+
 def _line_key(value) -> str:
     """Lossless canonical text for a numeric line: 20 == 20.0 and -0.0 == 0.0, 20.00001 != 20.00002."""
     return "" if value in (None, "") else repr(float(value) + 0.0)
@@ -487,7 +493,7 @@ def results_from_logs(logs: dict, entries: dict, *, regrade: bool = False) -> tu
     for p in players.values():
         for g in p.get("games", []):
             c, day = g.get("context", {}), _game_day(g)
-            if c.get("team_points") is None or c.get("opponent_points") is None or not day:
+            if not (_finite(c.get("team_points")) and _finite(c.get("opponent_points"))) or not day:
                 continue
             if c.get("venue") in ("home", "neutral"):
                 scores[f"{day}:{c['opponent']}@{c['team']}"] = (c["opponent_points"], c["team_points"])
@@ -515,6 +521,10 @@ def results_from_logs(logs: dict, entries: dict, *, regrade: bool = False) -> tu
             actual = g["stats"].get(e["selection"]["stat"])
             if actual is None:
                 notes.append(f"{eid}: stat {e['selection']['stat']} missing in logs; left open")
+                continue
+            if not _finite(actual):
+                notes.append(f"{eid}: stat {e['selection']['stat']} is not a finite number in logs "
+                             f"({actual!r}); left open")
                 continue
             props[eid] = (grade_value(e["selection"]["side"], e["selection"]["line"], actual), actual)
         elif gap and e["sport"] == "nba":

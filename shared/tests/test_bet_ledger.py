@@ -287,6 +287,18 @@ def test_substring_names_do_not_settle_and_neutral_scores_do():
     assert scores[bl.game_key(g)] == (21, 24) and scores["2026-01-10:BBB@AAA"] == (24, 21)
 
 
+@pytest.mark.parametrize("bad", [float("nan"), float("inf"), True, "27"])
+def test_nonfinite_log_stats_and_scores_stay_open(bad):
+    e = bl.validate_single(prop())
+    g = bl.validate_single(game_bet("total", "over", 40.5))
+    logs = {"players": {"Test Player": {"name": "Test Player", "gaps": [], "games": [
+        {"game_id": "g1", "completed_at": "2026-01-11T03:00:00+00:00", "stats": {"points": bad},
+         "context": {"team": "AAA", "opponent": "BBB", "venue": "away", "team_points": bad, "opponent_points": 24}}]}}}
+    props, scores, notes = bl.results_from_logs(logs, {e["id"]: e})
+    assert props == {} and bl.game_key(g) not in scores
+    assert any("not a finite number" in n for n in notes)
+
+
 def test_void_leg_refreshes_parlay_and_note_only_clv_not_counted(tmp_path):
     a = prop(player="A", odds=+100, other=-120)
     b = prop(player="B", odds=+100, other=-120, game=dict(date="2026-01-10", away="CCC", home="DDD"))
