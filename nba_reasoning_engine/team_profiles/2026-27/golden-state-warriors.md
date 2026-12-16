@@ -1,20 +1,49 @@
 # Golden State Warriors — Tactical Identity (2026-27)
 
+_Data: data/golden-state-warriors.md fetched 2026-12-14T23:15:52-05:00, stats window 2026-27 regular season, 25 games (14-11). Last reviewed 2026-12-14._
+
 ## Regular-season form through 2026-12-13
 
 **2026-27 regular season, 24 games (14-10).** Last 10 games: 6-4. First 14 games: 8-6. The win rate changed by +2.9 percentage points between those windows.
 
 Scored 112.8 and allowed 112.1 points per game. The approximate scoring margin of **+0.7 per game** ranks 14 of 30 using the displayed averages. These figures include the effects of pace and opponent strength.
 
-[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. Verify current roles, injuries and rotations before using the scouting notes below.
+[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. The current-season sections below use the NBA API data fetched 2026-12-14T23:15:52-05:00.
 
-## Historical scouting report
+The NBA API window used below is 25 games (14-11): it includes games finished before the 2026-12-14T23:15:52-05:00 fetch, so it can run one game past the line above.
+
+## Offensive Philosophy
+
+Curry has played 14 of 25 games and is scoring 29.4 points at 74.0% TS with 4.9 made threes. Without him the offense is built around rookie Lendeborg (19.2 points, 7.6 rebounds, 25.1% usage) and Podziemski (16.3 points, 2.7 made threes). Golden State shoots a lot of threes (3PA share 47.9%, 5/30), shoots them well overall (eFG% 54.5%, T-8/30) and rebounds its misses (ORB% 34.4%, T-5/30), but turns it over (TOV% 17.1%, 27/30). The overall ORtg is 114.2 (T-13/30). Handoffs are the league's best (1.12, 100th percentile); spot-ups (1.00, 18th) and transition (1.04, 10th) are poor. One reading is that the offense depends on Curry's gravity for its spot-up shots. An alternative is that the turnovers are the bigger drag than the shooting.
+
+## Defensive Scheme
+
+The defense is average (DRtg 113.7, 15/30). Half-court defense is strong: spot-up 0.97 (90th percentile), pick-and-roll ball-handler 0.79 (93rd). Transition defense is the worst in the league (1.19, 0th percentile) on 22.2 possessions a game, which fits the high turnover rate. Coverage labels are **UNVERIFIED**.
+
+## Key Rotation
+
+- Minutes: Podziemski 33.0, Lendeborg 32.1, Curry 27.4 (14 GP), Green 26.0, Melton 23.3, Bassey 17.5 (21.8 over his last 10), Santos 19.8, Niang 18.5, Richard 18.3, Horford 16.3.
+- Last-10 minutes compared with the October snapshot: Bassey 11.8 to 21.8; Santos 29.6 to 21.3, Horford 24.0 to 15.6, Payton 21.0 to 15.1.
+- The December 14 official injury report listed Butler out (right ACL repair) and Moody out (left patellar tendon) for GSW@MEM, with Green (right shoulder) and Payton (left knee effusion) available. Porziņģis was listed out, not with team.
+
+## Exploitable Weaknesses
+
+- **Turnovers feeding transition:** TOV% 17.1% (27/30) and transition defense at the 0th percentile. **Falsifier:** both move to the middle of the league over 10 games.
+- **Spot-up offense without Curry:** 1.00 points per possession (18th percentile). **Falsifier:** it rises above the 50th percentile in games he misses.
+
+## Prop-relevant notes
+
+Curry's line when he plays (29.7 points, 5.5 made threes over his last 10) is the anchor, and his availability changes everyone else's usage. Lendeborg's rebounds (8.0 over his last 10) and Bassey's (8.2 over his last 10 in 21.8 minutes) lead the frontcourt. Green's assists fell to 4.5 over his last 10.
+
+## Preseason scouting report (October 2026)
+
+_Kept for its sourcing and roster history. Where it conflicts with the current-season sections above, the sections above win._
 
 _Data: data/golden-state-warriors.md fetched 2026-10-19T12:11:01-04:00, stats window 2025-26 regular season, 82 games (37-45). Last reviewed 2026-10-21. Evidence cutoff: 2026-10-19; this is the dated preseason preparation snapshot, not an October 21 availability refresh. Separate evidence: 2026-27 preseason, 6 team games, captured 2026-10-19 at 12:10–12:12 ET (UTC−04:00)._
 
 [Opening-season index](OPENING-SEASON-INDEX.md) · [Generated historical data](data/golden-state-warriors.md) · [Evidence and source ledger](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md)
 
-## Offensive Philosophy
+### Offensive Philosophy
 
 Curry/Green movement and connecting passes remain a plausible continuity framework, supported by the old high AST% and three-point share. Those team outcomes cannot establish how much Curry’s absence caused the old record without an on/off comparison. The current frontcourt and wing availability change the functional offense: Lendeborg’s five-game shots, rebounds and assists deserve consideration alongside Podziemski, Horford and Santos rather than being hidden behind the veteran list.
 
@@ -54,11 +83,11 @@ Curry/Green movement and connecting passes remain a plausible continuity framewo
 
 Six team games show strong defense but less convincing offense, with a 19.1% turnover rate. Wins or defensive rating cannot erase that possession problem. Curry’s five-game 18.1 MPG is workload context, not an opening cap. Lendeborg’s similar opportunity across several categories makes a connector/finisher role plausible; opponent quality and expanded experimental minutes are competing explanations for how well it transfers.
 
-## Defensive Scheme
+### Defensive Scheme
 
 Head coach: **Steve Kerr**, from the 2026-10-19T12:11:01-04:00 NBA roster/coaching capture. Exact current switching/help/drop frequency is **UNVERIFIED**. Historical forced turnovers were strong while opponent eFG% and defensive rebounding were weak, consistent with disrupted possessions mixed with recovery costs. That pattern does not prove help-heavy scheme intent or that every spot-up was open. Improved pooled preseason DRtg cannot isolate the available frontcourt’s effect or establish that defensive rebounding is repaired.
 
-## Key Rotation
+### Key Rotation
 
 Porziņģis is out indefinitely per October 15 NBA/AP [S13]; the old presumed starting role is invalid. Horford/Green/Lendeborg and Bassey provide different frontcourt possibilities. Butler and Moody had no captured appearance; current status/workload must be checked without recycling unsourced return dates. Curry, Podziemski, Melton, Santos, Richard, Payton and Brandon Williams have overlapping perimeter functions rather than a settled closing order.
 
@@ -80,13 +109,13 @@ Porziņģis is out indefinitely per October 15 NBA/AP [S13]; the old presumed st
 
 Current-roster players with **no preseason appearance in this capture**: Moses Moody, Jimmy Butler III, Kristaps Porziņģis. Rates are unavailable, not 0.0; this does not identify an injury or establish opening availability.
 
-## Exploitable Weaknesses
+### Exploitable Weaknesses
 
 - **Passing risk:** historical TOV% 15.6% (26/30), with 19.1% in preseason, can waste movement-generated opportunities. **Falsifier:** actual regular groups retain purposeful passing while securing entries and outlets against pressure.
 - **Ending possessions:** historical opponent ORB% 31.6% (24/30) remains a test for a changing frontcourt. **Falsifier:** the intended big/wing combinations consistently box out against strong crashers.
 - **Second-side recovery:** old opponent eFG% 55.3% (T-20/30) warns against equating forced turnovers with complete defense. **Falsifier:** regular groups contest quality second-side shots without losing the glass.
 
-## Prop-relevant notes
+### Prop-relevant notes
 
 Curry attempts, Green assists, Podziemski creation and Lendeborg’s connective work can coexist differently by unit. Absences do not allocate every missing attempt to Curry. Horford/Bassey/Lendeborg rebound opportunity needs actual center and small-lineup minutes; no preseason average proves a workload restriction or safe statistical floor.
 
@@ -94,6 +123,8 @@ Curry attempts, Green assists, Podziemski creation and Lendeborg’s connective 
 
 ## Sources
 
+- [Generated team data](data/golden-state-warriors.md), NBA API via update_nba_data.py, fetched 2026-12-14T23:15:52-05:00: 2026-27 team metrics, Synergy play types, player lines and last-10 minutes; minutes changes from CHANGES.md.
+- [NBA official injury report, 2026-12-14 8:00 PM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_08_00PM.pdf): Butler, Moody and Porziņģis out, Green and Payton available for GSW@MEM.
 - [Generated team data](data/golden-state-warriors.md), NBA API, fetched 2026-10-19T12:11:01-04:00: historical window above; roster, departures and coach captured for 2026-27. This generated file was not hand-edited.
 - [NBA Stats preseason captures and log provenance](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md), retrieved 2026-10-19 at 12:10:44–12:11:58 ET (UTC−04:00): 2026-27 `Pre Season` team/player dashboards and game logs; exact timestamps, parameters and hashes retained.
 - [NBA / AP, 2026-10-15](https://www.nba.com/news/warriors-kristaps-porzingis-out-indefinitely): availability update [S13].

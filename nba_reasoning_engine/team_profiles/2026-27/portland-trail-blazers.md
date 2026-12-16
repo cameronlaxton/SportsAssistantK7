@@ -1,20 +1,48 @@
 # Portland Trail Blazers — Tactical Identity (2026-27)
 
+_Data: data/portland-trail-blazers.md fetched 2026-12-14T23:15:52-05:00, stats window 2026-27 regular season, 25 games (15-10). Last reviewed 2026-12-14._
+
 ## Regular-season form through 2026-12-13
 
 **2026-27 regular season, 25 games (15-10).** Last 10 games: 5-5. First 15 games: 10-5. The win rate changed by -16.7 percentage points between those windows.
 
 Scored 114.0 and allowed 110.6 points per game. The approximate scoring margin of **+3.4 per game** ranks 8 of 30 using the displayed averages. These figures include the effects of pace and opponent strength.
 
-[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. Verify current roles, injuries and rotations before using the scouting notes below.
+[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. The current-season sections below use the NBA API data fetched 2026-12-14T23:15:52-05:00.
 
-## Historical scouting report
+## Offensive Philosophy
+
+Portland shoots threes at the second-highest rate (3PA share 50.1%, 2/30), rebounds its misses (ORB% 34.4%, T-5/30) and gets to the line (FT rate 0.300, 5/30). The result is an average offense (ORtg 114.2, T-13/30) because the shooting (eFG% 53.1%, 21/30) and turnovers (16.2%, 22/30) hold it back. Avdija is the hub: 24.0 points, 7.3 rebounds and 6.2 assists at 29.0% usage. Pick-and-roll ball-handler play is strong (0.97, 93rd percentile), and Lillard adds 3.1 made threes. Putbacks score 0.90 (0th percentile) despite the rebounding, and handoffs 0.77 (10th). One reading is that volume, not efficiency, drives this offense.
+
+## Defensive Scheme
+
+The defense is top six (DRtg 110.6, T-6/30) and hard to shoot against (opponent eFG% 50.8%, 3/30). Cut defense allows 1.06 (100th percentile) and roll-man defense 0.96 (90th), which fits Clingan (11.2 rebounds) protecting the rim. It fouls a lot (opponent FT rate 0.308, 26/30) and forces few turnovers (14.1%, 25/30). Pick-and-roll ball-handler defense is weaker (0.91, 24th). Coverage labels are **UNVERIFIED**.
+
+## Key Rotation
+
+- Minutes: Avdija 32.6, Camara 31.3, Lillard 29.9 (18 GP), Morant 29.1 (10 GP), Holiday 28.0, Clingan 27.4, Cissoko 25.7, Henderson 24.9, Robert Williams 16.6.
+- Last-10 minutes compared with the October snapshot: Cissoko 10.8 to 27.3, Kent 4.5 to 13.1, Youngblood 6.2 to 12.2; Potter 21.6 to 10.0, Krejčí 18.4 to 10.3.
+- The December 14 official injury report listed Lillard doubtful (right calf), Holiday out (left shoulder strain), Krejčí out (left ankle fracture), Sharpe out (right meniscus surgery), Yang out (left ankle sprain) and Camara questionable (illness) for DEN@POR.
+
+## Exploitable Weaknesses
+
+- **Fouling:** opponent FT rate 0.308 (26/30). **Falsifier:** it falls into the top 20 over 10 games.
+- **No turnovers forced:** 14.1% (25/30). **Falsifier:** it rises above 15.5%.
+- **Turnovers on offense:** TOV% 16.2% (22/30). **Falsifier:** it falls under 15%.
+
+## Prop-relevant notes
+
+Avdija's all-around line is the anchor (8.7 rebounds and 6.3 assists over his last 10). Clingan's rebounds (11.9 over his last 10) are stable. With Lillard doubtful and Holiday out, Henderson (14.8 points over his last 10) and Morant take the guard shots. Camara is a three-point volume wing (2.6 made on 7.1 attempts).
+
+## Preseason scouting report (October 2026)
+
+_Kept for its sourcing and roster history. Where it conflicts with the current-season sections above, the sections above win._
 
 _Data: data/portland-trail-blazers.md fetched 2026-10-19T12:11:01-04:00, stats window 2025-26 regular season, 82 games (42-40). Last reviewed 2026-10-21. Evidence cutoff: 2026-10-19; this is the dated preseason preparation snapshot, not an October 21 availability refresh. Separate evidence: 2026-27 preseason, 4 team games, captured 2026-10-19 at 12:10–12:12 ET (UTC−04:00)._
 
 [Opening-season index](OPENING-SEASON-INDEX.md) · [Generated historical data](data/portland-trail-blazers.md) · [Evidence and source ledger](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md)
 
-## Offensive Philosophy
+### Offensive Philosophy
 
 Lillard/Morant/Avdija with Holiday gives Portland several potential initiators after last year’s turnover-heavy offense. That is a change in available skills, not proof of a particular hierarchy or of Lillard’s permanent off-ball role. Historical three-point and offensive-rebound volume can coexist with weak efficiency when too many possessions end in turnovers. New creation may improve shot access or add coordination costs; both hypotheses survive the current evidence.
 
@@ -54,11 +82,11 @@ Lillard/Morant/Avdija with Holiday gives Portland several potential initiators a
 
 The four-game totals **include London Lions**. That opponent stays in the sample, while ranks are recomputed only among NBA teams. Strong eFG%/DRtg therefore carry an especially important opposition caveat. Lillard had three appearances versus four for Morant/Avdija; their different samples and workloads cannot fix a regular-season assist split. The turnover rate remains an adverse countercase to assuming additional handlers solve possession security.
 
-## Defensive Scheme
+### Defensive Scheme
 
 Head coach: **Micah Nori**, from the 2026-10-19T12:11:01-04:00 NBA roster/coaching capture. Nori’s specific drop/switch/pressure mix is **UNVERIFIED**; the previous coach’s system is not automatically his. Camara/Clingan are continuity pieces, but the pooled exhibition defense does not establish that the new backcourt contains better. Opponent quality, including London, and trial configurations can explain part of the improvement. Clingan’s rebounds alone do not measure perimeter breakdowns or full-team defensive rebounding.
 
-## Key Rotation
+### Key Rotation
 
 Lillard, Morant, Avdija, Camara and Clingan are a core reference, not a confirmed opener. Sharpe: out (knee) [S22]. Holiday, Henderson, Krejčí, Yang Hansen and Robert Williams offer materially different size/creation combinations. Remove the old Sochan listing because it is absent from the current roster. Lillard/Morant participation is observed; unrestricted opening workload is not established by their averages.
 
@@ -80,13 +108,13 @@ Lillard, Morant, Avdija, Camara and Clingan are a core reference, not a confirme
 
 Current-roster players with **no preseason appearance in this capture**: Shaedon Sharpe. Rates are unavailable, not 0.0; this does not identify an injury or establish opening availability.
 
-## Exploitable Weaknesses
+### Exploitable Weaknesses
 
 - **Turnovers despite creators:** historical TOV% 16.9% (30/30) and preseason 17.9% identify a continuing stress point. **Falsifier:** intended shared-guard groups secure early actions and outlets against NBA pressure.
 - **Backcourt containment:** an impressive exhibition DRtg with London included cannot establish a current solution. **Falsifier:** the actual first unit holds up against credible NBA screen/drive attacks without constant backline rescue.
 - **Finishing defensive possessions:** historical opponent ORB% 31.2% (21/30) is separate from strong individual Clingan rebounds. **Falsifier:** current center/wing groups box out collectively and close possessions.
 
-## Prop-relevant notes
+### Prop-relevant notes
 
 Track Lillard shot attempts, Morant initiation, Avdija connective actions and Holiday/Henderson reserve creation separately. Sharing does not imply equal splitting, nor a predetermined decline in Avdija assists. Clingan/Yang/Robert Williams rebound scenarios need actual center allocation. No London-adjusted rate is silently substituted for the published full sample.
 
@@ -94,6 +122,8 @@ Track Lillard shot attempts, Morant initiation, Avdija connective actions and Ho
 
 ## Sources
 
+- [Generated team data](data/portland-trail-blazers.md), NBA API via update_nba_data.py, fetched 2026-12-14T23:15:52-05:00: 2026-27 team metrics, Synergy play types, player lines and last-10 minutes; minutes changes from CHANGES.md.
+- [NBA official injury report, 2026-12-14 8:00 PM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_08_00PM.pdf): Lillard doubtful, Holiday, Krejčí, Sharpe and Yang out, Camara questionable for DEN@POR.
 - [Generated team data](data/portland-trail-blazers.md), NBA API, fetched 2026-10-19T12:11:01-04:00: historical window above; roster, departures and coach captured for 2026-27. This generated file was not hand-edited.
 - [NBA Stats preseason captures and log provenance](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md), retrieved 2026-10-19 at 12:10:44–12:11:58 ET (UTC−04:00): 2026-27 `Pre Season` team/player dashboards and game logs; exact timestamps, parameters and hashes retained.
 - [CBS injury table, accessed 2026-10-19; rows through October 18](https://www.cbssports.com/nba/injuries/daily/): status [S22].

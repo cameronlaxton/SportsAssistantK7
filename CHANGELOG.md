@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16 - NBA data refresh and current-season identities
+
+- Ran `update_nba_data.py` from a home connection (stats.nba.com refuses cloud IPs). The data layer, schedule and CHANGES.md now carry the fetch of 2026-12-14T23:15:52-05:00, covering each team's 23 to 27 games.
+- CHANGES.md flagged all 30 teams. Each identity keeps the Pete Ratings results line, adds current-season offense, defense, rotation, weaknesses (each with a falsifier) and prop notes from that data and the December 14 official injury report, and keeps the October report below for its sourcing.
+- `freshness_manifest.py` labels a results line as companion data when the identity already uses the same season's stats, instead of calling the identity's window historical.
+
 ## 2026-12-14 - Profile retention and NBA form
 
 - Removed local HTML, text copies and screenshots. NFL web captures now live only

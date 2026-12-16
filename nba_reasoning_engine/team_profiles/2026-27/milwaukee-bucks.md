@@ -1,20 +1,50 @@
 # Milwaukee Bucks — Tactical Identity (2026-27)
 
+_Data: data/milwaukee-bucks.md fetched 2026-12-14T23:15:52-05:00, stats window 2026-27 regular season, 27 games (5-22). Last reviewed 2026-12-14._
+
 ## Regular-season form through 2026-12-13
 
 **2026-27 regular season, 26 games (5-21).** Last 10 games: 4-6. First 16 games: 1-15. The win rate changed by +33.8 percentage points between those windows.
 
 Scored 110.2 and allowed 120.7 points per game. The approximate scoring margin of **-10.5 per game** ranks 29 of 30 using the displayed averages. These figures include the effects of pace and opponent strength.
 
-[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. Verify current roles, injuries and rotations before using the scouting notes below.
+[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. The current-season sections below use the NBA API data fetched 2026-12-14T23:15:52-05:00.
 
-## Historical scouting report
+The NBA API window used below is 27 games (5-22): it includes games finished before the 2026-12-14T23:15:52-05:00 fetch, so it can run one game past the line above.
+
+## Offensive Philosophy
+
+Milwaukee is 5-22 without Giannis Antetokounmpo, who left the roster. The offense ranks 26/30 (ORtg 109.6). Herro leads it: 21.2 points at 26.6% usage, 3.0 made threes, and 23.8 points over his last 10. The team takes a lot of threes (3PA share 47.8%, 6/30) but makes them at an average rate (eFG% 53.2%, 20/30) and rarely gets to the line (FT rate 0.238, T-26/30). Spot-ups are 33.7 possessions a game at 1.01 points (24th percentile); pick-and-roll ball-handler play scores 0.80 (3rd) and post-ups 0.65 (3rd). Putbacks are the one strength (1.21, 97th). The data reads as an offense without a creator who can get to the rim. An alternative is a young roster (Burries, Ament) still learning.
+
+## Defensive Scheme
+
+This is the worst defense in the league: DRtg 120.3 (30/30), forced TOV% 12.9% (30/30) and opponent eFG% 55.3% (24/30). Opponents take a high share of threes (45.9%, 3/30). Pick-and-roll defense is poor on both sides: ball-handler 0.95 (14th percentile) and roll man 1.21 (14th); isolation defense 1.06 (7th). Coverage labels are **UNVERIFIED**.
+
+## Key Rotation
+
+- Minutes: Herro 31.7, Jaquez 27.7, Kuzma 27.4, Turner 26.2 (19 GP), Rollins 25.2, Burries 23.5, Ware 21.9 (27.4 over his last 10), Ament 19.1, Pete Nance 19.6 (10 GP).
+- Last-10 minutes compared with the October snapshot: Ware 19.7 to 27.4; AJ Green 33.2 to 14.6, Sims 28.9 to 10.2, Dieng 32.2 to 19.9.
+- The December 14 official injury report listed Turner out (right MCL sprain), Jaquez out (left ankle inflammation) and Kuzma out (right adductor) for MIL@DAL. Trent was available (left adductor).
+
+## Exploitable Weaknesses
+
+- **No disruption:** forced TOV% 12.9% (30/30), so opponents get a shot every trip. **Falsifier:** it rises above 14%.
+- **Pick-and-roll defense:** both ball-handler and roll-man defense around the 14th percentile. **Falsifier:** DRtg rises into the top 25 over 10 games.
+- **No rim pressure:** FT rate 0.238 (T-26/30). **Falsifier:** it moves into the top 20.
+
+## Prop-relevant notes
+
+Herro's usage is the anchor and has risen over his last 10 (34.3 minutes, 23.8 points, 5.6 assists). With Turner out, Ware is the main center: 9.7 rebounds over his last 10 in 27.4 minutes. Jaquez's and Kuzma's absences open minutes for Burries, Ament and Dieng. Opponents of Milwaukee get extra shots and few turnovers, which helps opposing scorers.
+
+## Preseason scouting report (October 2026)
+
+_Kept for its sourcing and roster history. Where it conflicts with the current-season sections above, the sections above win._
 
 _Data: data/milwaukee-bucks.md fetched 2026-10-19T12:11:01-04:00, stats window 2025-26 regular season, 82 games (32-50). Last reviewed 2026-10-21. Evidence cutoff: 2026-10-19; this is the dated preseason preparation snapshot, not an October 21 availability refresh. Separate evidence: 2026-27 preseason, 5 team games, captured 2026-10-19 at 12:10–12:12 ET (UTC−04:00)._
 
 [Opening-season index](OPENING-SEASON-INDEX.md) · [Generated historical data](data/milwaukee-bucks.md) · [Evidence and source ledger](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md)
 
-## Offensive Philosophy
+### Offensive Philosophy
 
 This is a new personnel and coaching context, not a Giannis offense awaiting a routine refresh. Giannis and Portis depart while Herro, Jaquez, Ware, Jakučionis and LeVert join Rollins/Porter/Turner. Historical high eFG% alongside poor offensive rating shows why shooting alone was insufficient when turnovers, second chances and free throws were weak. It cannot establish that the new creators inherit Giannis’ rim pressure or that Herro automatically owns every first action.
 
@@ -52,11 +82,11 @@ This is a new personnel and coaching context, not a Giannis offense awaiting a r
 
 Five exhibitions reverse one old weakness with strong ORB%, yet low eFG% and ORtg show that extra shots did not establish efficient offense. Ware and Turner both received substantial minutes; adding their averages does not tell us whether they played together. Burries’ workload belongs in the guard/wing competition; Ament’s two appearances are a smaller, distinct developmental sample.
 
-## Defensive Scheme
+### Defensive Scheme
 
 Head coach: **Taylor Jenkins**, from the 2026-10-19T12:11:01-04:00 NBA roster/coaching capture. Jenkins’ specific current coverage is **UNVERIFIED**. Historical high opponent eFG% and weak overall defense identify outcomes, not a drop or switch prescription imported from another team. Turner/Ware size offers a possible backline path, but simultaneous-big spacing, recovery speed and who handles perimeter assignments remain unmeasured. A different opponent mix could explain the exhibition improvement.
 
-## Key Rotation
+### Key Rotation
 
 Herro, Rollins, Porter and Jakučionis have overlapping creation cases; AJ Green, Jaquez, Kuzma, Dieng and Burries provide different wing functions. Turner/Ware can be alternatives or partners, pending actual lineup evidence. LeVert’s three-game low output is not proof of a permanent exclusion. Sims and Ament remain conditional options rather than preseason statistical rank automatically determining the rotation.
 
@@ -77,13 +107,13 @@ Herro, Rollins, Porter and Jakučionis have overlapping creation cases; AJ Green
 | Nate Ament | 2 | 11.6 | 5.5 | 5.5 | 1.0 | 3.0 | 0.5 | 1/2 |
 | Caris LeVert | 3 | 12.4 | 1.0 | 2.3 | 0.7 | 0.7 | 1.0 | 1/2 |
 
-## Exploitable Weaknesses
+### Exploitable Weaknesses
 
 - **First-shot efficiency:** preseason eFG% 48.0% accompanies weak offense despite offensive rebounding. **Falsifier:** the intended guard/big groups create repeatable efficient looks against set defenses instead of relying on second-chance rescues.
 - **Possession control:** historical TOV% 15.4% (25/30) and the preseason rate above remain an adverse combination. **Falsifier:** defined first actions and outlet spacing reduce mistakes under regular pressure.
 - **Perimeter/backline coordination:** old opponent eFG% 55.8% (25/30) warrants testing new recovery assignments. **Falsifier:** the current wing/big configuration contests second-side shooting and rollers without losing the glass.
 
-## Prop-relevant notes
+### Prop-relevant notes
 
 Herro’s shots, Rollins/Porter/Jakučionis assists and Burries’ development must be evaluated in shared versus staggered groups. Turner/Ware rebound opportunity depends on overlap and closing choices. Do not transplant old Miami rates unchanged or treat Giannis’ departure as a calculable allotment of touches to one player.
 
@@ -91,6 +121,8 @@ Herro’s shots, Rollins/Porter/Jakučionis assists and Burries’ development m
 
 ## Sources
 
+- [Generated team data](data/milwaukee-bucks.md), NBA API via update_nba_data.py, fetched 2026-12-14T23:15:52-05:00: 2026-27 team metrics, Synergy play types, player lines and last-10 minutes; roster and minutes changes from CHANGES.md.
+- [NBA official injury report, 2026-12-14 8:00 PM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_08_00PM.pdf): Turner, Jaquez and Kuzma out, Trent available for MIL@DAL.
 - [Generated team data](data/milwaukee-bucks.md), NBA API, fetched 2026-10-19T12:11:01-04:00: historical window above; roster, departures and coach captured for 2026-27. This generated file was not hand-edited.
 - [NBA Stats preseason captures and log provenance](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md), retrieved 2026-10-19 at 12:10:44–12:11:58 ET (UTC−04:00): 2026-27 `Pre Season` team/player dashboards and game logs; exact timestamps, parameters and hashes retained.
 

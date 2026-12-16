@@ -91,7 +91,11 @@ def inspect_file(path: Path, base: Path) -> dict:
             row["content_as_of"] += f"; team results through {form}"
             window = match(r"^\*\*(\d{4}-\d{2} regular season, [^*]+)\*\*", header)
             if window:
-                row["statistical_window"] = window + ". Historical: " + row["statistical_window"]
+                if row["statistical_window"].startswith(window.split(",")[0]):
+                    # Identity already reviewed on this season's data: the results line is a companion.
+                    row["statistical_window"] += f". Results line: {window}"
+                else:
+                    row["statistical_window"] = window + ". Historical: " + row["statistical_window"]
         schedule = match(r"^# NBA schedule, (.+)$", header)
         if schedule:
             row["statistical_window"] = f"Schedule horizon: {schedule} (not a stats window)"

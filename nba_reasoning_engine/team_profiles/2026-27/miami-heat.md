@@ -1,20 +1,50 @@
 # Miami Heat — Tactical Identity (2026-27)
 
+_Data: data/miami-heat.md fetched 2026-12-14T23:15:52-05:00, stats window 2026-27 regular season, 25 games (17-8). Last reviewed 2026-12-14._
+
 ## Regular-season form through 2026-12-13
 
 **2026-27 regular season, 24 games (16-8).** Last 10 games: 8-2. First 14 games: 8-6. The win rate changed by +22.9 percentage points between those windows.
 
 Scored 118.8 and allowed 116.3 points per game. The approximate scoring margin of **+2.5 per game** ranks 11 of 30 using the displayed averages. These figures include the effects of pace and opponent strength.
 
-[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. Verify current roles, injuries and rotations before using the scouting notes below.
+[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. The current-season sections below use the NBA API data fetched 2026-12-14T23:15:52-05:00.
 
-## Historical scouting report
+The NBA API window used below is 25 games (17-8): it includes games finished before the 2026-12-14T23:15:52-05:00 fetch, so it can run one game past the line above.
+
+## Offensive Philosophy
+
+Miami now runs through Giannis Antetokounmpo: 27.9 points, 12.7 rebounds and 5.4 assists at 31.0% usage and 63.4% TS. The offense is top five (ORtg 117.1, 5/30; eFG% 55.6%, 4/30) and gets to the line (FT rate 0.325, 3/30). The pace is second-fastest (101.1, 2/30), but transition possessions score poorly (1.02, 3rd percentile). The half court is where it works: cuts (1.42, 100th percentile), isolation (1.06, 86th), post-ups (1.05, 83rd) and handoffs (0.97, 86th). Davion Mitchell runs the point (8.8 assists). One reading is a half-court offense that cuts off Antetokounmpo's gravity. An alternative is that the transition volume is wasted possessions the staff would like to cut.
+
+## Defensive Scheme
+
+The defense is below average (DRtg 114.8, T-19/30; opponent eFG% 55.1%, 21/30). It cleans up misses (putback defense 0.89, 100th percentile) but gives up roll men (1.23, 7th) and cutters (1.38, 14th). Isolation defense is weak (1.01, 24th). Coverage labels are **UNVERIFIED**.
+
+## Key Rotation
+
+- Minutes: Mitchell 35.4, Adebayo 33.1, Antetokounmpo 32.2 (23 GP), Larsson 27.8, Thompson 24.6, Wiggins 24.4, Conwell 19.8, Portis 18.7, Jović 13.7.
+- Last-10 minutes compared with the October snapshot: Mitchell 29.6 to 35.1, Gardner 6.9 to 13.2; Wiggins 27.8 to 21.3, Portis 24.9 to 16.9, Hardaway 23.3 to 11.9, Richards 22.8 to 2.8.
+- The December 14 official injury report listed Antetokounmpo available (left toe soreness) and Larsson available (left ankle sprain) for MIA@CHI.
+
+## Exploitable Weaknesses
+
+- **Roll-man and cut defense:** 1.23 and 1.38 points per possession allowed. **Falsifier:** both rise above the 40th percentile.
+- **Transition offense:** 26.5 possessions a game at the 3rd percentile. **Falsifier:** it rises above the 40th percentile.
+- **Overall defense:** DRtg 114.8. **Falsifier:** it moves into the top 12 over 10 games.
+
+## Prop-relevant notes
+
+Antetokounmpo's rebounds (12.7) and points are the anchors. Adebayo's rebounds rose to 9.8 over his last 10 alongside him. Mitchell's assists (8.8) are steady at 35 minutes. Thompson takes 9.1 threes a game and makes 3.6. The fast pace inflates totals, but the Heat's own transition is inefficient.
+
+## Preseason scouting report (October 2026)
+
+_Kept for its sourcing and roster history. Where it conflicts with the current-season sections above, the sections above win._
 
 _Data: data/miami-heat.md fetched 2026-10-19T12:11:01-04:00, stats window 2025-26 regular season, 82 games (43-39). Last reviewed 2026-10-21. Evidence cutoff: 2026-10-19; this is the dated preseason preparation snapshot, not an October 21 availability refresh. Separate evidence: 2026-27 preseason, 5 team games, captured 2026-10-19 at 12:10–12:12 ET (UTC−04:00)._
 
 [Opening-season index](OPENING-SEASON-INDEX.md) · [Generated historical data](data/miami-heat.md) · [Evidence and source ledger](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md)
 
-## Offensive Philosophy
+### Offensive Philosophy
 
 Giannis/Portis and Klay/Hardaway replace Herro/Powell/Jaquez/Ware/Jakučionis functions around Bam. Giannis offers a plausible rim-pressure and passing hub; the old motion/spot-up profile does not establish how his touches will be integrated. Historical high pace and secure possessions provide context, but adding a half-court star alone is insufficient evidence that Miami must slow down. Conwell and Mitchell create additional guard paths.
 
@@ -54,11 +84,11 @@ Giannis/Portis and Klay/Hardaway replace Herro/Powell/Jaquez/Ware/Jakučionis fu
 
 The five-game pace remains high, directly challenging the old automatic-slowdown story. Productive ORtg and Giannis’ three-game assists support a transition/connector hypothesis; a weak opponent mix or trial-unit shooting could also produce the result. His 18.6 MPG is descriptive, not a season-opening limit. Klay’s attempts and low scoring should be separated: cold makes do not alone show that his shooting role disappeared.
 
-## Defensive Scheme
+### Defensive Scheme
 
 Head coach: **Erik Spoelstra**, from the 2026-10-19T12:11:01-04:00 NBA roster/coaching capture. Bam/Giannis size offers switch and rim-support possibilities in principle, but the executed current coverage mix is **UNVERIFIED**. Historical good opponent eFG% and foul discipline did not amount to elite overall defense, and preseason DRtg is not a proven improvement. Limited Bam participation means pooled results cannot settle the intended double-big group’s containment or defensive rebound assignments.
 
-## Key Rotation
+### Key Rotation
 
 Giannis, Bam, Andrew Wiggins and Mitchell are core reference points rather than confirmed opening starters. Larsson, Klay, Hardaway, Jović, Portis, Richards and rookie Conwell create multiple support combinations. Bam appeared twice; an older groin absence cannot be retained as blanket current status, and those games do not establish unrestricted clearance. Richards’ five-game rebounds need context beside the limited veteran samples.
 
@@ -83,13 +113,13 @@ Giannis, Bam, Andrew Wiggins and Mitchell are core reference points rather than 
 
 Current-roster players with **no preseason appearance in this capture**: Dru Smith. Rates are unavailable, not 0.0; this does not identify an injury or establish opening availability.
 
-## Exploitable Weaknesses
+### Exploitable Weaknesses
 
 - **Spacing around paint creation:** a Giannis/Bam group needs credible off-ball responses if defenses load the lane. That is a conditional personnel mechanism, not measured proof of bad spacing. **Falsifier:** the actual group consistently turns help into efficient shots and clean cuts rather than stalled possessions.
 - **Containment with changing wings:** historical defense was solid but the current pooled DRtg remains a reason to inspect first-line assignments. **Falsifier:** intended regular groups contain the ball without scrambling into fouls or second chances.
 - **Rebound/minutes overlap:** Bam/Giannis/Portis/Richards samples do not reveal the closing allocation. **Falsifier:** a repeatable closing unit establishes who boxes out, contests and collects.
 
-## Prop-relevant notes
+### Prop-relevant notes
 
 Giannis’ passes, Bam’s finishing/creation and Mitchell’s guard touches may complement or substitute for each other depending on the unit. Do not mechanically subtract Bam rebounds because another rebounder arrived. Klay/Hardaway shooting opportunity should use attempts and minutes, with conversion treated separately. Conwell’s larger exhibition workload merits an opening check rather than automatic veteran displacement.
 
@@ -97,6 +127,8 @@ Giannis’ passes, Bam’s finishing/creation and Mitchell’s guard touches may
 
 ## Sources
 
+- [Generated team data](data/miami-heat.md), NBA API via update_nba_data.py, fetched 2026-12-14T23:15:52-05:00: 2026-27 team metrics, Synergy play types, player lines and last-10 minutes; minutes changes from CHANGES.md.
+- [NBA official injury report, 2026-12-14 8:00 PM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_08_00PM.pdf): Antetokounmpo and Larsson available for MIA@CHI.
 - [Generated team data](data/miami-heat.md), NBA API, fetched 2026-10-19T12:11:01-04:00: historical window above; roster, departures and coach captured for 2026-27. This generated file was not hand-edited.
 - [NBA Stats preseason captures and log provenance](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md), retrieved 2026-10-19 at 12:10:44–12:11:58 ET (UTC−04:00): 2026-27 `Pre Season` team/player dashboards and game logs; exact timestamps, parameters and hashes retained.
 

@@ -1,20 +1,49 @@
 # Charlotte Hornets — Tactical Identity (2026-27)
 
+_Data: data/charlotte-hornets.md fetched 2026-12-14T23:15:52-05:00, stats window 2026-27 regular season, 24 games (7-17). Last reviewed 2026-12-14._
+
 ## Regular-season form through 2026-12-13
 
 **2026-27 regular season, 23 games (6-17).** Last 10 games: 2-8. First 13 games: 4-9. The win rate changed by -10.8 percentage points between those windows.
 
 Scored 102.4 and allowed 109.9 points per game. The approximate scoring margin of **-7.5 per game** ranks 28 of 30 using the displayed averages. These figures include the effects of pace and opponent strength.
 
-[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. Verify current roles, injuries and rotations before using the scouting notes below.
+[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. The current-season sections below use the NBA API data fetched 2026-12-14T23:15:52-05:00.
 
-## Historical scouting report
+The NBA API window used below is 24 games (7-17): it includes games finished before the 2026-12-14T23:15:52-05:00 fetch, so it can run one game past the line above.
+
+## Offensive Philosophy
+
+Charlotte has the league's slowest pace (94.9, 30/30) and the highest three-point share (50.4%, 1/30), and the offense is 29/30 (ORtg 107.7). It has the worst shooting (eFG% 49.6%, 30/30) and the most turnovers (TOV% 18.4%, 30/30). Spot-ups score 0.97 points (0th percentile) on 30.2 a game, and pick-and-roll is poor on both sides (ball-handler 0.81, 10th; roll man 0.85, 0th). The one strength is offensive rebounding: ORB% 37.8% (1/30), with putbacks at 1.18 (83rd percentile). Miller (30.2% usage, 48.5% TS) and Reid (26.0% usage, 48.2% TS) take the most shots inefficiently. White has been better (54.0% TS, 21.5 points over his last 10). One reading is that the shot selection is right but the shooters are wrong. An alternative is that Knueppel's absence (1 game) removed the best shooter.
+
+## Defensive Scheme
+
+The defense is below average (DRtg 114.8, T-19/30; opponent eFG% 55.7%, 28/30) but finishes possessions on the glass (opponent ORB% 28.4%, T-1/30). Pick-and-roll ball-handler defense is the worst in the league (1.00, 0th percentile), and spot-up (1.11, 14th) and transition (1.17, 14th) defense are poor. Coverage labels are **UNVERIFIED**.
+
+## Key Rotation
+
+- Minutes: Reid 32.5, Miller 31.8, Diabaté 30.6, Allen 27.8, White 25.6 (17 GP; 29.8 over his last 10), Schröder 25.7 (13 GP), James 23.2, Grant Williams 20.8.
+- Last-10 minutes compared with the October snapshot: Reid 25.6 to 35.4, Diabaté 26.4 to 32.5, Allen 23.2 to 29.7, White 18.8 to 29.8.
+- Knueppel has played 1 game. The December 14 official injury report listed him out with a left hamstring strain for TOR@CHA.
+
+## Exploitable Weaknesses
+
+- **Shooting and turnovers:** eFG% 49.6% and TOV% 18.4%, both 30/30. **Falsifier:** ORtg rises above 111 over 10 games.
+- **Pick-and-roll defense:** 1.00 points per possession allowed to ball-handlers (0th percentile). **Falsifier:** it rises above the 30th percentile.
+
+## Prop-relevant notes
+
+Diabaté is the rebound anchor: 10.7 on the season and 11.7 over his last 10 in 32.5 minutes, with Charlotte's offensive rebounding boosting his chances. Reid's and Miller's points come on low efficiency, so their lines swing with shooting nights. White's usage (31.1%) is the highest on the team when he plays. The slowest pace in the league holds down totals.
+
+## Preseason scouting report (October 2026)
+
+_Kept for its sourcing and roster history. Where it conflicts with the current-season sections above, the sections above win._
 
 _Data: data/charlotte-hornets.md fetched 2026-10-19T12:11:01-04:00, stats window 2025-26 regular season, 82 games (44-38). Last reviewed 2026-10-21. Evidence cutoff: 2026-10-19; this is the dated preseason preparation snapshot, not an October 21 availability refresh. Separate evidence: 2026-27 preseason, 4 team games, captured 2026-10-19 at 12:10–12:12 ET (UTC−04:00)._
 
 [Opening-season index](OPENING-SEASON-INDEX.md) · [Generated historical data](data/charlotte-hornets.md) · [Evidence and source ledger](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md)
 
-## Offensive Philosophy
+### Offensive Philosophy
 
 Ball and Miles Bridges depart; Reid, Schröder, Allen and O’Neale change the surrounding creation/shooting mix. The historical three-point volume and offensive rebounding remain descriptions of a different offense. Miller’s shot workload is visible, but White/Knueppel absences prevent a full-strength hierarchy from being observed. A lineup of credible shooters still needs someone to create the first advantage; adding historical assist rates does not solve that question.
 
@@ -52,11 +81,11 @@ Ball and Miles Bridges depart; Reid, Schröder, Allen and O’Neale change the s
 
 Four exhibitions produced weak offense and a 23.5% turnover rate. That reinforces the creation/ball-security question rather than proving that the new spacing cannot work. Absences and trial lineups are the strongest countercase. Anderson’s later two appearances make an early blanket ankle absence stale; they do not establish unrestricted opening minutes. Reid’s attempts and Miller’s three-point volume show opportunity even in an inefficient team sample.
 
-## Defensive Scheme
+### Defensive Scheme
 
 Head coach: **Charles Lee**, from the 2026-10-19T12:11:01-04:00 NBA roster/coaching capture. Current drop/switch frequency is **UNVERIFIED**. Historical low opponent ORB% and FT rate fit a contest/rebound interpretation, but cannot establish deliberate conservatism; personnel and opponent choices are alternatives. Reid/Diabaté frontcourt combinations and a changed perimeter group must be checked before preserving the old defensive-rebounding strength. A 4-game team DRtg does not isolate new guard containment.
 
-## Key Rotation
+### Key Rotation
 
 Roundtable’s October 18 Lee update still had no timetable for Knueppel or White. Its October 14 observed group was Schröder/Miller/O’Neale/Reid/Diabaté [S8]. Keep that as an absence-conditioned trial. Sion James, Salaün, McNeeley, Anderson, Allen and Kalkbrenner supply different fallback options; Allen’s single appearance is not evidence for a full replacement workload.
 
@@ -78,13 +107,13 @@ Roundtable’s October 18 Lee update still had no timetable for Knueppel or Whit
 
 Current-roster players with **no preseason appearance in this capture**: Kon Knueppel, Coby White, Grant Williams, Kylan Boswell. Rates are unavailable, not 0.0; this does not identify an injury or establish opening availability.
 
-## Exploitable Weaknesses
+### Exploitable Weaknesses
 
 - **Pressure vulnerability:** historical TOV% 15.7% (T-27/30) worsened in the exhibition sample. **Falsifier:** the available lead guards get the actual first unit into organized actions against pressure with fewer lost possessions.
 - **Missing creation/spacing combinations:** the intended White/Knueppel roles were not observed. **Falsifier:** a verified returning group or a functioning alternative generates efficient half-court shots without relying on Miller’s difficult makes.
 - **Rebounding transfer:** the old excellent defensive glass is not automatically Reid’s or Diabaté’s current team result. **Falsifier:** regular overlapping groups retain disciplined box-outs against credible crashing opponents.
 
-## Prop-relevant notes
+### Prop-relevant notes
 
 Separate Miller’s shots from Schröder/Anderson passing and Reid’s finishing. Knueppel/White branches change multiple players, so do not allocate every missing shot to Allen or every assist to Schröder. Diabaté’s rebounds depend on actual center minutes and overlap with Reid/Kalkbrenner, not simply the new signing list.
 
@@ -92,6 +121,8 @@ Separate Miller’s shots from Schröder/Anderson passing and Reid’s finishing
 
 ## Sources
 
+- [Generated team data](data/charlotte-hornets.md), NBA API via update_nba_data.py, fetched 2026-12-14T23:15:52-05:00: 2026-27 team metrics, Synergy play types, player lines and last-10 minutes; minutes changes from CHANGES.md.
+- [NBA official injury report, 2026-12-14 8:00 PM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_08_00PM.pdf): Knueppel out (left hamstring strain) for TOR@CHA.
 - [Generated team data](data/charlotte-hornets.md), NBA API, fetched 2026-10-19T12:11:01-04:00: historical window above; roster, departures and coach captured for 2026-27. This generated file was not hand-edited.
 - [NBA Stats preseason captures and log provenance](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md), retrieved 2026-10-19 at 12:10:44–12:11:58 ET (UTC−04:00): 2026-27 `Pre Season` team/player dashboards and game logs; exact timestamps, parameters and hashes retained.
 - [Roundtable, 2026-10-18 7:50 PM; October 14 lineup observation](https://roundtable.io/sports/nba/hornets/news/hornets-still-have-no-timeline-for-kon-knueppel-coby-white): Lee availability update and dated trial lineup [S8].

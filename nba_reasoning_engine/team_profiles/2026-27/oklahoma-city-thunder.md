@@ -1,20 +1,48 @@
 # Oklahoma City Thunder — Tactical Identity (2026-27)
 
+_Data: data/oklahoma-city-thunder.md fetched 2026-12-14T23:15:52-05:00, stats window 2026-27 regular season, 25 games (13-12). Last reviewed 2026-12-14._
+
 ## Regular-season form through 2026-12-13
 
 **2026-27 regular season, 25 games (13-12).** Last 10 games: 4-6. First 15 games: 9-6. The win rate changed by -20.0 percentage points between those windows.
 
 Scored 113.2 and allowed 110.7 points per game. The approximate scoring margin of **+2.5 per game** ranks 11 of 30 using the displayed averages. These figures include the effects of pace and opponent strength.
 
-[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. Verify current roles, injuries and rotations before using the scouting notes below.
+[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. The current-season sections below use the NBA API data fetched 2026-12-14T23:15:52-05:00.
 
-## Historical scouting report
+## Offensive Philosophy
+
+Oklahoma City is 13-12 with Jalen Williams, Holmgren and Wallace each playing 3 games. Gilgeous-Alexander carries the offense: 31.3 points at 35.0% usage. The team still protects the ball (TOV% 12.5%, 2/30) and pick-and-roll ball-handler play is the league's best (0.98, 100th percentile), but shooting is poor (eFG% 52.7%, T-23/30). They rarely shoot threes (3PA share 35.6%, 29/30) or get free throws (FT rate 0.238, T-26/30). Isolation is used 11.4 times a game at 0.90 (41st percentile). One reading is that missing two starters has forced a one-man offense. An alternative is that McCain (14.6 points, 54.3% TS) and Mitchell (17.4 points) are adequate replacements and the shooting dip is noise.
+
+## Defensive Scheme
+
+The defense has dropped from 1/30 last season to 12/30 (DRtg 112.3). It still contains shots (opponent eFG% 52.1%, 7/30) and defends transition (1.02, 93rd percentile) and cuts (1.14, 93rd). It forces far fewer turnovers than last year (14.4%, T-22/30; it was 2/30) and allows offensive rebounds (opponent ORB% 32.3%, 20/30). Losing Dort and Holmgren's absence are the likely causes; coverage labels are **UNVERIFIED**.
+
+## Key Rotation
+
+- Minutes: Gilgeous-Alexander 34.4, Mitchell 29.6, McCain 28.4, Hartenstein 26.5, Mara 23.1, Caruso 22.2, Kenrich Williams 22.1, Stirtz 19.6, Peavy 17.0.
+- Jalen Williams (3 GP), Holmgren (3 GP) and Wallace (3 GP) have barely played. No Thunder game was on the December 14 report; check their status before each game.
+- Last-10 minutes compared with the October snapshot: McCain 14.8 to 30.2, Mitchell 22.9 to 32.0, Hartenstein 20.3 to 28.9, Kenrich Williams 12.4 to 24.8, Caruso 15.8 to 24.6.
+
+## Exploitable Weaknesses
+
+- **Shooting:** eFG% 52.7% (T-23/30) and FT rate 0.238. **Falsifier:** eFG% rises above 54% when Williams and Holmgren return.
+- **Turnover pressure gone:** forced TOV% 14.4% (T-22/30). **Falsifier:** it rises above 16%.
+- **Defensive rebounding:** opponent ORB% 32.3% (20/30). **Falsifier:** it falls under 30% with Holmgren back.
+
+## Prop-relevant notes
+
+Gilgeous-Alexander's usage (35.0%) and last-10 line (31.9 points, 6.4 assists) are the anchors. Hartenstein (11.9 rebounds over his last 10) and Mara (10.0 rebounds over his last 10) split center minutes; Holmgren's return would cut both. McCain and Mitchell's minutes depend on Williams's absence.
+
+## Preseason scouting report (October 2026)
+
+_Kept for its sourcing and roster history. Where it conflicts with the current-season sections above, the sections above win._
 
 _Data: data/oklahoma-city-thunder.md fetched 2026-10-19T12:11:01-04:00, stats window 2025-26 regular season, 82 games (64-18). Last reviewed 2026-10-21. Evidence cutoff: 2026-10-19; this is the dated preseason preparation snapshot, not an October 21 availability refresh. Separate evidence: 2026-27 preseason, 5 team games, captured 2026-10-19 at 12:10–12:12 ET (UTC−04:00)._
 
 [Opening-season index](OPENING-SEASON-INDEX.md) · [Generated historical data](data/oklahoma-city-thunder.md) · [Evidence and source ledger](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md)
 
-## Offensive Philosophy
+### Offensive Philosophy
 
 SGA/Jalen Williams/Holmgren continuity provides a stronger historical anchor than the exhibition record alone. Dort, Joe and Aaron Wiggins depart, leaving real shooting/wing allocation questions. The historical low turnover rate and efficient offense support purposeful star creation, but low AST% does not mean SGA did not pass, and low ORB% does not prove a deliberate retreat policy. Those old causal claims are removed.
 
@@ -52,11 +80,11 @@ SGA/Jalen Williams/Holmgren continuity provides a stronger historical anchor tha
 
 Five-game weak offense comes with substantial Stirtz/Dix/Barnhizer/Oweh/Mara minutes, while core players had smaller or absent samples. That is a composition warning, not a reason to discard the games. Jalen Williams actually appeared three times; an old March injury story cannot establish current absence. Distinguish him from Jaylin Williams, who had no captured appearance. The sample neither proves collapse nor exempts the new perimeter group from scrutiny.
 
-## Defensive Scheme
+### Defensive Scheme
 
 Head coach: **Mark Daigneault**, from the 2026-10-19T12:11:01-04:00 NBA roster/coaching capture. Current named coverage frequency is **UNVERIFIED**. Historical elite opponent eFG% and forced turnovers support a disruption-plus-contest hypothesis; different tactics can create the same outcomes. Wallace/Caruso and the remaining bigs may preserve it, but losing three rotation wings changes personnel execution. Exhibition DRtg cannot isolate the core with Holmgren absent from the captured player sample.
 
-## Key Rotation
+### Key Rotation
 
 SGA, Jalen Williams, Holmgren and Hartenstein are continuity references, with current health/workload still to confirm. Wallace/Caruso and Ajay Mitchell/McCain provide different perimeter functions. Mara’s substantial trial minutes matter beside the bigs, while Stirtz/Dix/Barnhizer opportunity is developmental evidence rather than an automatic replacement order. No diagnosis is inferred for Holmgren, Jaylin Williams, Topić or Sorber from nonparticipation.
 
@@ -79,13 +107,13 @@ SGA, Jalen Williams, Holmgren and Hartenstein are continuity references, with cu
 
 Current-roster players with **no preseason appearance in this capture**: Chet Holmgren, Jaylin Williams, Nikola Topić, Thomas Sorber. Rates are unavailable, not 0.0; this does not identify an injury or establish opening availability.
 
-## Exploitable Weaknesses
+### Exploitable Weaknesses
 
 - **Limited second chances:** historical ORB% 26.4% (28/30), lower again in the preseason sample, creates dependence on first-shot efficiency. **Falsifier:** intended regular units generate sufficient efficient shots or credible extra possessions without losing floor balance.
 - **Departed-wing functions:** replacement minutes may change perimeter containment and spacing even with the stars retained. **Falsifier:** actual first/closing groups preserve both shooting respect and connected defense against regular opponents.
 - **Unobserved core combination:** missing big participation limits transfer from pooled results. **Falsifier:** verified available groups establish workable screening, rim support and rebound assignments.
 
-## Prop-relevant notes
+### Prop-relevant notes
 
 Separate Jalen/Jaylin identifiers and keep no-appearance rates missing. SGA/Jalen Williams attempts and assists need teammate/lineup context; neither has a guaranteed scoring floor from historical rank. Hartenstein/Holmgren rebound scenarios must await actual workload/overlap, with Mara’s trial role also checked.
 
@@ -93,6 +121,7 @@ Separate Jalen/Jaylin identifiers and keep no-appearance rates missing. SGA/Jale
 
 ## Sources
 
+- [Generated team data](data/oklahoma-city-thunder.md), NBA API via update_nba_data.py, fetched 2026-12-14T23:15:52-05:00: 2026-27 team metrics, Synergy play types, player lines and last-10 minutes; roster and minutes changes from CHANGES.md.
 - [Generated team data](data/oklahoma-city-thunder.md), NBA API, fetched 2026-10-19T12:11:01-04:00: historical window above; roster, departures and coach captured for 2026-27. This generated file was not hand-edited.
 - [NBA Stats preseason captures and log provenance](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md), retrieved 2026-10-19 at 12:10:44–12:11:58 ET (UTC−04:00): 2026-27 `Pre Season` team/player dashboards and game logs; exact timestamps, parameters and hashes retained.
 

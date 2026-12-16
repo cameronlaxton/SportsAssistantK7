@@ -1,20 +1,48 @@
 # Indiana Pacers — Tactical Identity (2026-27)
 
+_Data: data/indiana-pacers.md fetched 2026-12-14T23:15:52-05:00, stats window 2026-27 regular season, 25 games (10-15). Last reviewed 2026-12-14._
+
 ## Regular-season form through 2026-12-13
 
 **2026-27 regular season, 25 games (10-15).** Last 10 games: 5-5. First 15 games: 5-10. The win rate changed by +16.7 percentage points between those windows.
 
 Scored 113.3 and allowed 114.1 points per game. The approximate scoring margin of **-0.8 per game** ranks 17 of 30 using the displayed averages. These figures include the effects of pace and opponent strength.
 
-[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. Verify current roles, injuries and rotations before using the scouting notes below.
+[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. The current-season sections below use the NBA API data fetched 2026-12-14T23:15:52-05:00.
 
-## Historical scouting report
+## Offensive Philosophy
+
+Indiana plays fast (pace 100.6, 5/30) and protects the ball (TOV% 13.7%, T-5/30), but the offense is average: ORtg 112.8 (T-18/30). Haliburton has played 7 of 25 games (20.9 points, 8.0 assists, 64.1% TS), so Siakam (22.4 points, 27.2% usage) and Nembhard (7.4 assists) have carried it. Transition (1.17, 90th percentile), roll-man play (1.17, 90th), post-ups (1.10, 90th) and isolation (1.06, 93rd) work. Pick-and-roll ball-handler (0.82, 14th) and handoffs (0.71, 3rd) do not. The team almost never gets offensive rebounds (ORB% 27.0%, 30/30). One reading is that without Haliburton the guards cannot run pick-and-roll, so Siakam and Zubac score inside instead. An alternative is a small sample of Haliburton games hiding what the full offense looks like.
+
+## Defensive Scheme
+
+The defense is average (DRtg 113.4, 14/30) and fouls little (opponent FT rate 0.255, T-7/30). Pick-and-roll ball-handler defense is excellent (0.76, 97th percentile) and roll-man defense good (0.98, 86th). Isolation defense (1.06, 10th) and putback defense (1.24, 0th) are poor. Coverage labels are **UNVERIFIED**.
+
+## Key Rotation
+
+- Minutes: Nembhard 32.5, Siakam 31.5, Nesmith 28.8, Oubre 26.0, Zubac 25.8 (28.3 over his last 10), Jackson 21.0, Toppin 20.2.
+- Haliburton: 7 games at 27.8 minutes. No Pacers game was on the December 14 report; check his status before each game.
+- Last-10 minutes compared with the October snapshot: Walker 28.3 to 10.7, Huff 22.5 to 10.7, Slawson 24.1 to 13.4, Kobe Brown 25.6 to 10.4. The bench has shortened.
+
+## Exploitable Weaknesses
+
+- **No offensive rebounds:** ORB% 27.0% (30/30). **Falsifier:** it moves into the top 25.
+- **Putback and isolation defense:** 1.24 and 1.06 points per possession allowed (0th and 10th percentile). **Falsifier:** both rise above the 30th percentile.
+- **Guard pick-and-roll without Haliburton:** 0.82 points per possession (14th percentile). **Falsifier:** it rises above the 40th percentile in games he misses.
+
+## Prop-relevant notes
+
+Zubac is the rebound anchor, 10.3 on the season and 12.7 over his last 10 in 28.3 minutes. Siakam's usage (27.2%) falls when Haliburton plays. Nembhard's assists (7.4) depend on Haliburton being out; with Haliburton back, expect fewer. McConnell (24.2% usage in 14.8 minutes) is the backup handler.
+
+## Preseason scouting report (October 2026)
+
+_Kept for its sourcing and roster history. Where it conflicts with the current-season sections above, the sections above win._
 
 _Data: data/indiana-pacers.md fetched 2026-10-19T12:11:01-04:00, stats window 2025-26 regular season, 82 games (19-63). Last reviewed 2026-10-21. Evidence cutoff: 2026-10-19; this is the dated preseason preparation snapshot, not an October 21 availability refresh. Separate evidence: 2026-27 preseason, 4 team games, captured 2026-10-19 at 12:10–12:12 ET (UTC−04:00)._
 
 [Opening-season index](OPENING-SEASON-INDEX.md) · [Generated historical data](data/indiana-pacers.md) · [Evidence and source ledger](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md)
 
-## Offensive Philosophy
+### Offensive Philosophy
 
 The 19-win historical season without Haliburton is a weak full-strength prior. His return and Zubac’s integration give Carlisle a different first action: an organizing guard with a screening/finishing big, alongside Siakam and Nembhard. Historical passing and tempo survived the old absences, but shot creation, spacing and rebound allocation need rebuilding rather than mechanically raising the old offense or lowering Siakam/Nembhard opportunity.
 
@@ -52,11 +80,11 @@ The 19-win historical season without Haliburton is a weak full-strength prior. H
 
 The four-game sample combines high eFG% with 20.1% turnovers: successful shots and lost possessions must be kept separate. Indy Cornrows described Haliburton’s October 13 24 points in 18 minutes and Zubac screening [S6]. That supports functional participation, not an 18-minute opening cap. Walker’s two-game assist sample is another creation path; it does not make the return of the primary organizer irrelevant.
 
-## Defensive Scheme
+### Defensive Scheme
 
 Head coach: **Rick Carlisle**, from the 2026-10-19T12:11:01-04:00 NBA roster/coaching capture. Current coverage frequency is **UNVERIFIED**. Historical weak opponent eFG% and high opponent FT rate leave an interior/containment concern; low opponent three-point share alone does not prove which coverage was played. The improved exhibition DRtg is counterevidence worth tracking, with lineup/opponent quality an alternative explanation. Zubac’s individual rebounds do not measure the entire unit’s defensive rebounding or point-of-attack resistance.
 
-## Key Rotation
+### Key Rotation
 
 Haliburton/Nembhard/Siakam/Zubac are the core reference. The October 16 narrative said Nesmith’s hamstring could keep him out of the finale despite practice, while the same article’s projected lineup included him [S6]. The dated injury narrative is stronger than that widget; the opener remains unresolved. McConnell had no captured appearance, so Walker, Oubre, Sheppard, Toppin, Huff and rookie Braden Smith require their own role scenarios.
 
@@ -81,13 +109,13 @@ Haliburton/Nembhard/Siakam/Zubac are the core reference. The October 16 narrativ
 
 Current-roster players with **no preseason appearance in this capture**: T.J. McConnell, Johnny Furphy. Rates are unavailable, not 0.0; this does not identify an injury or establish opening availability.
 
-## Exploitable Weaknesses
+### Exploitable Weaknesses
 
 - **Wasted shooting:** a 20.1% preseason turnover rate can negate good eFG%. **Falsifier:** Haliburton’s regular shared lineups preserve shot quality while securing the ball against pressure.
 - **Paint/FT defense:** historical opponent eFG% 55.6% (24/30) and FT rate 0.282 (T-24/30) were concrete weaknesses. **Falsifier:** the Zubac/core configuration contains drives without repeated help breakdowns or fouls.
 - **Rebound transfer:** historical ORB% 26.3% (T-29/30) limits second chances, but does not prove poor current defensive rebounding. **Falsifier:** the intended big rotation generates/ends possessions consistently without surrendering transition.
 
-## Prop-relevant notes
+### Prop-relevant notes
 
 Track Haliburton/Nembhard first actions and Siakam finishing separately; their old assist/scoring rates came from a different context. Zubac rebound opportunity depends on the Huff/Nance alternatives and opponent spacing. Walker/Braden Smith opportunities become different if McConnell is absent, but no unverified absence is converted into a fixed replacement-minute forecast.
 
@@ -95,6 +123,7 @@ Track Haliburton/Nembhard first actions and Siakam finishing separately; their o
 
 ## Sources
 
+- [Generated team data](data/indiana-pacers.md), NBA API via update_nba_data.py, fetched 2026-12-14T23:15:52-05:00: 2026-27 team metrics, Synergy play types, player lines and last-10 minutes; minutes changes from CHANGES.md.
 - [Generated team data](data/indiana-pacers.md), NBA API, fetched 2026-10-19T12:11:01-04:00: historical window above; roster, departures and coach captured for 2026-27. This generated file was not hand-edited.
 - [NBA Stats preseason captures and log provenance](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md), retrieved 2026-10-19 at 12:10:44–12:11:58 ET (UTC−04:00): 2026-27 `Pre Season` team/player dashboards and game logs; exact timestamps, parameters and hashes retained.
 - [Indy Cornrows / Tom Lewis, 2026-10-16](https://www.indycornrows.com/p/haliburton-ready-for-real-games-as): Haliburton/Zubac observation and dated injury narrative [S6].

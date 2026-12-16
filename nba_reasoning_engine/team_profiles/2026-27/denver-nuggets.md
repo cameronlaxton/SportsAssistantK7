@@ -1,20 +1,48 @@
 # Denver Nuggets — Tactical Identity (2026-27)
 
+_Data: data/denver-nuggets.md fetched 2026-12-14T23:15:52-05:00, stats window 2026-27 regular season, 23 games (13-10). Last reviewed 2026-12-14._
+
 ## Regular-season form through 2026-12-13
 
 **2026-27 regular season, 23 games (13-10).** Last 10 games: 5-5. First 13 games: 8-5. The win rate changed by -11.5 percentage points between those windows.
 
 Scored 115.3 and allowed 116.1 points per game. The approximate scoring margin of **-0.8 per game** ranks 17 of 30 using the displayed averages. These figures include the effects of pace and opponent strength.
 
-[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. Verify current roles, injuries and rotations before using the scouting notes below.
+[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. The current-season sections below use the NBA API data fetched 2026-12-14T23:15:52-05:00.
 
-## Historical scouting report
+## Offensive Philosophy
+
+Jokić and Murray remain the offense: Jokić 23.8 points, 10.7 rebounds and 8.9 assists; Murray 25.9 points at 65.2% TS with 3.1 made threes. The offense is good (ORtg 115.5, 8/30; eFG% 54.8%, 6/30) and careful (TOV% 13.5%, 4/30), with few threes (3PA share 37.0%, 28/30) and plenty of free throws (FT rate 0.290, 7/30). Spot-ups score 1.12 points (100th percentile), putbacks 1.31 (100th) and pick-and-roll ball-handler play 0.96 (86th). Transition (1.02, 7th) and roll-man play (1.03, 21st) are weak. It is less dominant than last season's 1/30 offense; the bench (DeRozan 52.8% TS, Bagley, Brazile) is the likely reason, though that is a hypothesis.
+
+## Defensive Scheme
+
+The defense is 22/30 (DRtg 116.6). Opponents shoot well (opponent eFG% 55.5%, T-25/30), especially on spot-ups (1.12 allowed, 7th percentile) and in transition (1.16, 21st). The team does not foul (opponent FT rate 0.225, 2/30) and defends isolation well (0.78, 93rd). A pattern of staying home on drives but losing shooters would fit, but the coverage is **UNVERIFIED**.
+
+## Key Rotation
+
+- Minutes: Jokić 36.4, Murray 36.2 (22 GP), Braun 33.1, Gordon 28.3, Johnson 28.2 (20 GP), DeRozan 21.9, Strawther 18.3 (7 GP), Jones 17.7 (11 GP), Brazile 17.4, Bagley 12.4.
+- Last-10 minutes compared with the October snapshot: DeRozan 27.6 to 20.9, Bagley 20.1 to 12.9, Nembhard 23.2 to 12.5, Whitmore 17.1 to 8.0.
+- The December 14 official injury report listed Spencer Jones out (left thumb sprain) for DEN@POR.
+
+## Exploitable Weaknesses
+
+- **Perimeter defense:** spot-up defense at the 7th percentile and opponent eFG% 55.5%. **Falsifier:** opponent eFG% falls under 53.5% over 10 games.
+- **Offensive rebounding:** ORB% 28.8% (25/30), though putbacks are efficient when they come. **Falsifier:** ORB% rises into the top 20.
+- **Transition both ways:** 1.02 points per possession on offense (7th percentile) and 1.16 allowed on defense. **Falsifier:** both rise above the 40th percentile.
+
+## Prop-relevant notes
+
+Jokić's line (36.4 minutes; 10.6 rebounds and 8.9 assists over his last 10) is the anchor. Murray is the volume shooter (7.0 three-point attempts). DeRozan's minutes have fallen to 20.9, so his scoring has less room. Opponent shooters tend to find spot-up looks against Denver.
+
+## Preseason scouting report (October 2026)
+
+_Kept for its sourcing and roster history. Where it conflicts with the current-season sections above, the sections above win._
 
 _Data: data/denver-nuggets.md fetched 2026-10-19T12:11:01-04:00, stats window 2025-26 regular season, 82 games (54-28). Last reviewed 2026-10-21. Evidence cutoff: 2026-10-19; this is the dated preseason preparation snapshot, not an October 21 availability refresh. Separate evidence: 2026-27 preseason, 5 team games, captured 2026-10-19 at 12:10–12:12 ET (UTC−04:00)._
 
 [Opening-season index](OPENING-SEASON-INDEX.md) · [Generated historical data](data/denver-nuggets.md) · [Evidence and source ledger](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md)
 
-## Offensive Philosophy
+### Offensive Philosophy
 
 Jokić/Murray creation and finishing around Gordon, Braun and Cameron Johnson remain the continuity reference. The historical best offense, best eFG% and low turnover rate support a precise hub-and-finisher interpretation, although exceptional shot-making also contributes. DeRozan adds a different scoring/passing option after Watson/Hardaway/Bruce Brown departures. His presence may change spacing and bench creation, but the inaccessible sixth-man story is not evidence for a confirmed role.
 
@@ -52,11 +80,11 @@ Jokić/Murray creation and finishing around Gordon, Braun and Cameron Johnson re
 
 Five exhibitions retain productive offense at a relatively deliberate pace. Jokić’s lower scoring in 20.5 MPG with substantial assists is not evidence of decline; different workloads and trial finishing priorities can explain the totals. DeRozan’s four-game attempts are a role clue, not a permanent hierarchy. Strawther’s shooting and Tyus Jones’ passing provide alternative bench mechanisms to assuming every second-unit possession runs through DeRozan.
 
-## Defensive Scheme
+### Defensive Scheme
 
 Head coach: **David Adelman**, from the 2026-10-19T12:11:01-04:00 NBA roster/coaching capture. Current drop/switch frequency is **UNVERIFIED**. Historical low forced turnovers with good defensive rebounding fits a low-disruption, possession-finishing hypothesis; it does not prove no ball pressure was attempted or that every half-court action was sound. The old below-average DRtg remains the important counterweight to elite offense. Losing wing options and adding different scorers does not itself establish improvement in point-of-attack or transition defense.
 
-## Key Rotation
+### Key Rotation
 
 Jokić, Murray, Gordon, Braun and Cameron Johnson are core reference points. DeRozan may lead bench scoring or overlap more with starters; both remain scenarios until actual assignments establish them. Bagley, Tyus Jones, Strawther, Nembhard, Whitmore and Brazile had exhibition roles of different sizes. Spencer Jones had no captured appearance, which is missing participation evidence rather than a health diagnosis.
 
@@ -80,13 +108,13 @@ Jokić, Murray, Gordon, Braun and Cameron Johnson are core reference points. DeR
 
 Current-roster players with **no preseason appearance in this capture**: Spencer Jones. Rates are unavailable, not 0.0; this does not identify an injury or establish opening availability.
 
-## Exploitable Weaknesses
+### Exploitable Weaknesses
 
 - **Limited disruption:** historical forced TOV% 11.7% (30/30) lets secure opponents finish possessions. **Falsifier:** current perimeter groups create mistakes without surrendering efficient shots or rebounding position.
 - **Defense versus efficient attack:** historical DRtg 116.0 (21/30) is not repaired by the new offensive names. **Falsifier:** intended regular units defend first actions and recover in transition against credible opponents.
 - **Spacing/bench allocation:** DeRozan overlap can add creation but may change weak-side spacing. **Falsifier:** shared units maintain clean lanes and productive off-ball responses even without hot midrange shooting.
 
-## Prop-relevant notes
+### Prop-relevant notes
 
 Jokić’s points, assists and rebounds have different dependencies; none is labeled the league’s most stable without supporting variance work. Compare DeRozan-led and Tyus-led reserve groups before importing scoring/assist averages. Gordon and Braun’s low exhibition minutes are workload observations, not confirmed regular-season caps.
 
@@ -94,6 +122,8 @@ Jokić’s points, assists and rebounds have different dependencies; none is lab
 
 ## Sources
 
+- [Generated team data](data/denver-nuggets.md), NBA API via update_nba_data.py, fetched 2026-12-14T23:15:52-05:00: 2026-27 team metrics, Synergy play types, player lines and last-10 minutes; minutes changes from CHANGES.md.
+- [NBA official injury report, 2026-12-14 8:00 PM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_08_00PM.pdf): Spencer Jones out (left thumb sprain) for DEN@POR.
 - [Generated team data](data/denver-nuggets.md), NBA API, fetched 2026-10-19T12:11:01-04:00: historical window above; roster, departures and coach captured for 2026-27. This generated file was not hand-edited.
 - [NBA Stats preseason captures and log provenance](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md), retrieved 2026-10-19 at 12:10:44–12:11:58 ET (UTC−04:00): 2026-27 `Pre Season` team/player dashboards and game logs; exact timestamps, parameters and hashes retained.
 

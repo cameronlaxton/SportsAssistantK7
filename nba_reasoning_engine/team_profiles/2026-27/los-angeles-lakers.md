@@ -1,20 +1,48 @@
 # Los Angeles Lakers — Tactical Identity (2026-27)
 
+_Data: data/los-angeles-lakers.md fetched 2026-12-14T23:15:52-05:00, stats window 2026-27 regular season, 24 games (18-6). Last reviewed 2026-12-14._
+
 ## Regular-season form through 2026-12-13
 
 **2026-27 regular season, 24 games (18-6).** Last 10 games: 6-4. First 14 games: 12-2. The win rate changed by -25.7 percentage points between those windows.
 
 Scored 117.4 and allowed 112.0 points per game. The approximate scoring margin of **+5.4 per game** ranks 6 of 30 using the displayed averages. These figures include the effects of pace and opponent strength.
 
-[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. Verify current roles, injuries and rotations before using the scouting notes below.
+[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. The current-season sections below use the NBA API data fetched 2026-12-14T23:15:52-05:00.
 
-## Historical scouting report
+## Offensive Philosophy
+
+The Lakers are 18-6 with the second-best offense (ORtg 117.8, 2/30). Dončić drives it at 38.8% usage: 35.9 points, 7.9 assists and 13.0 three-point attempts a game. Reaves adds 24.5 points at 62.8% TS. They shoot well (eFG% 55.9%, T-2/30), get to the line (FT rate 0.337, 2/30) and rebound misses (ORB% 34.0%, 7/30), but turn it over (TOV% 16.3%, 23/30). Spot-ups (1.12, 93rd percentile), transition (1.16, 83rd), pick-and-roll ball-handler (0.95, 83rd) and isolation (1.04, 83rd) all work. Roll-man (0.95, 7th) and handoffs (0.69, 0th) do not, so the creation is almost all on-ball. Last season's ORtg ranked 10/30.
+
+## Defensive Scheme
+
+The defense is above average (DRtg 112.2, T-10/30) and forces the most turnovers in the league (18.3%, 1/30). Isolation defense is the best in the league (0.74, 100th percentile). The weakness is the glass and fouls: opponent ORB% 35.4% (29/30) and opponent FT rate 0.291 (24/30), even with Kessler's 11.2 rebounds. Thybulle's role fits the turnover rate; coverage labels are **UNVERIFIED**.
+
+## Key Rotation
+
+- Minutes: Dončić 36.5 (21 GP), Reaves 36.0 (18 GP), Kessler 31.8, Grimes 28.6 (30.6 over his last 10), LaRavia 25.5, Thybulle 24.1, Williams 22.6, Mamukelashvili 21.3, Sexton 17.6.
+- Last-10 minutes compared with the October snapshot: Grimes 25.0 to 30.6; Sexton 29.3 to 16.8, Looney 16.4 to 7.2, Hardy 21.4 to 3.4.
+- The December 14 official injury report listed Dončić out (right calf contusion) and Bronny James out (illness) for NOP@LAL, with Grimes available (right finger splint).
+
+## Exploitable Weaknesses
+
+- **Defensive rebounding:** opponent ORB% 35.4% (29/30). **Falsifier:** it falls under 32% over 10 games.
+- **Fouling:** opponent FT rate 0.291 (24/30). **Falsifier:** it moves into the top 20.
+- **Turnovers:** TOV% 16.3% (23/30). **Falsifier:** it falls under 15%.
+
+## Prop-relevant notes
+
+Dončić's usage is the anchor, so his calf contusion moves everything: when he sits, Reaves's usage and Grimes's shots rise (Grimes scored 16.3 over his last 10). Kessler's rebounds (11.6 over his last 10) are stable, and the Lakers allow lots of offensive rebounds to the opposing center. Dončić takes 13.0 threes a game and makes 4.6.
+
+## Preseason scouting report (October 2026)
+
+_Kept for its sourcing and roster history. Where it conflicts with the current-season sections above, the sections above win._
 
 _Data: data/los-angeles-lakers.md fetched 2026-10-19T12:11:01-04:00, stats window 2025-26 regular season, 82 games (53-29). Last reviewed 2026-10-21. Evidence cutoff: 2026-10-19; this is the dated preseason preparation snapshot, not an October 21 availability refresh. Separate evidence: 2026-27 preseason, 5 team games, captured 2026-10-19 at 12:10–12:12 ET (UTC−04:00)._
 
 [Opening-season index](OPENING-SEASON-INDEX.md) · [Generated historical data](data/los-angeles-lakers.md) · [Evidence and source ledger](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md)
 
-## Offensive Philosophy
+### Offensive Philosophy
 
 Dončić/Reaves remain the main creation reference after LeBron, Hachimura, Smart, Kennard, Ayton and Hayes depart. Kessler changes the screening/interior options while Grimes, Mamukelashvili and other wings change the outlets. Strong historical eFG% and free throws describe a different support cast; LeBron’s departure does not automatically raise every Dončić/Reaves opportunity. Sexton could add a third creator, but he had no captured preseason appearance.
 
@@ -52,11 +80,11 @@ Dončić/Reaves remain the main creation reference after LeBron, Hachimura, Smar
 
 Five exhibitions show 22.3% turnovers and weak ORtg, making possession security a concrete concern beyond cold shooting. AS’s October 16 Denver account describes early pressure/paint problems and later responses [S15]; both belong in the synthesis. Kessler appeared only twice, so the pooled defense cannot prove his arrival fixed the backline. Mamukelashvili assists and Grimes’ minutes/attempts provide supporting-role evidence rather than only naming the stars.
 
-## Defensive Scheme
+### Defensive Scheme
 
 Head coach: **JJ Redick**, from the 2026-10-19T12:11:01-04:00 NBA roster/coaching capture. Current drop/switch/help frequency is **UNVERIFIED**. Historical poor opponent eFG% alongside low fouling suggests first-shot resistance was a separate issue from discipline. Kessler offers a different rim presence, but cuts, point-of-attack breakdowns and help recovery need direct observation; an old cut-defense result cannot identify its single cause. Exhibition improvement and the Denver paint warning are competing evidence.
 
-## Key Rotation
+### Key Rotation
 
 Dončić, Reaves, Grimes, LaRavia and Kessler are a core reference rather than confirmed starters. Thybulle, Mamukelashvili, Ziaire Williams, Hardy, Looney and Vanderbilt provide alternative size/creation groups. Sexton’s intended role remains conditional. Reaves’ larger exhibition MPG than Dončić is not a permanent workload ranking, and Kessler’s limited sample should not be inflated with unsupported minute assumptions.
 
@@ -77,13 +105,13 @@ Dončić, Reaves, Grimes, LaRavia and Kessler are a core reference rather than c
 
 Current-roster players with **no preseason appearance in this capture**: Collin Sexton. Rates are unavailable, not 0.0; this does not identify an injury or establish opening availability.
 
-## Exploitable Weaknesses
+### Exploitable Weaknesses
 
 - **Pressure turnovers:** preseason TOV% 22.3% can turn strong shot creators into transition defense. **Falsifier:** the actual shared Dončić/Reaves group secures entries/outlets under organized pressure.
 - **Paint/recovery defense:** historical opponent eFG% 55.5% (T-22/30) and the Denver observation leave an unresolved mechanism. **Falsifier:** current perimeter/big coordination contains initial drives and cutters without constant rescue rotations.
 - **Reserve initiation:** LeBron’s departure and missing Sexton sample leave non-star groups uncertain. **Falsifier:** an observed available creator or connector group produces quality shots when the first unit sits.
 
-## Prop-relevant notes
+### Prop-relevant notes
 
 Track Dončić/Reaves shared and staggered initiation; Mamukelashvili’s passing is a distinct alternative rather than proof every assist flows to the guards. Kessler boards depend on center minutes, contests and box-outs. Grimes/Hardy/Thybulle attempts must be considered alongside which creator is on court. Historical FT rate does not establish an individual points floor.
 
@@ -91,6 +119,8 @@ Track Dončić/Reaves shared and staggered initiation; Mamukelashvili’s passin
 
 ## Sources
 
+- [Generated team data](data/los-angeles-lakers.md), NBA API via update_nba_data.py, fetched 2026-12-14T23:15:52-05:00: 2026-27 team metrics, Synergy play types, player lines and last-10 minutes; roster and minutes changes from CHANGES.md.
+- [NBA official injury report, 2026-12-14 8:00 PM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_08_00PM.pdf): Dončić and Bronny James out, Grimes available for NOP@LAL.
 - [Generated team data](data/los-angeles-lakers.md), NBA API, fetched 2026-10-19T12:11:01-04:00: historical window above; roster, departures and coach captured for 2026-27. This generated file was not hand-edited.
 - [NBA Stats preseason captures and log provenance](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md), retrieved 2026-10-19 at 12:10:44–12:11:58 ET (UTC−04:00): 2026-27 `Pre Season` team/player dashboards and game logs; exact timestamps, parameters and hashes retained.
 - [AS, 2026-10-17; October 16 game](https://as.com/baloncesto/nba/los-lakers-en-el-rincon-de-pensar-f202610-n/): pressure, paint and rotation observations [S15].

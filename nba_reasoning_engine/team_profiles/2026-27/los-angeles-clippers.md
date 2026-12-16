@@ -1,20 +1,48 @@
 # LA Clippers — Tactical Identity (2026-27)
 
+_Data: data/los-angeles-clippers.md fetched 2026-12-14T23:15:52-05:00, stats window 2026-27 regular season, 24 games (5-19). Last reviewed 2026-12-14._
+
 ## Regular-season form through 2026-12-13
 
 **2026-27 regular season, 24 games (5-19).** Last 10 games: 1-9. First 14 games: 4-10. The win rate changed by -18.6 percentage points between those windows.
 
 Scored 109.3 and allowed 115.3 points per game. The approximate scoring margin of **-6.0 per game** ranks 26 of 30 using the displayed averages. These figures include the effects of pace and opponent strength.
 
-[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. Verify current roles, injuries and rotations before using the scouting notes below.
+[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. The current-season sections below use the NBA API data fetched 2026-12-14T23:15:52-05:00.
 
-## Historical scouting report
+## Offensive Philosophy
+
+The Clippers are 5-19 with a 27/30 offense (ORtg 109.2). Garland runs it: 20.1 points and 6.8 assists at 27.3% usage. Ingram has played 8 games (18.8 points, 50.8% TS). Turnovers (16.6%, 24/30) and missing offensive rebounds (ORB% 28.7%, 26/30) hurt more than shooting (eFG% 53.6%, 18/30). Transition (1.16, 86th percentile) and cuts (1.33, 83rd) work; the half-court creation is average at best (pick-and-roll ball-handler 0.86, 45th; isolation 0.91, 45th). One reading is that without Leonard there is no second creator next to Garland.
+
+## Defensive Scheme
+
+The defense is 21/30 (DRtg 115.4) and opponents shoot well (opponent eFG% 55.5%, T-25/30) and rebound their misses (opponent ORB% 33.3%, 25/30). Roll-man defense is the worst in the league (1.30, 0th percentile) and transition defense poor (1.17, 10th). Coverage labels are **UNVERIFIED**; the roll-man numbers fit Lopez defending in space.
+
+## Key Rotation
+
+- Minutes: Garland 32.6, Ingram 32.8 (8 GP), Hachimura 30.2 (31.7 over his last 10), Jones Jr. 28.1, Strus 24.4, Lopez 24.3, Dunn 24.0, Wagler 20.7, Sanders 18.2, Jackson 17.0, Dick 14.8.
+- Last-10 minutes compared with the October snapshot: Hachimura 25.8 to 31.7, Dick 6.5 to 14.1.
+- Beal and Jordan Miller have not played this season. No Clippers game was on the December 14 report; check Ingram's and Beal's status before each game.
+
+## Exploitable Weaknesses
+
+- **Roll-man defense:** 1.30 points per possession allowed (0th percentile). **Falsifier:** it rises above the 30th percentile over 10 games.
+- **Rebounding at both ends:** ORB% 28.7% (26/30) and opponent ORB% 33.3% (25/30). **Falsifier:** both move into the top 20.
+- **Turnovers:** 16.6% (24/30). **Falsifier:** it falls under 15%.
+
+## Prop-relevant notes
+
+Garland is the usage and assist anchor (6.8 assists). Hachimura's role grew (15.6 points and 2.5 made threes over his last 10). Lopez's and Jackson's rebound numbers are modest (5.2 and 4.7), so the Clippers' weak glass shows up for opponents' bigs. Ingram's return, if he stays healthy, would cut Garland's and Hachimura's shots.
+
+## Preseason scouting report (October 2026)
+
+_Kept for its sourcing and roster history. Where it conflicts with the current-season sections above, the sections above win._
 
 _Data: data/los-angeles-clippers.md fetched 2026-10-19T12:11:01-04:00, stats window 2025-26 regular season, 82 games (42-40). Last reviewed 2026-10-21. Evidence cutoff: 2026-10-19; this is the dated preseason preparation snapshot, not an October 21 availability refresh. Separate evidence: 2026-27 preseason, 3 team games, captured 2026-10-19 at 12:10–12:12 ET (UTC−04:00)._
 
 [Opening-season index](OPENING-SEASON-INDEX.md) · [Generated historical data](data/los-angeles-clippers.md) · [Evidence and source ledger](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md)
 
-## Offensive Philosophy
+### Offensive Philosophy
 
 Garland is the leading observed organizer after Leonard and several rotation scorers depart, with Hachimura/Jackson and rookie wings offering new finishing paths. Historical slow, low-assist offense cannot simply be relabeled as a surviving isolation system while the replacement creator group is unavailable. Ingram will miss the start after heel/Achilles surgery [S18]. Beal was ruled out of the opener in the October 18 secondary report [S21]; these conditions make alternative creation worth investigating.
 
@@ -52,11 +80,11 @@ Garland is the leading observed organizer after Leonard and several rotation sco
 
 Only three team games were captured. Wagler’s 27.1 MPG and 8.0 three-point attempts per game are meaningful opportunity, but cannot guarantee veteran replacement minutes. Garland’s assists and Hachimura’s attempts support a guard-to-forward finishing hypothesis. Trial-unit workload, unavailable stars and conversion variance remain countercases to reading the pooled offense as the full-strength ceiling.
 
-## Defensive Scheme
+### Defensive Scheme
 
 Head coach: **Tyronn Lue**, from the 2026-10-19T12:11:01-04:00 NBA roster/coaching capture. Specific current coverage is **UNVERIFIED**. The old middling opponent eFG% and poor defensive rebounding identify issues to retest after major wing changes. Better three-game DRtg could reflect opponent/rotation quality as much as a stable new structure. Jackson/Lopez supply different center configurations, and the actual big assignment cannot be inferred from the former starter projection.
 
-## Key Rotation
+### Key Rotation
 
 AS recorded Garland/Strus/Derrick Jones/Hachimura/Isaiah Jackson starting on October 4 [S14]. That dated observation predates the later status: Strus out (foot) [S22]. Keep the lineup as evidence of a trial, not an opener. Wagler, Baba Miller, Cam Christie, Martinelli and Dick received opportunity; Dunn/Lopez are alternatives rather than automatic starters. No current diagnosis is inferred for the other nonparticipants.
 
@@ -78,13 +106,13 @@ AS recorded Garland/Strus/Derrick Jones/Hachimura/Isaiah Jackson starting on Oct
 
 Current-roster players with **no preseason appearance in this capture**: Brandon Ingram, Kobe Sanders, Jordan Miller, Yanic Konan Niederhäuser, Bradley Beal. Rates are unavailable, not 0.0; this does not identify an injury or establish opening availability.
 
-## Exploitable Weaknesses
+### Exploitable Weaknesses
 
 - **Creation under absences:** the new offense needs a reliable second action when Garland is pressured. **Falsifier:** available wings or a reserve guard consistently create efficient shots after the first option is denied.
 - **Defensive glass:** historical opponent ORB% 31.9% (25/30) is not repaired by a lower pooled DRtg. **Falsifier:** intended Jackson/Lopez groups secure misses against strong offensive rebounders.
 - **Role transfer from trials:** rookies’ large opportunity may shrink or be tested by stronger defenders. **Falsifier:** the actual regular rotation retains useful shooting/decision-making at those positions without extraordinary conversion.
 
-## Prop-relevant notes
+### Prop-relevant notes
 
 Garland assist chances depend on who actually finishes alongside him. Wagler’s attempts should be recorded separately from makes; Baba Miller and Hachimura have different finishing/board roles. Jackson versus Lopez changes rebound/minute context. Early low totals for a limited participant are actual data, not justification to invent a new permanent hierarchy.
 
@@ -92,6 +120,7 @@ Garland assist chances depend on who actually finishes alongside him. Wagler’s
 
 ## Sources
 
+- [Generated team data](data/los-angeles-clippers.md), NBA API via update_nba_data.py, fetched 2026-12-14T23:15:52-05:00: 2026-27 team metrics, Synergy play types, player lines and last-10 minutes; minutes changes from CHANGES.md.
 - [Generated team data](data/los-angeles-clippers.md), NBA API, fetched 2026-10-19T12:11:01-04:00: historical window above; roster, departures and coach captured for 2026-27. This generated file was not hand-edited.
 - [NBA Stats preseason captures and log provenance](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md), retrieved 2026-10-19 at 12:10:44–12:11:58 ET (UTC−04:00): 2026-27 `Pre Season` team/player dashboards and game logs; exact timestamps, parameters and hashes retained.
 - [AS / Fernando Faucha, 2026-10-05; October 4 game](https://as.com/baloncesto/nba/estreno-positivo-para-baba-miller-f202610-n/): dated Clippers lineup and rookie participation [S14].

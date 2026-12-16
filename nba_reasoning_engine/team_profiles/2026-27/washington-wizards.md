@@ -1,20 +1,52 @@
 # Washington Wizards — Tactical Identity (2026-27)
 
+_Data: data/washington-wizards.md fetched 2026-12-14T23:15:52-05:00, stats window 2026-27 regular season, 26 games (9-17). Last reviewed 2026-12-14._
+
 ## Regular-season form through 2026-12-13
 
 **2026-27 regular season, 25 games (9-16).** Last 10 games: 5-5. First 15 games: 4-11. The win rate changed by +23.3 percentage points between those windows.
 
 Scored 109.1 and allowed 115.1 points per game. The approximate scoring margin of **-6.0 per game** ranks 26 of 30 using the displayed averages. These figures include the effects of pace and opponent strength.
 
-[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. Verify current roles, injuries and rotations before using the scouting notes below.
+[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. The current-season sections below use the NBA API data fetched 2026-12-14T23:15:52-05:00.
 
-## Historical scouting report
+The NBA API window used below is 26 games (9-17): it includes games finished before the 2026-12-14T23:15:52-05:00 fetch, so it can run one game past the line above.
+
+## Offensive Philosophy
+
+Washington's offense is 25/30 (ORtg 109.8) with poor shooting (eFG% 52.2%, 27/30) and few offensive rebounds (ORB% 28.4%, 28/30). It protects the ball (TOV% 14.2%, 7/30) and draws fouls (FT rate 0.286, 10/30). Anthony Davis leads in scoring and usage (24.5 points, 10.9 rebounds, 27.5% usage) and Trae Young runs it (8.8 assists). Pick-and-roll ball-handler play is the main action and works (20.8 a game at 0.95, 79th percentile), but spot-ups (0.97, 3rd) and transition (1.01, 0th) fail. One reading is that the creators are good and the shooting around them is not. An alternative is that rookie Dybantsa's high usage at 50.3% TS (23.9%) drags the efficiency.
+
+## Defensive Scheme
+
+The defense is 25/30 (DRtg 117.1) and forces almost no turnovers (13.1%, 29/30). It fouls rarely (opponent FT rate 0.227, 3/30). Roll-man defense is the best in the league (0.89, 100th percentile), and isolation (0.79, 90th) and putback (0.97, 90th) defense are strong, which fits Davis and Sarr protecting the paint. Spot-up defense is the worst kind (1.13, 3rd percentile). Coverage labels are **UNVERIFIED**.
+
+## Key Rotation
+
+- Minutes: Dybantsa 34.5, Davis 34.4 (23 GP), Young 34.0, George 33.7, Sarr 26.4, Coulibaly 23.9, Johnson 19.3, Carrington 15.5, Middleton 14.7, Ayton 12.4.
+- Last-10 minutes compared with the October snapshot: Young 24.5 to 32.4, George 20.1 to 33.9; Carrington 27.9 to 11.7, Ayton 24.8 to 9.9, Riley 32.6 to 14.9.
+- The nba_api coaching capture lists only an assistant (James Fraschilla); the head coach is not confirmed in this data.
+- The December 14 official injury report listed Champagnie (right foot surgery), Vukčević (left hip impingement) and Watkins (left ACL repair) out for WAS@BOS. George was available (left wrist contusion).
+- Bleacher Report rumors on December 14 named several teams interested in Davis. That is a rumor, not a move.
+
+## Exploitable Weaknesses
+
+- **Spot-up defense:** 1.13 points per possession allowed (3rd percentile). **Falsifier:** it rises above the 30th percentile over 10 games.
+- **No turnovers forced:** 13.1% (29/30). **Falsifier:** it rises above 14.5%.
+- **Shooting:** spot-up offense at the 3rd percentile and eFG% 52.2%. **Falsifier:** eFG% rises above 54%.
+
+## Prop-relevant notes
+
+Davis is the anchor in points (24.5) and rebounds (12.3 over his last 10). Young's assists (8.8) are steady. Dybantsa's rebounds rose to 8.7 over his last 10 at 35.4 minutes. A Davis trade would change every role here, so recheck after December 15, when many signed players become trade-eligible.
+
+## Preseason scouting report (October 2026)
+
+_Kept for its sourcing and roster history. Where it conflicts with the current-season sections above, the sections above win._
 
 _Data: data/washington-wizards.md fetched 2026-10-19T12:11:01-04:00, stats window 2025-26 regular season, 82 games (17-65). Last reviewed 2026-10-21. Evidence cutoff: 2026-10-19; this is the dated preseason preparation snapshot, not an October 21 availability refresh. Separate evidence: 2026-27 preseason, 4 team games, captured 2026-10-19 at 12:10–12:12 ET (UTC−04:00)._
 
 [Opening-season index](OPENING-SEASON-INDEX.md) · [Generated historical data](data/washington-wizards.md) · [Evidence and source ledger](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md)
 
-## Offensive Philosophy
+### Offensive Philosophy
 
 The old profile overstated Washington experience: Young played five Wizards games last season; Davis none [S10]. Their generated historical aggregate lines are not team-specific Washington samples. Young/Davis now work with Dybantsa and Ayton plus Sarr, George and the returning young perimeter players. Young as first organizer with George as a secondary connector is a plausible interpretation of the observed assists [S11], not a finalized touch hierarchy.
 
@@ -52,11 +84,11 @@ The old profile overstated Washington experience: Young played five Wizards game
 
 The four-game sample combines 22.5% turnovers with poor overall offense despite adequate raw shooting. That makes getting to a shot a central concern; it cannot be explained away by naming talented scorers. Young’s assists, George’s attempts and the Davis/Sarr/Ayton rebound samples supply distinct opportunities. No one is assigned every old guard or center minute, and Sarr is not removed from the role discussion because Ayton arrived.
 
-## Defensive Scheme
+### Defensive Scheme
 
 Head coach: **Brian Keefe**, from the 2026-10-19T12:11:01-04:00 NBA roster/coaching capture. Current coverage is **UNVERIFIED**. The historical worst DRtg, weak opponent eFG%, poor defensive rebounding and fouling describe an earlier, unstable roster. Improved exhibition DRtg is real counterevidence but does not establish that the new frontcourt fixes everything. Davis/Ayton/Sarr overlap can change rim support, spacing and recovery demands; individual size is not a measurement of the resulting five-man defense.
 
-## Key Rotation
+### Key Rotation
 
 Young, Davis, George, Coulibaly, Dybantsa, Sarr and Ayton generate multiple plausible first groups rather than one confirmed opening five. Sportsnet/AP reported Dybantsa’s left ankle sprain in the finale and reevaluation before the opener [S12]. That is not clearance. Carrington, Tre Johnson, Riley and Middleton are different alternatives if wing/creation minutes change. No current diagnosis is assigned to absent Watkins or Vukcevic from participation alone.
 
@@ -76,13 +108,13 @@ Young, Davis, George, Coulibaly, Dybantsa, Sarr and Ayton generate multiple plau
 
 Current-roster players with **no preseason appearance in this capture**: Jamir Watkins, Tristan Vukcevic. Rates are unavailable, not 0.0; this does not identify an injury or establish opening availability.
 
-## Exploitable Weaknesses
+### Exploitable Weaknesses
 
 - **Lost possessions:** preseason TOV% 22.5% can prevent the new talent from reaching efficient shots. **Falsifier:** regular Young-led groups preserve the ball against pressure while maintaining purposeful secondary passing.
 - **Ending stops:** historical opponent ORB% 33.6% (29/30) is a concrete test for the new frontcourt, not proof the same weakness persists. **Falsifier:** actual big combinations secure misses without sacrificing recovery to shooters.
 - **Fit under availability changes:** Dybantsa’s unresolved status and several overlapping frontcourt roles complicate spacing. **Falsifier:** a verified available lineup establishes consistent creators, screeners and floor balance.
 
-## Prop-relevant notes
+### Prop-relevant notes
 
 Young assist chances need finisher minutes and converted shots; a historical aggregate cannot supply a Washington baseline by itself. George’s secondary passing deserves explicit monitoring, while Sarr/Ayton/Davis rebound and shot opportunities depend on overlap. Dybantsa branches change wing minutes and creation; do not redistribute his entire role before the official update.
 
@@ -90,6 +122,9 @@ Young assist chances need finisher minutes and converted shots; a historical agg
 
 ## Sources
 
+- [Generated team data](data/washington-wizards.md), NBA API via update_nba_data.py, fetched 2026-12-14T23:15:52-05:00: 2026-27 team metrics, Synergy play types, player lines and last-10 minutes; roster and minutes changes from CHANGES.md.
+- [NBA official injury report, 2026-12-14 8:00 PM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_08_00PM.pdf): Champagnie, Vukčević and Watkins out, George available for WAS@BOS.
+- [Bleacher Report trade rumors live blog](https://bleacherreport.com/liveblogs/25545158-latest-nba-trade-rumors-live-updates-news-and-analysis), checked 2026-12-14: teams reportedly interested in Anthony Davis (rumor only).
 - [Generated team data](data/washington-wizards.md), NBA API, fetched 2026-10-19T12:11:01-04:00: historical window above; roster, departures and coach captured for 2026-27. This generated file was not hand-edited.
 - [NBA Stats preseason captures and log provenance](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md), retrieved 2026-10-19 at 12:10:44–12:11:58 ET (UTC−04:00): 2026-27 `Pre Season` team/player dashboards and game logs; exact timestamps, parameters and hashes retained.
 - [NBA Wizards preview, updated 2026-10-03](https://www.nba.com/news/2026-27-season-preview-was): historical team attribution [S10].
