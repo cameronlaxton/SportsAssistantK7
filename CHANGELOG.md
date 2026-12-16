@@ -1,5 +1,29 @@
 # Changelog
 
+## 2026-12-14 — NFL data refresh through Week 14
+
+- **New `nfl_prediction_engine/update_nfl_data.py`:** the NFL counterpart of
+  `update_nba_data.py`. Downloads nflverse play-by-play, `games.csv` and FTN charting into
+  `team_profiles/<season>/sources/` under the capture_lib rules (bytes never replaced, per-file
+  `.metadata.json`, failed fetches recorded with an explicit last-known-good) and writes
+  `nflverse-source-manifest.json` with week-by-week coverage: scheduled, final and present in
+  play-by-play, the latest complete week and games still pending. Signed redirect URLs are not
+  recorded. Offline tests in `tests/test_update_nfl_data.py`.
+- **Captures 2026-12-14 (23:19 UTC):** 2026 play-by-play covers Weeks 1–14 (Week 14 Sunday
+  complete; Monday's PIT at JAX pending). Week 13 is the latest complete week. FTN charting
+  lags (Week 14: 1 game charted). The 2025 play-by-play capture from 2026-10-19 is unchanged.
+- **New `nfl_prediction_engine/nfl_team_data.py` (generated team data pages):** one page per
+  team in `team_profiles/2026/data/` plus `INDEX.md`, through Week 14, from nflverse only:
+  results against the closing spread and total, offensive and defensive efficiency with league
+  ranks (season and last 4 games), PROE, neutral tempo, sack/explosive/turnover rates, QB,
+  rushing and receiving usage with last-4 shares, FTN motion/play-action/four-man-rush rates
+  with games charted, and the next game with its schedule line. `update_nfl_data.py` rebuilds
+  them after each capture. Offline tests in `tests/test_nfl_team_data.py`.
+- **Written profiles not refreshed:** 30 remain on the Week 5 release (Weeks 1–4), SF and WAS on
+  Weeks 1–5; their provider inputs (Sumer, Sharp, NFL.com, team sites) are not reachable from
+  the cloud environment. The profiles README is part of the published release and stays as is;
+  INSTRUCTIONAL-GUIDE.md points to the data pages for current numbers.
+
 ## 2026-12-14 — Performance against the line, shared tools, public repository
 
 ### Why

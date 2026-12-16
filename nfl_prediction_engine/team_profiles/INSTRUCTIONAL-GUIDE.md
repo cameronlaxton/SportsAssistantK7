@@ -31,6 +31,11 @@ nfl_prediction_engine/team_profiles/
 
 ## 2. Core Philosophy & Epistemic Guardrails
 
+**Generated data pages:** `2026/data/<team-slug>.md` and `2026/data/INDEX.md` are written by
+`nfl_team_data.py` (run by `update_nfl_data.py`) from nflverse play-by-play, schedule and FTN
+captures only. Use them for current numbers; never hand-edit them. The six-section written
+profiles keep their own release dates and provider fields.
+
 **Freshness publication:** After a completed profile/JSON update, run
 `python freshness_manifest.py` from the repository root. The current Week 5 publisher already
 does this after publishing its audited release. It generates season `CURRENT.md` (per-profile
