@@ -6,6 +6,8 @@ import pytest
 import bet_ledger as bl
 
 SEEN = "2026-01-10T18:00:00-05:00"
+FACTORS = [dict(factor="fictional recent form", kind="recent_form", points="toward", weight="primary", n=5),
+           dict(factor="fictional blowout risk", kind="game_script", points="against", n=3)]
 GAME = {"date": "2026-01-10", "away": "AAA", "home": "BBB"}
 
 
@@ -13,7 +15,8 @@ def prop(player="Test Player", stat="points", side="over", line=20.5, odds=-110,
     e = dict(sport="nba", game=dict(GAME), market="player_prop",
              selection=dict(player=player, stat=stat, side=side, line=line),
              price=dict(odds=odds, other_side_odds=other, book="TestBook", seen_at=SEEN) if odds else None,
-             stance="lean", reason="fictional", counterargument="fictional", falsifier="fictional")
+             stance="lean", reason="fictional", counterargument="fictional", falsifier="fictional",
+             factors=FACTORS)
     e.update(kw)
     return e
 
@@ -24,7 +27,7 @@ def game_bet(market, side, line, team=None, odds=-110):
         sel["team"] = team
     return dict(sport="nfl", game=dict(GAME), market=market, selection=sel,
                 price=dict(odds=odds, book="TestBook", seen_at=SEEN), stance="solid",
-                reason="r", counterargument="c", falsifier="f")
+                reason="r", counterargument="c", falsifier="f", factors=FACTORS)
 
 
 def run(tmp_path, *argv):
@@ -297,3 +300,60 @@ def test_void_leg_refreshes_parlay_and_note_only_clv_not_counted(tmp_path):
     assert p["settlement"]["legs"][ids[1]] == "void" and p["settlement"]["graded_decimal"] == pytest.approx(2.0)
     run(tmp_path, "close", "--entry", ids[0], "--book", "B", "--seen-at", SEEN, "--source", "x", "--odds", "-110")
     assert bl.summarize(state(tmp_path))["all singles"]["beat_close"] is None
+
+
+def test_factors_required_and_typed():
+    with pytest.raises(bl.LedgerError):
+        bl.validate_single(prop(factors=None))
+    with pytest.raises(bl.LedgerError):        # no counter-factor
+        bl.validate_single(prop(factors=[FACTORS[0]]))
+    with pytest.raises(bl.LedgerError):
+        bl.validate_single(prop(factors=[dict(FACTORS[0], kind="vibes"), FACTORS[1]]))
+    e = bl.validate_single(prop())
+    assert e["factors"][1]["weight"] == "secondary"
+
+
+def test_watchlist_graded_and_factor_breakdown_and_projection_error(tmp_path):
+    w = prop(player="Watch One", odds=None, projection=dict(value=22.0, method="fictional"))
+    run(tmp_path, "add", write_board(tmp_path, [w]))
+    eid = next(iter(state(tmp_path)))
+    assert state(tmp_path)[eid]["status"] == "watchlist"
+    run(tmp_path, "settle", "--stat", f"{eid}=24", "--source", "fictional box")
+    st = state(tmp_path)
+    summary = bl.summarize(st)
+    assert summary["status / watchlist"]["win"] == 1 and summary["status / watchlist"]["hit_rate"] == 1.0
+    assert summary["status / watchlist"]["flat_units"] is None          # graded on the side, no units
+    assert summary["factor / recent_form / toward"]["win"] == 1
+    assert summary["factor / game_script / against / secondary"]["win"] == 1
+    errs = bl.projection_errors(st)
+    assert errs["nba / points"] == dict(n=1, mean_error=2.0, mean_abs_error=2.0, projection_side_right="1/1")
+
+
+def test_annotate_before_result_only(tmp_path):
+    run(tmp_path, "add", write_board(tmp_path, [prop()]))
+    eid = next(iter(state(tmp_path)))
+    ann = tmp_path / "ann.json"
+    ann.write_text(json.dumps(dict(factors=[dict(FACTORS[0], kind="matchup"), FACTORS[1]],
+                                   projection=dict(value=21.0, method="fictional"))))
+    assert run(tmp_path, "annotate", "--entry", eid, "--file", str(ann)) == 0
+    e = state(tmp_path)[eid]
+    assert e["factors"][0]["kind"] == "matchup" and e["projection"]["value"] == 21.0
+    run(tmp_path, "settle", "--stat", f"{eid}=25", "--source", "box")
+    assert run(tmp_path, "annotate", "--entry", eid, "--file", str(ann)) == 2
+
+
+def test_settle_ledger_runner_grades_from_repo_data(tmp_path, monkeypatch):
+    import settle_ledger as sl
+    a = prop(player="Alpha One", line=20.5)
+    total = dict(game_bet("total", "over", 200.5), sport="nba")
+    run(tmp_path, "add", write_board(tmp_path, [a, total]))
+    logs = {"generated_at": "2026-01-11T12:00:00+00:00", "players": {"Alpha One": {"name": "Alpha One", "gaps": [],
+            "games": [{"game_id": "g1", "completed_at": "2026-01-11T03:00:00+00:00", "stats": {"points": 18},
+                       "participated": True, "context": {"team": "BBB", "opponent": "AAA", "venue": "home"}}]}}}
+    monkeypatch.setattr(sl, "nba_inputs", lambda entries: (logs, {"2026-01-10:AAA@BBB": (99.0, 104.0)},
+                                                           "fictional logs", []))
+    assert sl.main(["--ledger", str(tmp_path / "l.jsonl"), "--sport", "nba", "--through", "2026-01-10"]) == 0
+    results = {e["market"]: e["settlement"]["result"] for e in state(tmp_path).values()}
+    assert results == {"player_prop": "loss", "total": "win"}
+    assert sl.open_singles(state(tmp_path), "nba", "2026-01-10") == []
+    assert sl.yesterday_eastern(bl.datetime(2026, 1, 11, 3, tzinfo=bl.timezone.utc)) == "2026-01-09"

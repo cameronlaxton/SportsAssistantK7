@@ -10,6 +10,11 @@
 - Closing-line value, including the power devig of closing prices, lives only in the grading
   report (approved 2026-12-14); it never appears with a pick.
 - Ledger data defaults to the git-ignored `ledger_data/`; picks stay out of the public repo.
+- Every entry is graded on whether its side hit, priced or not; watchlist entries count fully.
+- Required structured `factors` (kind, toward/against, weight, sample size) and optional
+  `projection` on every entry; the report breaks results down by factor and shows projection
+  error. `annotate` adds them before a result.
+- `shared/settle_ledger.py`: scheduled settling from the repo's own NBA logs and nflverse captures.
 - Guide: `shared/PROP-RESEARCH.md` Step 4. Tests: `shared/tests/test_bet_ledger.py` (fictional).
 
 ## 2026-12-14 — Performance against the line, shared tools, public repository

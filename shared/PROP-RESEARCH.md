@@ -187,8 +187,29 @@ python shared/bet_ledger.py report --markdown ledger_report.md
 - The ledger is an append-only JSON Lines file of events (suggest, close, settle, void). Its
   default home, `ledger_data/ledger.jsonl`, is git-ignored: picks are not committed unless the
   user asks. Set `BET_LEDGER` or `--ledger` for another location.
-- An entry without a price is a watchlist entry; a conditional entry carries its conditions.
-  Each needs the reason, the strongest counterargument and what would change the view.
+- **Log every call in the same turn it is given.** Every pick, lean, conditional pick and
+  watchlist idea given in answer to any prompt goes into the ledger before the reply is sent; a
+  pass is not logged. The thread says which entry ids it logged.
+- Every entry is graded on whether its side hit, priced or not: hit rate is the primary
+  measure. An entry without a price is a watchlist entry (no flat units, same grading); a
+  conditional entry carries its conditions. Each needs the reason, the strongest
+  counterargument and what would change the view.
+- **Structured reasons (required):** `factors` lists what the call leaned on and what cuts
+  against it, each with `factor` (short label with the numbers), `kind` (recent_form,
+  season_form, situational_split, matchup, role_usage, minutes_volume, injury_availability,
+  game_script, pace, rest_schedule, weather, scheme, line_movement, other), `points`
+  (toward / against / neutral, relative to the side picked), `weight` (primary / secondary /
+  minor) and `n` (sample size). At least one factor must point toward the pick and one against.
+  Add `projection` (`value`, `method`) when prop_research produced one. The report breaks
+  results down by factor kind, direction and weight and shows projection error, so context and
+  interpretation can be calibrated, not only hit rate. `annotate` adds them to an entry before
+  its result, never after.
+- **Scheduled settling:** `python shared/settle_ledger.py` grades every open entry through
+  yesterday (US Eastern) from the repository's own data: NBA from the logs
+  `update_nba_data.py` wrote (so it runs where the NBA updater runs, after it), NFL from the
+  newest nflverse captures. NFL props should carry `selection.log_key`, the play-by-play name
+  (`G.Kittle`). Team codes must match the data (NBA `NYK`, `GSW`; nflverse `LA`, `WAS`).
+  Entries it cannot grade stay open and are listed.
 - A parlay is logged only from legs that are already logged singles (each must stand on its
   own); same-game legs need a correlation note. Parlays are graded from their legs and reported
   apart from singles; void or push legs drop out and the price is recomputed from the rest.

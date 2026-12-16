@@ -9,6 +9,12 @@ fold of its events, so nothing is overwritten and every change keeps its time an
     close     the closing line and closing prices of both sides, with source and time
     settle    the result: an actual stat (props) or a final score (game bets), or void
     void      an entry withdrawn before the game (with the reason)
+    annotate  structured factors / projection added to an entry before its result
+
+Every entry is graded on whether its side hit, priced or not (watchlist entries included): hit
+rate is the primary measure. Each entry carries structured `factors` (kind, toward/against the
+pick, weight, sample size) and optionally a numeric `projection`, so the report can break results
+down by the reasoning used, not only by market.
 
 Commands (sport-agnostic; run from anywhere; --ledger PATH goes before the command):
 
@@ -73,6 +79,13 @@ STATUSES = ("suggested", "conditional", "watchlist")
 SIDES = {"player_prop": ("over", "under"), "total": ("over", "under"),
          "team_total": ("over", "under"), "spread": ("team",), "moneyline": ("team",)}
 RESULTS = ("win", "loss", "push", "void")
+# Structured reasons: what each call leaned on, so results can later be broken down by factor
+# (calibrating context and interpretation, not only hit rate).
+FACTOR_KINDS = ("recent_form", "season_form", "situational_split", "matchup", "role_usage",
+                "minutes_volume", "injury_availability", "game_script", "pace", "rest_schedule",
+                "weather", "scheme", "line_movement", "other")
+FACTOR_POINTS = ("toward", "against", "neutral")     # relative to the side picked
+FACTOR_WEIGHTS = ("primary", "secondary", "minor")
 
 
 class LedgerError(ValueError):
@@ -199,9 +212,46 @@ def validate_single(entry: dict) -> dict:
     for k in ("reason", "counterargument", "falsifier"):
         if not e.get(k):
             raise LedgerError(f"{k} is required (the pick standard asks for it)")
+    e["factors"] = validate_factors(e.get("factors"))
+    if e.get("projection") is not None:
+        e["projection"] = validate_projection(e["projection"])
     e["created_at"] = _aware(e.get("created_at") or _now(), "created_at")
     e["id"] = e.get("id") or entry_id(e)
     return e
+
+
+def validate_factors(factors) -> list[dict]:
+    """At least one factor toward the pick and one against it (the counterargument), each typed."""
+    if not factors:
+        raise LedgerError("factors are required: list what the call leaned on and what cuts against it")
+    out = []
+    for i, f in enumerate(factors):
+        f = dict(f)
+        if not f.get("factor"):
+            raise LedgerError(f"factors[{i}].factor (a short label) is required")
+        if f.get("kind") not in FACTOR_KINDS:
+            raise LedgerError(f"factors[{i}].kind must be one of {FACTOR_KINDS}")
+        if f.get("points") not in FACTOR_POINTS:
+            raise LedgerError(f"factors[{i}].points must be one of {FACTOR_POINTS}")
+        f["weight"] = f.get("weight") or "secondary"
+        if f["weight"] not in FACTOR_WEIGHTS:
+            raise LedgerError(f"factors[{i}].weight must be one of {FACTOR_WEIGHTS}")
+        if f.get("n") is not None and (isinstance(f["n"], bool) or not isinstance(f["n"], int) or f["n"] < 0):
+            raise LedgerError(f"factors[{i}].n (sample size) must be a whole number")
+        out.append(f)
+    if not any(f["points"] == "toward" for f in out):
+        raise LedgerError("factors need at least one pointing toward the pick")
+    if not any(f["points"] == "against" for f in out):
+        raise LedgerError("factors need at least one pointing against the pick (the counterargument)")
+    return out
+
+
+def validate_projection(proj) -> dict:
+    proj = dict(proj)
+    proj["value"] = _num(proj.get("value"), "projection.value")
+    if not proj.get("method"):
+        raise LedgerError("projection.method is required (e.g. 'prop_research volume x rate')")
+    return proj
 
 
 def validate_parlay(entry: dict, known: dict) -> dict:
@@ -293,6 +343,8 @@ def fold(events: list[dict]) -> dict[str, dict]:
             state[eid]["settlement"] = ev["settlement"]
         elif kind == "void":
             state[eid]["voided"] = ev["void"]
+        elif kind == "annotate":
+            state[eid].update(ev["annotation"])
         else:
             raise LedgerError(f"unknown event {kind!r}")
     return state
@@ -506,6 +558,12 @@ def summarize(state: dict, since: str | None = None) -> dict:
             for key in (("all singles",), ("sport", e["sport"]), ("market", e["sport"], e["market"]),
                         ("stance", e["stance"]), ("status", e["status"])):
                 add(key, e)
+            seen = set()
+            for f in e.get("factors") or []:
+                for key in (("factor", f["kind"], f["points"]), ("factor", f["kind"], f["points"], f["weight"])):
+                    if key not in seen:
+                        seen.add(key)
+                        add(key, e)
         else:
             add(("parlays", "same-game" if e["same_game_legs"] else "multi-game"), e)
             add(("parlays",), e)
@@ -522,6 +580,27 @@ def summarize(state: dict, since: str | None = None) -> dict:
     return out
 
 
+def projection_errors(state: dict, since: str | None = None) -> dict:
+    """Actual minus projection for settled singles that carried a numeric projection, by market/stat."""
+    groups = defaultdict(list)
+    for e in state.values():
+        s = e.get("settlement") or {}
+        if (e["kind"] != "single" or not e.get("projection") or since and e["slate_date"] < since
+                or not isinstance(s.get("actual"), (int, float))):
+            continue
+        key = f"{e['sport']} / {e['selection'].get('stat') or e['market']}"
+        line, proj = e["selection"].get("line"), e["projection"]["value"]
+        groups[key].append((s["actual"] - proj, None if line is None else (proj > line) == (s["actual"] > line)))
+    out = {}
+    for key, rows in groups.items():
+        errs = [r[0] for r in rows]
+        sides = [r[1] for r in rows if r[1] is not None]
+        out[key] = dict(n=len(rows), mean_error=round(statistics.mean(errs), 2),
+                        mean_abs_error=round(statistics.mean(abs(x) for x in errs), 2),
+                        projection_side_right=f"{sum(sides)}/{len(sides)}" if sides else None)
+    return out
+
+
 def render_markdown(summary: dict, state: dict, since: str | None = None) -> str:
     lines = ["# Suggestion ledger (shadow grading)", "",
              "Historical results describe the past; they are not probabilities. Flat units are a "
@@ -535,6 +614,12 @@ def render_markdown(summary: dict, state: dict, since: str | None = None) -> str
                      f"{'' if r['flat_units'] is None else r['flat_units']} ({r['priced_decided']}) | "
                      f"{'' if r['clv_line_pts_mean'] is None else r['clv_line_pts_mean']} | "
                      f"{'' if r['clv_prob_mean'] is None else r['clv_prob_mean']} | {r['beat_close'] or ''} |")
+    errs = projection_errors(state, since)
+    if errs:
+        lines += ["", "## Projection error (actual minus projection)", "",
+                  "| Group | n | Mean error | Mean abs error | Projection on the right side of the line |", "|---|---|---|---|---|"]
+        lines += [f"| {k} | {r['n']} | {r['mean_error']} | {r['mean_abs_error']} | {r['projection_side_right'] or ''} |"
+                  for k, r in sorted(errs.items())]
     lines += ["", "## Entries", "", "| Id | Slate | Pick | Stance | Status | Result | Actual |", "|---|---|---|---|---|---|---|"]
     for eid, e in state.items():
         if since and e["slate_date"] < since:
@@ -696,12 +781,34 @@ def cmd_void(args) -> int:
     return 0
 
 
+def cmd_annotate(args) -> int:
+    """Add or replace structured factors / projection on an entry before it is settled."""
+    path = ledger_path(args.ledger)
+    state = fold(read_events(path))
+    e = state.get(args.entry)
+    if not e:
+        raise LedgerError(f"no entry {args.entry}")
+    if e.get("settlement") or e.get("voided"):
+        raise LedgerError("annotate only before the result: reasons added afterwards would be hindsight")
+    data = json.loads(Path(args.file).read_text(encoding="utf-8"))
+    ann = {}
+    if "factors" in data:
+        ann["factors"] = validate_factors(data["factors"])
+    if data.get("projection") is not None:
+        ann["projection"] = validate_projection(data["projection"])
+    if not ann:
+        raise LedgerError("annotation file needs factors and/or projection")
+    append_events(path, [dict(event="annotate", id=args.entry, at=_now(), annotation=ann)])
+    print(f"annotated {args.entry}: {', '.join(ann)}")
+    return 0
+
+
 def cmd_report(args) -> int:
     state = fold(read_events(ledger_path(args.ledger)))
     summary = summarize(state, args.since)
     if args.markdown:
         Path(args.markdown).write_text(render_markdown(summary, state, args.since), encoding="utf-8")
-    print(json.dumps(summary, indent=1))
+    print(json.dumps(dict(summary=summary, projection_errors=projection_errors(state, args.since)), indent=1))
     return 0
 
 
@@ -741,6 +848,9 @@ def main(argv=None) -> int:
     v = sub.add_parser("void", help="Withdraw an entry before its game")
     v.add_argument("--entry", required=True)
     v.add_argument("--reason", required=True)
+    an = sub.add_parser("annotate", help="Add structured factors / projection to an entry before its result")
+    an.add_argument("--entry", required=True)
+    an.add_argument("--file", required=True, help='JSON with "factors" and/or "projection"')
     r = sub.add_parser("report", help="Shadow grading summary")
     r.add_argument("--markdown")
     r.add_argument("--since", help="Only slates on or after this date")
@@ -748,7 +858,7 @@ def main(argv=None) -> int:
     li.add_argument("--open", action="store_true")
     args = ap.parse_args(argv)
     try:
-        return dict(add=cmd_add, close=cmd_close, settle=cmd_settle, void=cmd_void,
+        return dict(add=cmd_add, close=cmd_close, settle=cmd_settle, void=cmd_void, annotate=cmd_annotate,
                     report=cmd_report, list=cmd_list)[args.cmd](args)
     except LedgerError as err:
         print(f"error: {err}", file=sys.stderr)
