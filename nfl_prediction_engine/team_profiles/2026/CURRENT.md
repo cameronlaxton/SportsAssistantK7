@@ -1,6 +1,6 @@
 # Current NFL profile coverage
 
-Inventory generated at: 2026-12-16T22:24:57.938445+00:00
+Inventory generated at: 2026-12-16T22:38:49.401392+00:00
 Published release as-of: 2026-10-07T12:54:19.137197+00:00
 
 Week below is the next fixture week, not the statistical cutoff. Bye teams may have a later fixture week.
@@ -41,6 +41,45 @@ See the root MANIFEST.md / MANIFEST.json for file modification times and hashes.
 | tampa-bay-buccaneers | 2026 | 5 | — | 2026-10-07T12:54:00+00:00 | 2026 Regular Season Weeks 1–4 | Markdown/JSON match published release |
 | tennessee-titans | 2026 | 5 | — | 2026-10-07T12:54:00+00:00 | 2026 Regular Season Weeks 1–4 | Markdown/JSON match published release |
 | washington-commanders | 2026 | 6 | — | 2026-10-19T16:28:00+00:00 | 2026 Regular Season Weeks 1–5 | Markdown/JSON match published release |
+
+## Current-season profiles
+
+Written weekly from the generated data/<team>.md (NFL-OPERATING-GUIDE.md §2); the release profiles above stay as the October baseline.
+
+| Profile | Data line |
+|---|---|
+| [arizona-cardinals](current/arizona-cardinals.md) | Data: data/arizona-cardinals.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (4-9). Last reviewed 2026-12-16. |
+| [atlanta-falcons](current/atlanta-falcons.md) | Data: data/atlanta-falcons.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (3-10). Last reviewed 2026-12-16. |
+| [baltimore-ravens](current/baltimore-ravens.md) | Data: data/baltimore-ravens.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (4-9). Last reviewed 2026-12-16. |
+| [buffalo-bills](current/buffalo-bills.md) | Data: data/buffalo-bills.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (11-2). Last reviewed 2026-12-16. |
+| [carolina-panthers](current/carolina-panthers.md) | Data: data/carolina-panthers.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (7-6). Last reviewed 2026-12-16. |
+| [chicago-bears](current/chicago-bears.md) | Data: data/chicago-bears.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (11-2). Last reviewed 2026-12-16. |
+| [cincinnati-bengals](current/cincinnati-bengals.md) | Data: data/cincinnati-bengals.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (9-4). Last reviewed 2026-12-16. |
+| [cleveland-browns](current/cleveland-browns.md) | Data: data/cleveland-browns.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (8-5). Last reviewed 2026-12-16. |
+| [dallas-cowboys](current/dallas-cowboys.md) | Data: data/dallas-cowboys.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (5-8). Last reviewed 2026-12-16. |
+| [denver-broncos](current/denver-broncos.md) | Data: data/denver-broncos.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (10-3). Last reviewed 2026-12-16. |
+| [detroit-lions](current/detroit-lions.md) | Data: data/detroit-lions.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (10-3). Last reviewed 2026-12-16. |
+| [green-bay-packers](current/green-bay-packers.md) | Data: data/green-bay-packers.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (7-6). Last reviewed 2026-12-16. |
+| [houston-texans](current/houston-texans.md) | Data: data/houston-texans.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (5-8). Last reviewed 2026-12-16. |
+| [indianapolis-colts](current/indianapolis-colts.md) | Data: data/indianapolis-colts.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (4-9). Last reviewed 2026-12-16. |
+| [jacksonville-jaguars](current/jacksonville-jaguars.md) | Data: data/jacksonville-jaguars.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (9-4). Last reviewed 2026-12-16. |
+| [kansas-city-chiefs](current/kansas-city-chiefs.md) | Data: data/kansas-city-chiefs.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (9-4). Last reviewed 2026-12-16. |
+| [las-vegas-raiders](current/las-vegas-raiders.md) | Data: data/las-vegas-raiders.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (5-8). Last reviewed 2026-12-16. |
+| [los-angeles-chargers](current/los-angeles-chargers.md) | Data: data/los-angeles-chargers.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (2-11). Last reviewed 2026-12-16. |
+| [los-angeles-rams](current/los-angeles-rams.md) | Data: data/los-angeles-rams.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (7-6). Last reviewed 2026-12-16. |
+| [miami-dolphins](current/miami-dolphins.md) | Data: data/miami-dolphins.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (1-12). Last reviewed 2026-12-16. |
+| [minnesota-vikings](current/minnesota-vikings.md) | Data: data/minnesota-vikings.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (10-3). Last reviewed 2026-12-16. |
+| [new-england-patriots](current/new-england-patriots.md) | Data: data/new-england-patriots.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (7-6). Last reviewed 2026-12-16. |
+| [new-orleans-saints](current/new-orleans-saints.md) | Data: data/new-orleans-saints.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (3-10). Last reviewed 2026-12-16. |
+| [new-york-giants](current/new-york-giants.md) | Data: data/new-york-giants.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (7-5-1). Last reviewed 2026-12-16. |
+| [new-york-jets](current/new-york-jets.md) | Data: data/new-york-jets.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (4-9). Last reviewed 2026-12-16. |
+| [philadelphia-eagles](current/philadelphia-eagles.md) | Data: data/philadelphia-eagles.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (4-9). Last reviewed 2026-12-16. |
+| [pittsburgh-steelers](current/pittsburgh-steelers.md) | Data: data/pittsburgh-steelers.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (8-5). Last reviewed 2026-12-16. |
+| [san-francisco-49ers](current/san-francisco-49ers.md) | Data: data/san-francisco-49ers.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (12-1). Last reviewed 2026-12-16. |
+| [seattle-seahawks](current/seattle-seahawks.md) | Data: data/seattle-seahawks.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (8-5). Last reviewed 2026-12-16. |
+| [tampa-bay-buccaneers](current/tampa-bay-buccaneers.md) | Data: data/tampa-bay-buccaneers.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (5-8). Last reviewed 2026-12-16. |
+| [tennessee-titans](current/tennessee-titans.md) | Data: data/tennessee-titans.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (2-11). Last reviewed 2026-12-16. |
+| [washington-commanders](current/washington-commanders.md) | Data: data/washington-commanders.md built 2026-12-16T17:33:31-05:00, through Week 14, 13 games (6-6-1). Last reviewed 2026-12-16. |
 
 ## Provider windows stated in profiles
 

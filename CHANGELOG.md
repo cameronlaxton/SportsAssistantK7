@@ -2,6 +2,13 @@
 
 ## 2026-12-16 - Scheduled refreshes
 
+- Added `nfl_prediction_engine/build_nfl_data.py`, the NFL counterpart of the NBA data layer: per-team
+  `team_profiles/2026/data/<team>.md` (efficiency and style metrics with ranks, season and last 4; quarterback,
+  target and carry usage; next games), `data/CHANGES.md` and `data/state.json`, from nflverse captures. Tests added.
+- Added `nfl_prediction_engine/NFL-OPERATING-GUIDE.md` (§2 weekly profile update) and 32 written current-season
+  profiles in `team_profiles/2026/current/`, reviewed 2026-12-16 on data through Week 14. The October release
+  profiles stay as the hash-verified baseline. `freshness_manifest.py` inventories `current/*.md` and lists
+  them in NFL CURRENT.md.
 - Added `nfl_prediction_engine/update_nfl_data.py`, the NFL counterpart of `update_nba_data.py` for the raw
   nflverse captures (play-by-play and games.csv), with tests. Unchanged captures are not saved again.
 - Reran `update_nba_data.py` (fetched 2026-12-16T17:23:28-05:00). CHANGES.md flagged no identities, so

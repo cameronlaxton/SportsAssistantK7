@@ -1,0 +1,1278 @@
+{
+ "season": 2026,
+ "teams": {
+  "ARI": {
+   "carry_share": {
+    "E.Hull": 0.019169329073482427,
+    "J.Brissett": 0.054313099041533544,
+    "J.Love": 0.24281150159744408,
+    "T.Allgeier": 0.48242811501597443,
+    "Z.Knight": 0.15335463258785942
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "31/32",
+    "def.epa_play": "30/32",
+    "def.epa_run": "13/32",
+    "def.explosive": "18/32",
+    "def.giveaways": "T-26/32",
+    "def.sack_rate": "22/32",
+    "def.success": "21/32",
+    "off.epa_dropback": "27/32",
+    "off.epa_play": "26/32",
+    "off.epa_run": "16/32",
+    "off.explosive": "32/32",
+    "off.giveaways": "T-20/32",
+    "off.plays_pg": "11/32",
+    "off.proe": "23/32",
+    "off.sack_rate": "21/32",
+    "off.success": "16/32"
+   },
+   "record": "4-9",
+   "starter": "J.Johnson",
+   "target_share": {
+    "E.Higgins": 0.05417607223476298,
+    "H.Wallace": 0.05417607223476298,
+    "J.Brooks": 0.03837471783295711,
+    "K.Bourne": 0.08577878103837472,
+    "Mi.Wilson": 0.1986455981941309,
+    "S.Fehoko": 0.03837471783295711,
+    "T.Allgeier": 0.0654627539503386,
+    "T.McBride": 0.28442437923250563
+   }
+  },
+  "ATL": {
+   "carry_share": {
+    "B.Robinson": 0.734375,
+    "Br.Robinson": 0.165625,
+    "K.Herbert": 0.021875,
+    "M.Penix": 0.034375
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "23/32",
+    "def.epa_play": "19/32",
+    "def.epa_run": "20/32",
+    "def.explosive": "27/32",
+    "def.giveaways": "T-24/32",
+    "def.sack_rate": "27/32",
+    "def.success": "22/32",
+    "off.epa_dropback": "31/32",
+    "off.epa_play": "28/32",
+    "off.epa_run": "8/32",
+    "off.explosive": "9/32",
+    "off.giveaways": "T-30/32",
+    "off.plays_pg": "28/32",
+    "off.proe": "28/32",
+    "off.sack_rate": "10/32",
+    "off.success": "23/32"
+   },
+   "record": "3-10",
+   "starter": "A.Dalton",
+   "target_share": {
+    "A.Hooper": 0.03875968992248062,
+    "B.Robinson": 0.16020671834625322,
+    "C.Blair": 0.03617571059431524,
+    "D.London": 0.29198966408268734,
+    "J.Dotson": 0.10852713178294573,
+    "K.Pitts": 0.15503875968992248,
+    "O.Zaccheaus": 0.05426356589147287,
+    "Z.Branch": 0.059431524547803614
+   }
+  },
+  "BAL": {
+   "carry_share": {
+    "D.Henry": 0.7090909090909091,
+    "J.Brissett": 0.024242424242424242,
+    "J.Hill": 0.16363636363636364,
+    "L.Jackson": 0.01818181818181818,
+    "Z.Flowers": 0.030303030303030304
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "20/32",
+    "def.epa_play": "21/32",
+    "def.epa_run": "21/32",
+    "def.explosive": "11/32",
+    "def.giveaways": "T-29/32",
+    "def.sack_rate": "9/32",
+    "def.success": "23/32",
+    "off.epa_dropback": "19/32",
+    "off.epa_play": "17/32",
+    "off.epa_run": "15/32",
+    "off.explosive": "8/32",
+    "off.giveaways": "T-20/32",
+    "off.plays_pg": "T-29/32",
+    "off.proe": "24/32",
+    "off.sack_rate": "16/32",
+    "off.success": "15/32"
+   },
+   "record": "4-9",
+   "starter": "J.Brissett",
+   "target_share": {
+    "D.Henry": 0.0748663101604278,
+    "J.Cuevas": 0.06149732620320856,
+    "J.Hill": 0.12299465240641712,
+    "J.Lane": 0.07754010695187166,
+    "M.Andrews": 0.16042780748663102,
+    "M.Hibner": 0.0427807486631016,
+    "R.Bateman": 0.11497326203208556,
+    "Z.Flowers": 0.2620320855614973
+   }
+  },
+  "BUF": {
+   "carry_share": {
+    "D.Moore": 0.01643835616438356,
+    "J.Allen": 0.12876712328767123,
+    "J.Cook": 0.7397260273972602,
+    "R.Davis": 0.06027397260273973,
+    "T.Johnson": 0.030136986301369864
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "13/32",
+    "def.epa_play": "17/32",
+    "def.epa_run": "27/32",
+    "def.explosive": "T-19/32",
+    "def.giveaways": "T-14/32",
+    "def.sack_rate": "20/32",
+    "def.success": "27/32",
+    "off.epa_dropback": "4/32",
+    "off.epa_play": "4/32",
+    "off.epa_run": "2/32",
+    "off.explosive": "3/32",
+    "off.giveaways": "26/32",
+    "off.plays_pg": "8/32",
+    "off.proe": "18/32",
+    "off.sack_rate": "7/32",
+    "off.success": "6/32"
+   },
+   "record": "11-2",
+   "starter": "J.Allen",
+   "target_share": {
+    "D.Kincaid": 0.14933333333333335,
+    "D.Knox": 0.07733333333333334,
+    "D.Moore": 0.17866666666666667,
+    "J.Cook": 0.072,
+    "J.Palmer": 0.034666666666666665,
+    "K.Coleman": 0.12266666666666666,
+    "K.Shakir": 0.20266666666666666,
+    "T.Johnson": 0.08266666666666667
+   }
+  },
+  "CAR": {
+   "carry_share": {
+    "A.Dillon": 0.053125,
+    "C.Hubbard": 0.803125,
+    "J.Brooks": 0.059375,
+    "T.Etienne": 0.065625
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "17/32",
+    "def.epa_play": "23/32",
+    "def.epa_run": "29/32",
+    "def.explosive": "13/32",
+    "def.giveaways": "6/32",
+    "def.sack_rate": "26/32",
+    "def.success": "18/32",
+    "off.epa_dropback": "11/32",
+    "off.epa_play": "7/32",
+    "off.epa_run": "1/32",
+    "off.explosive": "6/32",
+    "off.giveaways": "T-5/32",
+    "off.plays_pg": "3/32",
+    "off.proe": "7/32",
+    "off.sack_rate": "23/32",
+    "off.success": "14/32"
+   },
+   "record": "7-6",
+   "starter": "B.Young",
+   "target_share": {
+    "B.Tremayne": 0.03416856492027335,
+    "C.Hubbard": 0.11161731207289294,
+    "D.Waller": 0.11161731207289294,
+    "J.Coker": 0.1845102505694761,
+    "J.Metchie": 0.0683371298405467,
+    "M.Evans": 0.06150341685649203,
+    "T.McMillan": 0.2528473804100228,
+    "T.Tremble": 0.11389521640091116
+   }
+  },
+  "CHI": {
+   "carry_share": {
+    "C.Williams": 0.029490616621983913,
+    "D.Swift": 0.5067024128686327,
+    "K.Monangai": 0.29222520107238603,
+    "R.Johnson": 0.0777479892761394,
+    "S.Ahmed": 0.04825737265415549
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "4/32",
+    "def.epa_play": "8/32",
+    "def.epa_run": "26/32",
+    "def.explosive": "21/32",
+    "def.giveaways": "T-14/32",
+    "def.sack_rate": "7/32",
+    "def.success": "7/32",
+    "off.epa_dropback": "12/32",
+    "off.epa_play": "11/32",
+    "off.epa_run": "12/32",
+    "off.explosive": "14/32",
+    "off.giveaways": "27/32",
+    "off.plays_pg": "1/32",
+    "off.proe": "12/32",
+    "off.sack_rate": "13/32",
+    "off.success": "8/32"
+   },
+   "record": "11-2",
+   "starter": "C.Williams",
+   "target_share": {
+    "C.Kmet": 0.03414634146341464,
+    "C.Loveland": 0.14878048780487804,
+    "D.Swift": 0.0975609756097561,
+    "K.Raymond": 0.14878048780487804,
+    "L.Burden": 0.2121951219512195,
+    "R.Odunze": 0.1878048780487805,
+    "S.Roush": 0.03902439024390244,
+    "Z.Thomas": 0.03902439024390244
+   }
+  },
+  "CIN": {
+   "carry_share": {
+    "C.Brown": 0.5735849056603773,
+    "J.Burrow": 0.04905660377358491,
+    "S.Perine": 0.32075471698113206,
+    "T.Brooks": 0.04150943396226415
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "15/32",
+    "def.epa_play": "13/32",
+    "def.epa_run": "16/32",
+    "def.explosive": "24/32",
+    "def.giveaways": "T-9/32",
+    "def.sack_rate": "13/32",
+    "def.success": "19/32",
+    "off.epa_dropback": "3/32",
+    "off.epa_play": "5/32",
+    "off.epa_run": "20/32",
+    "off.explosive": "13/32",
+    "off.giveaways": "T-10/32",
+    "off.plays_pg": "17/32",
+    "off.proe": "1/32",
+    "off.sack_rate": "9/32",
+    "off.success": "4/32"
+   },
+   "record": "9-4",
+   "starter": "J.Burrow",
+   "target_share": {
+    "C.Brown": 0.15982721382289417,
+    "D.Meyers": 0.07127429805615551,
+    "D.Sample": 0.03455723542116631,
+    "J.Chase": 0.28509719222462204,
+    "J.Endries": 0.032397408207343416,
+    "M.Gesicki": 0.08855291576673865,
+    "S.Perine": 0.04319654427645788,
+    "T.Higgins": 0.17926565874730022
+   }
+  },
+  "CLE": {
+   "carry_share": {
+    "D.Sampson": 0.1232876712328767,
+    "D.Watson": 0.08904109589041095,
+    "K.Concepcion": 0.0410958904109589,
+    "Q.Judkins": 0.5136986301369864,
+    "R.Sanders": 0.1267123287671233
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "10/32",
+    "def.epa_play": "9/32",
+    "def.epa_run": "10/32",
+    "def.explosive": "30/32",
+    "def.giveaways": "T-18/32",
+    "def.sack_rate": "5/32",
+    "def.success": "5/32",
+    "off.epa_dropback": "17/32",
+    "off.epa_play": "22/32",
+    "off.epa_run": "27/32",
+    "off.explosive": "26/32",
+    "off.giveaways": "13/32",
+    "off.plays_pg": "13/32",
+    "off.proe": "9/32",
+    "off.sack_rate": "31/32",
+    "off.success": "17/32"
+   },
+   "record": "8-5",
+   "starter": "S.Sanders",
+   "target_share": {
+    "D.Boston": 0.16461916461916462,
+    "D.Sampson": 0.08845208845208845,
+    "H.Fannin": 0.20884520884520885,
+    "J.Jeudy": 0.11302211302211303,
+    "K.Concepcion": 0.20638820638820637,
+    "Q.Judkins": 0.08353808353808354,
+    "R.Sanders": 0.029484029484029485,
+    "T.Wallace": 0.029484029484029485
+   }
+  },
+  "DAL": {
+   "carry_share": {
+    "D.Prescott": 0.025,
+    "J.Corbin": 0.03125,
+    "J.Williams": 0.721875,
+    "K.Miller": 0.021875,
+    "T.Goodson": 0.125
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "30/32",
+    "def.epa_play": "32/32",
+    "def.epa_run": "32/32",
+    "def.explosive": "25/32",
+    "def.giveaways": "T-29/32",
+    "def.sack_rate": "12/32",
+    "def.success": "31/32",
+    "off.epa_dropback": "5/32",
+    "off.epa_play": "3/32",
+    "off.epa_run": "7/32",
+    "off.explosive": "21/32",
+    "off.giveaways": "T-14/32",
+    "off.plays_pg": "2/32",
+    "off.proe": "8/32",
+    "off.sack_rate": "2/32",
+    "off.success": "3/32"
+   },
+   "record": "5-8",
+   "starter": "D.Prescott",
+   "target_share": {
+    "B.Spann-Ford": 0.06382978723404255,
+    "C.Lamb": 0.3276595744680851,
+    "G.Pickens": 0.225531914893617,
+    "J.Ferguson": 0.0574468085106383,
+    "J.Mingo": 0.023404255319148935,
+    "J.Williams": 0.08297872340425531,
+    "K.Turpin": 0.029787234042553193,
+    "R.Flournoy": 0.12978723404255318
+   }
+  },
+  "DEN": {
+   "carry_share": {
+    "B.Nix": 0.08176100628930817,
+    "J.Coleman": 0.3710691823899371,
+    "J.Dobbins": 0.3113207547169811,
+    "R.Harvey": 0.09433962264150944,
+    "T.Badie": 0.050314465408805034
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "9/32",
+    "def.epa_play": "10/32",
+    "def.epa_run": "12/32",
+    "def.explosive": "10/32",
+    "def.giveaways": "T-18/32",
+    "def.sack_rate": "11/32",
+    "def.success": "4/32",
+    "off.epa_dropback": "20/32",
+    "off.epa_play": "16/32",
+    "off.epa_run": "18/32",
+    "off.explosive": "28/32",
+    "off.giveaways": "T-5/32",
+    "off.plays_pg": "15/32",
+    "off.proe": "10/32",
+    "off.sack_rate": "3/32",
+    "off.success": "27/32"
+   },
+   "record": "10-3",
+   "starter": "B.Nix",
+   "target_share": {
+    "C.Sutton": 0.16161616161616163,
+    "E.Engram": 0.10606060606060606,
+    "J.Coleman": 0.07828282828282829,
+    "J.Waddle": 0.19444444444444445,
+    "M.Mims": 0.05303030303030303,
+    "P.Bryant": 0.10858585858585859,
+    "R.Harvey": 0.10101010101010101,
+    "T.Franklin": 0.05555555555555555
+   }
+  },
+  "DET": {
+   "carry_share": {
+    "I.Pacheco": 0.041666666666666664,
+    "J.Gibbs": 0.725,
+    "J.Goff": 0.041666666666666664,
+    "S.Vaki": 0.1638888888888889
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "22/32",
+    "def.epa_play": "25/32",
+    "def.epa_run": "18/32",
+    "def.explosive": "12/32",
+    "def.giveaways": "T-24/32",
+    "def.sack_rate": "4/32",
+    "def.success": "25/32",
+    "off.epa_dropback": "2/32",
+    "off.epa_play": "2/32",
+    "off.epa_run": "4/32",
+    "off.explosive": "1/32",
+    "off.giveaways": "T-1/32",
+    "off.plays_pg": "9/32",
+    "off.proe": "11/32",
+    "off.sack_rate": "11/32",
+    "off.success": "2/32"
+   },
+   "record": "10-3",
+   "starter": "J.Goff",
+   "target_share": {
+    "A.St. Brown": 0.3035294117647059,
+    "B.Wright": 0.02823529411764706,
+    "I.TeSlaa": 0.08,
+    "J.Gibbs": 0.16,
+    "J.Williams": 0.18352941176470589,
+    "S.LaPorta": 0.17647058823529413,
+    "S.Vaki": 0.03764705882352941,
+    "T.Conklin": 0.01411764705882353
+   }
+  },
+  "GB": {
+   "carry_share": {
+    "C.Brooks": 0.07636363636363637,
+    "J.Jacobs": 0.26545454545454544,
+    "K.Johnson": 0.23636363636363636,
+    "M.Lloyd": 0.22545454545454546,
+    "P.Strong": 0.09090909090909091
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "12/32",
+    "def.epa_play": "12/32",
+    "def.epa_run": "15/32",
+    "def.explosive": "8/32",
+    "def.giveaways": "1/32",
+    "def.sack_rate": "15/32",
+    "def.success": "26/32",
+    "off.epa_dropback": "9/32",
+    "off.epa_play": "12/32",
+    "off.epa_run": "31/32",
+    "off.explosive": "5/32",
+    "off.giveaways": "19/32",
+    "off.plays_pg": "23/32",
+    "off.proe": "3/32",
+    "off.sack_rate": "12/32",
+    "off.success": "22/32"
+   },
+   "record": "7-6",
+   "starter": "J.Love",
+   "target_share": {
+    "B.Melton": 0.035398230088495575,
+    "C.Brooks": 0.035398230088495575,
+    "C.Watson": 0.2234513274336283,
+    "J.Jacobs": 0.04424778761061947,
+    "M.Golden": 0.26991150442477874,
+    "M.Lloyd": 0.046460176991150445,
+    "S.Williams": 0.05309734513274336,
+    "T.Kraft": 0.14823008849557523
+   }
+  },
+  "HOU": {
+   "carry_share": {
+    "C.Stroud": 0.043333333333333335,
+    "D.Montgomery": 0.32666666666666666,
+    "E.Demercado": 0.06,
+    "J.Jordan": 0.06,
+    "W.Marks": 0.45666666666666667
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "14/32",
+    "def.epa_play": "14/32",
+    "def.epa_run": "24/32",
+    "def.explosive": "22/32",
+    "def.giveaways": "T-26/32",
+    "def.sack_rate": "3/32",
+    "def.success": "6/32",
+    "off.epa_dropback": "8/32",
+    "off.epa_play": "10/32",
+    "off.epa_run": "28/32",
+    "off.explosive": "16/32",
+    "off.giveaways": "T-1/32",
+    "off.plays_pg": "6/32",
+    "off.proe": "5/32",
+    "off.sack_rate": "8/32",
+    "off.success": "20/32"
+   },
+   "record": "5-8",
+   "starter": "C.Stroud",
+   "target_share": {
+    "D.Schultz": 0.14035087719298245,
+    "J.Noel": 0.05043859649122807,
+    "K.Boutte": 0.06798245614035088,
+    "M.Harrison": 0.06359649122807018,
+    "N.Collins": 0.18421052631578946,
+    "T.Dell": 0.07017543859649122,
+    "W.Marks": 0.08114035087719298,
+    "X.Hutchinson": 0.16885964912280702
+   }
+  },
+  "IND": {
+   "carry_share": {
+    "A.Richardson": 0.05113636363636364,
+    "D.Giddens": 0.03125,
+    "D.Jones": 0.03977272727272727,
+    "J.Taylor": 0.6818181818181818,
+    "S.McGowan": 0.16477272727272727
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "16/32",
+    "def.epa_play": "16/32",
+    "def.epa_run": "28/32",
+    "def.explosive": "32/32",
+    "def.giveaways": "T-26/32",
+    "def.sack_rate": "10/32",
+    "def.success": "11/32",
+    "off.epa_dropback": "32/32",
+    "off.epa_play": "30/32",
+    "off.epa_run": "9/32",
+    "off.explosive": "18/32",
+    "off.giveaways": "T-28/32",
+    "off.plays_pg": "14/32",
+    "off.proe": "26/32",
+    "off.sack_rate": "17/32",
+    "off.success": "28/32"
+   },
+   "record": "4-9",
+   "starter": "A.Richardson",
+   "target_share": {
+    "A.Dulin": 0.04639175257731959,
+    "A.Gould": 0.03865979381443299,
+    "D.Burks": 0.041237113402061855,
+    "J.Downs": 0.14690721649484537,
+    "J.Taylor": 0.13659793814432988,
+    "K.Allen": 0.14948453608247422,
+    "L.Treadwell": 0.11082474226804123,
+    "T.Warren": 0.1958762886597938
+   }
+  },
+  "JAX": {
+   "carry_share": {
+    "A.Abdullah": 0.12684365781710916,
+    "B.Tuten": 0.5250737463126843,
+    "C.Rodriguez": 0.24188790560471976,
+    "J.Dobbins": 0.02654867256637168,
+    "T.Lawrence": 0.0471976401179941
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "5/32",
+    "def.epa_play": "2/32",
+    "def.epa_run": "1/32",
+    "def.explosive": "5/32",
+    "def.giveaways": "T-9/32",
+    "def.sack_rate": "28/32",
+    "def.success": "3/32",
+    "off.epa_dropback": "7/32",
+    "off.epa_play": "8/32",
+    "off.epa_run": "11/32",
+    "off.explosive": "10/32",
+    "off.giveaways": "T-14/32",
+    "off.plays_pg": "21/32",
+    "off.proe": "17/32",
+    "off.sack_rate": "5/32",
+    "off.success": "10/32"
+   },
+   "record": "9-4",
+   "starter": "T.Lawrence",
+   "target_share": {
+    "B.Strange": 0.12373737373737374,
+    "B.Tuten": 0.06060606060606061,
+    "Bri.Thomas": 0.09595959595959595,
+    "J.Cameron": 0.10858585858585859,
+    "J.Meyers": 0.2222222222222222,
+    "N.Boerkircher": 0.047979797979797977,
+    "P.Washington": 0.20454545454545456,
+    "T.Hunter": 0.04040404040404041
+   }
+  },
+  "KC": {
+   "carry_share": {
+    "E.Johnson": 0.28846153846153844,
+    "J.Ott": 0.02564102564102564,
+    "K.Walker": 0.6346153846153846,
+    "P.Mahomes": 0.022435897435897436
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "2/32",
+    "def.epa_play": "4/32",
+    "def.epa_run": "7/32",
+    "def.explosive": "3/32",
+    "def.giveaways": "17/32",
+    "def.sack_rate": "23/32",
+    "def.success": "8/32",
+    "off.epa_dropback": "6/32",
+    "off.epa_play": "6/32",
+    "off.epa_run": "6/32",
+    "off.explosive": "4/32",
+    "off.giveaways": "T-5/32",
+    "off.plays_pg": "18/32",
+    "off.proe": "2/32",
+    "off.sack_rate": "1/32",
+    "off.success": "7/32"
+   },
+   "record": "9-4",
+   "starter": "P.Mahomes",
+   "target_share": {
+    "C.Allen": 0.06220095693779904,
+    "E.Johnson": 0.08133971291866028,
+    "J.Downs": 0.06937799043062201,
+    "K.Walker": 0.10526315789473684,
+    "N.Gray": 0.07894736842105263,
+    "R.Rice": 0.14354066985645933,
+    "T.Kelce": 0.19617224880382775,
+    "X.Worthy": 0.1507177033492823
+   }
+  },
+  "LA": {
+   "carry_share": {
+    "B.Corum": 0.45706371191135736,
+    "K.Williams": 0.44598337950138506,
+    "P.Nacua": 0.019390581717451522,
+    "R.Rivers": 0.055401662049861494
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "7/32",
+    "def.epa_play": "5/32",
+    "def.epa_run": "4/32",
+    "def.explosive": "6/32",
+    "def.giveaways": "T-9/32",
+    "def.sack_rate": "31/32",
+    "def.success": "9/32",
+    "off.epa_dropback": "14/32",
+    "off.epa_play": "9/32",
+    "off.epa_run": "5/32",
+    "off.explosive": "17/32",
+    "off.giveaways": "T-20/32",
+    "off.plays_pg": "5/32",
+    "off.proe": "19/32",
+    "off.sack_rate": "6/32",
+    "off.success": "5/32"
+   },
+   "record": "7-6",
+   "starter": "M.Stafford",
+   "target_share": {
+    "B.Corum": 0.06150341685649203,
+    "C.Parkinson": 0.08428246013667426,
+    "D.Adams": 0.11161731207289294,
+    "K.Mumpfield": 0.0979498861047836,
+    "K.Williams": 0.13211845102505695,
+    "P.Nacua": 0.21184510250569477,
+    "T.Atwell": 0.04783599088838269,
+    "T.Higbee": 0.13211845102505695
+   }
+  },
+  "LAC": {
+   "carry_share": {
+    "J.Herbert": 0.046875,
+    "K.Mitchell": 0.165625,
+    "K.Vidal": 0.15625,
+    "O.Hampton": 0.6
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "25/32",
+    "def.epa_play": "22/32",
+    "def.epa_run": "25/32",
+    "def.explosive": "17/32",
+    "def.giveaways": "T-14/32",
+    "def.sack_rate": "21/32",
+    "def.success": "15/32",
+    "off.epa_dropback": "30/32",
+    "off.epa_play": "32/32",
+    "off.epa_run": "29/32",
+    "off.explosive": "25/32",
+    "off.giveaways": "32/32",
+    "off.plays_pg": "16/32",
+    "off.proe": "31/32",
+    "off.sack_rate": "32/32",
+    "off.success": "30/32"
+   },
+   "record": "2-11",
+   "starter": "J.Herbert",
+   "target_share": {
+    "C.Kolar": 0.07887323943661972,
+    "D.Njoku": 0.061971830985915494,
+    "K.Mitchell": 0.08169014084507042,
+    "K.Vidal": 0.07042253521126761,
+    "L.McConkey": 0.15211267605633802,
+    "O.Gadsden": 0.09859154929577464,
+    "Q.Johnston": 0.1352112676056338,
+    "T.Harris": 0.14929577464788732
+   }
+  },
+  "LV": {
+   "carry_share": {
+    "A.Jeanty": 0.5503355704697986,
+    "C.Heyward": 0.020134228187919462,
+    "D.Laube": 0.020134228187919462,
+    "K.Cousins": 0.02348993288590604,
+    "M.Washington": 0.3523489932885906
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "29/32",
+    "def.epa_play": "29/32",
+    "def.epa_run": "23/32",
+    "def.explosive": "31/32",
+    "def.giveaways": "T-7/32",
+    "def.sack_rate": "17/32",
+    "def.success": "32/32",
+    "off.epa_dropback": "15/32",
+    "off.epa_play": "20/32",
+    "off.epa_run": "32/32",
+    "off.explosive": "24/32",
+    "off.giveaways": "T-10/32",
+    "off.plays_pg": "12/32",
+    "off.proe": "22/32",
+    "off.sack_rate": "19/32",
+    "off.success": "26/32"
+   },
+   "record": "5-8",
+   "starter": "F.Mendoza",
+   "target_share": {
+    "A.Jeanty": 0.18306636155606407,
+    "B.Bowers": 0.18077803203661327,
+    "C.White": 0.04805491990846682,
+    "I.Thomas": 0.02288329519450801,
+    "J.Bech": 0.06178489702517163,
+    "J.Nailor": 0.09839816933638444,
+    "M.Mayer": 0.14645308924485126,
+    "T.Tucker": 0.17620137299771166
+   }
+  },
+  "MIA": {
+   "carry_share": {
+    "D.Achane": 0.11371237458193979,
+    "J.Wright": 0.1505016722408027,
+    "K.Allen": 0.07023411371237458,
+    "M.Willis": 0.04013377926421405,
+    "O.Gordon": 0.5384615384615384
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "28/32",
+    "def.epa_play": "27/32",
+    "def.epa_run": "17/32",
+    "def.explosive": "29/32",
+    "def.giveaways": "T-21/32",
+    "def.sack_rate": "30/32",
+    "def.success": "29/32",
+    "off.epa_dropback": "28/32",
+    "off.epa_play": "29/32",
+    "off.epa_run": "25/32",
+    "off.explosive": "27/32",
+    "off.giveaways": "T-14/32",
+    "off.plays_pg": "T-29/32",
+    "off.proe": "32/32",
+    "off.sack_rate": "28/32",
+    "off.success": "31/32"
+   },
+   "record": "1-12",
+   "starter": "K.McCord",
+   "target_share": {
+    "C.Bell": 0.12129380053908356,
+    "C.Douglas": 0.1725067385444744,
+    "G.Dulcich": 0.15633423180592992,
+    "J.Tolbert": 0.04582210242587601,
+    "K.Coleman": 0.10512129380053908,
+    "M.Washington": 0.15902964959568733,
+    "O.Gordon": 0.07277628032345014,
+    "W.Kacmarek": 0.0431266846361186
+   }
+  },
+  "MIN": {
+   "carry_share": {
+    "A.Jones": 0.5394736842105263,
+    "D.Claiborne": 0.019736842105263157,
+    "J.Mason": 0.35855263157894735,
+    "K.Cousins": 0.01644736842105263
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "1/32",
+    "def.epa_play": "1/32",
+    "def.epa_run": "9/32",
+    "def.explosive": "14/32",
+    "def.giveaways": "4/32",
+    "def.sack_rate": "1/32",
+    "def.success": "2/32",
+    "off.epa_dropback": "24/32",
+    "off.epa_play": "27/32",
+    "off.epa_run": "23/32",
+    "off.explosive": "15/32",
+    "off.giveaways": "18/32",
+    "off.plays_pg": "25/32",
+    "off.proe": "6/32",
+    "off.sack_rate": "20/32",
+    "off.success": "25/32"
+   },
+   "record": "10-3",
+   "starter": "K.Cousins",
+   "target_share": {
+    "A.Jones": 0.08717948717948718,
+    "G.Bartholomew": 0.04358974358974359,
+    "J.Addison": 0.12051282051282051,
+    "J.Jefferson": 0.3076923076923077,
+    "J.Jennings": 0.04358974358974359,
+    "M.Price": 0.04871794871794872,
+    "T.Felton": 0.07179487179487179,
+    "T.Hockenson": 0.17692307692307693
+   }
+  },
+  "NE": {
+   "carry_share": {
+    "C.Kiner": 0.2532467532467532,
+    "D.Maye": 0.032467532467532464,
+    "L.Larison": 0.025974025974025976,
+    "R.Stevenson": 0.5064935064935064,
+    "T.Henderson": 0.16883116883116883
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "19/32",
+    "def.epa_play": "15/32",
+    "def.epa_run": "6/32",
+    "def.explosive": "23/32",
+    "def.giveaways": "T-9/32",
+    "def.sack_rate": "16/32",
+    "def.success": "14/32",
+    "off.epa_dropback": "13/32",
+    "off.epa_play": "13/32",
+    "off.epa_run": "22/32",
+    "off.explosive": "7/32",
+    "off.giveaways": "T-30/32",
+    "off.plays_pg": "24/32",
+    "off.proe": "13/32",
+    "off.sack_rate": "24/32",
+    "off.success": "12/32"
+   },
+   "record": "7-6",
+   "starter": "T.DeVito",
+   "target_share": {
+    "A.Brown": 0.07046070460704607,
+    "D.Douglas": 0.17073170731707318,
+    "E.Chism": 0.07317073170731707,
+    "E.Raridon": 0.08943089430894309,
+    "H.Henry": 0.14363143631436315,
+    "M.Hollins": 0.13279132791327913,
+    "R.Doubs": 0.08943089430894309,
+    "R.Stevenson": 0.13008130081300814
+   }
+  },
+  "NO": {
+   "carry_share": {
+    "A.Estime": 0.16887417218543047,
+    "A.Kamara": 0.16887417218543047,
+    "K.Miller": 0.18874172185430463,
+    "T.Etienne": 0.31456953642384106,
+    "T.Shough": 0.06291390728476821
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "26/32",
+    "def.epa_play": "28/32",
+    "def.epa_run": "31/32",
+    "def.explosive": "26/32",
+    "def.giveaways": "T-29/32",
+    "def.sack_rate": "8/32",
+    "def.success": "24/32",
+    "off.epa_dropback": "22/32",
+    "off.epa_play": "23/32",
+    "off.epa_run": "30/32",
+    "off.explosive": "30/32",
+    "off.giveaways": "T-28/32",
+    "off.plays_pg": "4/32",
+    "off.proe": "14/32",
+    "off.sack_rate": "18/32",
+    "off.success": "24/32"
+   },
+   "record": "3-10",
+   "starter": "S.Rattler",
+   "target_share": {
+    "A.Kamara": 0.08874458874458875,
+    "B.Lance": 0.05411255411255411,
+    "C.Olave": 0.2857142857142857,
+    "D.Vele": 0.16883116883116883,
+    "J.Johnson": 0.11471861471861472,
+    "J.Tyson": 0.0735930735930736,
+    "N.Fant": 0.06926406926406926,
+    "T.Etienne": 0.06060606060606061
+   }
+  },
+  "NYG": {
+   "carry_share": {
+    "C.Skattebo": 0.47678018575851394,
+    "D.Singletary": 0.18885448916408668,
+    "J.Winston": 0.058823529411764705,
+    "N.Harris": 0.09907120743034056,
+    "T.Tracy": 0.07120743034055728
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "21/32",
+    "def.epa_play": "20/32",
+    "def.epa_run": "11/32",
+    "def.explosive": "15/32",
+    "def.giveaways": "T-18/32",
+    "def.sack_rate": "24/32",
+    "def.success": "16/32",
+    "off.epa_dropback": "16/32",
+    "off.epa_play": "15/32",
+    "off.epa_run": "21/32",
+    "off.explosive": "23/32",
+    "off.giveaways": "25/32",
+    "off.plays_pg": "10/32",
+    "off.proe": "21/32",
+    "off.sack_rate": "27/32",
+    "off.success": "19/32"
+   },
+   "record": "7-5-1",
+   "starter": "J.McCarthy",
+   "target_share": {
+    "C.Skattebo": 0.06175771971496437,
+    "D.Mooney": 0.1021377672209026,
+    "D.Singletary": 0.03800475059382423,
+    "I.Likely": 0.2589073634204275,
+    "M.Fields": 0.1496437054631829,
+    "M.Nabers": 0.2826603325415677,
+    "T.Johnson": 0.030878859857482184,
+    "T.Tracy": 0.019002375296912115
+   }
+  },
+  "NYJ": {
+   "carry_share": {
+    "B.Allen": 0.5356037151702786,
+    "B.Hall": 0.3684210526315789,
+    "G.Smith": 0.018575851393188854,
+    "I.Davis": 0.04643962848297214,
+    "I.Williams": 0.015479876160990712
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "24/32",
+    "def.epa_play": "24/32",
+    "def.epa_run": "22/32",
+    "def.explosive": "T-19/32",
+    "def.giveaways": "T-21/32",
+    "def.sack_rate": "2/32",
+    "def.success": "28/32",
+    "off.epa_dropback": "18/32",
+    "off.epa_play": "19/32",
+    "off.epa_run": "19/32",
+    "off.explosive": "11/32",
+    "off.giveaways": "T-5/32",
+    "off.plays_pg": "T-26/32",
+    "off.proe": "25/32",
+    "off.sack_rate": "25/32",
+    "off.success": "11/32"
+   },
+   "record": "4-9",
+   "starter": "G.Smith",
+   "target_share": {
+    "A.Mitchell": 0.14511873350923482,
+    "B.Allen": 0.08179419525065963,
+    "B.Hall": 0.079155672823219,
+    "G.Wilson": 0.2532981530343008,
+    "I.Williams": 0.0633245382585752,
+    "K.Sadiq": 0.10554089709762533,
+    "M.Taylor": 0.10554089709762533,
+    "O.Cooper": 0.07651715039577836
+   }
+  },
+  "PHI": {
+   "carry_share": {
+    "D.Pierce": 0.14015151515151514,
+    "E.Mitchell": 0.06439393939393939,
+    "S.Barkley": 0.4318181818181818,
+    "T.Bigsby": 0.11363636363636363,
+    "W.Shipley": 0.15151515151515152
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "27/32",
+    "def.epa_play": "26/32",
+    "def.epa_run": "30/32",
+    "def.explosive": "16/32",
+    "def.giveaways": "32/32",
+    "def.sack_rate": "18/32",
+    "def.success": "17/32",
+    "off.epa_dropback": "29/32",
+    "off.epa_play": "31/32",
+    "off.epa_run": "26/32",
+    "off.explosive": "31/32",
+    "off.giveaways": "T-14/32",
+    "off.plays_pg": "32/32",
+    "off.proe": "20/32",
+    "off.sack_rate": "29/32",
+    "off.success": "32/32"
+   },
+   "record": "4-9",
+   "starter": "J.Milton",
+   "target_share": {
+    "D.Cooper": 0.12051282051282051,
+    "D.Goedert": 0.11282051282051282,
+    "D.Smith": 0.20256410256410257,
+    "D.Wicks": 0.08205128205128205,
+    "E.Mitchell": 0.035897435897435895,
+    "M.Lemon": 0.18717948717948718,
+    "S.Barkley": 0.03333333333333333,
+    "Z.Ertz": 0.038461538461538464
+   }
+  },
+  "PIT": {
+   "carry_share": {
+    "J.Warren": 0.6348122866894198,
+    "L.Nichols": 0.034129692832764506,
+    "P.Freiermuth": 0.017064846416382253,
+    "R.Dowdle": 0.25597269624573377,
+    "T.Homer": 0.020477815699658702
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "8/32",
+    "def.epa_play": "6/32",
+    "def.epa_run": "2/32",
+    "def.explosive": "7/32",
+    "def.giveaways": "T-7/32",
+    "def.sack_rate": "14/32",
+    "def.success": "10/32",
+    "off.epa_dropback": "25/32",
+    "off.epa_play": "25/32",
+    "off.epa_run": "14/32",
+    "off.explosive": "12/32",
+    "off.giveaways": "T-5/32",
+    "off.plays_pg": "22/32",
+    "off.proe": "16/32",
+    "off.sack_rate": "22/32",
+    "off.success": "29/32"
+   },
+   "record": "8-5",
+   "starter": "M.Rudolph",
+   "target_share": {
+    "D.Metcalf": 0.22493887530562348,
+    "D.Washington": 0.09290953545232274,
+    "G.Bernard": 0.15403422982885084,
+    "J.Warren": 0.13691931540342298,
+    "M.Pittman": 0.04156479217603912,
+    "P.Freiermuth": 0.13202933985330073,
+    "R.Dowdle": 0.07090464547677261,
+    "R.Wilson": 0.08312958435207823
+   }
+  },
+  "SEA": {
+   "carry_share": {
+    "E.Wilson": 0.3708791208791209,
+    "G.Holani": 0.10164835164835165,
+    "J.Price": 0.17582417582417584,
+    "V.Jones": 0.03021978021978022,
+    "Z.Charbonnet": 0.2692307692307692
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "3/32",
+    "def.epa_play": "3/32",
+    "def.epa_run": "3/32",
+    "def.explosive": "1/32",
+    "def.giveaways": "T-9/32",
+    "def.sack_rate": "6/32",
+    "def.success": "1/32",
+    "off.epa_dropback": "10/32",
+    "off.epa_play": "14/32",
+    "off.epa_run": "24/32",
+    "off.explosive": "20/32",
+    "off.giveaways": "T-20/32",
+    "off.plays_pg": "19/32",
+    "off.proe": "29/32",
+    "off.sack_rate": "26/32",
+    "off.success": "13/32"
+   },
+   "record": "8-5",
+   "starter": "S.Darnold",
+   "target_share": {
+    "A.Barner": 0.14488636363636365,
+    "C.Kupp": 0.11931818181818182,
+    "G.Holani": 0.04261363636363636,
+    "J.Price": 0.048295454545454544,
+    "J.Smith-Njigba": 0.3664772727272727,
+    "R.Shaheed": 0.11079545454545454,
+    "T.Horton": 0.056818181818181816,
+    "Z.Charbonnet": 0.036931818181818184
+   }
+  },
+  "SF": {
+   "carry_share": {
+    "B.Purdy": 0.06060606060606061,
+    "C.McCaffrey": 0.5181818181818182,
+    "D.Samuel": 0.06060606060606061,
+    "J.James": 0.030303030303030304,
+    "K.Black": 0.30303030303030304
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "11/32",
+    "def.epa_play": "11/32",
+    "def.epa_run": "5/32",
+    "def.explosive": "2/32",
+    "def.giveaways": "3/32",
+    "def.sack_rate": "19/32",
+    "def.success": "13/32",
+    "off.epa_dropback": "1/32",
+    "off.epa_play": "1/32",
+    "off.epa_run": "3/32",
+    "off.explosive": "2/32",
+    "off.giveaways": "4/32",
+    "off.plays_pg": "31/32",
+    "off.proe": "4/32",
+    "off.sack_rate": "4/32",
+    "off.success": "1/32"
+   },
+   "record": "12-1",
+   "starter": "B.Purdy",
+   "target_share": {
+    "C.McCaffrey": 0.18733509234828497,
+    "D.Samuel": 0.11345646437994723,
+    "G.Kittle": 0.21635883905013192,
+    "J.Watkins": 0.052770448548812667,
+    "K.Allen": 0.0633245382585752,
+    "K.Black": 0.029023746701846966,
+    "K.Juszczyk": 0.044854881266490766,
+    "M.Evans": 0.16886543535620052
+   }
+  },
+  "TB": {
+   "carry_share": {
+    "B.Irving": 0.6977401129943502,
+    "B.Mayfield": 0.01977401129943503,
+    "K.Gainwell": 0.18926553672316385,
+    "S.Tucker": 0.05367231638418079,
+    "T.Johnson": 0.014124293785310734
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "6/32",
+    "def.epa_play": "7/32",
+    "def.epa_run": "14/32",
+    "def.explosive": "9/32",
+    "def.giveaways": "2/32",
+    "def.sack_rate": "29/32",
+    "def.success": "12/32",
+    "off.epa_dropback": "26/32",
+    "off.epa_play": "24/32",
+    "off.epa_run": "10/32",
+    "off.explosive": "22/32",
+    "off.giveaways": "T-20/32",
+    "off.plays_pg": "7/32",
+    "off.proe": "30/32",
+    "off.sack_rate": "30/32",
+    "off.success": "21/32"
+   },
+   "record": "5-8",
+   "starter": "B.Mayfield",
+   "target_share": {
+    "B.Irving": 0.10904255319148937,
+    "B.Sharp": 0.026595744680851064,
+    "C.Godwin": 0.14361702127659576,
+    "C.Otton": 0.1675531914893617,
+    "E.Egbuka": 0.2154255319148936,
+    "K.Gainwell": 0.0797872340425532,
+    "T.Hurst": 0.13297872340425532,
+    "T.Johnson": 0.0797872340425532
+   }
+  },
+  "TEN": {
+   "carry_share": {
+    "C.Ward": 0.053691275167785234,
+    "M.Carter": 0.02348993288590604,
+    "N.Singleton": 0.030201342281879196,
+    "T.Pollard": 0.7986577181208053,
+    "T.Spears": 0.0738255033557047
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "32/32",
+    "def.epa_play": "31/32",
+    "def.epa_run": "19/32",
+    "def.explosive": "28/32",
+    "def.giveaways": "T-21/32",
+    "def.sack_rate": "25/32",
+    "def.success": "30/32",
+    "off.epa_dropback": "23/32",
+    "off.epa_play": "21/32",
+    "off.epa_run": "17/32",
+    "off.explosive": "29/32",
+    "off.giveaways": "T-10/32",
+    "off.plays_pg": "T-26/32",
+    "off.proe": "27/32",
+    "off.sack_rate": "14/32",
+    "off.success": "9/32"
+   },
+   "record": "2-11",
+   "starter": "C.Ward",
+   "target_share": {
+    "C.Dike": 0.0775,
+    "C.Ridley": 0.0525,
+    "C.Tate": 0.2125,
+    "D.Bellinger": 0.0675,
+    "E.Ayomanor": 0.1225,
+    "G.Helm": 0.125,
+    "T.Pollard": 0.1075,
+    "W.Robinson": 0.135
+   }
+  },
+  "WAS": {
+   "carry_share": {
+    "A.Ekeler": 0.18430034129692832,
+    "J.Croskey-Merritt": 0.4197952218430034,
+    "J.Daniels": 0.04436860068259386,
+    "K.Allen": 0.040955631399317405,
+    "R.White": 0.2525597269624573
+   },
+   "games": 13,
+   "ranks": {
+    "def.epa_dropback": "18/32",
+    "def.epa_play": "18/32",
+    "def.epa_run": "8/32",
+    "def.explosive": "4/32",
+    "def.giveaways": "5/32",
+    "def.sack_rate": "32/32",
+    "def.success": "20/32",
+    "off.epa_dropback": "21/32",
+    "off.epa_play": "18/32",
+    "off.epa_run": "13/32",
+    "off.explosive": "19/32",
+    "off.giveaways": "3/32",
+    "off.plays_pg": "20/32",
+    "off.proe": "15/32",
+    "off.sack_rate": "15/32",
+    "off.success": "18/32"
+   },
+   "record": "6-6-1",
+   "starter": "J.Daniels",
+   "target_share": {
+    "A.Ekeler": 0.05912596401028278,
+    "A.Williams": 0.14395886889460155,
+    "C.Okonkwo": 0.16195372750642673,
+    "D.Brown": 0.04884318766066838,
+    "R.White": 0.06683804627249357,
+    "S.Diggs": 0.21079691516709512,
+    "T.Burks": 0.08740359897172237,
+    "T.McLaurin": 0.07197943444730077
+   }
+  }
+ },
+ "through_week": 14
+}

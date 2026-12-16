@@ -181,6 +181,17 @@ def write_nfl_current(season_dir: Path) -> None:
     missing = [r["path"] for r in rows if r["path"].endswith(".md") and Path(r["path"]).with_suffix(".json").as_posix() not in {x["path"] for x in profiles}]
     if missing:
         lines += ["", "Profiles without recognized JSON metadata: " + ", ".join(missing) + ". Inspect directly; no week inferred."]
+    current = sorted((season_dir / "current").glob("*.md"))
+    lines += ["", "## Current-season profiles", "",
+              "Written weekly from the generated data/<team>.md (NFL-OPERATING-GUIDE.md §2); the release profiles above stay as the October baseline.", ""]
+    if current:
+        lines += ["| Profile | Data line |", "|---|---|"]
+        for path in current:
+            head = path.read_text(encoding="utf-8").splitlines()[:4]
+            data_line = next((l.strip("_ ") for l in head if l.startswith("_Data:")), "UNVERIFIED: no _Data line")
+            lines.append(f"| [{path.stem}](current/{path.name}) | {clean(data_line)} |")
+    else:
+        lines.append("- None yet.")
     lines += ["", "## Provider windows stated in profiles", ""]
     grouped = {}
     for row in profiles:
@@ -215,7 +226,7 @@ def active_files(root: Path):
         for season in sorted((engine / "team_profiles").glob("*")):
             if not season.is_dir() or not re.fullmatch(r"\d{4}(?:-\d{2})?", season.name):
                 continue
-            for pattern in ("*.md", "*.json", "data/*.md", "ratings/*.json", "ratings/*.md",
+            for pattern in ("*.md", "*.json", "data/*.md", "current/*.md", "ratings/*.json", "ratings/*.md",
                             "sources/*manifest*.json", "sources/*VERIFICATION.md"):
                 yield from season.glob(pattern)
             if engine_name == "nba_reasoning_engine":
