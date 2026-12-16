@@ -1,0 +1,191 @@
+{
+  "season": 2026,
+  "batch": "20261216T224426Z",
+  "generated_at": "2026-12-16T22:44:26.092698+00:00",
+  "captures": [
+    {
+      "key": "nflverse-pbp-2026",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "batch": "20261216T224426Z",
+      "final_host": "release-assets.githubusercontent.com",
+      "retrieved_at": "2026-12-16T22:44:26.093208+00:00",
+      "bytes": 14545238,
+      "sha256": "b4a25e9ab660f2bd4d1574ba2ce68342e76fe455b4d6453142affbbcc384a2fb",
+      "file": "nflverse-pbp-2026-2026-12-16.csv.gz"
+    },
+    {
+      "key": "nflverse-games",
+      "url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+      "batch": "20261216T224426Z",
+      "final_host": "raw.githubusercontent.com",
+      "retrieved_at": "2026-12-16T22:44:30.484508+00:00",
+      "bytes": 2195706,
+      "sha256": "fcef4f67c351e6f560d9ee070771c9ffddcd9fe901f030fd0cefaf10b52372d3",
+      "file": "nflverse-games-2026-12-16.csv"
+    },
+    {
+      "key": "ftn-charting",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.csv",
+      "batch": "20261216T224426Z",
+      "final_host": "release-assets.githubusercontent.com",
+      "retrieved_at": "2026-12-16T22:44:31.895253+00:00",
+      "bytes": 6037148,
+      "sha256": "55bc6bc52d875cd20aaaa697b85177019b6e880f18edd43f633cd2db0cca6377",
+      "file": "ftn-charting-2026-12-16.csv"
+    }
+  ],
+  "coverage": {
+    "season": 2026,
+    "weeks": {
+      "1": {
+        "game_type": "REG",
+        "scheduled": 16,
+        "final": 16,
+        "in_pbp": 16,
+        "last_gameday": "2026-09-14",
+        "complete": true
+      },
+      "2": {
+        "game_type": "REG",
+        "scheduled": 16,
+        "final": 16,
+        "in_pbp": 16,
+        "last_gameday": "2026-09-21",
+        "complete": true
+      },
+      "3": {
+        "game_type": "REG",
+        "scheduled": 16,
+        "final": 16,
+        "in_pbp": 16,
+        "last_gameday": "2026-09-28",
+        "complete": true
+      },
+      "4": {
+        "game_type": "REG",
+        "scheduled": 16,
+        "final": 16,
+        "in_pbp": 16,
+        "last_gameday": "2026-10-05",
+        "complete": true
+      },
+      "5": {
+        "game_type": "REG",
+        "scheduled": 15,
+        "final": 15,
+        "in_pbp": 15,
+        "last_gameday": "2026-10-12",
+        "complete": true
+      },
+      "6": {
+        "game_type": "REG",
+        "scheduled": 14,
+        "final": 14,
+        "in_pbp": 14,
+        "last_gameday": "2026-10-19",
+        "complete": true
+      },
+      "7": {
+        "game_type": "REG",
+        "scheduled": 14,
+        "final": 14,
+        "in_pbp": 14,
+        "last_gameday": "2026-10-26",
+        "complete": true
+      },
+      "8": {
+        "game_type": "REG",
+        "scheduled": 14,
+        "final": 14,
+        "in_pbp": 14,
+        "last_gameday": "2026-11-02",
+        "complete": true
+      },
+      "9": {
+        "game_type": "REG",
+        "scheduled": 15,
+        "final": 15,
+        "in_pbp": 15,
+        "last_gameday": "2026-11-09",
+        "complete": true
+      },
+      "10": {
+        "game_type": "REG",
+        "scheduled": 14,
+        "final": 14,
+        "in_pbp": 14,
+        "last_gameday": "2026-11-16",
+        "complete": true
+      },
+      "11": {
+        "game_type": "REG",
+        "scheduled": 13,
+        "final": 13,
+        "in_pbp": 13,
+        "last_gameday": "2026-11-23",
+        "complete": true
+      },
+      "12": {
+        "game_type": "REG",
+        "scheduled": 16,
+        "final": 16,
+        "in_pbp": 16,
+        "last_gameday": "2026-11-30",
+        "complete": true
+      },
+      "13": {
+        "game_type": "REG",
+        "scheduled": 14,
+        "final": 14,
+        "in_pbp": 14,
+        "last_gameday": "2026-12-07",
+        "complete": true
+      },
+      "14": {
+        "game_type": "REG",
+        "scheduled": 15,
+        "final": 15,
+        "in_pbp": 15,
+        "last_gameday": "2026-12-14",
+        "complete": true
+      },
+      "15": {
+        "game_type": "REG",
+        "scheduled": 16,
+        "final": 0,
+        "in_pbp": 0,
+        "last_gameday": null,
+        "complete": false
+      },
+      "16": {
+        "game_type": "REG",
+        "scheduled": 16,
+        "final": 0,
+        "in_pbp": 0,
+        "last_gameday": null,
+        "complete": false
+      },
+      "17": {
+        "game_type": "REG",
+        "scheduled": 16,
+        "final": 0,
+        "in_pbp": 0,
+        "last_gameday": null,
+        "complete": false
+      },
+      "18": {
+        "game_type": "REG",
+        "scheduled": 16,
+        "final": 0,
+        "in_pbp": 0,
+        "last_gameday": null,
+        "complete": false
+      }
+    },
+    "latest_complete_week": 14,
+    "latest_week_with_results": 14,
+    "final_games_missing_from_pbp": [],
+    "pending_in_started_weeks": []
+  },
+  "errors": []
+}

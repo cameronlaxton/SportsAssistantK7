@@ -1,19 +1,14 @@
 # Changelog
 
-## 2026-12-16 - Scheduled refreshes
+## 2026-12-16 - Scheduled refreshes and current-season NFL profiles
 
-- Added `nfl_prediction_engine/build_nfl_data.py`, the NFL counterpart of the NBA data layer: per-team
-  `team_profiles/2026/data/<team>.md` (efficiency and style metrics with ranks, season and last 4; quarterback,
-  target and carry usage; next games), `data/CHANGES.md` and `data/state.json`, from nflverse captures. Tests added.
 - Added `nfl_prediction_engine/NFL-OPERATING-GUIDE.md` (§2 weekly profile update) and 32 written current-season
-  profiles in `team_profiles/2026/current/`, reviewed 2026-12-16 on data through Week 14. The October release
-  profiles stay as the hash-verified baseline. `freshness_manifest.py` inventories `current/*.md` and lists
-  them in NFL CURRENT.md.
-- Added `nfl_prediction_engine/update_nfl_data.py`, the NFL counterpart of `update_nba_data.py` for the raw
-  nflverse captures (play-by-play and games.csv), with tests. Unchanged captures are not saved again.
+  profiles in `team_profiles/2026/current/`, built on the `nfl_team_data.py` pages through Week 14. The October
+  release profiles stay as the hash-verified baseline. `freshness_manifest.py` inventories `current/*.md` and
+  lists them in NFL CURRENT.md.
 - Reran `update_nba_data.py` (fetched 2026-12-16T17:23:28-05:00). CHANGES.md flagged no identities, so
   identities keep their 2026-12-14 review.
-- Cam's PC runs the NBA refresh daily and the NFL capture refresh weekly as Claude desktop scheduled tasks;
+- Cam's PC runs the NBA refresh daily and the NFL refresh weekly (Tuesday) as Claude desktop scheduled tasks;
   each opens or updates a pull request and never merges.
 
 ## 2026-12-16 - NBA data refresh and current-season identities
@@ -35,6 +30,29 @@
 - Added results through December 13 to all 30 NBA identities using Pete Ratings.
   The NBA API was unreachable. Generated data, rotations, schedule and the tactical
   reviews below each form summary retain their October evidence dates.
+## 2026-12-14 — NFL data refresh through Week 14
+
+- **New `nfl_prediction_engine/update_nfl_data.py`:** the NFL counterpart of
+  `update_nba_data.py`. Downloads nflverse play-by-play, `games.csv` and FTN charting into
+  `team_profiles/<season>/sources/` under the capture_lib rules (bytes never replaced, per-file
+  `.metadata.json`, failed fetches recorded with an explicit last-known-good) and writes
+  `nflverse-source-manifest.json` with week-by-week coverage: scheduled, final and present in
+  play-by-play, the latest complete week and games still pending. Signed redirect URLs are not
+  recorded. Offline tests in `tests/test_update_nfl_data.py`.
+- **Captures 2026-12-14 (23:19 UTC):** 2026 play-by-play covers Weeks 1–14 (Week 14 Sunday
+  complete; Monday's PIT at JAX pending). Week 13 is the latest complete week. FTN charting
+  lags (Week 14: 1 game charted). The 2025 play-by-play capture from 2026-10-19 is unchanged.
+- **New `nfl_prediction_engine/nfl_team_data.py` (generated team data pages):** one page per
+  team in `team_profiles/2026/data/` plus `INDEX.md`, through Week 14, from nflverse only:
+  results against the closing spread and total, offensive and defensive efficiency with league
+  ranks (season and last 4 games), PROE, neutral tempo, sack/explosive/turnover rates, QB,
+  rushing and receiving usage with last-4 shares, FTN motion/play-action/four-man-rush rates
+  with games charted, and the next game with its schedule line. `update_nfl_data.py` rebuilds
+  them after each capture. Offline tests in `tests/test_nfl_team_data.py`.
+- **Written profiles not refreshed:** 30 remain on the Week 5 release (Weeks 1–4), SF and WAS on
+  Weeks 1–5; their provider inputs (Sumer, Sharp, NFL.com, team sites) are not reachable from
+  the cloud environment. The profiles README is part of the published release and stays as is;
+  INSTRUCTIONAL-GUIDE.md points to the data pages for current numbers.
 
 ## 2026-12-14 — Performance against the line, shared tools, public repository
 

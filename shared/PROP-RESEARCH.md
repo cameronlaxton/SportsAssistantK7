@@ -10,7 +10,7 @@ The tools are the same for every sport:
 
 | Step | NFL | NBA |
 |---|---|---|
-| 1. Fresh data | `nfl_prediction_engine/update_nfl_data.py`, then `build_nfl_data.py` (nflverse captures in `team_profiles/<season>/sources/`; team numbers in `data/`, written profiles in `current/`; NFL-OPERATING-GUIDE.md §2) | `nba_reasoning_engine/update_nba_data.py` |
+| 1. Fresh data | `nfl_prediction_engine/update_nfl_data.py` (nflverse play-by-play + `games.csv` captures in `nfl_prediction_engine/team_profiles/<season>/sources/`; prints the latest complete week and pending games, and rebuilds the team data pages in `nfl_prediction_engine/team_profiles/<season>/data/`) | `nba_reasoning_engine/update_nba_data.py` |
 | 2. Tagged game logs | `nfl_prediction_engine/nfl_game_logs.py` | `nba_reasoning_engine/nba_game_logs.py` |
 | 3. Performance vs the line | `shared/prop_research.py` | the same `shared/prop_research.py` |
 
@@ -52,10 +52,13 @@ invent evidence to fill a quota.
 python nfl_game_logs.py --pbp team_profiles/2026/sources/nflverse-pbp-2025-<date>.csv.gz team_profiles/2026/sources/nflverse-pbp-2026-<date>.csv.gz --games team_profiles/2026/sources/nflverse-games-<date>.csv --player G.Kittle --player "J.Daniels@WAS" --next 2026_15_WAS_SF --output review_artifacts/<slate>/game_logs.json
 ```
 
+The updater captures one season per run into `team_profiles/<season>/sources/`. The 2025
+play-by-play used above is the October 19 capture kept in `team_profiles/2026/sources/`; a later
+`update_nfl_data.py --season 2025` run would write to `team_profiles/2025/sources/` instead.
+
 Player selectors are play-by-play names (`G.Kittle`), `NAME@TEAM` when a name is shared, or a gsis
 id. Add older play-by-play seasons for a longer same-opponent history. Refresh the captures first
-if they predate the latest completed games: `python update_nfl_data.py` from `nfl_prediction_engine/`
-(free nflverse releases; KBA 10). It skips a capture whose bytes have not changed.
+if they predate the latest completed games (free nflverse releases; KBA 10).
 
 **NBA** (from `nba_reasoning_engine/`, after `update_nba_data.py`):
 
