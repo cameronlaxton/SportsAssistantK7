@@ -1,6 +1,6 @@
 # Current NFL profile coverage
 
-Inventory generated at: 2026-12-16T22:22:42.334811+00:00
+Inventory generated at: 2026-12-16T22:26:45.863837+00:00
 Published release as-of: 2026-10-07T12:54:19.137197+00:00
 
 Week below is the next fixture week, not the statistical cutoff. Bye teams may have a later fixture week.

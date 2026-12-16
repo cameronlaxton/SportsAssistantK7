@@ -205,3 +205,38 @@ def test_game_day_from_completed_at():
 def test_ledger_rejects_unknown_events():
     with pytest.raises(bl.LedgerError):
         bl.fold([dict(event="settle", id="nope", settlement={})])
+
+
+def test_nfl_gap_stays_open_and_nba_gap_voids():
+    nfl = bl.validate_single(dict(prop(player="Receiver X", stat="receptions", line=2.5), sport="nfl"))
+    nba = bl.validate_single(prop(player="Guard Y"))
+    logs = {"players": {k: {"name": k, "games": [], "gaps": [{"date": "2026-01-10", "team": "AAA"}]}
+                        for k in ("Receiver X", "Guard Y")}}
+    props, _, notes = bl.results_from_logs(logs, {nfl["id"]: nfl, nba["id"]: nba})
+    assert props == {nba["id"]: ("void", None)} and any(nfl["id"] in n for n in notes)
+
+
+def test_regrade_flows_through_logs_and_parlays(tmp_path):
+    a = prop(player="Alpha One", line=20.5)
+    b = prop(player="Beta Two", line=5.5, game=dict(date="2026-01-10", away="CCC", home="DDD"))
+    run(tmp_path, "add", write_board(tmp_path, [a, b]))
+    ids = list(state(tmp_path))
+    run(tmp_path, "add", write_board(tmp_path, [dict(kind="parlay", legs=ids, stance="lean", reason="r",
+                                                     counterargument="c")], "p.json"))
+
+    def logs(points):
+        lp = tmp_path / f"logs{points}.json"
+        lp.write_text(json.dumps({"players": {"Alpha One": {"name": "Alpha One", "gaps": [], "games": [
+            {"game_id": "g1", "completed_at": "2026-01-11T03:00:00+00:00", "stats": {"points": points},
+             "participated": True, "context": {"team": "BBB", "opponent": "AAA", "venue": "home"}}]}}}))
+        return str(lp)
+
+    run(tmp_path, "settle", "--logs", logs(25), "--stat", f"{ids[1]}=9", "--source", "box")
+    parlay = next(e for e in state(tmp_path).values() if e["kind"] == "parlay")
+    assert parlay["settlement"]["result"] == "win"
+    run(tmp_path, "settle", "--logs", logs(18))                       # no --regrade: unchanged
+    assert state(tmp_path)[ids[0]]["settlement"]["result"] == "win"
+    run(tmp_path, "settle", "--logs", logs(18), "--regrade")
+    st = state(tmp_path)
+    assert st[ids[0]]["settlement"]["result"] == "loss"
+    assert next(e for e in st.values() if e["kind"] == "parlay")["settlement"]["result"] == "loss"

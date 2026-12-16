@@ -387,8 +387,12 @@ def _player_match(players: dict, entry: dict):
     return players[hits[0]] if len(hits) == 1 else None
 
 
-def results_from_logs(logs: dict, entries: dict) -> tuple[dict, dict, list[str]]:
-    """Return ({entry_id: (result, actual)}, {game_key: (away, home)}, notes) from builder output."""
+def results_from_logs(logs: dict, entries: dict, *, regrade: bool = False) -> tuple[dict, dict, list[str]]:
+    """Return ({entry_id: (result, actual)}, {game_key: (away, home)}, notes) from builder output.
+
+    NBA gaps are games the player did not play: the prop is void. NFL gaps also cover an active
+    player with no target, carry or pass, so they stay open until a box score settles them.
+    """
     players = logs.get("players", {})
     props, scores, notes = {}, {}, []
     for p in players.values():
@@ -401,7 +405,9 @@ def results_from_logs(logs: dict, entries: dict) -> tuple[dict, dict, list[str]]
             elif c.get("venue") == "away":
                 scores[f"{day}:{c['team']}@{c['opponent']}"] = (c["team_points"], c["opponent_points"])
     for eid, e in entries.items():
-        if e["kind"] != "single" or e["market"] != "player_prop" or e.get("settlement") or e.get("voided"):
+        if e["kind"] != "single" or e["market"] != "player_prop" or e.get("voided"):
+            continue
+        if e.get("settlement") and not regrade:
             continue
         p = _player_match(players, e)
         if p is None:
@@ -422,8 +428,11 @@ def results_from_logs(logs: dict, entries: dict) -> tuple[dict, dict, list[str]]
                 notes.append(f"{eid}: stat {e['selection']['stat']} missing in logs; left open")
                 continue
             props[eid] = (grade_value(e["selection"]["side"], e["selection"]["line"], actual), actual)
-        elif gap:
+        elif gap and e["sport"] == "nba":
             props[eid] = ("void", None)
+        elif gap:
+            notes.append(f"{eid}: no play-by-play event for {e['selection']['player']} (inactive, or active "
+                         "with zero volume); left open: settle with --stat 0 or --dnp from a box score")
     return props, scores, notes
 
 
@@ -568,7 +577,7 @@ def cmd_settle(args) -> int:
     settled = {}
     for lf in args.logs or []:
         logs = json.loads(Path(lf).read_text(encoding="utf-8"))
-        props, sc, n = results_from_logs(logs, state)
+        props, sc, n = results_from_logs(logs, state, regrade=args.regrade)
         notes += n
         for k, v in sc.items():
             scores.setdefault(k, v)
@@ -606,9 +615,10 @@ def cmd_settle(args) -> int:
         events.append(dict(event="settle", id=eid, at=_now(), settlement=s))
         state[eid]["settlement"] = s
     for eid, e in state.items():
-        if e["kind"] == "parlay" and not e.get("settlement"):
-            g = grade_parlay(e, state)
-            if g:
+        if e["kind"] == "parlay" and not e.get("voided"):
+            g = grade_parlay(e, state)          # derived: recomputed whenever a leg changes
+            cur = e.get("settlement") or {}
+            if g and any(cur.get(k) != g[k] for k in ("result", "legs", "graded_decimal")):
                 s = dict(g, actual=None, method="from legs", graded_at=_now())
                 events.append(dict(event="settle", id=eid, at=_now(), settlement=s))
                 state[eid]["settlement"] = s
