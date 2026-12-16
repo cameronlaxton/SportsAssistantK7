@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-16 — Suggestion ledger
+
+- New `shared/bet_ledger.py` (both sports): logs every pick, conditional pick and watchlist idea
+  (props, spreads, totals, moneylines, team totals) and anchor/multi-leg parlays built from logged
+  singles; settles them from `nba_game_logs.py` / `nfl_game_logs.py` output or a sourced box
+  score; records closing lines; reports shadow results by sport, market, stance and status, with
+  parlays apart from singles.
+- Closing-line value, including the power devig of closing prices, lives only in the grading
+  report (approved 2026-12-14); it never appears with a pick.
+- Ledger data defaults to the git-ignored `ledger_data/`; picks stay out of the public repo.
+- Every entry is graded on whether its side hit, priced or not; watchlist entries count fully.
+- Required structured `factors` (kind, toward/against, weight, sample size) and optional
+  `projection` on every entry; the report breaks results down by factor and shows projection
+  error. `annotate` adds them before a result.
+- `shared/settle_ledger.py`: scheduled settling from the repo's own NBA logs and nflverse captures.
+- Guide: `shared/PROP-RESEARCH.md` Step 4. Tests: `shared/tests/test_bet_ledger.py` (fictional).
+
 ## 2026-12-16 - Scheduled refreshes and current-season NFL profiles
 
 - Added `nfl_prediction_engine/NFL-OPERATING-GUIDE.md` (§2 weekly profile update) and 32 written current-season

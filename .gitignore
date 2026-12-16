@@ -20,3 +20,6 @@ __pycache__/
 **/team_profiles/**/sources/**/*.gif
 **/team_profiles/**/sources/**/*.webp
 **/team_profiles/**/sources/**/*.pdf
+
+# Suggestion ledger data (picks) never goes in this public repository
+ledger_data/

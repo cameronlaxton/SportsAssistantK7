@@ -1,6 +1,6 @@
 # Current NFL profile coverage
 
-Inventory generated at: 2026-12-16T22:51:35.035845+00:00
+Inventory generated at: 2026-12-16T22:56:45.687249+00:00
 Published release as-of: 2026-10-07T12:54:19.137197+00:00
 
 Week below is the next fixture week, not the statistical cutoff. Bye teams may have a later fixture week.
@@ -93,8 +93,9 @@ Written weekly from the generated data/<team>.md (NFL-OPERATING-GUIDE.md §2); t
 - [ratings-source-manifest-20261011T164636Z.json](sources/ratings-source-manifest-20261011T164636Z.json) — not bound as this release's source manifest; historical/supporting capture.
 - [ratings-source-manifest-20261019T161441Z.json](sources/ratings-source-manifest-20261019T161441Z.json) — not bound as this release's source manifest; historical/supporting capture.
 - [ratings-source-manifest.json](sources/ratings-source-manifest.json) — not bound as this release's source manifest; historical/supporting capture.
-- [week5-source-manifest.json](sources/week5-source-manifest.json) — matches active-release.json source_manifest_sha256.
+- [week5-source-manifest.json](sources/week5-source-manifest.json) — not bound as this release's source manifest; historical/supporting capture.
 - [week6-mnf-source-manifest-20261019T161225Z.json](sources/week6-mnf-source-manifest-20261019T161225Z.json) — not bound as this release's source manifest; historical/supporting capture.
 - [week6-mnf-source-manifest-20261019T161239Z.json](sources/week6-mnf-source-manifest-20261019T161239Z.json) — not bound as this release's source manifest; historical/supporting capture.
 - [week6-mnf-source-manifest-20261019T161306Z.json](sources/week6-mnf-source-manifest-20261019T161306Z.json) — not bound as this release's source manifest; historical/supporting capture.
 - [week6-mnf-source-manifest.json](sources/week6-mnf-source-manifest.json) — not bound as this release's source manifest; historical/supporting capture.
+- UNVERIFIED: no source manifest matches the published release binding.
