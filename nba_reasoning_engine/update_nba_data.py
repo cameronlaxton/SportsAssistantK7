@@ -180,6 +180,30 @@ class NbaApiClient:
         raise FetchError(f"{cls.__name__} {params}: failed after {RETRIES + 1} attempts ({last!r})")
 
 
+def _write_lf(path: Path, text: str) -> None:
+    """Write UTF-8 with LF line endings on every OS (Windows text mode would write CRLF,
+    and the freshness inventories hash these files byte for byte)."""
+    path.write_bytes(text.encode("utf-8"))
+
+
+def load_raw(season_data: Path, stamp: str) -> dict[str, Any]:
+    """The tables of one saved fetch: raw/STAMP/*.json plus the game logs it wrote beside them."""
+    raw_dir = season_data / "raw" / stamp
+    if not (raw_dir / "meta.json").is_file():
+        raise SystemExit(f"No saved fetch at {raw_dir}")
+    raw = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in raw_dir.glob("*.json")}
+    if raw["meta"].get("status") not in ("complete", "partial"):
+        raise SystemExit(f"Saved fetch {stamp} did not complete; re-render refused")
+    for p in season_data.glob("game_logs_*.json"):
+        raw.setdefault(p.stem, json.loads(p.read_text(encoding="utf-8")))
+    latest = season_data / "playtypes_latest.json"
+    if latest.is_file() and not any(k.startswith("playtypes_") for k in raw):
+        prior = json.loads(latest.read_text(encoding="utf-8"))
+        if prior["season"] == raw["meta"]["stats_season"]:
+            raw.update({f"playtypes_{g}": prior[g] for g in ("offensive", "defensive")})
+    return raw
+
+
 class RawRecorder:
     """Runs requests through a client, logs each call, and saves each result as it arrives."""
 
@@ -191,7 +215,7 @@ class RawRecorder:
 
     def save(self, name: str, payload: Any, path: Path | None = None) -> None:
         self.data[name] = payload
-        (path or self.raw_dir / f"{name}.json").write_text(json.dumps(payload), encoding="utf-8")
+        _write_lf(path or self.raw_dir / f"{name}.json", json.dumps(payload))
 
     def _call(self, endpoint: str, raw: bool, params: Record) -> dict[str, Any]:
         entry: Record = {"endpoint": endpoint, "params": params, "at": _now().isoformat(timespec="seconds")}
@@ -397,6 +421,17 @@ def _game_minutes(v: Any) -> float:
     return float(v or 0)
 
 
+def logged_teams(logs: list[Record]) -> dict[int, list[str]]:
+    """Each player's teams this season in game-log order (a trade changes the team per game,
+    while the season dashboard reports only one abbreviation)."""
+    out: dict[int, list[str]] = {}
+    for g in sorted(logs, key=lambda g: g["GAME_DATE"]):
+        team = g.get("TEAM_ABBREVIATION")
+        if team and team not in out.setdefault(g["PLAYER_ID"], []):
+            out[g["PLAYER_ID"]].append(team)
+    return out
+
+
 def recent_lines(logs: list[Record], n: int = RECENT_GAMES) -> dict[int, Record]:
     """Each player's last n games (any team): averages, plus the window it covers."""
     by_player: dict[int, list[Record]] = {}
@@ -451,6 +486,7 @@ def build_league(raw: dict[str, Any], teams: list[Record], today: date) -> Recor
     earlier_season = previous_season(stats)
     earlier = {p["PLAYER_ID"]: p for p in raw.get(f"players_base_{earlier_season}", [])}
     recent = recent_lines(raw.get(f"game_logs_{stats}", []))
+    season_teams = logged_teams(raw.get(f"game_logs_{stats}", []))
     schedule = parse_schedule(raw.get("schedule", {}))
     rest = rest_days(schedule)
     horizon = today + timedelta(days=SCHEDULE_DAYS)
@@ -479,7 +515,8 @@ def build_league(raw: dict[str, Any], teams: list[Record], today: date) -> Recor
             players.append({
                 "id": pid, "name": p.get("DISPLAY_FIRST_LAST"),
                 "season": None if s is None else {
-                    "team": s.get("TEAM_ABBREVIATION"), "gp": s.get("GP"), "mpg": s.get("MIN"),
+                    "team": s.get("TEAM_ABBREVIATION"), "logged_teams": season_teams.get(pid, []),
+                    "gp": s.get("GP"), "mpg": s.get("MIN"),
                     "ppg": s.get("PTS"), "rpg": s.get("REB"), "apg": s.get("AST"),
                     "fg3m": s.get("FG3M"), "fg3a": s.get("FG3A"),
                     "usg_pct": p_adv.get(pid, {}).get("USG_PCT"), "ts_pct": p_adv.get(pid, {}).get("TS_PCT")},
@@ -649,14 +686,15 @@ def render_team(league: Record, abbr: str) -> str:
         if s is None:
             absent.append(p)
             continue
-        team_note = "" if s.get("team") == abbr else f" ({s.get('team')})"
+        elsewhere = [x for x in s.get("logged_teams") or [s.get("team")] if x != abbr]
+        team_note = f" ({', '.join(elsewhere)})" if elsewhere else ""
         prow.append([p["name"] + team_note, _num(s.get("gp")), _num(s.get("mpg")), _num(s.get("ppg")),
                      _num(s.get("rpg")), _num(s.get("apg")), f"{_num(s.get('fg3m'))}/{_num(s.get('fg3a'))}",
                      _pct(s.get("usg_pct")), _pct(s.get("ts_pct")),
                      "n/a" if not r else f"{_num(r['mpg'])} / {_num(r['ppg'])} / {_num(r['rpg'])} / "
                                          f"{_num(r['apg'])} / {_num(r['fg3m'])}"])
-    out.append(f"## Roster and player lines\nSeason columns are {stats} per game; a team in brackets means the "
-               f"player's {stats} numbers came elsewhere (last team shown). Last {RECENT_GAMES} = MIN / PTS / "
+    out.append(f"## Roster and player lines\nSeason columns are {stats} per game; a team in brackets means some or all "
+               f"of the player's {stats} numbers came with that team (from the game logs). Last {RECENT_GAMES} = MIN / PTS / "
                "REB / AST / 3PM over the player's most recent games, any team. A roster listing is not a "
                "confirmed rotation.\n\n"
                + _table(["Player", "GP", "MPG", "PPG", "RPG", "APG", "3PM/3PA", "USG%", "TS%",
@@ -740,21 +778,20 @@ def write_outputs(league: Record, season_dir: Path, state_path: Path, today: dat
     data_dir = season_dir / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
     for abbr, t in league["teams"].items():
-        (data_dir / f"{t['slug']}.md").write_text(render_team(league, abbr), encoding="utf-8")
-    (season_dir / "schedule.md").write_text(render_schedule(league, today), encoding="utf-8")
-    (season_dir / "CHANGES.md").write_text(
-        render_changes(league, changes, prev and prev["fetched_at"]), encoding="utf-8")
+        _write_lf(data_dir / f"{t['slug']}.md", render_team(league, abbr))
+    _write_lf(season_dir / "schedule.md", render_schedule(league, today))
+    _write_lf(season_dir / "CHANGES.md", render_changes(league, changes, prev and prev["fetched_at"]))
 
     state_path.parent.mkdir(parents=True, exist_ok=True)
     meta = league["meta"]
-    state_path.write_text(json.dumps({
+    _write_lf(state_path, json.dumps({
         "schema_version": 2, "fetched_at": meta["fetched_at"],
         "requested_season": meta["requested_season"], "stats_season": meta["stats_season"],
         "baseline_season": meta.get("baseline_season"),
         "history_season": meta.get("history_season"),
         "fallback_reason": meta.get("fallback_reason"), "warnings": meta.get("warnings", []),
         "teams": new,
-    }), encoding="utf-8")
+    }))
     write_nba_manifest(season_dir, state_path)
     return archive
 
@@ -769,6 +806,9 @@ def main(argv: list[str] | None = None, client: Client | None = None, teams: lis
     parser.add_argument("--season", help=f"Season label, e.g. 2025-26 (default: {current_season()}).")
     parser.add_argument("--no-playtypes", action="store_true", help="Skip the 20 Synergy play-type requests.")
     parser.add_argument("--no-coaches", action="store_true", help="Skip the 30 coaching-staff requests.")
+    parser.add_argument("--rerender", metavar="STAMP",
+                        help="Fetch nothing: rebuild data/<team>.md from the saved raw/STAMP fetch "
+                             "(after a rendering fix). Schedule, CHANGES.md and state.json are left alone.")
     args = parser.parse_args(argv)
 
     today = today or date.today()
@@ -776,6 +816,18 @@ def main(argv: list[str] | None = None, client: Client | None = None, teams: lis
     stamp = f"{_now():%Y%m%d-%H%M%S}"
     season_data = data_root / season
     teams = teams or nba_teams()
+    if args.rerender:
+        raw = load_raw(season_data, args.rerender)
+        fetched = datetime.fromisoformat(raw["meta"]["fetched_at"]).astimezone(EASTERN).date()
+        league = build_league(raw, teams, fetched)
+        data_dir = profiles_root / season / "data"
+        for abbr, t in league["teams"].items():
+            _write_lf(data_dir / f"{t['slug']}.md", render_team(league, abbr))
+        write_nba_manifest(profiles_root / season, season_data / "state.json")
+        if profiles_root.resolve() == PROFILES_ROOT.resolve() and data_root.resolve() == DATA_ROOT.resolve():
+            refresh_repository(ENGINE_ROOT.parent)
+        print(f"Re-rendered {len(league['teams'])} team data files from raw/{args.rerender}")
+        return 0
     try:
         raw = fetch_all(client or NbaApiClient(), season, season_data / "raw" / stamp, season_data,
                         playtypes=not args.no_playtypes,
