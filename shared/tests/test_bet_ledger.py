@@ -17,7 +17,7 @@ def prop(player="Test Player", stat="points", side="over", line=20.5, odds=-110,
              selection=dict(player=player, stat=stat, side=side, line=line),
              price=dict(odds=odds, other_side_odds=other, book="TestBook", seen_at=SEEN) if odds else None,
              stance="lean", reason="fictional", counterargument="fictional", falsifier="fictional",
-             factors=FACTORS)
+             factors=FACTORS, projection=dict(value=line, method="fictional fixture projection"))
     e.update(kw)
     return e
 
@@ -28,7 +28,8 @@ def game_bet(market, side, line, team=None, odds=-110):
         sel["team"] = team
     return dict(sport="nfl", game=dict(GAME), market=market, selection=sel,
                 price=dict(odds=odds, book="TestBook", seen_at=SEEN), stance="solid",
-                reason="r", counterargument="c", falsifier="f", factors=FACTORS)
+                reason="r", counterargument="c", falsifier="f", factors=FACTORS,
+                projection=dict(value=line or 0, method="fictional fixture projection"))
 
 
 def run(tmp_path, *argv):
@@ -385,3 +386,17 @@ def test_settle_ledger_runner_grades_from_repo_data(tmp_path, monkeypatch):
     assert results == {"player_prop": "loss", "total": "win"}
     assert sl.open_singles(state(tmp_path), "nba", "2026-01-10") == []
     assert sl.yesterday_eastern(bl.datetime(2026, 1, 11, 3, tzinfo=bl.timezone.utc)) == "2026-01-09"
+
+
+def test_agent_picks_need_projection_and_conditional_status():
+    with pytest.raises(bl.LedgerError, match="projection is required"):
+        bl.validate_single(prop(agent="claude", projection=None))
+    assert bl.validate_single(prop(projection=None))["projection"] is None          # pre-agent history still loads
+    e = bl.validate_single(prop(agent="gpt", conditions=["fictional starter questionable"]))
+    assert e["status"] == "conditional"
+    for status in ("suggested", "watchlist"):
+        with pytest.raises(bl.LedgerError, match="status conditional"):
+            bl.validate_single(prop(agent="gpt", status=status, conditions=["fictional"]))
+    ml = bl.validate_single(dict(game_bet("moneyline", "team", None, "AAA"), agent="claude",
+                                 projection=dict(value=3.5, method="fictional picked-team margin")))
+    assert ml["projection"]["value"] == 3.5

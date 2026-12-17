@@ -104,6 +104,9 @@ def test_managed_git_and_retry(tmp_path, monkeypatch):
     assert bl.main(args) == bl.main(args) == 0
     assert len(attempts) == 2
     assert git(tmp_path, "diff", "--cached", "--name-only") == "extra"
+    assert git(tmp_path, "ls-files", "runs.jsonl") == "runs.jsonl"          # run record committed
+    assert not git(tmp_path, "status", "--porcelain", "--", "runs.jsonl")
+    assert [r["agent"] for r in bl.read_runs(path)] == ["gpt"]
     assert len(bl.read_events(path)) == 1
     assert "agent / gpt" in (tmp_path / "REPORT.md").read_text()
     with ledger_io.exclusive(tmp_path / ".git" / "ledger.lock"):

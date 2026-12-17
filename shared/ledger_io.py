@@ -80,12 +80,13 @@ def transaction(path):
 
     lock = Path(git(root, "rev-parse", "--absolute-git-dir")) / "ledger.lock"
     files = ["ledger.jsonl", "REPORT.md"]
+    runs = "runs.jsonl"           # optional run records; created by the first recorded run
     with exclusive(lock):
         if git(root, "branch", "--show-current") != "main":
             raise SyncError("Use the private ledger main checkout")
         git(root, "ls-files", "--error-unmatch", *files)
-        if git(root, "status", "--porcelain", "--", *files):
-            raise SyncError("Uncommitted ledger/report changes. Inspect before retrying.")
+        if git(root, "status", "--porcelain", "--", *files, runs):
+            raise SyncError("Uncommitted ledger/report/run changes. Inspect before retrying.")
         git(root, "fetch", "origin", "main")
         ahead, behind = map(int, git(root, "rev-list", "--left-right", "--count",
                                     "HEAD...FETCH_HEAD").split())
@@ -97,11 +98,14 @@ def transaction(path):
             # Only retry a previous automated push, never publish unrelated local work.
             for rev in git(root, "rev-list", "FETCH_HEAD..HEAD").splitlines():
                 if (git(root, "log", "-1", "--format=%s", rev) != "Update recommendation ledger"
-                        or set(git(root, "diff", "--name-only", rev + "^", rev).splitlines()) - set(files)):
+                        or set(git(root, "diff", "--name-only", rev + "^", rev).splitlines()) - {*files, runs}):
                     raise SyncError("Unexpected local commits on ledger main")
         yield True
-        if git(root, "status", "--porcelain", "--", *files):
-            git(root, "commit", "--only", "-m", "Update recommendation ledger", "--", *files)
+        tracked = [*files, runs] if (root / runs).exists() else files
+        if (root / runs).exists():
+            git(root, "add", "--", runs)
+        if git(root, "status", "--porcelain", "--", *tracked):
+            git(root, "commit", "--only", "-m", "Update recommendation ledger", "--", *tracked)
             ahead = True
         if ahead:
             git(root, "push", "origin", "HEAD:refs/heads/main")

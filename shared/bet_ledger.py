@@ -214,7 +214,10 @@ def validate_single(entry: dict) -> dict:
             if not price.get("book"):
                 raise LedgerError("price.book is required with price.odds")
         e["price"] = price
-    status = e.get("status") or ("suggested" if price and price.get("odds") is not None else "watchlist")
+    status = e.get("status") or ("conditional" if e.get("conditions") else
+                                  "suggested" if price and price.get("odds") is not None else "watchlist")
+    if e.get("conditions") and status != "conditional":
+        raise LedgerError("an entry with conditions must have status conditional (unresolved availability)")
     if status not in STATUSES:
         raise LedgerError(f"status must be one of {STATUSES}")
     if status == "suggested" and not (price and price.get("odds") is not None):
@@ -228,6 +231,9 @@ def validate_single(entry: dict) -> dict:
         if not e.get(k):
             raise LedgerError(f"{k} is required (the pick standard asks for it)")
     e["factors"] = validate_factors(e.get("factors"))
+    if e.get("agent") and e.get("projection") is None:
+        raise LedgerError("projection is required: the stat or total for props and totals, the picked team's "
+                          "margin for spreads and moneylines, with its method")
     if e.get("projection") is not None:
         e["projection"] = validate_projection(e["projection"])
     e["created_at"] = _aware(e.get("created_at") or _now(), "created_at")
@@ -310,7 +316,9 @@ def validate_parlay(entry: dict, known: dict) -> dict:
         if not e.get(k):
             raise LedgerError(f"parlay {k} is required")
     priced = bool(price and price.get("odds") is not None)
-    status = e.get("status") or ("suggested" if priced else "watchlist")
+    status = e.get("status") or ("conditional" if e.get("conditions") else "suggested" if priced else "watchlist")
+    if e.get("conditions") and status != "conditional":
+        raise LedgerError("a parlay with conditions must have status conditional")
     if status not in STATUSES:
         raise LedgerError(f"status must be one of {STATUSES}")
     if status == "suggested" and not priced:
@@ -350,6 +358,38 @@ def append_events(path: Path, events: list[dict]) -> None:
     if prior and not prior.endswith(b"\n"):
         prior += b"\n"
     replace_bytes(path, prior + b"".join(json.dumps(ev, sort_keys=True).encode() + b"\n" for ev in events))
+
+
+RUN_STATUSES = ("ok", "no_picks", "failed")
+
+
+def runs_path(path: Path) -> Path:
+    """Run records live beside the ledger: one line per picks run, so a missing day is visible."""
+    return Path(path).with_name("runs.jsonl")
+
+
+def record_run(path: Path, agent: str, status: str, *, source: str, added: int = 0, reviewed: int = 0,
+               sport: str | None = None, stage: str | None = None, summary: str = "", at: str | None = None) -> dict:
+    """Append a picks-run record (both agents, worker or CLI). Call inside the ledger transaction."""
+    if agent not in AGENTS:
+        raise LedgerError("run agent must be claude or gpt")
+    if status not in RUN_STATUSES:
+        raise LedgerError(f"run status must be one of {RUN_STATUSES}")
+    run = dict(at=_aware(at, "at") if at else _now(), agent=agent, status=status, source=source,
+               added=int(added), reviewed=int(reviewed), sport=sport, stage=stage, summary=str(summary)[:500])
+    rp = runs_path(path)
+    prior = rp.read_bytes() if rp.exists() else b""
+    if prior and not prior.endswith(b"\n"):
+        prior += b"\n"
+    replace_bytes(rp, prior + json.dumps(run, sort_keys=True).encode() + b"\n")
+    return run
+
+
+def read_runs(path: Path) -> list[dict]:
+    rp = runs_path(path)
+    if not rp.exists():
+        return []
+    return [json.loads(x) for x in rp.read_text(encoding="utf-8").splitlines() if x.strip()]
 
 
 def fold(events: list[dict]) -> dict[str, dict]:
@@ -763,6 +803,26 @@ def cmd_add(args) -> int:
     append_events(path, [dict(event="suggest", id=e["id"], at=_now(), entry=e) for e in new])
     for e in new:
         print(f"logged {e['id']}: {describe(e, known)} [{e['stance']}, {e['status']}]")
+    if not getattr(args, "no_run_record", False):
+        by_agent = defaultdict(list)
+        for raw in items:
+            if raw.get("agent") in AGENTS:
+                by_agent[raw["agent"]].append(raw)
+        for agent, raws in by_agent.items():
+            added = sum(1 for e in new if e.get("agent") == agent)
+            if not added:              # an identical retry is not a new run
+                continue
+            sports = sorted({r.get("sport") for r in raws if r.get("sport")})
+            record_run(path, agent, "ok", source="cli add", added=added, sport=",".join(sports) or None,
+                       summary=f"{added} logged, {len(raws) - added} already logged")
+    return 0
+
+
+def cmd_run(args) -> int:
+    """Record a picks run that logged nothing (or failed), so the daily brief can tell it from no run."""
+    run = record_run(ledger_path(args.ledger), args.agent, args.status, source=args.source,
+                     sport=args.sport, summary=args.summary)
+    print(f"recorded run {run['agent']} {run['status']} at {run['at']}")
     return 0
 
 
@@ -961,6 +1021,13 @@ def main(argv=None, *, locked=False, eligible=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("add", help="Log suggestions from a JSON board")
     a.add_argument("board")
+    a.add_argument("--no-run-record", action="store_true", help="The caller records the run itself")
+    ru = sub.add_parser("run", help="Record a picks run with no new entries (no picks, or failed)")
+    ru.add_argument("--agent", required=True, choices=AGENTS)
+    ru.add_argument("--status", default="no_picks", choices=RUN_STATUSES)
+    ru.add_argument("--sport")
+    ru.add_argument("--summary", required=True, help="Why nothing was logged, in a sentence")
+    ru.add_argument("--source", default="cli")
     c = sub.add_parser("close", help="Record the closing line and prices of a single")
     c.add_argument("--entry", required=True)
     c.add_argument("--line", type=float)
@@ -993,7 +1060,7 @@ def main(argv=None, *, locked=False, eligible=None) -> int:
         path = ledger_path(args.ledger).resolve()
         args.ledger = str(path)
         command = dict(add=cmd_add, close=cmd_close, settle=cmd_settle, void=cmd_void,
-                       annotate=cmd_annotate, report=cmd_report, list=cmd_list)[args.cmd]
+                       annotate=cmd_annotate, report=cmd_report, list=cmd_list, run=cmd_run)[args.cmd]
         if args.cmd == "report" and args.markdown:
             target = Path(args.markdown).resolve()
             if target == path or (managed(path) and target == path.with_name("REPORT.md")):

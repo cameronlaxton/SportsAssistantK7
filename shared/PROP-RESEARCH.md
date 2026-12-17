@@ -180,6 +180,9 @@ up, not to size stakes. One tool covers both sports, props, game bets and parlay
 
 ```powershell
 python shared/bet_ledger.py add <slate>.json            # entries: line, side, price if seen, stance, reason, counterargument, falsifier
+# Every agent pick also needs a projection {value, method}: the stat or total for props and totals,
+# the picked team's margin for spreads and moneylines. A pick with conditions is logged as
+# status "conditional" (set automatically when status is omitted; any other status is rejected).
 python shared/bet_ledger.py close --entry <id> --line 24.5 --odds -115 --other-odds -105 --book DK --seen-at <ISO time> --source "<where>"
 python shared/bet_ledger.py settle --logs <builder output>.json        # props and final scores from nba/nfl_game_logs.py
 python shared/bet_ledger.py settle --stat <id>=27 --score "2026-12-16:BOS@IND=112-108" --dnp <id> --source "<box score>" --source-at <ISO time>
