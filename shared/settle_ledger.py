@@ -31,6 +31,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import bet_ledger as bl
+import subprocess
+from contextlib import nullcontext
+from ledger_io import transaction, SyncError
 
 REPO = Path(__file__).resolve().parent.parent
 NBA_ENGINE = REPO / "nba_reasoning_engine"
@@ -136,10 +139,18 @@ def main(argv=None) -> int:
     through = args.through or yesterday_eastern()
     path = bl.ledger_path(args.ledger)
     try:
-        state = bl.fold(bl.read_events(path))
-    except bl.LedgerError as err:
+        with (nullcontext(False) if args.dry_run else transaction(path)) as sync:
+            result = grade(args, through, path)
+            if sync:
+                bl.update_report(path)
+            return result
+    except (ValueError, SyncError, OSError, subprocess.TimeoutExpired) as err:
         print(f"error: {err}", file=sys.stderr)
         return 2
+
+
+def grade(args, through, path):
+    state = bl.fold(bl.read_events(path))
     for sport in args.sport or bl.SPORTS:
         entries = open_singles(state, sport, through)
         print(f"{sport}: {len(entries)} open entries through {through}")
@@ -161,7 +172,7 @@ def main(argv=None) -> int:
         with tempfile.TemporaryDirectory() as tmp:
             lp = Path(tmp) / f"{sport}_logs.json"
             lp.write_text(json.dumps(logs), encoding="utf-8")
-            code = bl.main(cli + ["--logs", str(lp)])
+            code = bl.main(cli + ["--logs", str(lp)], locked=True, eligible=[e["id"] for e in entries])
         if code:
             return code
     return 0
