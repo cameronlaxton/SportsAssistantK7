@@ -109,12 +109,14 @@ def test_simulated_prediction_cycle(monkeypatch, tmp_path):
     fake(monkeypatch, tmp_path)
     monkeypatch.setattr(d, "guard", lambda: None)
     monkeypatch.setattr(d, "nba_ready", lambda day: None)
+    monkeypatch.setattr(d, "matchup_evidence", lambda *args: "fictional matchup")
     assert run(tmp_path, "add", write_board(tmp_path, [prop(agent="gpt", reason="secret-gpt")])) == 0
     call = prop(odds=None, projection=dict(value=23, method="fixture"), sources=["fixture"])
     candidate = dict(player="Test Player", stat="points", line=20.5)
     requests = []
     def model(prompt):
         assert "secret-gpt" not in prompt
+        assert "fictional matchup" in prompt
         requests.append(prompt)
         if len(requests) % 2:
             return dict(availability="fixture", markets=["fixture"], candidates=[candidate])
