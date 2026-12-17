@@ -2,6 +2,7 @@
 import argparse
 import gzip
 import json
+import sys
 from contextlib import nullcontext
 from datetime import datetime, timedelta
 
@@ -115,7 +116,7 @@ def test_simulated_prediction_cycle(monkeypatch, tmp_path):
     call = prop(odds=None, projection=dict(value=23, method="fixture"), sources=["fixture"])
     candidate = dict(player="Test Player", stat="points", line=20.5)
     requests = []
-    def model(prompt):
+    def model(prompt, agent="claude"):
         assert "secret-gpt" not in prompt
         assert "fictional matchup" in prompt
         requests.append(prompt)
@@ -135,6 +136,102 @@ def test_simulated_prediction_cycle(monkeypatch, tmp_path):
     assert len(requests) == 4
     assert len(state(tmp_path)) == 2
     assert sum(len(e.get("reviews", [])) for e in state(tmp_path).values()) == 1
+
+
+@pytest.mark.parametrize("sport", ["nba", "nfl"])
+def test_gpt_own_calls_and_reviews(monkeypatch, tmp_path, sport):
+    fake(monkeypatch, tmp_path)
+    claude = prop(agent="claude", reason="secret-claude", sport=sport)
+    gpt = prop(agent="gpt", reason="own-gpt", sport=sport)
+    assert run(tmp_path, "add", write_board(tmp_path, [claude, gpt])) == 0
+    monkeypatch.setattr(d, "guard", lambda: None)
+    monkeypatch.setattr(d, "nba_ready", lambda day: None)
+    monkeypatch.setattr(d, "captures", lambda *args: tmp_path)
+    monkeypatch.setattr(d, "matchup_evidence", lambda *args: "fictional matchup")
+    monkeypatch.setattr(d, "now", lambda: GAME["start"] - timedelta(minutes=40 if sport == "nba" else 85))
+    requests = []
+    def model(prompt, agent):
+        assert agent == "gpt" and "secret-claude" not in prompt and "own-gpt" in prompt
+        requests.append(prompt)
+        if len(requests) == 1:
+            return dict(availability="fixture", markets=["fixture"], candidates=[])
+        eid = next(k for k, e in state(tmp_path).items() if e["agent"] == "gpt")
+        return dict(entries=[], reviews=[dict(id=eid, action="confirm", reason="fictional")])
+    monkeypatch.setattr(d, "ask", model)
+    d.analyze(sport, {KEY: GAME}, "final", AT.date(), "gpt")
+    assert len(requests) == 2
+    entries = state(tmp_path).values()
+    assert [len(e.get("reviews", [])) for e in entries if e["agent"] == "gpt"] == [1]
+    assert [len(e.get("reviews", [])) for e in entries if e["agent"] == "claude"] == [0]
+
+
+def test_agent_retry_state_is_independent(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    calls = []
+    def analyze(sport, games, stage, day, agent):
+        calls.append(agent)
+        if agent == "claude":
+            raise RuntimeError("fictional failure")
+    monkeypatch.setattr(d, "analyze", analyze)
+    with pytest.raises(RuntimeError):
+        d.scan("nba", AT.date(), "claude")
+    d.scan("nba", AT.date(), "gpt")
+    d.scan("nba", AT.date(), "gpt")
+    assert calls == ["claude", "gpt"]
+
+
+def test_codex_subscription_and_read_only_web(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    monkeypatch.setattr(d, "config", {"gpt": "codex.exe"}, raising=False)
+    monkeypatch.setattr(d.subprocess, "check_output", lambda *a, **kw: "Logged in using ChatGPT")
+    seen = []
+    def invoke(args, **kwargs):
+        seen.append((args, kwargs))
+        return argparse.Namespace(returncode=0, stdout='{"ready":true}', stderr="")
+    monkeypatch.setattr(d.subprocess, "run", invoke)
+    assert d.ask('Return {"ready":true}', "gpt") == {"ready": True}
+    args, kwargs = seen[0]
+    assert args[:2] == ["codex.exe", "exec"]
+    assert "--ignore-user-config" in args and args[args.index("--sandbox") + 1] == "read-only"
+    assert 'web_search="live"' in args and kwargs["input"] == 'Return {"ready":true}'
+
+
+def test_codex_rejects_api_environment(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "fictional")
+    with pytest.raises(ValueError, match="API credentials"):
+        d.codex_auth("unused")
+
+
+def test_worker_continues_after_agent_failure(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    config = tmp_path / "config.json"
+    config.write_text(json.dumps({"ledger": str(d.ledger), "claude": "claude.exe", "gpt": "codex.exe"}))
+    monkeypatch.setattr(sys, "argv", ["daily.py", "predictions", str(config)])
+    monkeypatch.setattr(d, "exclusive", lambda *a, **kw: nullcontext())
+    monkeypatch.setattr(d, "guard", lambda: None)
+    calls = []
+    def scan(sport, day, agent):
+        calls.append((sport, agent))
+        if sport == "nba" and agent == "claude":
+            raise RuntimeError("fictional failure")
+    monkeypatch.setattr(d, "scan", scan)
+    assert d.main() == 2
+    assert calls == [("nba", "claude"), ("nba", "gpt"),
+                     ("nfl", "claude"), ("nfl", "gpt")]
+
+
+def test_gpt_entries_keep_watchlist_and_conditional(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    watch = prop(odds=None, projection={"value": 23, "method": "fixture"}, sources=["fixture"])
+    conditional = prop(player="Another Player", odds=-110,
+                       price={"odds": -110, "book": "Fixture", "seen_at": AT.isoformat()},
+                       conditions=["Starter active"], projection={"value": 19, "method": "fixture"},
+                       sources=["fixture"])
+    d.publish({"entries": [watch, conditional], "reviews": []}, {KEY: GAME},
+              "nba", "initial", AT.date(), "gpt")
+    entries = list(state(tmp_path).values())
+    assert {e["status"] for e in entries} == {"watchlist", "conditional"}
+    assert all(e["agent"] == "gpt" for e in entries)
 
 
 def test_stale_nba_release(monkeypatch, tmp_path):

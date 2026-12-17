@@ -37,6 +37,22 @@ production NBA virtual environment with tzdata and engine dependencies. The mana
 ledger must be on main with working noninteractive Git credentials and push access.
 Preflight checks remote read access. Only a real transaction proves write access.
 
+To add GPT after merging this change, first confirm in ChatGPT Settings > Usage that
+Codex cannot spend purchased or workspace credits after included usage is exhausted.
+Sign in to the Codex CLI with ChatGPT, not an API key. Then run this in the clean,
+updated production checkout:
+
+~~~powershell
+.\shared\install_daily.ps1 -Install -CodexSubscriptionConfirmed
+~~~
+
+This separate switch keeps an existing Claude prediction configuration, checks the
+Codex login, and makes one small GPT probe before saving the new configuration.
+It defaults to `C:\Users\camer\.codex\.sandbox-bin\codex.exe`; use `-Codex` for
+another executable path. With neither subscription switch, `-Install` remains
+grading only. GPT uses a read-only Codex sandbox with live web search and no API
+credentials. The installer does not buy credits or configure a paid fallback.
+
 ## Schedule and semantics
 
 - K7-grading at 09:45, 11:45 and 14:45 Eastern. All open singles through yesterday,
@@ -50,8 +66,10 @@ Preflight checks remote read access. Only a real transaction proves write access
   No model call for empty windows. A missed initial window becomes a final review.
   The worker rechecks the live schedule under lock and rejects changed windows or games
   within five minutes of start. Schedule and source outages can cause missed calls.
-- Only Claude's own prior singles go to the model. It uses web tools for availability and
-  markets. The host executes local research and ledger commands. Model claims about live
+- Each model receives only its own prior singles. They use web tools for availability and
+  markets, running one after the other within the same locked worker. Each agent has
+  separate retry state, so a failure does not skip the other agent. The host executes
+  local research and ledger commands. Model claims about live
   reports and quotes still require source scrutiny. No sportsbook execution.
 - The original call is always graded for accuracy. Confirmations, revisions and withdrawals
   are timestamped annotations in the private ledger. A revision never adds a second result.
@@ -77,5 +95,5 @@ private folder. For authentication or quota errors check Claude login and usage.
 inputs inspect state.json fetched_at and the refresh job history. For Git errors inspect
 both checkouts with git status -sb. Never reset, force push or discard pending events.
 The next transaction retries a clean pending automated push. For network failures verify
-access to GitHub, ESPN and Claude. The private runtime also holds per-day retry state and
+access to GitHub, ESPN, Claude and Codex. The private runtime also holds per-day retry state and
 structured NFL feeds. No automatic deletion is performed.

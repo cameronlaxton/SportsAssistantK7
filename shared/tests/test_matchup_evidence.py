@@ -110,7 +110,7 @@ def test_both_prediction_prompts_receive_matchup_evidence(tmp_path, monkeypatch)
         path.write_text("Fictional guide", encoding="utf8")
     prompts = []
 
-    def fake_ask(prompt):
+    def fake_ask(prompt, agent="claude"):
         prompts.append(prompt)
         return ({"availability": ["fixture"], "markets": ["fixture"], "candidates": []}
                 if len(prompts) == 1 else {"entries": [], "reviews": []})
