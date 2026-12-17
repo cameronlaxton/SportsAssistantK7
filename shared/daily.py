@@ -473,7 +473,9 @@ def main():
     logging.basicConfig(filename=runtime / (args.job + ".log"), level=logging.INFO,
                         format="%(asctime)s %(message)s")
     try:
-        with exclusive(runtime / "worker.lock", timeout=1):
+        # A prediction tick can hold the lock for a model call; grading waits for it
+        # (its task limit is 30 minutes), while a 5-minute tick just yields to the next one.
+        with exclusive(runtime / "worker.lock", timeout=1500 if args.job == "grading" else 1):
             guard()
             day = now().date()
             if args.job == "check":

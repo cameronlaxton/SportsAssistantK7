@@ -34,6 +34,8 @@ if ($inventory | Where-Object {
     $_.State -ne 'Disabled' -and ($_.TaskName + ' ' + ($_.Actions.Arguments -join ' ')) -match 'settle|grad(e|ing)|picks|predict|daily\.py'
 }) { throw 'Potential duplicate. Inspect the inventory and disable only confirmed duplicates before installing.' }
 $Python = (Resolve-Path -LiteralPath $Python).Path
+# Scheduled runs use the windowless interpreter from the same environment (no console flash).
+$Hidden = (Resolve-Path -LiteralPath (Join-Path (Split-Path $Python) 'pythonw.exe')).Path
 $Ledger = (Resolve-Path -LiteralPath $Ledger).Path
 $config = Join-Path $private 'config.json'
 $previous = if (($SubscriptionConfirmed -or $CodexSubscriptionConfirmed) -and (Test-Path -LiteralPath $config)) {
@@ -60,19 +62,19 @@ $principal = New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIden
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 30) -RestartCount 2 -RestartInterval (New-TimeSpan -Minutes 10)
 $predictionSettings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 90) -RestartCount 2 -RestartInterval (New-TimeSpan -Minutes 10)
 function Register-K7Worker([string]$job, $triggers) {
-    $action = New-ScheduledTaskAction -Execute $Python -WorkingDirectory $root -Argument ('"{0}" {1} "{2}"' -f $worker,$job,$config)
+    $action = New-ScheduledTaskAction -Execute $Hidden -WorkingDirectory $root -Argument ('"{0}" {1} "{2}"' -f $worker,$job,$config)
     $name = "K7-$job"
     $existing = Get-ScheduledTask -TaskName $name -TaskPath '\' -ErrorAction SilentlyContinue
     if ($existing -and $existing.Description -ne 'SportsAssistantK7 managed daily worker') { throw "Name in use: $name" }
     $jobSettings = if ($job -eq 'predictions') { $predictionSettings } else { $settings }
     Register-ScheduledTask -TaskName $name -Action $action -Trigger $triggers -Principal $principal -Settings $jobSettings -Description 'SportsAssistantK7 managed daily worker' -Force | Out-Null
     $saved = Get-ScheduledTask -TaskName $name -TaskPath '\'
-    if ($saved.Actions.Execute -ne $Python -or $saved.Actions.Arguments -ne $action.Arguments -or
+    if ($saved.Actions.Execute -ne $Hidden -or $saved.Actions.Arguments -ne $action.Arguments -or
         $saved.Actions.WorkingDirectory -ne $root -or $saved.State -eq 'Disabled' -or
         $saved.Triggers.Count -ne @($triggers).Count) { throw "Registration verification failed for $name" }
     Get-ScheduledTaskInfo -InputObject $saved
 }
-$grades = @('9:45 AM','11:45 AM','2:45 PM' | ForEach-Object { New-ScheduledTaskTrigger -Daily -At $_ })
+$grades = @('9:47 AM','11:47 AM','2:47 PM' | ForEach-Object { New-ScheduledTaskTrigger -Daily -At $_ })
 Register-K7Worker 'grading' $grades
 if ($Claude -or $Codex) {
     $scan = New-ScheduledTaskTrigger -Daily -At '12:00 AM'
