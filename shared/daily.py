@@ -376,8 +376,14 @@ def scan(sport, day):
 def guard():
     if git(ROOT, "branch", "--show-current") != "main" or git(ROOT, "status", "--porcelain", "-uno"):
         raise ValueError("Production must be clean and on main")
-    if git(ROOT, "rev-parse", "HEAD") != git(ROOT, "rev-parse", "origin/main"):
-        raise ValueError("Production HEAD differs from origin/main")
+    head, upstream = git(ROOT, "rev-parse", "HEAD"), git(ROOT, "rev-parse", "origin/main")
+    if head != upstream:
+        # A fetch after a merge leaves clean production behind its origin/main; catch up
+        # instead of pausing every job. Local commits that origin/main lacks still stop it.
+        if git(ROOT, "merge-base", "HEAD", "origin/main") != head:
+            raise ValueError("Production HEAD differs from origin/main")
+        git(ROOT, "merge", "--ff-only", "origin/main")
+        audit("sync", f"Production fast-forwarded {head[:7]} -> {upstream[:7]}")
     if git(ledger.parent, "branch", "--show-current") != "main":
         raise ValueError("Private main required")
     if not ledger.is_file() or not bl.managed(ledger):
