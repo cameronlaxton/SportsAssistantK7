@@ -5,7 +5,8 @@ Keep the existing Claude NBA daily and Tuesday NFL profile jobs. Check their act
 in Claude Desktop (09:00 daily and 09:30 Tuesday Eastern). Do not duplicate them in Windows.
 Their PR branch checkouts can block production. Have the refresh publisher use an isolated
 worktree for PRs and leave production on merged main with its local statistical feeds.
-The worker refuses a different branch, tracked edits or a mismatch with local origin/main.
+The worker refuses a different branch, tracked edits or local commits missing from origin/main.
+If a fetch left clean production behind its local origin/main, it fast-forwards (logged in sync.log).
 It cannot tell whether a Desktop task is enabled or whether its PR merged.
 
 ## Install after merge

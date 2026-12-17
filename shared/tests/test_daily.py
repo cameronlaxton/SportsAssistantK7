@@ -2,6 +2,7 @@
 import argparse
 import gzip
 import json
+import subprocess
 from contextlib import nullcontext
 from datetime import datetime, timedelta
 
@@ -206,3 +207,44 @@ def test_nfl_result_feed(monkeypatch, tmp_path):
     folder = d.captures({2025}, AT.date())
     assert d.finished_pbp(folder, [2025]) == {KEY}
     assert d.settle.nfl_inputs([], folder)[1][KEY] == (23, 10)
+
+
+def _repo(path, *args):
+    subprocess.run(["git", "-C", str(path), *args], check=True, capture_output=True)
+
+
+def test_guard_fast_forwards_clean_production_but_refuses_local_commits(monkeypatch, tmp_path):
+    origin, prod, priv = tmp_path / "origin.git", tmp_path / "prod", tmp_path / "ledger"
+    _repo(tmp_path, "init", "-q", "--bare", "-b", "main", str(origin))
+    _repo(tmp_path, "clone", "-q", str(origin), str(prod))
+    for repo in (prod,):
+        _repo(repo, "config", "user.email", "t@example.invalid")
+        _repo(repo, "config", "user.name", "t")
+    (prod / "a.txt").write_text("1\n")
+    _repo(prod, "add", "a.txt"); _repo(prod, "commit", "-qm", "one"); _repo(prod, "push", "-q", "origin", "main")
+    other = tmp_path / "other"
+    _repo(tmp_path, "clone", "-q", str(origin), str(other))
+    _repo(other, "config", "user.email", "t@example.invalid"); _repo(other, "config", "user.name", "t")
+    (other / "a.txt").write_text("2\n")
+    _repo(other, "commit", "-qam", "two"); _repo(other, "push", "-q", "origin", "main")
+    _repo(prod, "fetch", "-q", "origin")
+
+    _repo(tmp_path, "init", "-q", "-b", "main", str(priv))
+    _repo(priv, "remote", "add", "origin", "https://github.com/cameronlaxton/sportsassistant-ledger.git")
+    (priv / "ledger.jsonl").write_text("")
+    monkeypatch.setattr(d, "ROOT", prod)
+    monkeypatch.setattr(d, "ledger", priv / "ledger.jsonl", raising=False)
+    monkeypatch.setattr(d, "runtime", tmp_path, raising=False)
+    monkeypatch.setattr(d.bl, "managed", lambda path: True)
+
+    d.guard()
+    assert (prod / "a.txt").read_text() == "2\n"
+    assert "fast-forwarded" in (tmp_path / "sync.log").read_text()
+
+    (prod / "a.txt").write_text("local\n")
+    _repo(prod, "commit", "-qam", "local only")
+    (other / "a.txt").write_text("3\n")
+    _repo(other, "commit", "-qam", "three"); _repo(other, "push", "-q", "origin", "main")
+    _repo(prod, "fetch", "-q", "origin")
+    with pytest.raises(ValueError, match="differs from origin/main"):
+        d.guard()
