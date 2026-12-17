@@ -84,7 +84,10 @@ Code and data
 - Data refreshes (`update_nba_data.py`, `update_nfl_data.py`) and team-profile rewrites belong to
   Claude's scheduled tasks. GPT does not run them.
 - Make code changes in your own worktree on a `claude/...` or `codex/...` branch and open a PR to
-  main. Never merge; main is protected.
+  main. Never merge; main is protected. On this PC Claude's worktree is `C:\workspace\k7-claude`
+  and GPT's is `C:\workspace\k7-gpt`, both worktrees of `C:\workspace\k7-base`. Work only in your
+  own. It may sit on an old branch: `git fetch origin`, then start each change on a new branch
+  from `origin/main`. Never make code changes in the main clone.
 - If a PR conflicts in MANIFEST.json, MANIFEST.md or CHANGELOG.md, update from main and rerun
   freshness_manifest.py; never merge manifests by hand.
 - When asked to review the other agent's PR, comment on it; do not push to its branch.
