@@ -203,3 +203,41 @@ def test_rest_days_and_recent_lines():
     r = up.recent_lines(logs)[1]
     assert r["games"] == 10 and r["from"] == "2026-04-05" and r["to"] == "2026-04-14"
     assert r["ppg"] == pytest.approx(sum(range(5, 15)) / 10) and r["mpg"] == pytest.approx(30.05)
+
+
+class TradedClient(FakeClient):
+    """Siakam's dashboard row says IND, but his first games were logged with LAC."""
+
+    def fetch(self, endpoint, raw=False, **p):
+        result = super().fetch(endpoint, raw=raw, **p)
+        if endpoint == "game_logs":
+            for g in result["PlayerGameLogs"][:4]:
+                g["TEAM_ABBREVIATION"] = "LAC"
+        return result
+
+
+def in_season_client(client_class=FakeClient):
+    return client_class({"2026-27": league(gp=20), "2025-26": league()})
+
+
+def test_traded_player_is_attributed_from_game_logs(tmp_path):
+    _, season_dir = run(tmp_path, client=in_season_client(TradedClient))
+    ind = (season_dir / "data" / "indiana-pacers.md").read_bytes()
+    assert b"| Pascal Siakam (LAC) |" in ind
+    assert b"\r" not in ind
+
+
+def test_rerender_rebuilds_team_data_without_fetching(tmp_path):
+    _, season_dir = run(tmp_path, client=in_season_client())
+    data = season_dir / "data" / "indiana-pacers.md"
+    schedule = (season_dir / "schedule.md").read_bytes()
+    stamp = next((tmp_path / "data" / "2026-27" / "raw").iterdir()).name
+    data.write_text("stale render\n", encoding="utf-8")
+
+    class NoNetwork:
+        def fetch(self, *a, **k):
+            raise AssertionError("re-render must not fetch")
+
+    run(tmp_path, client=NoNetwork(), argv=["--rerender", stamp])
+    assert "Pascal Siakam" in data.read_text(encoding="utf-8")
+    assert (season_dir / "schedule.md").read_bytes() == schedule

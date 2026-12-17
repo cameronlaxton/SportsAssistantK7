@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-17 — NBA daily refresh
+
+- Reran `update_nba_data.py --season 2026-27` (fetched 2026-12-17T12:52:46-05:00). CHANGES.md flagged DEN and LAC.
+- Denver identity: Aaron Gordon and Zeke Nnaji traded to the Clippers for Rui Hachimura, Derrick Jones Jr. and
+  Kris Dunn (Nuggets release, 2026-12-16); rotation, offense and prop notes rewritten, stats refreshed.
+- Clippers identity: same trade from the other side; departing 30.9 points and 81 minutes a game noted, stats
+  refreshed.
+- Other 28 identities keep their 2026-12-14 review.
+
 ## 2026-12-16 — Suggestion ledger
 
 - New `shared/bet_ledger.py` (both sports): logs every pick, conditional pick and watchlist idea

@@ -1,6 +1,6 @@
 # LA Clippers — Tactical Identity (2026-27)
 
-_Data: data/los-angeles-clippers.md fetched 2026-12-14T23:15:52-05:00, stats window 2026-27 regular season, 24 games (5-19). Last reviewed 2026-12-14._
+_Data: data/los-angeles-clippers.md fetched 2026-12-17T12:52:46-05:00, stats window 2026-27 regular season, 25 games (5-20). Last reviewed 2026-12-17._
 
 ## Regular-season form through 2026-12-13
 
@@ -12,27 +12,29 @@ Scored 109.3 and allowed 115.3 points per game. The approximate scoring margin o
 
 ## Offensive Philosophy
 
-The Clippers are 5-19 with a 27/30 offense (ORtg 109.2). Garland runs it: 20.1 points and 6.8 assists at 27.3% usage. Ingram has played 8 games (18.8 points, 50.8% TS). Turnovers (16.6%, 24/30) and missing offensive rebounds (ORB% 28.7%, 26/30) hurt more than shooting (eFG% 53.6%, 18/30). Transition (1.16, 86th percentile) and cuts (1.33, 83rd) work; the half-court creation is average at best (pick-and-roll ball-handler 0.86, 45th; isolation 0.91, 45th). One reading is that without Leonard there is no second creator next to Garland.
+The Clippers are 5-20 with a 27/30 offense (ORtg 108.6). Garland runs it: 19.7 points and 6.7 assists at 27.3% usage. Ingram has played 9 games (18.0 points, 51.1% TS). Turnovers (16.4%, T-23/30) and missing offensive rebounds (ORB% 28.5%, 27/30) hurt as much as shooting (eFG% 53.1%, 20/30). Transition (1.17, 93rd percentile) and cuts (1.32, 79th) work; the half-court creation is below average (pick-and-roll ball-handler 0.86, 34th; isolation 0.91, 38th). One reading is that without Leonard there is no second creator next to Garland.
+
+**December 16 trade.** The Clippers sent Rui Hachimura, Derrick Jones Jr. and Kris Dunn to Denver for Aaron Gordon, Zeke Nnaji and two Denver picks (Nuggets release; UPI). The three leaving players scored 30.9 points a game between them (Hachimura 14.0, Jones Jr. 10.8, Dunn 6.1), including 4.4 of the team's made threes. Gordon arrives with 10.0 points at 53.3% TS and 0.9 of 3.3 from three in 28.2 minutes for Denver. The trade does not add a second creator next to Garland; Gordon's role without Jokić's passing is untested (the data has no player-level play types to show how he scored in Denver).
 
 ## Defensive Scheme
 
-The defense is 21/30 (DRtg 115.4) and opponents shoot well (opponent eFG% 55.5%, T-25/30) and rebound their misses (opponent ORB% 33.3%, 25/30). Roll-man defense is the worst in the league (1.30, 0th percentile) and transition defense poor (1.17, 10th). Coverage labels are **UNVERIFIED**; the roll-man numbers fit Lopez defending in space.
+The defense is 21/30 (DRtg 115.6) and opponents shoot well (opponent eFG% 55.5%, 28/30) and rebound their misses (opponent ORB% 33.6%, 25/30). Roll-man defense is the worst in the league (1.28, 0th percentile) and transition defense poor (1.16, 17th). Coverage labels are **UNVERIFIED**; the roll-man numbers fit Lopez defending in space. The trade removes two wings and a guard (Jones Jr., Dunn) for a forward (Gordon); how that changes point-of-attack and transition defense is untested.
 
 ## Key Rotation
 
-- Minutes: Garland 32.6, Ingram 32.8 (8 GP), Hachimura 30.2 (31.7 over his last 10), Jones Jr. 28.1, Strus 24.4, Lopez 24.3, Dunn 24.0, Wagler 20.7, Sanders 18.2, Jackson 17.0, Dick 14.8.
-- Last-10 minutes compared with the October snapshot: Hachimura 25.8 to 31.7, Dick 6.5 to 14.1.
-- Beal and Jordan Miller have not played this season. No Clippers game was on the December 14 report; check Ingram's and Beal's status before each game.
+- Minutes: Garland 32.3, Ingram 32.0 (9 GP), Lopez 24.2, Strus 24.1 (19 GP), Wagler 20.9, Sanders 18.5, Jackson 16.9, Dick 14.5 (18 GP), Baba Miller 8.7 (20 GP).
+- Incoming: Gordon 28.2 minutes (23 GP, all with Denver); Nnaji 3.6 (7 GP, Denver). Departing: Hachimura 29.7, Jones Jr. 27.8, Dunn 23.7, about 81 minutes a game against Gordon's 28. Wagler, Sanders, Strus, Dick and Baba Miller are the likeliest to absorb the rest; the split is unknown until the next games.
+- Beal and Jordan Miller have not played this season; no current reason was found in a December 17 search, so treat them as unavailable until a report says otherwise. The December 17, 12:00 PM official injury report lists LAC@MIA (December 18) as not yet submitted; check Ingram's status before each game.
 
 ## Exploitable Weaknesses
 
-- **Roll-man defense:** 1.30 points per possession allowed (0th percentile). **Falsifier:** it rises above the 30th percentile over 10 games.
-- **Rebounding at both ends:** ORB% 28.7% (26/30) and opponent ORB% 33.3% (25/30). **Falsifier:** both move into the top 20.
-- **Turnovers:** 16.6% (24/30). **Falsifier:** it falls under 15%.
+- **Roll-man defense:** 1.28 points per possession allowed (0th percentile). **Falsifier:** it rises above the 30th percentile over 10 games.
+- **Rebounding at both ends:** ORB% 28.5% (27/30) and opponent ORB% 33.6% (25/30). **Falsifier:** both move into the top 20 with Gordon in the rotation.
+- **Turnovers:** 16.4% (T-23/30). **Falsifier:** it falls under 15%.
 
 ## Prop-relevant notes
 
-Garland is the usage and assist anchor (6.8 assists). Hachimura's role grew (15.6 points and 2.5 made threes over his last 10). Lopez's and Jackson's rebound numbers are modest (5.2 and 4.7), so the Clippers' weak glass shows up for opponents' bigs. Ingram's return, if he stays healthy, would cut Garland's and Hachimura's shots.
+Garland is the usage and assist anchor (6.7 assists; 7.1 over his last 10). Hachimura's departure removes the second-leading scorer behind Garland among players with 20 or more games (14.0 points, 5.5 three-point attempts); his shots go to Gordon, Wagler (4.0 three-point attempts), Strus, Sanders or Ingram when he plays. Lopez's and Jackson's rebound numbers are modest (5.1 and 4.8), so the Clippers' weak glass shows up for opponents' bigs; Gordon's 4.9 rebounds may help at the margin. Gordon's Denver line was built next to Jokić; treat it as context, not a Clippers baseline, until he has Clippers games.
 
 ## Preseason scouting report (October 2026)
 
@@ -120,6 +122,10 @@ Garland assist chances depend on who actually finishes alongside him. Wagler’s
 
 ## Sources
 
+- [Generated team data](data/los-angeles-clippers.md), NBA API via update_nba_data.py, fetched 2026-12-17T12:52:46-05:00: 2026-27 team metrics, Synergy play types, player lines (Gordon's and Nnaji's lines are from their Denver games); roster moves from CHANGES.md; departing players' lines from data/denver-nuggets.md of the same fetch.
+- [Nuggets.com, "Nuggets acquire Rui Hachimura, Derrick Jones Jr. and Kris Dunn", 2026-12-16](https://www.nba.com/nuggets/news/nuggets-acquire-rui-hachimura-derrick-jones-jr-and-kris-dunn), found 2026-12-17: official trade announcement.
+- [UPI, 2026-12-17](https://www.upi.com/Sports_News/NBA/2026/12/17/Nuggets-trade-Aaron-Gordon-Clippers-Hachimura-Jones-Dunn/6871797508270), found 2026-12-17: trade terms including Denver's 2031 first-round and 2032 second-round picks.
+- [NBA official injury report, 2026-12-17 12:00 PM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_00PM.pdf): LAC@MIA (December 18) not yet submitted.
 - [Generated team data](data/los-angeles-clippers.md), NBA API via update_nba_data.py, fetched 2026-12-14T23:15:52-05:00: 2026-27 team metrics, Synergy play types, player lines and last-10 minutes; minutes changes from CHANGES.md.
 - [Generated team data](data/los-angeles-clippers.md), NBA API, fetched 2026-10-19T12:11:01-04:00: historical window above; roster, departures and coach captured for 2026-27. This generated file was not hand-edited.
 - [NBA Stats preseason captures and log provenance](../../research/2026-10-19-preseason/EVIDENCE-LEDGER.md), retrieved 2026-10-19 at 12:10:44–12:11:58 ET (UTC−04:00): 2026-27 `Pre Season` team/player dashboards and game logs; exact timestamps, parameters and hashes retained.

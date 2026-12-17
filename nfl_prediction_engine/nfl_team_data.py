@@ -698,10 +698,10 @@ def write_pages(data: dict, season_dir: Path) -> list[Path]:
     written = []
     for code, slug in TEAMS.items():
         path = out_dir / f"{slug}.md"
-        path.write_text(render_team(code, data), encoding="utf-8")
+        path.write_bytes(render_team(code, data).encode("utf-8"))  # LF on every OS: hash-bound
         written.append(path)
     index = out_dir / "INDEX.md"
-    index.write_text(render_index(data), encoding="utf-8")
+    index.write_bytes(render_index(data).encode("utf-8"))
     written.append(index)
     return written
 
