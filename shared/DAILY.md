@@ -1,0 +1,81 @@
+# Windows daily workflows
+
+The installer operates only from the clean production Documents\betting-kb main checkout.
+Keep the existing Claude NBA daily and Tuesday NFL profile jobs. Check their actual schedule
+in Claude Desktop (09:00 daily and 09:30 Tuesday Eastern). Do not duplicate them in Windows.
+Their PR branch checkouts can block production. Have the refresh publisher use an isolated
+worktree for PRs and leave production on merged main with its local statistical feeds.
+The worker refuses a different branch, tracked edits or a mismatch with local origin/main.
+It cannot tell whether a Desktop task is enabled or whether its PR merged.
+
+## Install after merge
+
+Run PowerShell as the signed-in Windows user in the production checkout. Use Eastern time
+with DST enabled. Leave that user signed in (locking is fine). Sleep or logout can miss games.
+Start with the inventory. Check other task folders and Claude schedules for duplicate jobs.
+The installer stops on likely active duplicates. Disable only verified duplicates.
+
+~~~powershell
+git status -sb
+git pull --ff-only origin main
+.\shared\install_daily.ps1
+.\shared\install_daily.ps1 -Install
+~~~
+
+The last command registers grading only. To include predictions, verify Claude Code CLI
+is installed and signed in via claude auth status --json. Check subscription eligibility for
+noninteractive use and disable paid usage credits first. The following switch confirms that
+check and runs a small live Claude probe before registration. No API credentials are needed.
+Do not use this switch if costs are unclear. A failed probe leaves the existing configuration alone.
+
+~~~powershell
+.\shared\install_daily.ps1 -Install -SubscriptionConfirmed
+~~~
+
+The script accepts explicit -Python and -Claude executable paths. The default Python is the
+production NBA virtual environment with tzdata and engine dependencies. The managed private
+ledger must be on main with working noninteractive Git credentials and push access.
+Preflight checks remote read access. Only a real transaction proves write access.
+
+## Schedule and semantics
+
+- K7-grading at 09:45, 11:45 and 14:45 Eastern. All open singles through yesterday,
+  both agents. NBA requires today's post-09:00 state and logs. The worker compares local
+  results to completed ESPN games. NFL uses fresh nflverse schedule/scores and only downloads
+  season play-by-play for pending props. Requires END GAME for those props. No profile rebuild.
+  Disagreements stay open. One sport can succeed if the other fails.
+- K7-predictions checks the ESPN schedule every five minutes, batching due games per sport.
+  NBA initial at the earlier of 16:30 or three hours before tip, final at 45 minutes.
+  NFL initial four hours before kickoff, final at 90 minutes. Three attempts per stage.
+  No model call for empty windows. A missed initial window becomes a final review.
+  The worker rechecks the live schedule under lock and rejects changed windows or games
+  within five minutes of start. Schedule and source outages can cause missed calls.
+- Only Claude's own prior singles go to the model. It uses web tools for availability and
+  markets. The host executes local research and ledger commands. Model claims about live
+  reports and quotes still require source scrutiny. No sportsbook execution.
+- The original call is always graded for accuracy. Confirmations, revisions and withdrawals
+  are timestamped annotations in the private ledger. A revision never adds a second result.
+  Unpriced calls are watchlisted. Season windows start October 1 for NBA and August 1 for NFL.
+  MAE is available where the ledger has numeric actuals (props). Game scores are strings.
+
+## Run, inspect or disable
+
+~~~powershell
+Start-ScheduledTask -TaskName K7-grading
+Start-ScheduledTask -TaskName K7-predictions
+Get-ScheduledTask -TaskName 'K7-*' | Get-ScheduledTaskInfo
+Disable-ScheduledTask -TaskName K7-predictions
+Disable-ScheduledTask -TaskName K7-grading
+Enable-ScheduledTask -TaskName K7-grading
+Get-Content "$env:LOCALAPPDATA\SportsAssistantK7\grading.log" -Tail 40
+~~~
+
+Manual starts are live. For read-only inspection use the installer without switches.
+Exit 0 means the worker ran, possibly with unresolved entries. Exit 2 indicates failure.
+Review check.log, predictions.log, grading.log, refresh.log and sync.log under the same
+private folder. For authentication or quota errors check Claude login and usage. For stale
+inputs inspect state.json fetched_at and the refresh job history. For Git errors inspect
+both checkouts with git status -sb. Never reset, force push or discard pending events.
+The next transaction retries a clean pending automated push. For network failures verify
+access to GitHub, ESPN and Claude. The private runtime also holds per-day retry state and
+structured NFL feeds. No automatic deletion is performed.

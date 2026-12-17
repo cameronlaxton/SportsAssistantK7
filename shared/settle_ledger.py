@@ -29,6 +29,7 @@ import sys
 import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import bet_ledger as bl
 import subprocess
@@ -42,7 +43,7 @@ NFL_ENGINE = REPO / "nfl_prediction_engine"
 
 def yesterday_eastern(now: datetime | None = None) -> str:
     now = now or datetime.now(timezone.utc)
-    return (now - timedelta(hours=5) - timedelta(days=1)).date().isoformat()
+    return (now.astimezone(ZoneInfo("America/New_York")).date() - timedelta(days=1)).isoformat()
 
 
 def open_singles(state: dict, sport: str, through: str) -> list[dict]:
@@ -78,14 +79,17 @@ def nba_inputs(entries: list[dict]):
         pts, home, away = {}, None, None
         for r in rows:
             team = r["TEAM_ABBREVIATION"]
-            pts[team] = pts.get(team, 0) + float(r.get("PTS") or 0)
+            if not bl._finite(r.get("PTS")):
+                break
+            pts[team] = pts.get(team, 0) + r["PTS"]
             if " vs. " in r.get("MATCHUP", ""):
                 home = team
             elif " @ " in r.get("MATCHUP", ""):
                 away = team
-        if home and away:
-            day = rows[0]["GAME_DATE"][:10]
-            scores[f"{day}:{away}@{home}"] = (pts[away], pts[home])
+        else:
+            if home and away:
+                day = rows[0]["GAME_DATE"][:10]
+                scores[f"{day}:{away}@{home}"] = (pts[away], pts[home])
     notes = [w for p in built.values() for w in p.get("warnings", [])]
     source = f"nba_api league game logs ({', '.join(f.name for f in files)}) via update_nba_data.py"
     return dict(generated_at=datetime.now(timezone.utc).isoformat(), players=built), scores, source, notes
@@ -98,10 +102,10 @@ def _latest(pattern: str) -> Path | None:
     return hits[-1] if hits else None
 
 
-def nfl_inputs(entries: list[dict]):
+def nfl_inputs(entries: list[dict], captures=None):
     sys.path.insert(0, str(NFL_ENGINE))
     import nfl_game_logs as nfl  # noqa: E402
-    games_path = _latest("nflverse-games-*.csv")
+    games_path = captures / "games.csv" if captures else _latest("nflverse-games-*.csv")
     if games_path is None:
         return None, {}, None, ["no nflverse games.csv capture found; run update_nfl_data.py first"]
     opener = gzip.open if games_path.suffix == ".gz" else open
@@ -116,11 +120,13 @@ def nfl_inputs(entries: list[dict]):
     if props:
         seasons = sorted({int(e["slate_date"][:4]) - (1 if e["slate_date"][5:7] < "08" else 0) for e in props})
         pbp = [p for s in seasons if (p := _latest(f"nflverse-pbp-{s}-*.csv*")) is not None]
+        if captures:
+            pbp = [captures / f"{s}.csv.gz" for s in seasons if (captures / f"{s}.csv.gz").exists()]
         if not pbp:
             notes.append(f"no nflverse play-by-play capture for seasons {seasons}")
         else:
             selectors = sorted({e["selection"].get("log_key") or e["selection"]["player"] for e in props})
-            out = nfl.build_logs(pbp, games_path, selectors)
+            out = nfl.build_logs(pbp, games_path, selectors, postseason=True)
             built = out["players"]
             notes += [w for p in built.values() for w in p.get("warnings", [])]
     source = f"nflverse captures ({games_path.name})"
@@ -149,14 +155,25 @@ def main(argv=None) -> int:
         return 2
 
 
-def grade(args, through, path):
+def grade(args, through, path, *, finals=None, captures=None, complete=()):
     state = bl.fold(bl.read_events(path))
     for sport in args.sport or bl.SPORTS:
         entries = open_singles(state, sport, through)
+        if finals is not None:
+            entries = [e for e in entries if bl.game_key(e) in finals and
+                       (sport != "nfl" or e["market"] != "player_prop" or bl.game_key(e) in complete)]
         print(f"{sport}: {len(entries)} open entries through {through}")
         if not entries:
             continue
-        logs, scores, source, notes = (nba_inputs if sport == "nba" else nfl_inputs)(entries)
+        if sport == "nfl" and captures:
+            logs, scores, source, notes = nfl_inputs(entries, captures)
+        else:
+            logs, scores, source, notes = (nba_inputs if sport == "nba" else nfl_inputs)(entries)
+        if finals is not None:
+            entries = [e for e in entries if scores.get(bl.game_key(e)) == finals[bl.game_key(e)]]
+            if not entries:
+                print("No matching confirmed final scores. Leaving open.")
+                continue
         for n in notes:
             print(f"  note: {n}")
         if logs is None:
