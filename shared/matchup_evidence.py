@@ -80,6 +80,21 @@ def matchup_evidence(root: Path, sport: str, games: dict, day: date) -> str:
                 "from live sources before recommending anything.",
                 f"ROOT INVENTORY: {json.dumps({'id': manifest['inventory_id'], 'generated_at': manifest['generated_at']})}",
                 f"RELEASE: {json.dumps(release)}"]
+    if sport == "nba":
+        hashed = ("nba_reasoning_engine/nba_qualitative_metrics.md", f"{base}/CHANGES.md",
+                  f"{base}/schedule.md")
+        generated = (f"{base}/MANIFEST.md", f"nba_reasoning_engine/data/nba/{season}/state.json")
+    else:
+        hashed = ("nfl_prediction_engine/team_profiles/INSTRUCTIONAL-GUIDE.md",
+                  f"{base}/active-release.json")
+        generated = (f"{base}/CURRENT.md",)
+    sections.append("SEASON FILES")
+    for relative in hashed:
+        sections.append(_verified_file(root, relative, inventory))
+    for relative in generated:
+        # Written by the inventory generator or the updater, so absent from the hash list.
+        text = (root / relative).read_text(encoding="utf8")
+        sections.append(f"GENERATED FILE (not hash-listed): {relative}\n{text}")
     for code in sorted(codes):
         slug = teams[code]
         sections.append(f"TEAM {code}: {slug}")

@@ -29,6 +29,21 @@ def fixture_release(root, sport):
         (root / base / "active-release.json").write_text(json.dumps({
             "released_at": "2026-10-01T00:00:00Z", "evidence_sha256": "fictional-baseline"}))
     files = []
+    if sport == "nba":
+        hashed = ["nba_reasoning_engine/nba_qualitative_metrics.md", f"{base.as_posix()}/CHANGES.md",
+                  f"{base.as_posix()}/schedule.md"]
+        generated = [f"{base.as_posix()}/MANIFEST.md", "nba_reasoning_engine/data/nba/2026-27/state.json"]
+    else:
+        hashed = ["nfl_prediction_engine/team_profiles/INSTRUCTIONAL-GUIDE.md",
+                  f"{base.as_posix()}/active-release.json"]
+        generated = [f"{base.as_posix()}/CURRENT.md"]
+    for relative in hashed + generated:
+        path = root / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if not path.exists():
+            path.write_text(f"Fictional season file {Path(relative).name}\n", encoding="utf8")
+        if relative in hashed:
+            files.append({"path": relative, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
     for code, slug in teams.items():
         for kind in ("identity", "data"):
             relative = base / (f"{slug}.md" if kind == "identity" and sport == "nba" else
@@ -52,7 +67,11 @@ def test_stages_only_matchup_files_with_freshness(tmp_path, sport, away, home, e
     fixture_release(tmp_path, sport)
     games = {"fixture": {"game": {"away": away, "home": home}}}
     result = matchup_evidence(tmp_path, sport, games, date(2026, 12, 16))
-    assert result.count("FILE METADATA:") == 4
+    assert result.count("FILE METADATA:") == 4 + (3 if sport == "nba" else 2)
+    assert "SEASON FILES" in result
+    assert ("Fictional season file schedule.md" if sport == "nba"
+            else "Fictional season file INSTRUCTIONAL-GUIDE.md") in result
+    assert "GENERATED FILE (not hash-listed)" in result
     assert f"Fictional {away} identity" in result
     assert f"Fictional {home} data" in result
     assert f"Fictional {excluded}" not in result
