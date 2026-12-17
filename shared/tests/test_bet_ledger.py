@@ -1,5 +1,6 @@
 """Suggestion ledger: validation, grading, parlays, CLV and settle-from-logs, with fictional fixtures."""
 import json
+from datetime import date
 
 import pytest
 
@@ -42,6 +43,21 @@ def write_board(tmp_path, entries, name="board.json"):
     p = tmp_path / name
     p.write_text(json.dumps({"entries": entries}))
     return str(p)
+
+
+def test_windowed_parlay_uses_full_leg_state_without_counting_future_leg():
+    first = bl.validate_single(prop(player="Fictional One", agent="claude"))
+    second = bl.validate_single(prop(player="Fictional Two", agent="claude",
+                                     game={"date": "2026-01-11", "away": "CCC", "home": "DDD"}))
+    state = {e["id"]: e for e in (first, second)}
+    parlay = bl.validate_parlay(dict(agent="claude", legs=list(state), stance="lean",
+                                     reason="fictional", counterargument="fictional"), state)
+    state[parlay["id"]] = parlay
+    window = {k: e for k, e in state.items() if e["slate_date"] <= "2026-01-10"}
+    summary = bl.summarize(window, full_state=state)
+    assert summary["combined / single"]["entries"] == 1
+    assert summary["combined / parlay"]["entries"] == 1
+    assert "### 7 days" in bl.accuracy_windows(state, date(2026, 1, 10))
 
 
 # ---------------------------------------------------------------- validation

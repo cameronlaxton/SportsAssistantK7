@@ -2,6 +2,7 @@
 import argparse
 import gzip
 import json
+from contextlib import nullcontext
 from datetime import datetime, timedelta
 
 import pytest
@@ -146,6 +147,53 @@ def test_stale_nba_release(monkeypatch, tmp_path):
                                                      fetched_at=(AT-timedelta(days=1)).isoformat())))
     with pytest.raises(ValueError):
         d.nba_ready(AT.date())
+
+
+def test_opening_day_nba_prior_season_fallback(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    monkeypatch.setattr(d, "NBA", tmp_path)
+    root = tmp_path / "data/nba/2025-26"
+    root.mkdir(parents=True)
+    (root / "game_logs_2024-25.json").write_text("[]")
+    (root / "state.json").write_text(json.dumps(dict(stats_season="2024-25",
+                                                     fetched_at=AT.replace(hour=9, minute=15).isoformat())))
+    d.nba_ready(AT.date())
+    (root / "state.json").write_text(json.dumps(dict(stats_season="2023-24",
+                                                     fetched_at=AT.replace(hour=9, minute=15).isoformat())))
+    with pytest.raises(ValueError, match="Stale NBA release"):
+        d.nba_ready(AT.date())
+
+
+def test_grading_looks_up_game_date_and_nfl_capture_season(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    monkeypatch.setattr(d, "transaction", lambda ledger: nullcontext())
+    monkeypatch.setattr(d.bl, "read_events", lambda ledger: [])
+    monkeypatch.setattr(d.bl, "fold", lambda events: {})
+    game = {"date": "2025-12-31", "away": "AAA", "home": "BBB"}
+    entry = dict(game=game, slate_date="2026-08-01", market="player_prop")
+    monkeypatch.setattr(d.settle, "open_singles", lambda *args: [entry])
+    seen = []
+    monkeypatch.setattr(d, "scoreboard", lambda sport, day: (
+        seen.append(day) or {d.bl.game_key(entry): {"score": (21, 14)}}))
+    monkeypatch.setattr(d, "captures", lambda years, day, force: (
+        seen.append(years) or tmp_path))
+    monkeypatch.setattr(d, "finished_pbp", lambda folder, years: set())
+    monkeypatch.setattr(d.settle, "grade", lambda *args, **kwargs: 0)
+    monkeypatch.setattr(d.bl, "update_report", lambda ledger: None)
+    monkeypatch.setattr(d, "audit", lambda *args: None)
+    d.grade("nfl", datetime(2026, 8, 2).date())
+    assert seen == [datetime(2025, 12, 31).date(), {2025}]
+
+
+def test_final_reviews_every_prior_id_with_same_market_key(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    two = [prop(agent="claude", line=line) for line in (20.5, 21.5)]
+    assert run(tmp_path, "add", write_board(tmp_path, two)) == 0
+    ids = list(state(tmp_path))
+    monkeypatch.setattr(d, "now", lambda: GAME["start"] - timedelta(minutes=43))
+    reviews = [dict(id=eid, action="confirm", reason="fictional") for eid in ids]
+    d.publish(dict(entries=[], reviews=reviews), {KEY: GAME}, "nba", "final", AT.date())
+    assert all(len(e.get("reviews", [])) == 1 for e in state(tmp_path).values())
 
 
 def test_nfl_result_feed(monkeypatch, tmp_path):
