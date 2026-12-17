@@ -5,7 +5,8 @@ Keep the existing Claude NBA daily and Tuesday NFL profile jobs. Check their act
 in Claude Desktop (09:00 daily and 09:30 Tuesday Eastern). Do not duplicate them in Windows.
 Their PR branch checkouts can block production. Have the refresh publisher use an isolated
 worktree for PRs and leave production on merged main with its local statistical feeds.
-The worker refuses a different branch, tracked edits or a mismatch with local origin/main.
+The worker refuses a different branch, tracked edits or local commits missing from origin/main.
+If a fetch left clean production behind its local origin/main, it fast-forwards (logged in sync.log).
 It cannot tell whether a Desktop task is enabled or whether its PR merged.
 
 ## Install after merge
@@ -46,11 +47,12 @@ updated production checkout:
 .\shared\install_daily.ps1 -Install -CodexSubscriptionConfirmed
 ~~~
 
-This separate switch keeps an existing Claude prediction configuration, checks the
-Codex login, and makes one small GPT probe before saving the new configuration.
-It defaults to `C:\Users\camer\.codex\.sandbox-bin\codex.exe`; use `-Codex` for
-another executable path. With neither subscription switch, `-Install` remains
-grading only. GPT uses a read-only Codex sandbox with live web search and no API
+This separate switch keeps an existing Claude prediction configuration. The installer
+looks for `codex.exe` on PATH. Supply `-Codex` with the full executable path if it
+is missing. Before saving the configuration, the installer checks the ChatGPT login,
+asks GPT to look up the official NBA schedule and verifies that Codex reports a
+completed web search. With neither subscription switch, `-Install` remains grading
+only. GPT uses a read-only Codex sandbox with live web search and no API
 credentials. The installer does not buy credits or configure a paid fallback.
 
 ## Schedule and semantics
@@ -66,10 +68,12 @@ credentials. The installer does not buy credits or configure a paid fallback.
   No model call for empty windows. A missed initial window becomes a final review.
   The worker rechecks the live schedule under lock and rejects changed windows or games
   within five minutes of start. Schedule and source outages can cause missed calls.
-- Each model receives only its own prior singles. They use web tools for availability and
-  markets, running one after the other within the same locked worker. Each agent has
-  separate retry state, so a failure does not skip the other agent. The host executes
-  local research and ledger commands. Model claims about live
+- The locked worker runs one batch at a time across both sports and agents, starting
+  with the window that closes first. It rechecks the schedule before counting a retry.
+  Long runs can still delay the next scan or miss a window.
+- Each model receives only its own prior singles and uses web tools for availability
+  and markets. Each agent has separate retry state, so a failure does not skip the
+  other agent. The host executes local research and ledger commands. Model claims about live
   reports and quotes still require source scrutiny. No sportsbook execution.
 - The original call is always graded for accuracy. Confirmations, revisions and withdrawals
   are timestamped annotations in the private ledger. A revision never adds a second result.
@@ -91,7 +95,8 @@ Get-Content "$env:LOCALAPPDATA\SportsAssistantK7\grading.log" -Tail 40
 Manual starts are live. For read-only inspection use the installer without switches.
 Exit 0 means the worker ran, possibly with unresolved entries. Exit 2 indicates failure.
 Review check.log, predictions.log, grading.log, refresh.log and sync.log under the same
-private folder. For authentication or quota errors check Claude login and usage. For stale
+private folder. For authentication or quota errors check the affected agent's login and usage.
+For GPT, `codex login status` must confirm ChatGPT sign-in. For stale
 inputs inspect state.json fetched_at and the refresh job history. For Git errors inspect
 both checkouts with git status -sb. Never reset, force push or discard pending events.
 The next transaction retries a clean pending automated push. For network failures verify

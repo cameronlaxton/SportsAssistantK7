@@ -45,7 +45,8 @@ if ($SubscriptionConfirmed) {
 } elseif ($previous -and $previous.claude) { $Claude = (Resolve-Path -LiteralPath $previous.claude).Path }
 else { $Claude = '' }
 if ($CodexSubscriptionConfirmed) {
-    if (!$Codex) { $Codex = 'C:\Users\camer\.codex\.sandbox-bin\codex.exe' }
+    if (!$Codex) { $Codex = (Get-Command codex.exe -CommandType Application -ErrorAction SilentlyContinue).Source }
+    if (!$Codex) { throw 'codex.exe was not found on PATH. Supply -Codex with its full path.' }
     $Codex = (Resolve-Path -LiteralPath $Codex).Path
 } elseif ($previous -and $previous.gpt) { $Codex = (Resolve-Path -LiteralPath $previous.gpt).Path }
 else { $Codex = '' }

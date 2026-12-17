@@ -1,10 +1,12 @@
-"""Fictional games and isolated ledgers. No network or Claude credentials."""
+"""Fictional games and isolated ledgers. No network or model credentials."""
 import argparse
 import gzip
 import json
+import subprocess
 import sys
 from contextlib import nullcontext
 from datetime import datetime, timedelta
+from pathlib import Path
 
 import pytest
 import daily as d
@@ -183,17 +185,48 @@ def test_agent_retry_state_is_independent(monkeypatch, tmp_path):
 def test_codex_subscription_and_read_only_web(monkeypatch, tmp_path):
     fake(monkeypatch, tmp_path)
     monkeypatch.setattr(d, "config", {"gpt": "codex.exe"}, raising=False)
-    monkeypatch.setattr(d.subprocess, "check_output", lambda *a, **kw: "Logged in using ChatGPT")
     seen = []
     def invoke(args, **kwargs):
+        if args == ["codex.exe", "login", "status"]:
+            assert kwargs["stderr"] == subprocess.STDOUT
+            return subprocess.CompletedProcess(args, 0, "warning\nLogged in using ChatGPT\n")
         seen.append((args, kwargs))
-        return argparse.Namespace(returncode=0, stdout='{"ready":true}', stderr="")
+        Path(args[args.index("--output-last-message") + 1]).write_text('{"ready":true}')
+        return subprocess.CompletedProcess(args, 0, "progress\nnot JSON", "")
     monkeypatch.setattr(d.subprocess, "run", invoke)
     assert d.ask('Return {"ready":true}', "gpt") == {"ready": True}
     args, kwargs = seen[0]
     assert args[:2] == ["codex.exe", "exec"]
     assert "--ignore-user-config" in args and args[args.index("--sandbox") + 1] == "read-only"
     assert 'web_search="live"' in args and kwargs["input"] == 'Return {"ready":true}'
+    assert not Path(args[args.index("--output-last-message") + 1]).exists()
+
+
+@pytest.mark.parametrize("code,status", [(0, "Logged in using an API key"), (0, "Unknown mode"),
+                                         (1, "Logged in using ChatGPT")])
+def test_codex_requires_verified_login(monkeypatch, code, status):
+    monkeypatch.setattr(d.subprocess, "run", lambda *a, **kw: subprocess.CompletedProcess(a, code, status))
+    with pytest.raises(ValueError, match="codex login status"):
+        d.codex_auth("codex.exe")
+
+
+@pytest.mark.parametrize("event,expected", [("item.started", 2), ("item.completed", 0)])
+def test_gpt_install_requires_completed_search(monkeypatch, tmp_path, event, expected):
+    fake(monkeypatch, tmp_path)
+    config = tmp_path / "candidate.json"
+    config.write_text(json.dumps({"ledger": str(d.ledger), "gpt": "codex.exe"}))
+    monkeypatch.setattr(sys, "argv", ["daily.py", "check", str(config)])
+    monkeypatch.setattr(d, "guard", lambda: None)
+    monkeypatch.setattr(d, "git", lambda *a: None)
+    monkeypatch.setattr(d, "codex_auth", lambda exe: None)
+    def invoke(args, **kwargs):
+        assert "--json" in args and "web search" in kwargs["input"]
+        Path(args[args.index("--output-last-message") + 1]).write_text('{"ready":true}')
+        events = [dict(type=event, item=dict(type="web_search")),
+                  dict(type="item.completed", item=dict(type="agent_message"))]
+        return subprocess.CompletedProcess(args, 0, "\n".join(map(json.dumps, events)), "")
+    monkeypatch.setattr(d.subprocess, "run", invoke)
+    assert d.main() == expected
 
 
 def test_codex_rejects_api_environment(monkeypatch):
@@ -204,20 +237,47 @@ def test_codex_rejects_api_environment(monkeypatch):
 
 def test_worker_continues_after_agent_failure(monkeypatch, tmp_path):
     fake(monkeypatch, tmp_path)
+    monkeypatch.setattr(d, "scoreboard", lambda sport, day: {
+        KEY: GAME if sport == "nba" else dict(GAME, start=AT + timedelta(hours=4))})
     config = tmp_path / "config.json"
     config.write_text(json.dumps({"ledger": str(d.ledger), "claude": "claude.exe", "gpt": "codex.exe"}))
     monkeypatch.setattr(sys, "argv", ["daily.py", "predictions", str(config)])
     monkeypatch.setattr(d, "exclusive", lambda *a, **kw: nullcontext())
     monkeypatch.setattr(d, "guard", lambda: None)
     calls = []
-    def scan(sport, day, agent):
+    def analyze(sport, games, stage, day, agent):
         calls.append((sport, agent))
         if sport == "nba" and agent == "claude":
             raise RuntimeError("fictional failure")
-    monkeypatch.setattr(d, "scan", scan)
+    monkeypatch.setattr(d, "analyze", analyze)
     assert d.main() == 2
     assert calls == [("nba", "claude"), ("nba", "gpt"),
                      ("nfl", "claude"), ("nfl", "gpt")]
+
+
+def test_worker_prioritizes_earliest_deadline_for_each_agent(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    config = tmp_path / "config.json"
+    config.write_text(json.dumps({"ledger": str(d.ledger), "claude": "claude.exe", "gpt": "codex.exe"}))
+    monkeypatch.setattr(sys, "argv", ["daily.py", "predictions", str(config)])
+    monkeypatch.setattr(d, "guard", lambda: None)
+    # NFL initial closes in 10 minutes, NBA final in 20, and NBA initial in 135.
+    early = dict(GAME, start=AT + timedelta(minutes=25))
+    nfl = dict(GAME, start=AT + timedelta(minutes=100))
+    monkeypatch.setattr(d, "scoreboard", lambda sport, day: (
+        {"early": early, KEY: GAME} if sport == "nba" else {"football": nfl}))
+    path, _ = d.retry_state("nfl", AT.date(), "claude")
+    path.write_text(json.dumps({"footballinitial": {"start": str(nfl["start"]), "tries": 0}}))
+    calls = []
+    def analyze(sport, games, stage, day, agent):
+        calls.append((sport, agent, stage))
+        if len(calls) == 2:
+            monkeypatch.setattr(d, "now", lambda: AT + timedelta(minutes=21))
+    monkeypatch.setattr(d, "analyze", analyze)
+    assert d.main() == 0
+    assert calls == [("nfl", "gpt", "initial"), ("nba", "claude", "final"),
+                     ("nba", "claude", "initial"), ("nba", "gpt", "initial")]
+    assert "earlyfinal" not in d.retry_state("nba", AT.date(), "gpt")[1]
 
 
 def test_gpt_entries_keep_watchlist_and_conditional(monkeypatch, tmp_path):
@@ -303,3 +363,44 @@ def test_nfl_result_feed(monkeypatch, tmp_path):
     folder = d.captures({2025}, AT.date())
     assert d.finished_pbp(folder, [2025]) == {KEY}
     assert d.settle.nfl_inputs([], folder)[1][KEY] == (23, 10)
+
+
+def _repo(path, *args):
+    subprocess.run(["git", "-C", str(path), *args], check=True, capture_output=True)
+
+
+def test_guard_fast_forwards_clean_production_but_refuses_local_commits(monkeypatch, tmp_path):
+    origin, prod, priv = tmp_path / "origin.git", tmp_path / "prod", tmp_path / "ledger"
+    _repo(tmp_path, "init", "-q", "--bare", "-b", "main", str(origin))
+    _repo(tmp_path, "clone", "-q", str(origin), str(prod))
+    for repo in (prod,):
+        _repo(repo, "config", "user.email", "t@example.invalid")
+        _repo(repo, "config", "user.name", "t")
+    (prod / "a.txt").write_text("1\n")
+    _repo(prod, "add", "a.txt"); _repo(prod, "commit", "-qm", "one"); _repo(prod, "push", "-q", "origin", "main")
+    other = tmp_path / "other"
+    _repo(tmp_path, "clone", "-q", str(origin), str(other))
+    _repo(other, "config", "user.email", "t@example.invalid"); _repo(other, "config", "user.name", "t")
+    (other / "a.txt").write_text("2\n")
+    _repo(other, "commit", "-qam", "two"); _repo(other, "push", "-q", "origin", "main")
+    _repo(prod, "fetch", "-q", "origin")
+
+    _repo(tmp_path, "init", "-q", "-b", "main", str(priv))
+    _repo(priv, "remote", "add", "origin", "https://github.com/cameronlaxton/sportsassistant-ledger.git")
+    (priv / "ledger.jsonl").write_text("")
+    monkeypatch.setattr(d, "ROOT", prod)
+    monkeypatch.setattr(d, "ledger", priv / "ledger.jsonl", raising=False)
+    monkeypatch.setattr(d, "runtime", tmp_path, raising=False)
+    monkeypatch.setattr(d.bl, "managed", lambda path: True)
+
+    d.guard()
+    assert (prod / "a.txt").read_text() == "2\n"
+    assert "fast-forwarded" in (tmp_path / "sync.log").read_text()
+
+    (prod / "a.txt").write_text("local\n")
+    _repo(prod, "commit", "-qam", "local only")
+    (other / "a.txt").write_text("3\n")
+    _repo(other, "commit", "-qam", "three"); _repo(other, "push", "-q", "origin", "main")
+    _repo(prod, "fetch", "-q", "origin")
+    with pytest.raises(ValueError, match="differs from origin/main"):
+        d.guard()

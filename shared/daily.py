@@ -74,17 +74,19 @@ def scoreboard(sport, day):
     return games
 
 
+def final_open(start, sport):
+    return start - timedelta(minutes=45 if sport == "nba" else 90)
+
+
 def phase(game, at, sport):
     start = game["start"]
     if not game["scheduled"] or at.date() != start.date() or at >= start - timedelta(minutes=5):
         return None
     if sport == "nba":
         initial = min(start.replace(hour=16, minute=30), start - timedelta(hours=3))
-        final = start - timedelta(minutes=45)
     else:
         initial = start - timedelta(hours=4)
-        final = start - timedelta(minutes=90)
-    return "final" if at >= final else "initial" if at >= initial else None
+    return "final" if at >= final_open(start, sport) else "initial" if at >= initial else None
 
 
 def nba_ready(day):
@@ -170,22 +172,34 @@ def codex_auth(exe):
     if any(v and (k.startswith("OPENAI_") or k in ("CODEX_API_KEY", "CODEX_ACCESS_TOKEN"))
            for k, v in os.environ.items()):
         raise ValueError("Remove API credentials before scheduling Codex")
-    status = subprocess.check_output([exe, "login", "status"], text=True, encoding="utf8", timeout=30)
-    if "Logged in using ChatGPT" not in status:
-        raise ValueError("Codex ChatGPT subscription login required")
+    # login status has no JSON mode and can report the active method on stderr.
+    status = subprocess.run([exe, "login", "status"], text=True, encoding="utf8",
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=30)
+    if status.returncode or "Logged in using ChatGPT" not in status.stdout.splitlines():
+        raise ValueError("Could not verify ChatGPT subscription. Check 'codex login status' before scheduling.")
 
 
-def ask(prompt, agent="claude"):
+def ask(prompt, agent="claude", *, require_search=False):
     exe = config[agent]
     if agent == "gpt":
         codex_auth(exe)
-        p = subprocess.run([exe, "exec", "--ignore-user-config", "--sandbox", "read-only",
-                            "--skip-git-repo-check", "--ephemeral", "-C", str(runtime),
-                            "-c", 'web_search="live"', "-"], input=prompt, text=True,
-                           encoding="utf8", capture_output=True, timeout=420, cwd=runtime)
-        if p.returncode:
-            raise RuntimeError((p.stderr or p.stdout)[-500:])
-        result = p.stdout
+        with tempfile.TemporaryDirectory(dir=runtime) as tmp:
+            output = Path(tmp) / "answer.json"
+            args = [exe, "exec", "--ignore-user-config", "--sandbox", "read-only",
+                    "--skip-git-repo-check", "--ephemeral", "-C", str(runtime),
+                    "-c", 'web_search="live"', "--output-last-message", str(output)]
+            if require_search:
+                args.append("--json")
+            p = subprocess.run([*args, "-"], input=prompt, text=True, encoding="utf8",
+                               capture_output=True, timeout=420, cwd=runtime)
+            if p.returncode:
+                raise RuntimeError((p.stderr or p.stdout)[-500:])
+            if require_search:
+                events = (json.loads(line) for line in p.stdout.splitlines() if line.strip())
+                if not any(e.get("type") == "item.completed" and e.get("item", {}).get("type") == "web_search"
+                           for e in events):
+                    raise ValueError("Codex preflight did not complete a web search")
+            result = output.read_text(encoding="utf8")
     else:
         auth(exe)
         tools = "WebSearch,WebFetch"
@@ -369,15 +383,34 @@ Omit unavailable fields. No missing lines except moneyline. No fabricated number
     audit("predictions", f"{agent} {board.get('summary', 'completed')}")
 
 
-def scan(sport, day, agent="claude"):
-    games = scoreboard(sport, day)
+def retry_state(sport, day, agent):
     path = runtime / (f"{day}-{sport}.json" if agent == "claude" else f"{day}-{sport}-{agent}.json")
-    done = json.loads(path.read_text()) if path.exists() else {}
+    return path, json.loads(path.read_text()) if path.exists() else {}
+
+
+def due_games(games, sport, stage, done, at):
+    return {k: g for k, g in games.items() if phase(g, at, sport) == stage
+            and done.get(k + stage, {}).get("start") != str(g["start"])
+            and done.get(k + stage, {}).get("tries", 0) < 3}
+
+
+def prediction_windows(sport, games, day, agent):
+    _, done = retry_state(sport, day, agent)
+    at = now()
     for stage in ("final", "initial"):
-        at = now()
-        due = {k: g for k, g in games.items() if phase(g, at, sport) == stage
-               and done.get(k + stage, {}).get("start") != str(g["start"])}
-        due = {k: g for k, g in due.items() if done.get(k + stage, {}).get("tries", 0) < 3}
+        due = due_games(games, sport, stage, done, at)
+        if due:
+            start = min(g["start"] for g in due.values())
+            deadline = final_open(start, sport) if stage == "initial" else start - timedelta(minutes=5)
+            yield deadline, sport, agent, stage
+
+
+def scan(sport, day, agent="claude", only_stage=None):
+    # Another batch may have taken minutes. Recheck before charging a retry.
+    games = scoreboard(sport, day)
+    path, done = retry_state(sport, day, agent)
+    for stage in ((only_stage,) if only_stage else ("final", "initial")):
+        due = due_games(games, sport, stage, done, now())
         if not due:
             continue
         for k in due:
@@ -397,8 +430,14 @@ def scan(sport, day, agent="claude"):
 def guard():
     if git(ROOT, "branch", "--show-current") != "main" or git(ROOT, "status", "--porcelain", "-uno"):
         raise ValueError("Production must be clean and on main")
-    if git(ROOT, "rev-parse", "HEAD") != git(ROOT, "rev-parse", "origin/main"):
-        raise ValueError("Production HEAD differs from origin/main")
+    head, upstream = git(ROOT, "rev-parse", "HEAD"), git(ROOT, "rev-parse", "origin/main")
+    if head != upstream:
+        # A fetch after a merge leaves clean production behind its origin/main; catch up
+        # instead of pausing every job. Local commits that origin/main lacks still stop it.
+        if git(ROOT, "merge-base", "HEAD", "origin/main") != head:
+            raise ValueError("Production HEAD differs from origin/main")
+        git(ROOT, "merge", "--ff-only", "origin/main")
+        audit("sync", f"Production fast-forwarded {head[:7]} -> {upstream[:7]}")
     if git(ledger.parent, "branch", "--show-current") != "main":
         raise ValueError("Private main required")
     if not ledger.is_file() or not bl.managed(ledger):
@@ -426,30 +465,52 @@ def main():
             day = now().date()
             if args.job == "check":
                 git(ledger.parent, "ls-remote", "--exit-code", "origin", "refs/heads/main")
-                for agent in ("gpt", "claude"):
-                    if config.get(agent):
-                        if ask('Return only the JSON object {"ready":true}. No tool use.', agent) != {"ready": True}:
-                            raise ValueError(f"Unattended {agent} probe failed")
+                if config.get("gpt"):
+                    prompt = ('Use web search once to find the official NBA schedule on nba.com. '
+                              'Return only {"ready":true} if found, otherwise {"ready":false}.')
+                    if ask(prompt, "gpt", require_search=True) != {"ready": True}:
+                        raise ValueError("Unattended GPT web search probe failed")
+                if config.get("claude") and ask('Return only {"ready":true}. No tool use.') != {"ready": True}:
+                    raise ValueError("Unattended Claude probe failed")
                 for sport in ("nba", "nfl"):
                     print(sport, len(scoreboard(sport, day)), "games")
                 return 0
             if args.job == "predictions" and not any(config.get(a) for a in ("claude", "gpt")):
                 raise ValueError("Predictions disabled")
             failed = False
+            jobs = []
             for sport in ("nba", "nfl"):
-                for agent in ((None,) if args.job == "grading" else ("claude", "gpt")):
-                    if agent and not config.get(agent):
+                if args.job == "grading":
+                    jobs.append((day, sport, None, None))
+                    continue
+                try:
+                    games = scoreboard(sport, day)
+                except Exception:
+                    logging.exception("%s schedule failed", sport)
+                    failed = True
+                    continue
+                for agent in ("claude", "gpt"):
+                    if not config.get(agent):
                         continue
                     try:
-                        guard()
-                        with (runtime / (args.job + ".log")).open("a", encoding="utf8") as log:
-                            with redirect_stdout(log), redirect_stderr(log):
-                                (grade(sport, day) if agent is None else scan(sport, day, agent))
-                    except Exception as err:
-                        if isinstance(err, bl.SyncError):
-                            audit("sync", str(err))
-                        logging.exception("%s %s failed", sport, agent or "grading")
+                        jobs.extend(prediction_windows(sport, games, day, agent))
+                    except Exception:
+                        logging.exception("%s %s scheduling failed", sport, agent)
                         failed = True
+            for _, sport, agent, stage in sorted(jobs, key=lambda job: job[0]):
+                try:
+                    guard()
+                    with (runtime / (args.job + ".log")).open("a", encoding="utf8") as log:
+                        with redirect_stdout(log), redirect_stderr(log):
+                            if agent is None:
+                                grade(sport, day)
+                            else:
+                                scan(sport, day, agent, stage)
+                except Exception as err:
+                    if isinstance(err, bl.SyncError):
+                        audit("sync", str(err))
+                    logging.exception("%s %s failed", sport, agent or "grading")
+                    failed = True
             return 2 if failed else 0
     except Exception:
         logging.exception("Worker stopped")

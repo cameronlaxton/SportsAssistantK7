@@ -1,7 +1,7 @@
 # File freshness manifest
 
-Generated at: 2026-12-17T19:18:08.156623+00:00
-Inventory ID: `bbd38a5c1f545c4714eaa9d1c73a9f01b308fdff4d61cb864d8579d11ee3dcfe`
+Generated at: 2026-12-17T19:33:38.020167+00:00
+Inventory ID: `430ebd2dbda317dc29ded03b8f648525927688ced1d38c04159a281b3a0e663b`
 
 Scope: Active KB, engine guides and code, season profiles/JSON, NBA data/schedule/changes/state and source manifests/verification notes. Excludes archives, raw captures/logs, temporary files, tests and generated inventories themselves.
 
@@ -275,8 +275,8 @@ Hashes and full metadata are in MANIFEST.json. Recheck the files actually used b
 | PROJECT-SETUP.md | 2026-12-16T19:10:42.980493-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | README.md | 2026-12-16T19:10:42.981499-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | shared/bet_ledger.py | 2026-12-17T14:09:22.747752-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
-| shared/DAILY.md | 2026-12-17T14:17:41.875890-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
-| shared/daily.py | 2026-12-17T14:17:41.888251-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
+| shared/DAILY.md | 2026-12-17T14:33:15.794232-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
+| shared/daily.py | 2026-12-17T14:31:15.824444-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/ledger_io.py | 2026-12-16T19:39:50.705281-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/matchup_evidence.py | 2026-12-17T14:09:22.752780-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/PROP-RESEARCH.md | 2026-12-16T19:39:50.703279-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
