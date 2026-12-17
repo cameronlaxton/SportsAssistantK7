@@ -18,7 +18,7 @@ from zoneinfo import ZoneInfo
 
 import bet_ledger as bl
 import settle_ledger as settle
-from ledger_io import exclusive, git, replace_bytes, transaction
+from ledger_io import NO_WINDOW, exclusive, git, replace_bytes, transaction
 from matchup_evidence import matchup_evidence
 
 ET = ZoneInfo("America/New_York")
@@ -162,7 +162,8 @@ def auth(exe):
     if any(v and k.startswith(("ANTHROPIC_", "CLAUDE_CODE_USE_", "CLAUDE_CODE_OAUTH_TOKEN"))
            for k, v in os.environ.items()):
         raise ValueError("Check billing environment before scheduling Claude")
-    status = json.loads(subprocess.check_output([exe, "auth", "status", "--json"], timeout=30))
+    status = json.loads(subprocess.check_output([exe, "auth", "status", "--json"], timeout=30,
+                                                creationflags=NO_WINDOW))
     if not status.get("loggedIn") or status.get("authMethod") != "claude.ai":
         raise ValueError("Claude subscription login required")
 
@@ -174,7 +175,8 @@ def codex_auth(exe):
         raise ValueError("Remove API credentials before scheduling Codex")
     # login status has no JSON mode and can report the active method on stderr.
     status = subprocess.run([exe, "login", "status"], text=True, encoding="utf8",
-                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=30)
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=30,
+                            creationflags=NO_WINDOW)
     if status.returncode or "Logged in using ChatGPT" not in status.stdout.splitlines():
         raise ValueError("Could not verify ChatGPT subscription. Check 'codex login status' before scheduling.")
 
@@ -191,7 +193,7 @@ def ask(prompt, agent="claude", *, require_search=False):
             if require_search:
                 args.append("--json")
             p = subprocess.run([*args, "-"], input=prompt, text=True, encoding="utf8",
-                               capture_output=True, timeout=420, cwd=runtime)
+                               capture_output=True, timeout=420, cwd=runtime, creationflags=NO_WINDOW)
             if p.returncode:
                 raise RuntimeError((p.stderr or p.stdout)[-500:])
             if require_search:
@@ -206,7 +208,7 @@ def ask(prompt, agent="claude", *, require_search=False):
         p = subprocess.run([exe, "-p", "--no-session-persistence", "--permission-mode", "dontAsk",
                             "--tools", tools, "--allowedTools", tools, "--strict-mcp-config",
                             "--output-format", "json"], input=prompt, text=True, encoding="utf8",
-                           capture_output=True, timeout=420, cwd=runtime)
+                           capture_output=True, timeout=420, cwd=runtime, creationflags=NO_WINDOW)
         if p.returncode:
             raise RuntimeError((p.stderr or p.stdout)[-500:])
         answer = json.loads(p.stdout)
@@ -229,12 +231,14 @@ def research(sport, candidate, day, folder, tmp):
             raise ValueError("No unique NFL schedule match")
         cmd = [NFL / "nfl_game_logs.py", "--next", ids[0], "--pbp", folder / f"{season(day)}.csv.gz",
                "--games", folder / "games.csv", "--postseason"]
-    subprocess.run([sys.executable, *cmd, "--player", name, "--output", logs], check=True, timeout=120)
+    subprocess.run([sys.executable, *cmd, "--player", name, "--output", logs], check=True, timeout=120,
+                   creationflags=NO_WINDOW)
     cmd = [sys.executable, ROOT / "shared/prop_research.py", "--logs", logs,
            "--player", name, "--stat", candidate["stat"], "--line", str(float(candidate["line"])),
            "--suggested", "--volume-stat", candidate["volume_stat"], "--volume",
            str(float(candidate["volume"])), "--volume-why", candidate["volume_why"]]
-    return subprocess.check_output(cmd, text=True, encoding="utf8", timeout=45)
+    return subprocess.check_output(cmd, text=True, encoding="utf8", timeout=45,
+                                   creationflags=NO_WINDOW)
 
 
 def market_key(e):

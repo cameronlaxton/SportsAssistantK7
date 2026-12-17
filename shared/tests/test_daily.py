@@ -433,3 +433,29 @@ def test_guard_fast_forwards_clean_production_but_refuses_local_commits(monkeypa
     _repo(prod, "fetch", "-q", "origin")
     with pytest.raises(ValueError, match="differs from origin/main"):
         d.guard()
+
+
+def test_every_child_process_is_windowless():
+    # pythonw has no console, so a child without CREATE_NO_WINDOW pops a window on Windows.
+    import ast
+    import ledger_io
+    for mod in (d, ledger_io):
+        tree = ast.parse(Path(mod.__file__).read_text(encoding="utf-8"))
+        calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)
+                 and isinstance(n.func, ast.Attribute) and isinstance(n.func.value, ast.Name)
+                 and n.func.value.id == "subprocess"
+                 and n.func.attr in ("run", "Popen", "call", "check_call", "check_output")]
+        assert calls
+        for c in calls:
+            assert any(k.arg == "creationflags" for k in c.keywords), f"{mod.__name__}:{c.lineno}"
+
+
+def test_git_passes_no_window(monkeypatch, tmp_path):
+    import ledger_io
+    seen = {}
+    def run(*a, **k):
+        seen.update(k)
+        return subprocess.CompletedProcess(a, 0, "ok", "")
+    monkeypatch.setattr(ledger_io.subprocess, "run", run)
+    assert ledger_io.git(tmp_path, "status") == "ok"
+    assert seen["creationflags"] == ledger_io.NO_WINDOW
