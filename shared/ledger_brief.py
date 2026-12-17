@@ -300,24 +300,36 @@ def factor_table(state):
                 if key not in seen:
                     seen.add(key)
                     rows[key][r] += 1
+    if len({k[0] for k in rows} - {"all"}) < 2:            # "all" would only repeat one agent
+        rows = {k: v for k, v in rows.items() if k[0] != "all"}
     return [dict(agent=k[0], kind=k[1], points=k[2], win=v["win"], loss=v["loss"],
                  rate=round(v["win"] / (v["win"] + v["loss"]), 3)) for k, v in sorted(rows.items())]
 
 
 DASH_CSS = """
-:root{--s:#fff;--t:#191919;--t2:#666;--b:#e5e5e5;--c:#257de0;--g:#f47230}
-@media (prefers-color-scheme:dark){:root{--s:#191919;--t:#efefef;--t2:#9c9c9c;--b:#333;--c:#338ced;--g:#e76624}
- svg rect[fill="#ffffff"]{fill:#f7f7f7}}
-body{margin:0;font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--s);color:var(--t)}
-main{max-width:1100px;margin:0 auto;padding:20px}
-h1{font-size:20px;margin:0 0 4px}h2{font-size:16px;margin:22px 0 8px}h3{font-size:14px;margin:16px 0 6px}
-.muted{color:var(--t2)}.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.tabs button{border:1px solid var(--b);background:transparent;color:var(--t);border-radius:6px;padding:4px 10px;cursor:pointer}
-.tabs button[aria-selected=true]{border-color:var(--t);font-weight:600}
-table{border-collapse:collapse;width:100%;margin:6px 0}th,td{border-bottom:1px solid var(--b);padding:4px 6px;text-align:left;vertical-align:top}
-th{color:var(--t2);font-weight:500}.pick{border:1px solid var(--b);border-radius:8px;padding:8px 10px;margin:8px 0}
-.pick b{font-weight:600}.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
-.chart{overflow-x:auto}svg{max-width:100%;height:auto}
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#070f26);--panel:light-dark(#fff,#0e1a3d);--ink:light-dark(#141a2b,#eef1f8);
+ --t2:light-dark(#5a6275,#a3abc0);--b:light-dark(#dfe3ec,#24305a);--band:#0b1f4b;--acc:#e0115f;--c:#257de0;--g:#f47230}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:28px 16px 22px}header div,main{max-width:1240px;margin:0 auto}
+main{padding:8px 16px 40px}
+h1{font:700 clamp(28px,4vw,44px)/1.08 "Red Hat Display",system-ui,sans-serif;margin:0 0 6px}
+h2{font:700 20px/1.2 "Red Hat Display",system-ui,sans-serif;margin:28px 0 8px}
+header p{margin:0;color:#c9d3ee;font-size:14px}
+.kpis{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.kpi{background:#ffffff14;border-radius:8px;padding:10px 14px}
+.kpi b{display:block;font:700 26px/1.1 "Red Hat Display",system-ui,sans-serif}.kpi span{font-size:13px;color:#c9d3ee}
+.muted{color:var(--t2);font-size:14px}.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tabs button{border:1px solid var(--b);background:var(--panel);color:var(--ink);border-radius:6px;padding:8px 12px;min-height:40px;font:inherit;font-size:14px;cursor:pointer}
+.tabs button[aria-selected=true]{border-color:var(--acc);box-shadow:inset 0 -3px 0 var(--acc);font-weight:600}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.panel{background:var(--panel);border:1px solid var(--b);border-radius:10px;padding:12px 14px;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--b);padding:5px 6px;text-align:left;vertical-align:top}
+th{color:var(--t2);font-weight:500}.pick{border-top:1px solid var(--b);padding:10px 0}.pick:first-of-type{border-top:0}
+.res-win{color:#0a8a3a;font-weight:700}.res-loss{color:var(--acc);font-weight:700}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+.scroll,.chart{overflow-x:auto}svg{max-width:100%;height:auto}.chart svg{color:var(--ink)}
+@media(max-width:600px){table{font-size:13px}}
 """
 
 DASH_JS = """
@@ -362,15 +374,29 @@ def trend_svg(days, series) -> str:
 def dashboard(state) -> str:
     days = sorted({e["slate_date"] for e in state.values()}, reverse=True)
     gen = datetime.now(ET).strftime("%Y-%m-%d %I:%M %p ET")
+    latest = days[0] if days else "-"
+    kp, heads = [], []
+    for a in AGENTS:
+        es = singles(state, agent=a)
+        w, lo = sum(result(e) == "win" for e in es), sum(result(e) == "loss" for e in es)
+        heads.append(f"{NAMES[a]} {w}-{lo}")
+        kp.append(f"<div class='kpi'><b>{w}-{lo}</b><span><i class='sw' style='background:var(--{a[0]})'></i>{NAMES[a]} graded, all time</span></div>")
+        kp.append(f"<div class='kpi'><b>{len(singles(state, latest, a))}</b><span>{NAMES[a]} picks on {latest}</span></div>")
     parts = [f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
-             f"<title>Picks dashboard</title><style>{DASH_CSS}</style></head><body><main>",
-             f"<h1>Picks dashboard</h1><p class='muted'>From the private ledger, generated {gen}. Shadow evaluations: "
-             "results describe the past and are not probabilities. No prices, edges or stake sizes.</p>",
-             "<p><span class='sw' style='background:var(--c)'></span>Claude <span class='sw' style='background:var(--g);margin-left:10px'></span>GPT</p>"]
+             "<title>Picks dashboard</title><meta name='claude:search' content='A daily dashboard of sports picks from two "
+             "agents, with a tab per day and per agent, projection versus line charts, results and hit rate over time and by "
+             "the kind of evidence each pick cited. Like a betting tracker or prediction scorecard.'>"
+             "<link rel='preconnect' href='https://fonts.googleapis.com'><link rel='stylesheet' href='https://fonts.googleapis.com/css2?"
+             "family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&display=swap'>"
+             f"<style>{DASH_CSS}</style></head><body>",
+             f"<header><div><h1>Graded so far: {_esc(', '.join(heads))}</h1>"
+             f"<p>Private ledger, generated {gen}. Shadow evaluations: results describe the past and are not "
+             "probabilities. No prices, edges or stake sizes.</p>"
+             f"<div class='kpis'>{''.join(kp)}</div></div></header><main>"]
     # performance over time
     tdays, series = hit_series(state)
-    parts += ["<h2>Hit rate over time</h2><div class='chart'>", trend_svg(tdays, series), "</div>",
-              "<table><tr><th>Agent</th><th>W-L-P</th><th>Void</th><th>Open</th><th>Hit rate</th></tr>"]
+    parts += ["<h2>Hit rate over time</h2><div class='panel'><div class='chart'>", trend_svg(tdays, series), "</div>",
+              "<div class='scroll'><table><tr><th>Agent</th><th>W-L-P</th><th>Void</th><th>Open</th><th>Hit rate</th></tr>"]
     for a in agents(state):
         es = singles(state, agent=a)
         r = defaultdict(int)
@@ -380,20 +406,20 @@ def dashboard(state) -> str:
         rate = f"{r['win'] / d:.1%} (n={d})" if d else "-"
         parts.append(f"<tr><td>{NAMES[a]}</td><td>{r['win']}-{r['loss']}-{r['push']}</td><td>{r['void']}</td>"
                      f"<td>{r['open']}</td><td>{rate}</td></tr>")
-    parts.append("</table>")
+    parts.append("</table></div></div>")
     parts += ["<h2>Hit rate by factor kind</h2><p class='muted'>A pick counts once per factor kind and direction it cited. "
               "Toward = evidence for the pick; against = the counterargument it carried. Small n: read as a log, not a rate.</p>",
-              "<table><tr><th>Agent</th><th>Factor kind</th><th>Direction</th><th>W-L</th><th>Hit rate (n)</th></tr>"]
+              "<div class='panel scroll'><table><tr><th>Agent</th><th>Factor kind</th><th>Direction</th><th>W-L</th><th>Hit rate (n)</th></tr>"]
     for f in factor_table(state):
         parts.append(f"<tr><td>{_esc(NAMES.get(f['agent'], f['agent']))}</td><td>{_esc(f['kind'])}</td><td>{_esc(f['points'])}</td>"
                      f"<td>{f['win']}-{f['loss']}</td><td>{f['rate']:.1%} (n={f['win'] + f['loss']})</td></tr>")
-    parts.append("</table>")
+    parts.append("</table></div>")
     errs = bl.projection_errors(state)
     if errs:
-        parts += ["<h2>Projection error</h2><table><tr><th>Group</th><th>n</th><th>Mean error</th><th>MAE</th><th>Right side of line</th></tr>"]
+        parts += ["<h2>Projection error</h2><div class='panel scroll'><table><tr><th>Group</th><th>n</th><th>Mean error</th><th>MAE</th><th>Right side of line</th></tr>"]
         parts += [f"<tr><td>{_esc(k)}</td><td>{r['n']}</td><td>{r['mean_error']}</td><td>{r['mean_abs_error']}</td>"
                   f"<td>{_esc(r['projection_side_right'])}</td></tr>" for k, r in sorted(errs.items())]
-        parts.append("</table>")
+        parts.append("</table></div>")
     # per day, per agent
     parts.append("<h2>By day</h2><div class='tabs' data-group='day'>")
     parts += [f"<button data-key='{d}' aria-selected='{str(i == 0).lower()}'>{d}</button>" for i, d in enumerate(days)]
@@ -406,7 +432,7 @@ def dashboard(state) -> str:
         parts.append("</div>")
         for j, a in enumerate(agents(state, d)):
             es = sorted(singles(state, d, a), key=lambda e: (e["sport"], game_label(e)))
-            parts.append(f"<div data-group='agent-{d}' data-key='{a}'{'' if j == 0 else ' hidden'}>")
+            parts.append(f"<div class='panel' data-group='agent-{d}' data-key='{a}'{'' if j == 0 else ' hidden'}>")
             if not es:
                 parts.append(f"<p class='muted'>No {NAMES[a]} picks logged for {d}.</p></div>")
                 continue
@@ -418,7 +444,7 @@ def dashboard(state) -> str:
                 proj = e.get("projection") or {}
                 parts.append("<div class='pick'>"
                              f"<b>{_esc(bl.describe(e, state))}</b> <span class='muted'>· {_esc(e['sport'].upper())} {_esc(game_label(e))} · "
-                             f"{_esc(e['stance'])} · result: <b>{_esc(result(e))}</b>"
+                             f"{_esc(e['stance'])} · result: <span class='res-{_esc(result(e))}'>{_esc(result(e))}</span>"
                              f"{' (actual ' + _esc(s.get('actual')) + ')' if s.get('actual') is not None else ''} · {_esc(e['id'])}</span>"
                              + (f"<div>Projection {_esc(proj.get('value'))} vs line {_esc(e['selection'].get('line'))}: {_esc(proj.get('method'))}</div>" if proj else "")
                              + f"<div><b>Why</b> {_esc(e['reason'])}</div><div><b>Against</b> {_esc(e['counterargument'])}</div>"
