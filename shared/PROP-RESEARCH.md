@@ -191,7 +191,13 @@ python shared/bet_ledger.py report --markdown ledger_report.md
 - The ledger is an append-only JSON Lines file of events (suggest, close, settle, void). Its
   default home, `ledger_data/ledger.jsonl`, is git-ignored: picks never go in this public
   repository. The canonical ledger lives in the user's private ledger repository; point
-  `BET_LEDGER` or `--ledger` at its `ledger.jsonl`, pull before writing and push right after.
+  `BET_LEDGER` or `--ledger` at its `ledger.jsonl`, using the same checkout for both agents and grading.
+  Use `agent` (`claude` or `gpt`) on every recommendation and omit `id`. Managed writes lock,
+  fast-forward, regenerate REPORT.md, commit only the ledger and report, and push automatically.
+  Retry a failed push with the same board. Stop on divergence or dirty ledger files for review.
+  The report leads with prediction accuracy. Numeric prop errors stay separate by stat.
+  Untagged historical records remain unattributed. Exact-line comparisons cover singles only.
+  A consensus pair counts once in comparisons and twice in combined recommendation totals.
 - **Log every call in the same turn it is given.** Every pick, lean, conditional pick and
   watchlist idea given in answer to any prompt goes into the ledger before the reply is sent; a
   pass is not logged. The thread says which entry ids it logged.

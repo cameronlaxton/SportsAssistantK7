@@ -52,6 +52,8 @@ Closing-line value (shadow grading only; never shown in picks):
 from __future__ import annotations
 
 import argparse
+import subprocess
+from ledger_io import SyncError, managed, replace_bytes, transaction
 import hashlib
 import math
 import json
@@ -67,7 +69,8 @@ try:
 except ImportError:
     from sim_toolkit import american_to_decimal, american_to_prob, devig  # type: ignore
 
-LEDGER_VERSION = "1.0.0"
+LEDGER_VERSION = "2.0.0"
+AGENTS = ("claude", "gpt")
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_LEDGER = REPO_ROOT / "ledger_data" / "ledger.jsonl"
 
@@ -124,6 +127,12 @@ def entry_id(entry: dict) -> str:
         body = "|".join(str(x) for x in (entry["sport"], game_key(entry), entry["market"],
                                          sel.get("player", ""), sel.get("stat", ""),
                                          sel.get("team", ""), sel.get("side", ""), _line_key(sel.get("line"))))
+    agent = entry.get("agent")
+    if agent:
+        if agent not in AGENTS:
+            raise LedgerError("agent must be claude or gpt")
+        digest = hashlib.sha256(body.lower().encode()).hexdigest()[:24]
+        return f"{agent}-{entry['kind']}-{digest}"
     digest = hashlib.sha1(body.lower().encode()).hexdigest()[:8]
     prefix = entry.get("sport", "multi") if entry["kind"] == "single" else "parlay"
     return f"{prefix}-{entry.get('slate_date', entry.get('game', {}).get('date', 'x'))}-{digest}"
@@ -222,7 +231,7 @@ def validate_single(entry: dict) -> dict:
     if e.get("projection") is not None:
         e["projection"] = validate_projection(e["projection"])
     e["created_at"] = _aware(e.get("created_at") or _now(), "created_at")
-    e["id"] = e.get("id") or entry_id(e)
+    e["id"] = entry_id(e) if e.get("agent") else e.get("id") or entry_id(e)
     return e
 
 
@@ -268,9 +277,17 @@ def validate_parlay(entry: dict, known: dict) -> dict:
         raise LedgerError("a parlay needs at least two legs")
     ids = []
     for leg in legs:
-        lid = leg if isinstance(leg, str) else leg.get("id") or entry_id(validate_single(leg))
+        if isinstance(leg, str):
+            lid = leg
+        else:
+            lid = leg.get("id") or entry_id(validate_single(dict(leg, agent=e.get("agent"))))
+            if lid not in known and e.get("agent"):
+                lid = next((k for k, v in known.items() if v.get("agent") == e["agent"]
+                            and entry_id(v) == lid), lid)
         if lid not in known:
             raise LedgerError(f"parlay leg {lid} is not a logged single; log each leg as a single first")
+        if e.get("agent") and known[lid].get("agent") != e["agent"]:
+            raise LedgerError("Use the agent's own singles for parlay legs")
         ids.append(lid)
     if len(set(ids)) != len(ids):
         raise LedgerError("parlay repeats a leg")
@@ -302,7 +319,7 @@ def validate_parlay(entry: dict, known: dict) -> dict:
         raise LedgerError("a conditional parlay needs its conditions")
     e["status"] = status
     e["created_at"] = _aware(e.get("created_at") or _now(), "created_at")
-    e["id"] = e.get("id") or entry_id(e)
+    e["id"] = entry_id(e) if e.get("agent") else e.get("id") or entry_id(e)
     return e
 
 
@@ -327,9 +344,12 @@ def read_events(path: Path) -> list[dict]:
 
 def append_events(path: Path, events: list[dict]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as fh:
-        for ev in events:
-            fh.write(json.dumps(ev, sort_keys=True) + "\n")
+    if not events:
+        return
+    prior = path.read_bytes() if path.exists() else b""
+    if prior and not prior.endswith(b"\n"):
+        prior += b"\n"
+    replace_bytes(path, prior + b"".join(json.dumps(ev, sort_keys=True).encode() + b"\n" for ev in events))
 
 
 def fold(events: list[dict]) -> dict[str, dict]:
@@ -537,8 +557,40 @@ def results_from_logs(logs: dict, entries: dict, *, regrade: bool = False) -> tu
 
 # ---------------------------------------------------------------- reporting
 
+def comparisons(state, since=None):
+    """Pair singles at the same threshold, expressing spreads from the away side."""
+    groups = defaultdict(lambda: defaultdict(list))
+    for eid, e in state.items():
+        if (e["kind"] != "single" or e.get("agent") not in AGENTS or e.get("voided")
+                or since and e["slate_date"] < since):
+            continue
+        sel, market = e["selection"], e["market"]
+        side, line = sel["side"], sel.get("line")
+        subject = ""
+        if market == "player_prop":
+            subject = (sel["player"].casefold(), sel["stat"].casefold())
+        elif market == "team_total":
+            subject = sel["team"]
+        elif market in ("spread", "moneyline"):
+            side = sel["team"]
+            if market == "spread" and side == e["game"]["home"]:
+                line = -line
+        key = (e["sport"], game_key(e), market, subject, _line_key(line))
+        groups[key][e["agent"]].append((eid, side))
+    pairs = []
+    for group in groups.values():
+        for cid, cside in group["claude"]:
+            for gid, gside in group["gpt"]:
+                pairs.append(dict(claude=cid, gpt=gid,
+                                  relation="consensus" if cside == gside else "opposing"))
+    return pairs
+
+
 def summarize(state: dict, since: str | None = None) -> dict:
-    singles = {k: v for k, v in state.items() if v["kind"] == "single"}
+    relations = defaultdict(set)
+    for pair in comparisons(state, since):
+        for agent in AGENTS:
+            relations[pair[agent]].add(pair["relation"])
     rows = defaultdict(lambda: dict(n=0, win=0, loss=0, push=0, void=0, open=0,
                                     priced=0, units=0.0, clv_pts=[], clv_prob=[], beat_close=0, clv_n=0))
 
@@ -564,6 +616,11 @@ def summarize(state: dict, since: str | None = None) -> dict:
     for e in state.values():
         if since and e["slate_date"] < since:
             continue
+        agent = e.get("agent") or "unattributed"
+        add(("agent", agent, e["kind"]), e)
+        add(("combined", e["kind"]), e)
+        for relation in relations[e["id"]]:
+            add((relation, agent), e)
         if e["kind"] == "single":
             for key in (("all singles",), ("sport", e["sport"]), ("market", e["sport"], e["market"]),
                         ("stance", e["stance"]), ("status", e["status"])):
@@ -595,12 +652,15 @@ def projection_errors(state: dict, since: str | None = None) -> dict:
     groups = defaultdict(list)
     for e in state.values():
         s = e.get("settlement") or {}
-        if (e["kind"] != "single" or not e.get("projection") or since and e["slate_date"] < since
+        if (e["kind"] != "single" or e.get("voided") or not e.get("projection") or since and e["slate_date"] < since
                 or not isinstance(s.get("actual"), (int, float))):
             continue
         key = f"{e['sport']} / {e['selection'].get('stat') or e['market']}"
         line, proj = e["selection"].get("line"), e["projection"]["value"]
-        groups[key].append((s["actual"] - proj, None if line is None else (proj > line) == (s["actual"] > line)))
+        actual = s["actual"]
+        correct = None if line in (None, actual, proj) else (proj > line) == (actual > line)
+        for group in (key, f"{e.get('agent') or 'unattributed'} / {key}"):
+            groups[group].append((actual - proj, correct))
     out = {}
     for key, rows in groups.items():
         errs = [r[0] for r in rows]
@@ -612,31 +672,46 @@ def projection_errors(state: dict, since: str | None = None) -> dict:
 
 
 def render_markdown(summary: dict, state: dict, since: str | None = None) -> str:
-    lines = ["# Suggestion ledger (shadow grading)", "",
+    lines = ["# Prediction accuracy", "",
+             "Hit rate = wins divided by wins plus losses. Pushes, voids and open calls are excluded.",
+             "Combined counts both agents' calls. Watchlist and conditional calls are included and broken out below.",
+             "", "| Group | W-L | Decided | Hit rate | Push | Void | Open |",
+             "|---|---|---|---|---|---|---|"]
+    for key, r in sorted(summary.items()):
+        if key.startswith(("agent /", "combined /", "consensus /", "opposing /", "status /")):
+            rate = "N/A" if r["hit_rate"] is None else f"{r['hit_rate']:.1%}"
+            lines.append(f"| {key} | {r['win']}-{r['loss']} | {r['win'] + r['loss']} | {rate} | "
+                         f"{r['push']} | {r['void']} | {r['open']} |")
+    detail = ["", "<details>", "<summary>Full breakdown and price diagnostics</summary>", "",
              "Historical results describe the past; they are not probabilities. Flat units are a "
              "1-unit bookkeeping convention, not a stake size. CLV is grading data only.", "",
              "| Group | Entries | W-L-P | Void | Open | Hit rate | Flat units (priced n) | CLV pts | CLV prob | Beat close |",
              "|---|---|---|---|---|---|---|---|---|---|"]
     for k in sorted(summary):
         r = summary[k]
-        lines.append(f"| {k} | {r['entries']} | {r['win']}-{r['loss']}-{r['push']} | {r['void']} | {r['open']} | "
+        detail.append(f"| {k} | {r['entries']} | {r['win']}-{r['loss']}-{r['push']} | {r['void']} | {r['open']} | "
                      f"{'' if r['hit_rate'] is None else r['hit_rate']} | "
                      f"{'' if r['flat_units'] is None else r['flat_units']} ({r['priced_decided']}) | "
                      f"{'' if r['clv_line_pts_mean'] is None else r['clv_line_pts_mean']} | "
                      f"{'' if r['clv_prob_mean'] is None else r['clv_prob_mean']} | {r['beat_close'] or ''} |")
+    pairs = comparisons(state, since)
+    lines += ["", "Each comparison pairs two singles at the same line.",
+              "", "## Matched singles", "", "| Relation | Claude | GPT |", "|---|---|---|"]
+    lines += [f"| {p['relation']} | {p['claude']} | {p['gpt']} |" for p in pairs]
     errs = projection_errors(state, since)
     if errs:
         lines += ["", "## Projection error (actual minus projection)", "",
                   "| Group | n | Mean error | Mean abs error | Projection on the right side of the line |", "|---|---|---|---|---|"]
         lines += [f"| {k} | {r['n']} | {r['mean_error']} | {r['mean_abs_error']} | {r['projection_side_right'] or ''} |"
                   for k, r in sorted(errs.items())]
-    lines += ["", "## Entries", "", "| Id | Slate | Pick | Stance | Status | Result | Actual |", "|---|---|---|---|---|---|---|"]
+    lines += detail + ["", "</details>"]
+    lines += ["", "## Entries", "", "| Id | Agent | Slate | Pick | Stance | Status | Result | Actual |", "|---|---|---|---|---|---|---|---|"]
     for eid, e in state.items():
         if since and e["slate_date"] < since:
             continue
         s = e.get("settlement") or {}
         res = "void" if e.get("voided") else s.get("result", "open")
-        lines.append(f"| {eid} | {e['slate_date']} | {describe(e, state)} | {e['stance']} | {e['status']} | {res} | "
+        lines.append(f"| {eid} | {e.get('agent') or 'unattributed'} | {e['slate_date']} | {describe(e, state)} | {e['stance']} | {e['status']} | {res} | "
                      f"{'' if s.get('actual') is None else s['actual']} |")
     return "\n".join(lines) + "\n"
 
@@ -666,13 +741,22 @@ def cmd_add(args) -> int:
     board = json.loads(Path(args.board).read_text(encoding="utf-8"))
     items = board.get("entries", board) if isinstance(board, dict) else board
     new, known = [], {k: v for k, v in state.items() if v["kind"] == "single"}
+    # Recompute keys in memory for agent-tagged v1 events. Keep stored ids for leg references.
+    existing = {entry_id(e): eid for eid, e in state.items() if e.get("agent") in AGENTS}
+    shared = managed(path)
     for raw in items:
+        if (shared or "agent" in raw) and raw.get("agent") not in AGENTS:
+            raise LedgerError("agent must be claude or gpt")
+        if raw.get("agent") and raw.get("id"):
+            raise LedgerError("Omit id for new agent recommendations")
         kind = raw.get("kind", "single")
         e = validate_parlay(raw, known) if kind == "parlay" else validate_single(raw)
-        if e["id"] in state or any(n["id"] == e["id"] for n in new):
+        if e["id"] in existing or e["id"] in state:
+            e["id"] = existing.get(e["id"], e["id"])
             print(f"skip (already logged): {e['id']} {describe(e, {**known})}")
             continue
         e["ledger_version"] = LEDGER_VERSION
+        existing[e["id"]] = e["id"]
         new.append(e)
         if kind != "parlay":
             known[e["id"]] = e
@@ -702,9 +786,10 @@ def _settlement(result, actual, source, source_at, how):
     return dict(result=result, actual=actual, source=source, source_at=source_at, method=how, graded_at=_now())
 
 
-def cmd_settle(args) -> int:
+def cmd_settle(args, eligible=None) -> int:
     path = ledger_path(args.ledger)
     state = fold(read_events(path))
+    targets = state if eligible is None else {k: state[k] for k in eligible}
     source_at = _aware(args.source_at, "--source-at") if args.source_at else None
     events, notes = [], []
     scores = {}
@@ -717,7 +802,7 @@ def cmd_settle(args) -> int:
     settled = {}
     for lf in args.logs or []:
         logs = json.loads(Path(lf).read_text(encoding="utf-8"))
-        props, sc, n = results_from_logs(logs, state, regrade=args.regrade)
+        props, sc, n = results_from_logs(logs, targets, regrade=args.regrade)
         notes += n
         for k, v in sc.items():
             scores.setdefault(k, v)
@@ -734,7 +819,7 @@ def cmd_settle(args) -> int:
                                    args.source, source_at, "manual stat")
     for eid in args.dnp or []:
         settled[eid] = _settlement("void", None, args.source, source_at, "did not play")
-    for eid, e in state.items():
+    for eid, e in targets.items():
         if e["kind"] == "single" and e["market"] in GAME_MARKETS and eid not in settled:
             key = game_key(e)
             if key in scores:
@@ -818,7 +903,7 @@ def cmd_report(args) -> int:
     summary = summarize(state, args.since)
     if args.markdown:
         Path(args.markdown).write_text(render_markdown(summary, state, args.since), encoding="utf-8")
-    print(json.dumps(dict(summary=summary, projection_errors=projection_errors(state, args.since)), indent=1))
+    print(json.dumps(dict(summary=summary, comparisons=comparisons(state, args.since), projection_errors=projection_errors(state, args.since)), indent=1))
     return 0
 
 
@@ -833,7 +918,12 @@ def cmd_list(args) -> int:
     return 0
 
 
-def main(argv=None) -> int:
+def update_report(path):
+    state = fold(read_events(path))
+    replace_bytes(path.with_name("REPORT.md"), render_markdown(summarize(state), state).encode())
+
+
+def main(argv=None, *, locked=False, eligible=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ledger", help="Ledger file (default $BET_LEDGER or ledger_data/ledger.jsonl)")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -868,9 +958,24 @@ def main(argv=None) -> int:
     li.add_argument("--open", action="store_true")
     args = ap.parse_args(argv)
     try:
-        return dict(add=cmd_add, close=cmd_close, settle=cmd_settle, void=cmd_void, annotate=cmd_annotate,
-                    report=cmd_report, list=cmd_list)[args.cmd](args)
-    except LedgerError as err:
+        path = ledger_path(args.ledger).resolve()
+        args.ledger = str(path)
+        command = dict(add=cmd_add, close=cmd_close, settle=cmd_settle, void=cmd_void,
+                       annotate=cmd_annotate, report=cmd_report, list=cmd_list)[args.cmd]
+        if args.cmd == "report" and args.markdown:
+            target = Path(args.markdown).resolve()
+            if target == path or (managed(path) and target == path.with_name("REPORT.md")):
+                raise LedgerError("Choose a separate report path. Managed reports update automatically.")
+        if locked and args.cmd == "settle":
+            return cmd_settle(args, eligible)
+        if locked or args.cmd in ("report", "list"):
+            return command(args)
+        with transaction(path) as sync:
+            result = command(args)
+            if sync:
+                update_report(path)
+        return result
+    except (ValueError, SyncError, OSError, subprocess.TimeoutExpired) as err:
         print(f"error: {err}", file=sys.stderr)
         return 2
 

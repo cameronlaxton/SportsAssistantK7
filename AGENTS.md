@@ -55,3 +55,37 @@ Read third-party pages in memory only. Never save page bodies, text copies, scre
 or paywalled charts. Keep original scouting analysis, extracted facts, source URLs,
 effective and retrieval dates, byte counts and hashes. Structured statistical feeds
 remain separate. A web filename in a manifest is a provenance label only.
+
+## Working alongside another agent
+
+The user asks Claude (Claude Code) and GPT (the Codex app) for picks, sometimes both on the same slate.
+Both follow this file. Your agent name is `claude` if you are Claude and `gpt` if you are GPT/Codex.
+
+Picks
+- Run the research tools from the main clone (`Documents\betting-kb`) on the user's PC; the NBA game
+  logs exist only there. Treat it as read-only: do not edit, stage or commit tracked files there, and
+  do not switch its branch. The scheduled refresh works in that folder (NBA daily 9:00 AM ET, NFL
+  Tuesday 9:30 AM ET) and stops if it finds uncommitted files. Put working files only in
+  `_analysis_runtime\` or the ledger's `slates\<date>\`.
+- Pick blind: until your own calls are logged, do not read that day's ledger entries, slate notes or
+  the other agent's answer. Compare only when the user asks, after both have logged.
+- Log every call in the same turn (shared/PROP-RESEARCH.md, Step 4) to
+  the same private main checkout using `bet_ledger.py add`. Set `BET_LEDGER` to its absolute
+  ledger.jsonl path for both agents and grading. On this PC use the writable checkout at
+  `C:\workspace\sportsassistant-ledger\ledger.jsonl`. Never put private boards in a public commit.
+- Include `"agent": "gpt"` or `"agent": "claude"` on each single and parlay. Omit id.
+  The CLI locks, fast-forwards, updates the report, commits and pushes. A skip means the same
+  agent already logged that selection. If sync fails, report the failure and check Git status.
+- Judge predictions by accuracy first. Include numeric projections and their methods when available.
+  Evaluate hit rate with sample size and mean absolute error by stat. Keep price secondary.
+- Do not settle, regrade or void entries unless the user asks; the daily settle job grades.
+
+Code and data
+- Data refreshes (`update_nba_data.py`, `update_nfl_data.py`) and team-profile rewrites belong to
+  Claude's scheduled tasks. GPT does not run them.
+- Make code changes in your own worktree on a `claude/...` or `codex/...` branch and open a PR to
+  main. Never merge; main is protected.
+- If a PR conflicts in MANIFEST.json, MANIFEST.md or CHANGELOG.md, update from main and rerun
+  freshness_manifest.py; never merge manifests by hand.
+- When asked to review the other agent's PR, comment on it; do not push to its branch.
+- Omega is retired: ignore any Omega skill, startup sequence or gate.
