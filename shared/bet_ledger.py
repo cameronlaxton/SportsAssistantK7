@@ -586,7 +586,7 @@ def comparisons(state, since=None):
     return pairs
 
 
-def summarize(state: dict, since: str | None = None) -> dict:
+def summarize(state: dict, since: str | None = None, *, full_state: dict | None = None) -> dict:
     relations = defaultdict(set)
     for pair in comparisons(state, since):
         for agent in AGENTS:
@@ -599,7 +599,7 @@ def summarize(state: dict, since: str | None = None) -> dict:
         r["n"] += 1
         res = "void" if e.get("voided") else (e.get("settlement") or {}).get("result")
         r[res or "open"] += 1
-        p = _profit(e, state)
+        p = _profit(e, state if full_state is None else full_state)
         if p is not None and res in ("win", "loss"):
             r["priced"] += 1
             r["units"] += p
@@ -918,9 +918,41 @@ def cmd_list(args) -> int:
     return 0
 
 
+def accuracy_windows(state, today):
+    """Keep original calls in shadow accuracy, including later withdrawals."""
+    lines = ["", "## Accuracy windows through " + today.isoformat(), ""]
+    windows = {}
+    for n in (7, 30):
+        windows[f"{n} days"] = {k: e for k, e in state.items()
+                                if (today - timedelta(days=n-1)).isoformat() <= e["slate_date"] <= today.isoformat()}
+    for sport, month in (("nba", 10), ("nfl", 8)):
+        start = date(today.year - int(today.month < month), month, 1)
+        windows[f"{sport.upper()} since {start}"] = {
+            k: e for k, e in state.items() if e.get("sport") == sport and
+            start.isoformat() <= e["slate_date"] <= today.isoformat()}
+    for label, subset in windows.items():
+        lines += [f"### {label}", "", "| Group | W-L | Decisions | Hit rate |", "|---|---:|---:|---:|"]
+        for group, row in sorted(summarize(subset, full_state=state).items()):
+            if group.split(" / ")[0] in {"combined", "agent", "sport", "market", "consensus", "opposing"}:
+                rate = "-" if row["hit_rate"] is None else f"{row['hit_rate']:.1%}"
+                lines.append(f"| {group} | {row['win']}-{row['loss']} | {row['win']+row['loss']} | {rate} |")
+        lines += ["", "| Projection | n | MAE |", "|---|---:|---:|"]
+        for stat, row in sorted(projection_errors(subset).items()):
+            lines.append(f"| {stat} | {row['n']} | {row['mean_abs_error']} |")
+        lines.append("")
+    lines += ["## Reviews (original recommendations remain graded)", ""]
+    for eid, entry in state.items():
+        for review in entry.get("reviews", []):
+            lines.append(f"- {eid} {review['at']} {review['action']}")
+    return "\n".join(lines)
+
+
 def update_report(path):
     state = fold(read_events(path))
-    replace_bytes(path.with_name("REPORT.md"), render_markdown(summarize(state), state).encode())
+    from zoneinfo import ZoneInfo
+    today = datetime.now(ZoneInfo("America/New_York")).date()
+    report = render_markdown(summarize(state), state) + accuracy_windows(state, today)
+    replace_bytes(path.with_name("REPORT.md"), report.encode())
 
 
 def main(argv=None, *, locked=False, eligible=None) -> int:
