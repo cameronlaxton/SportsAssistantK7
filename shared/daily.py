@@ -215,7 +215,7 @@ def validate(raw, sport, games, at):
     if not e.get("projection") or not e.get("sources"):
         raise ValueError("Missing numeric projection or evidence")
     e.update(agent="claude", sport=sport, created_at=at.isoformat())
-    if e.get("conditions") and (e.get("price") or {}).get("odds") is not None:
+    if e.get("conditions"):
         e["status"] = "conditional"
     valid = bl.validate_single(e)
     game = games[bl.game_key(valid)]
@@ -334,7 +334,7 @@ Each single has game {away,home,date}, market player_prop/total/team_total/sprea
 selection {player,stat,log_key for NFL props,team for spread/moneyline/team_total,
 side team for spread/moneyline else over/under,line numeric except moneyline},
 price {book,odds American integer,seen_at ISO offset} or null, sources (URLs),
-projection {value,method}, stance strong/solid/lean/watch, reason with sample sizes,
+projection {value,method} (stat or total; picked team's margin for spread/moneyline), stance strong/solid/lean/watch, reason with sample sizes,
 counterargument, falsifier, conditions if needed, factors [{factor,kind,points}]
 including both toward and against, kind recent_form, matchup, role_usage or game_script.
 Omit unavailable fields. No missing lines except moneyline. No fabricated numbers.

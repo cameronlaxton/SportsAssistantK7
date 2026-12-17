@@ -214,7 +214,10 @@ def validate_single(entry: dict) -> dict:
             if not price.get("book"):
                 raise LedgerError("price.book is required with price.odds")
         e["price"] = price
-    status = e.get("status") or ("suggested" if price and price.get("odds") is not None else "watchlist")
+    status = e.get("status") or ("conditional" if e.get("conditions") else
+                                  "suggested" if price and price.get("odds") is not None else "watchlist")
+    if e.get("conditions") and status != "conditional":
+        raise LedgerError("an entry with conditions must have status conditional (unresolved availability)")
     if status not in STATUSES:
         raise LedgerError(f"status must be one of {STATUSES}")
     if status == "suggested" and not (price and price.get("odds") is not None):
@@ -228,6 +231,9 @@ def validate_single(entry: dict) -> dict:
         if not e.get(k):
             raise LedgerError(f"{k} is required (the pick standard asks for it)")
     e["factors"] = validate_factors(e.get("factors"))
+    if e.get("agent") and e.get("projection") is None:
+        raise LedgerError("projection is required: the stat or total for props and totals, the picked team's "
+                          "margin for spreads and moneylines, with its method")
     if e.get("projection") is not None:
         e["projection"] = validate_projection(e["projection"])
     e["created_at"] = _aware(e.get("created_at") or _now(), "created_at")
@@ -310,7 +316,9 @@ def validate_parlay(entry: dict, known: dict) -> dict:
         if not e.get(k):
             raise LedgerError(f"parlay {k} is required")
     priced = bool(price and price.get("odds") is not None)
-    status = e.get("status") or ("suggested" if priced else "watchlist")
+    status = e.get("status") or ("conditional" if e.get("conditions") else "suggested" if priced else "watchlist")
+    if e.get("conditions") and status != "conditional":
+        raise LedgerError("a parlay with conditions must have status conditional")
     if status not in STATUSES:
         raise LedgerError(f"status must be one of {STATUSES}")
     if status == "suggested" and not priced:
