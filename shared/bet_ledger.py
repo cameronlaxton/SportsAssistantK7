@@ -586,7 +586,7 @@ def comparisons(state, since=None):
     return pairs
 
 
-def summarize(state: dict, since: str | None = None) -> dict:
+def summarize(state: dict, since: str | None = None, *, full_state: dict | None = None) -> dict:
     relations = defaultdict(set)
     for pair in comparisons(state, since):
         for agent in AGENTS:
@@ -599,7 +599,7 @@ def summarize(state: dict, since: str | None = None) -> dict:
         r["n"] += 1
         res = "void" if e.get("voided") else (e.get("settlement") or {}).get("result")
         r[res or "open"] += 1
-        p = _profit(e, state)
+        p = _profit(e, state if full_state is None else full_state)
         if p is not None and res in ("win", "loss"):
             r["priced"] += 1
             r["units"] += p
@@ -932,7 +932,7 @@ def accuracy_windows(state, today):
             start.isoformat() <= e["slate_date"] <= today.isoformat()}
     for label, subset in windows.items():
         lines += [f"### {label}", "", "| Group | W-L | Decisions | Hit rate |", "|---|---:|---:|---:|"]
-        for group, row in sorted(summarize(subset).items()):
+        for group, row in sorted(summarize(subset, full_state=state).items()):
             if group.split(" / ")[0] in {"combined", "agent", "sport", "market", "consensus", "opposing"}:
                 rate = "-" if row["hit_rate"] is None else f"{row['hit_rate']:.1%}"
                 lines.append(f"| {group} | {row['win']}-{row['loss']} | {row['win']+row['loss']} | {rate} |")

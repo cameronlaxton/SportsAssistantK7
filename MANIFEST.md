@@ -1,7 +1,7 @@
 # File freshness manifest
 
-Generated at: 2026-12-17T03:10:32.699628+00:00
-Inventory ID: `1d89706b7b62e634e23a74bc6433965d3720882d50f9710d3c4822fcbf531bbe`
+Generated at: 2026-12-17T17:19:17.209718+00:00
+Inventory ID: `6cd7930897a85292c41698977859ed377cdb7a22c9757987002c566ea1129019`
 
 Scope: Active KB, engine guides and code, season profiles/JSON, NBA data/schedule/changes/state and source manifests/verification notes. Excludes archives, raw captures/logs, temporary files, tests and generated inventories themselves.
 
@@ -273,9 +273,9 @@ Hashes and full metadata are in MANIFEST.json. Recheck the files actually used b
 | nfl_prediction_engine/update_nfl_data.py | 2026-12-16T22:02:40.686116-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | PROJECT-SETUP.md | 2026-12-16T22:02:34.405488-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | README.md | 2026-12-16T22:02:34.408487-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
-| shared/bet_ledger.py | 2026-12-16T22:02:40.698128-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
+| shared/bet_ledger.py | 2026-12-16T22:21:13.785968-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/DAILY.md | 2026-12-16T22:02:40.690120-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
-| shared/daily.py | 2026-12-16T22:05:10.061977-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
+| shared/daily.py | 2026-12-16T22:21:19.198122-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/ledger_io.py | 2026-12-16T22:02:40.714641-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/matchup_evidence.py | 2026-12-16T22:04:54.754624-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/PROP-RESEARCH.md | 2026-12-16T22:02:40.693123-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |

@@ -11,7 +11,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.request import urlopen, Request
 from zoneinfo import ZoneInfo
@@ -90,15 +90,17 @@ def phase(game, at, sport):
 def nba_ready(day):
     year = day.year - int(day.month < 10)
     season = f"{year}-{(year+1)%100:02}"
+    prior = f"{year-1}-{year%100:02}"
     folder = NBA / "data" / "nba" / season
     state = json.loads((folder / "state.json").read_text(encoding="utf8"))
     stamp = datetime.fromisoformat(state["fetched_at"])
-    raw = folder / f"game_logs_{season}.json"
+    stats_season = state["stats_season"]
+    raw = folder / f"game_logs_{stats_season}.json"
     if (not stamp.tzinfo or stamp.astimezone(ET).date() != day or stamp > now()
-            or stamp.astimezone(ET).hour < 9 or state["stats_season"] != season
-            or not raw.stat().st_size):
+            or stamp.astimezone(ET).hour < 9 or stats_season not in (season, prior)
+            or not raw.is_file() or not raw.stat().st_size):
         raise ValueError("Stale NBA release or missing logs")
-    audit("refresh", f"NBA {season} {stamp}")
+    audit("refresh", f"NBA {season} stats {stats_season} {stamp}")
 
 
 def season(day):
@@ -137,11 +139,11 @@ def grade(sport, day):
         nba_ready(day)
     with transaction(ledger):
         entries = settle.open_singles(bl.fold(bl.read_events(ledger)), sport, through)
-        days = {datetime.fromisoformat(e["slate_date"]).date() for e in entries}
+        days = {date.fromisoformat(e["game"]["date"]) for e in entries}
         finals = {k: g["score"] for d in days for k, g in scoreboard(sport, d).items() if g["score"]}
         folder, complete = None, set()
         if sport == "nfl" and finals:
-            years = {season(datetime.fromisoformat(e["slate_date"]).date()) for e in entries
+            years = {season(date.fromisoformat(e["game"]["date"])) for e in entries
                      if e["market"] == "player_prop" and bl.game_key(e) in finals}
             folder = captures(years, day, force=True)
             complete = finished_pbp(folder, years)
@@ -231,8 +233,10 @@ def validate(raw, sport, games, at):
 def publish(board, games, sport, stage, day):
     with transaction(ledger):
         state = bl.fold(bl.read_events(ledger))
-        own = {market_key(e): e for e in state.values() if e.get("agent") == "claude"
-               and e["kind"] == "single" and e["sport"] == sport and bl.game_key(e) in games}
+        mine = [e for e in state.values() if e.get("agent") == "claude"
+                and e["kind"] == "single" and e["sport"] == sport and bl.game_key(e) in games]
+        own = {market_key(e) for e in mine}
+        own_ids = {e["id"] for e in mine}
         live = scoreboard(sport, day)
         at = now()
         if any(k not in live or live[k]["start"] != g["start"] or phase(live[k], at, sport) != stage
@@ -250,7 +254,7 @@ def publish(board, games, sport, stage, day):
         reviewed = set()
         for review in board["reviews"]:
             eid = review["id"]
-            if eid not in {e["id"] for e in own.values()} or eid in reviewed:
+            if eid not in own_ids or eid in reviewed:
                 raise ValueError("Invalid review target")
             if review["action"] not in ("confirm", "revise", "withdraw") or not review.get("reason"):
                 raise ValueError("Invalid review")
@@ -263,7 +267,7 @@ def publish(board, games, sport, stage, day):
                 review["replacement"] = revised
             history = [*state[eid].get("reviews", []), dict(review, at=at.isoformat())]
             events.append(dict(event="annotate", id=eid, at=at.isoformat(), annotation={"reviews": history}))
-        if stage == "final" and reviewed != {e["id"] for e in own.values()}:
+        if stage == "final" and reviewed != own_ids:
             raise ValueError("Incomplete final review")
         if new:
             with tempfile.TemporaryDirectory(dir=runtime) as tmp:
