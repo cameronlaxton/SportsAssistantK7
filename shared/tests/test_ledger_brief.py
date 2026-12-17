@@ -1,0 +1,73 @@
+"""Brief, recap and dashboard views over a fictional ledger. Never reads the private ledger."""
+import json
+
+import bet_ledger as bl
+import ledger_brief as lb
+from test_bet_ledger import prop, game_bet, write_board, state, run
+
+DAY = "2026-01-10"
+
+
+def _ledger(tmp_path, with_gpt=True):
+    board = [prop(agent="claude", projection=dict(value=23.0, method="fictional volume x rate")),
+             dict(game_bet("spread", "team", -3, "AAA"), agent="claude",
+                  projection=dict(value=5.0, method="fictional margin"))]
+    if with_gpt:
+        board += [prop(agent="gpt", side="under", line=19, projection=dict(value=17.0, method="fictional")),
+                  dict(game_bet("total", "over", 41.5), agent="gpt")]
+    assert run(tmp_path, "add", write_board(tmp_path, board)) == 0
+    return state(tmp_path)
+
+
+def test_cushion_sides_and_scores(tmp_path):
+    st = _ledger(tmp_path)
+    over, spread, under, total = st.values()
+    assert lb.cushion(over, 23.0) == 2.5
+    assert lb.cushion(under, 17.0) == 2.0
+    assert lb.cushion(spread, 5.0) == 2.0                 # AAA margin 5 on -3
+    assert lb.cushion(spread, "21-17") == 1.0             # away AAA wins by 4
+    assert lb.cushion(total, "21-17") == -3.5
+    assert lb.cushion(over, None) is None
+    assert lb._scaled(over, 2.5) == round(250 / 20.5, 1)
+
+
+def test_brief_covers_both_agents_and_absence(tmp_path):
+    st = _ledger(tmp_path, with_gpt=False)
+    text = lb.brief(st, DAY)
+    assert "## Claude" in text and "## GPT" in text
+    assert "No GPT picks are logged" in text
+    assert "Projection 23 vs line 20.5 (cushion +2.5)" in text
+    for e in st.values():
+        assert e["id"] in text
+    words = set(text.lower().replace(".", " ").split())
+    assert not words & {"ev", "+ev", "edge", "edges", "stake", "units"}
+    empty = lb.brief(st, "2026-01-11")
+    assert empty.count("picks are logged") == 2
+
+
+def test_recap_lists_misses_with_counterarguments(tmp_path):
+    _ledger(tmp_path)
+    over_id = next(i for i, e in state(tmp_path).items() if e["agent"] == "claude" and e["market"] == "player_prop")
+    assert run(tmp_path, "settle", "--stat", f"{over_id}=18", "--source", "fixture") == 0
+    assert run(tmp_path, "settle", "--score", f"{DAY}:AAA@BBB=21-17", "--source", "fixture") == 0
+    st = state(tmp_path)
+    text, misses = lb.recap(st, DAY)
+    assert "| Claude | 1-1-0 |" in text
+    ids = {m["id"] for m in misses}
+    assert over_id in ids and all(m["counterargument"] for m in misses)
+    open_ids = [i for i, e in st.items() if lb.result(e) == "open"]
+    assert all(i in text for i in open_ids)
+
+
+def test_dashboard_and_cli(tmp_path):
+    _ledger(tmp_path)
+    out = tmp_path / "out"
+    ledger = str(tmp_path / "l.jsonl")
+    assert lb.main(["--ledger", ledger, "brief", "--date", DAY, "--out", str(out)]) == 0
+    assert lb.main(["--ledger", ledger, "recap", "--date", DAY, "--out", str(out)]) == 0
+    assert lb.main(["--ledger", ledger, "dashboard", "--out", str(out)]) == 0
+    page = (out / "dashboard.html").read_text(encoding="utf-8")
+    assert page.startswith("<!DOCTYPE html>") and DAY in page and "Hit rate by factor kind" in page
+    assert (out / "brief-chart.svg").read_text(encoding="utf-8").startswith("<svg")
+    assert json.loads((out / "misses.json").read_text(encoding="utf-8")) == []
+    assert len(bl.read_events(tmp_path / "l.jsonl")) == 4          # read-only

@@ -79,3 +79,12 @@ both checkouts with git status -sb. Never reset, force push or discard pending e
 The next transaction retries a clean pending automated push. For network failures verify
 access to GitHub, ESPN and Claude. The private runtime also holds per-day retry state and
 structured NFL feeds. No automatic deletion is performed.
+
+## Readable views (cloud scheduled tasks)
+
+`shared/ledger_brief.py` turns the private ledger into an evening brief (`brief`), a morning
+recap with every miss and the counterargument it carried (`recap`), and a self-contained HTML
+dashboard (`dashboard`). It only reads the ledger. Its output holds private picks, so write it
+to a temp folder outside this repository and never commit it here. Charts show projection and
+actual against the line on the side picked (props and totals as % of the line, spreads in
+points); they compute no prices, edges or stake sizes.
