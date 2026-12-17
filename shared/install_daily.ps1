@@ -1,8 +1,8 @@
 # Run from merged production main. Default is read-only inventory.
 [CmdletBinding()]
-param([switch]$Install, [switch]$SubscriptionConfirmed,
+param([switch]$Install, [switch]$SubscriptionConfirmed, [switch]$CodexSubscriptionConfirmed,
       [string]$Ledger = 'C:\workspace\sportsassistant-ledger\ledger.jsonl',
-      [string]$Python, [string]$Claude)
+      [string]$Python, [string]$Claude, [string]$Codex)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $worker = Join-Path $PSScriptRoot 'daily.py'
@@ -18,7 +18,7 @@ $inventory | ForEach-Object {
         Directory=$_.Actions.WorkingDirectory; Account=$_.Principal.UserId}
 } | Format-List
 if (!$Install) { return }
-if (!$SubscriptionConfirmed -and ($inventory | Where-Object {
+if (!$SubscriptionConfirmed -and !$CodexSubscriptionConfirmed -and ($inventory | Where-Object {
     $_.TaskName -eq 'K7-predictions' -and $_.State -ne 'Disabled'
 })) { throw 'Disable K7-predictions before switching to grading only.' }
 if ((Get-TimeZone).Id -notin 'Eastern Standard Time','US Eastern Standard Time') {
@@ -35,25 +35,37 @@ if ($inventory | Where-Object {
 }) { throw 'Potential duplicate. Inspect the inventory and disable only confirmed duplicates before installing.' }
 $Python = (Resolve-Path -LiteralPath $Python).Path
 $Ledger = (Resolve-Path -LiteralPath $Ledger).Path
+$config = Join-Path $private 'config.json'
+$previous = if (($SubscriptionConfirmed -or $CodexSubscriptionConfirmed) -and (Test-Path -LiteralPath $config)) {
+    Get-Content -LiteralPath $config -Raw | ConvertFrom-Json
+} else { $null }
 if ($SubscriptionConfirmed) {
     if (!$Claude) { $Claude = (Get-Command claude.exe -CommandType Application).Source }
     $Claude = (Resolve-Path -LiteralPath $Claude).Path
-} else { $Claude = '' }
+} elseif ($previous -and $previous.claude) { $Claude = (Resolve-Path -LiteralPath $previous.claude).Path }
+else { $Claude = '' }
+if ($CodexSubscriptionConfirmed) {
+    if (!$Codex) { $Codex = (Get-Command codex.exe -CommandType Application -ErrorAction SilentlyContinue).Source }
+    if (!$Codex) { throw 'codex.exe was not found on PATH. Supply -Codex with its full path.' }
+    $Codex = (Resolve-Path -LiteralPath $Codex).Path
+} elseif ($previous -and $previous.gpt) { $Codex = (Resolve-Path -LiteralPath $previous.gpt).Path }
+else { $Codex = '' }
 New-Item -ItemType Directory -Path $private -Force | Out-Null
-$config = Join-Path $private 'config.json'
 $candidate = Join-Path $private 'candidate.json'
-@{ledger=$Ledger; claude=$Claude} | ConvertTo-Json | Set-Content -LiteralPath $candidate -Encoding UTF8
+@{ledger=$Ledger; claude=$Claude; gpt=$Codex} | ConvertTo-Json | Set-Content -LiteralPath $candidate -Encoding UTF8
 & $Python $worker check $candidate
 if ($LASTEXITCODE -ne 0) { throw "Preflight failed. See $private\check.log" }
 Copy-Item -LiteralPath $candidate -Destination $config -Force
 $principal = New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType Interactive -RunLevel Limited
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 30) -RestartCount 2 -RestartInterval (New-TimeSpan -Minutes 10)
+$predictionSettings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 90) -RestartCount 2 -RestartInterval (New-TimeSpan -Minutes 10)
 function Register-K7Worker([string]$job, $triggers) {
     $action = New-ScheduledTaskAction -Execute $Python -WorkingDirectory $root -Argument ('"{0}" {1} "{2}"' -f $worker,$job,$config)
     $name = "K7-$job"
     $existing = Get-ScheduledTask -TaskName $name -TaskPath '\' -ErrorAction SilentlyContinue
     if ($existing -and $existing.Description -ne 'SportsAssistantK7 managed daily worker') { throw "Name in use: $name" }
-    Register-ScheduledTask -TaskName $name -Action $action -Trigger $triggers -Principal $principal -Settings $settings -Description 'SportsAssistantK7 managed daily worker' -Force | Out-Null
+    $jobSettings = if ($job -eq 'predictions') { $predictionSettings } else { $settings }
+    Register-ScheduledTask -TaskName $name -Action $action -Trigger $triggers -Principal $principal -Settings $jobSettings -Description 'SportsAssistantK7 managed daily worker' -Force | Out-Null
     $saved = Get-ScheduledTask -TaskName $name -TaskPath '\'
     if ($saved.Actions.Execute -ne $Python -or $saved.Actions.Arguments -ne $action.Arguments -or
         $saved.Actions.WorkingDirectory -ne $root -or $saved.State -eq 'Disabled' -or
@@ -62,7 +74,7 @@ function Register-K7Worker([string]$job, $triggers) {
 }
 $grades = @('9:45 AM','11:45 AM','2:45 PM' | ForEach-Object { New-ScheduledTaskTrigger -Daily -At $_ })
 Register-K7Worker 'grading' $grades
-if ($SubscriptionConfirmed) {
+if ($Claude -or $Codex) {
     $scan = New-ScheduledTaskTrigger -Daily -At '12:00 AM'
     $repeat = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5) -RepetitionDuration (New-TimeSpan -Days 1)
     $scan.Repetition = $repeat.Repetition

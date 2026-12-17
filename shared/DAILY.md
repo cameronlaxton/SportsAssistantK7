@@ -38,6 +38,23 @@ production NBA virtual environment with tzdata and engine dependencies. The mana
 ledger must be on main with working noninteractive Git credentials and push access.
 Preflight checks remote read access. Only a real transaction proves write access.
 
+To add GPT after merging this change, first confirm in ChatGPT Settings > Usage that
+Codex cannot spend purchased or workspace credits after included usage is exhausted.
+Sign in to the Codex CLI with ChatGPT, not an API key. Then run this in the clean,
+updated production checkout:
+
+~~~powershell
+.\shared\install_daily.ps1 -Install -CodexSubscriptionConfirmed
+~~~
+
+This separate switch keeps an existing Claude prediction configuration. The installer
+looks for `codex.exe` on PATH. Supply `-Codex` with the full executable path if it
+is missing. Before saving the configuration, the installer checks the ChatGPT login,
+asks GPT to look up the official NBA schedule and verifies that Codex reports a
+completed web search. With neither subscription switch, `-Install` remains grading
+only. GPT uses a read-only Codex sandbox with live web search and no API
+credentials. The installer does not buy credits or configure a paid fallback.
+
 ## Schedule and semantics
 
 - K7-grading at 09:45, 11:45 and 14:45 Eastern. All open singles through yesterday,
@@ -51,8 +68,12 @@ Preflight checks remote read access. Only a real transaction proves write access
   No model call for empty windows. A missed initial window becomes a final review.
   The worker rechecks the live schedule under lock and rejects changed windows or games
   within five minutes of start. Schedule and source outages can cause missed calls.
-- Only Claude's own prior singles go to the model. It uses web tools for availability and
-  markets. The host executes local research and ledger commands. Model claims about live
+- The locked worker runs one batch at a time across both sports and agents, starting
+  with the window that closes first. It rechecks the schedule before counting a retry.
+  Long runs can still delay the next scan or miss a window.
+- Each model receives only its own prior singles and uses web tools for availability
+  and markets. Each agent has separate retry state, so a failure does not skip the
+  other agent. The host executes local research and ledger commands. Model claims about live
   reports and quotes still require source scrutiny. No sportsbook execution.
 - The original call is always graded for accuracy. Confirmations, revisions and withdrawals
   are timestamped annotations in the private ledger. A revision never adds a second result.
@@ -74,9 +95,10 @@ Get-Content "$env:LOCALAPPDATA\SportsAssistantK7\grading.log" -Tail 40
 Manual starts are live. For read-only inspection use the installer without switches.
 Exit 0 means the worker ran, possibly with unresolved entries. Exit 2 indicates failure.
 Review check.log, predictions.log, grading.log, refresh.log and sync.log under the same
-private folder. For authentication or quota errors check Claude login and usage. For stale
+private folder. For authentication or quota errors check the affected agent's login and usage.
+For GPT, `codex login status` must confirm ChatGPT sign-in. For stale
 inputs inspect state.json fetched_at and the refresh job history. For Git errors inspect
 both checkouts with git status -sb. Never reset, force push or discard pending events.
 The next transaction retries a clean pending automated push. For network failures verify
-access to GitHub, ESPN and Claude. The private runtime also holds per-day retry state and
+access to GitHub, ESPN, Claude and Codex. The private runtime also holds per-day retry state and
 structured NFL feeds. No automatic deletion is performed.
