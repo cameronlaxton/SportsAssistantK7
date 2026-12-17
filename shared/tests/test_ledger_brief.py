@@ -28,6 +28,9 @@ def test_cushion_sides_and_scores(tmp_path):
     assert lb.cushion(spread, "21-17") == 1.0             # away AAA wins by 4
     assert lb.cushion(total, "21-17") == -3.5
     assert lb.cushion(over, None) is None
+    tt = dict(total, market="team_total", selection=dict(team="AAA", side="over", line=20.5))
+    assert lb.cushion(tt, "21-17") == 0.5
+    assert lb.cushion(dict(tt, selection=dict(team="BBB", side="under", line=20.5)), "21-17") == 3.5
     assert lb._scaled(over, 2.5) == round(250 / 20.5, 1)
 
 
@@ -59,6 +62,13 @@ def test_recap_lists_misses_with_counterarguments(tmp_path):
     assert all(i in text for i in open_ids)
 
 
+def test_dashboard_shows_conditions(tmp_path):
+    board = [prop(agent="claude", status="conditional", conditions=["Fictional star listed questionable"])]
+    assert run(tmp_path, "add", write_board(tmp_path, board)) == 0
+    page = lb.dashboard(state(tmp_path))
+    assert "<b>conditional</b>" in page and "Fictional star listed questionable" in page
+
+
 def test_dashboard_and_cli(tmp_path):
     _ledger(tmp_path)
     out = tmp_path / "out"
@@ -68,6 +78,7 @@ def test_dashboard_and_cli(tmp_path):
     assert lb.main(["--ledger", ledger, "dashboard", "--out", str(out)]) == 0
     page = (out / "dashboard.html").read_text(encoding="utf-8")
     assert page.startswith("<!DOCTYPE html>") and DAY in page and "Hit rate by factor kind" in page
+    assert "[data-key]" in page                                    # tab bars never hide themselves
     assert (out / "brief-chart.svg").read_text(encoding="utf-8").startswith("<svg")
     assert json.loads((out / "misses.json").read_text(encoding="utf-8")) == []
     assert len(bl.read_events(tmp_path / "l.jsonl")) == 4          # read-only

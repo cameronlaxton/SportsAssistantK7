@@ -79,7 +79,10 @@ def cushion(e, value):
             a, h = (float(p) for p in value.split("-", 1))
         except ValueError:
             return None
-        v = a + h if market == "total" else None
+        if market == "total":
+            v = a + h
+        elif market == "team_total" and sel.get("team") in (e["game"]["away"], e["game"]["home"]):
+            v = a if sel["team"] == e["game"]["away"] else h
     if v is None or sel.get("side") not in ("over", "under"):
         return None
     return round((v - line) if sel["side"] == "over" else (line - v), 2)
@@ -335,7 +338,7 @@ th{color:var(--t2);font-weight:500}.pick{border-top:1px solid var(--b);padding:1
 DASH_JS = """
 document.querySelectorAll('.tabs').forEach(t=>{t.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
  t.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));
- document.querySelectorAll('[data-group="'+t.dataset.group+'"]').forEach(p=>p.hidden=p.dataset.key!==b.dataset.key);});});
+ document.querySelectorAll('[data-group="'+t.dataset.group+'"][data-key]').forEach(p=>p.hidden=p.dataset.key!==b.dataset.key);});});
 """
 
 
@@ -444,9 +447,10 @@ def dashboard(state) -> str:
                 proj = e.get("projection") or {}
                 parts.append("<div class='pick'>"
                              f"<b>{_esc(bl.describe(e, state))}</b> <span class='muted'>· {_esc(e['sport'].upper())} {_esc(game_label(e))} · "
-                             f"{_esc(e['stance'])} · result: <span class='res-{_esc(result(e))}'>{_esc(result(e))}</span>"
+                             f"{_esc(e['stance'])}{' · <b>' + _esc(e['status']) + '</b>' if e.get('status') in ('watchlist', 'conditional') else ''} · result: <span class='res-{_esc(result(e))}'>{_esc(result(e))}</span>"
                              f"{' (actual ' + _esc(s.get('actual')) + ')' if s.get('actual') is not None else ''} · {_esc(e['id'])}</span>"
                              + (f"<div>Projection {_esc(proj.get('value'))} vs line {_esc(e['selection'].get('line'))}: {_esc(proj.get('method'))}</div>" if proj else "")
+                             + (f"<div><b>Conditions</b> {_esc('; '.join(e['conditions']))}</div>" if e.get("conditions") else "")
                              + f"<div><b>Why</b> {_esc(e['reason'])}</div><div><b>Against</b> {_esc(e['counterargument'])}</div>"
                              f"<div><b>Would change the view</b> {_esc(e['falsifier'])}</div>"
                              + "".join(f"<div class='muted'>Review {_esc(r['at'][:16])}: {_esc(r['action'])}: {_esc(r.get('reason'))}</div>"
