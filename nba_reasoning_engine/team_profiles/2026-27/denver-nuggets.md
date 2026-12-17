@@ -1,6 +1,6 @@
 # Denver Nuggets — Tactical Identity (2026-27)
 
-_Data: data/denver-nuggets.md fetched 2026-12-14T23:15:52-05:00, stats window 2026-27 regular season, 23 games (13-10). Last reviewed 2026-12-14._
+_Data: data/denver-nuggets.md fetched 2026-12-17T12:52:46-05:00, stats window 2026-27 regular season, 24 games (14-10). Last reviewed 2026-12-17._
 
 ## Regular-season form through 2026-12-13
 
@@ -12,27 +12,30 @@ Scored 115.3 and allowed 116.1 points per game. The approximate scoring margin o
 
 ## Offensive Philosophy
 
-Jokić and Murray remain the offense: Jokić 23.8 points, 10.7 rebounds and 8.9 assists; Murray 25.9 points at 65.2% TS with 3.1 made threes. The offense is good (ORtg 115.5, 8/30; eFG% 54.8%, 6/30) and careful (TOV% 13.5%, 4/30), with few threes (3PA share 37.0%, 28/30) and plenty of free throws (FT rate 0.290, 7/30). Spot-ups score 1.12 points (100th percentile), putbacks 1.31 (100th) and pick-and-roll ball-handler play 0.96 (86th). Transition (1.02, 7th) and roll-man play (1.03, 21st) are weak. It is less dominant than last season's 1/30 offense; the bench (DeRozan 52.8% TS, Bagley, Brazile) is the likely reason, though that is a hypothesis.
+Jokić and Murray remain the offense: Jokić 24.1 points, 10.4 rebounds and 8.8 assists; Murray 25.6 points at 65.3% TS with 3.1 made threes. The offense is good (ORtg 115.5, T-7/30; eFG% 54.8%, 6/30) and careful (TOV% 13.6%, 4/30), with few threes (3PA share 36.9%, 27/30) and plenty of free throws (FT rate 0.300, 6/30). Spot-ups score 1.10 points (100th percentile), putbacks 1.30 (100th) and pick-and-roll ball-handler play 0.98 (93rd). Transition (1.02, 7th percentile) is weak; roll-man play has recovered to 1.09 (59th). It is less dominant than last season's 1/30 offense; the bench (DeRozan 54.2% TS, Bagley, Brazile) is the likely reason, though that is a hypothesis.
+
+**December 16 trade.** Denver sent Aaron Gordon (28.2 MPG, 10.0 points at 53.3% TS this season), Zeke Nnaji and two future picks to the Clippers for Rui Hachimura, Derrick Jones Jr. and Kris Dunn (Nuggets release; UPI). All three newcomers' 2026-27 lines came with the 27/30 Clippers offense: Hachimura 14.0 points, 2.3 made threes on 5.5 attempts, 56.1% TS; Jones Jr. 10.8 points at 64.9% TS, 1.5 of 3.5 from three; Dunn 6.1 points and 3.7 assists. Hachimura's and Jones Jr.'s three-point volume exceeds Gordon's (0.9 of 3.3), so the low 3PA share could rise; the alternative is that Jokić-centred possessions leave them fewer catch-and-shoot attempts than they had in Los Angeles. Untested until they play for Denver.
 
 ## Defensive Scheme
 
-The defense is 22/30 (DRtg 116.6). Opponents shoot well (opponent eFG% 55.5%, T-25/30), especially on spot-ups (1.12 allowed, 7th percentile) and in transition (1.16, 21st). The team does not foul (opponent FT rate 0.225, 2/30) and defends isolation well (0.78, 93rd). A pattern of staying home on drives but losing shooters would fit, but the coverage is **UNVERIFIED**.
+The defense is 22/30 (DRtg 116.1). Opponents shoot well (opponent eFG% 55.3%, T-24/30), especially on spot-ups (1.10 allowed, 10th percentile) and in transition (1.16, 21st). The team does not foul (opponent FT rate 0.232, 2/30) and defends isolation well (0.77, 90th). A pattern of staying home on drives but losing shooters would fit, but the coverage is **UNVERIFIED**. The trade swaps Gordon's frontcourt defense for two wings and a guard; the Clippers defense they came from was 21/30 (DRtg 115.6), so any defensive gain is unproven until Denver's numbers move.
 
 ## Key Rotation
 
-- Minutes: Jokić 36.4, Murray 36.2 (22 GP), Braun 33.1, Gordon 28.3, Johnson 28.2 (20 GP), DeRozan 21.9, Strawther 18.3 (7 GP), Jones 17.7 (11 GP), Brazile 17.4, Bagley 12.4.
-- Last-10 minutes compared with the October snapshot: DeRozan 27.6 to 20.9, Bagley 20.1 to 12.9, Nembhard 23.2 to 12.5, Whitmore 17.1 to 8.0.
-- The December 14 official injury report listed Spencer Jones out (left thumb sprain) for DEN@POR.
+- Minutes: Jokić 36.3, Murray 36.1 (23 GP), Braun 33.1 (23 GP), Johnson 28.1 (21 GP), DeRozan 21.9, Strawther 18.0 (8 GP), Spencer Jones 17.7 (11 GP), Brazile 17.5, Bagley 12.5.
+- Gordon's 28.2 minutes leave. Incoming minutes, all with the Clippers: Hachimura 29.7 (22 GP), Jones Jr. 27.8 (24 GP), Dunn 23.7 (25 GP). That is about 81 minutes of prior role for 28 departing minutes, so some of Johnson, DeRozan, Brazile, Bagley, Tyus Jones and Strawther's minutes are likely to shrink; who starts at power forward is unknown until Denver plays.
+- Last-10 minutes compared with the October snapshot (from the December 14 review): DeRozan 27.6 to 20.9, Bagley 20.1 to 12.9, Nembhard 23.2 to 12.5, Whitmore 17.1 to 8.0.
+- The December 17, 12:00 PM official injury report for ATL@DEN lists Spencer Jones out (left thumb sprain); DaRon Holmes II (G League assignment), Bryce Hopkins and Cam Whitmore (G League two-way) out. Hachimura, Jones Jr. and Dunn are not listed; whether they are available for their first Denver game is not confirmed by that report.
 
 ## Exploitable Weaknesses
 
-- **Perimeter defense:** spot-up defense at the 7th percentile and opponent eFG% 55.5%. **Falsifier:** opponent eFG% falls under 53.5% over 10 games.
-- **Offensive rebounding:** ORB% 28.8% (25/30), though putbacks are efficient when they come. **Falsifier:** ORB% rises into the top 20.
+- **Perimeter defense:** spot-up defense at the 10th percentile and opponent eFG% 55.3% (T-24/30). **Falsifier:** opponent eFG% falls under 53.5% over 10 games with the new wings.
+- **Offensive rebounding:** ORB% 28.4% (28/30), though putbacks are efficient when they come. **Falsifier:** ORB% rises into the top 20.
 - **Transition both ways:** 1.02 points per possession on offense (7th percentile) and 1.16 allowed on defense. **Falsifier:** both rise above the 40th percentile.
 
 ## Prop-relevant notes
 
-Jokić's line (36.4 minutes; 10.6 rebounds and 8.9 assists over his last 10) is the anchor. Murray is the volume shooter (7.0 three-point attempts). DeRozan's minutes have fallen to 20.9, so his scoring has less room. Opponent shooters tend to find spot-up looks against Denver.
+Jokić's line (35.5 minutes; 10.4 rebounds and 8.4 assists over his last 10) is the anchor. Murray is the volume shooter (7.0 three-point attempts). DeRozan's last-10 minutes are 20.6, and the trade adds three rotation players, so bench scoring roles may narrow further. Hachimura's, Jones Jr.'s and Dunn's season lines were built in a different offense and role with the Clippers; treat them as context, not as Denver baselines, until they have Denver games. Opponent shooters tend to find spot-up looks against Denver.
 
 ## Preseason scouting report (October 2026)
 
@@ -122,6 +125,10 @@ Jokić’s points, assists and rebounds have different dependencies; none is lab
 
 ## Sources
 
+- [Generated team data](data/denver-nuggets.md), NBA API via update_nba_data.py, fetched 2026-12-17T12:52:46-05:00: 2026-27 team metrics, Synergy play types, player lines (incoming players' lines are from their Clippers games); roster moves from CHANGES.md.
+- [Nuggets.com, "Nuggets acquire Rui Hachimura, Derrick Jones Jr. and Kris Dunn", 2026-12-16](https://www.nba.com/nuggets/news/nuggets-acquire-rui-hachimura-derrick-jones-jr-and-kris-dunn), found 2026-12-17: official trade announcement; Gordon and Nnaji to the Clippers.
+- [UPI, 2026-12-17](https://www.upi.com/Sports_News/NBA/2026/12/17/Nuggets-trade-Aaron-Gordon-Clippers-Hachimura-Jones-Dunn/6871797508270), found 2026-12-17: trade terms including Denver's 2031 first-round and 2032 second-round picks.
+- [NBA official injury report, 2026-12-17 12:00 PM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_00PM.pdf): ATL@DEN statuses above.
 - [Generated team data](data/denver-nuggets.md), NBA API via update_nba_data.py, fetched 2026-12-14T23:15:52-05:00: 2026-27 team metrics, Synergy play types, player lines and last-10 minutes; minutes changes from CHANGES.md.
 - [NBA official injury report, 2026-12-14 8:00 PM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_08_00PM.pdf): Spencer Jones out (left thumb sprain) for DEN@POR.
 - [Generated team data](data/denver-nuggets.md), NBA API, fetched 2026-10-19T12:11:01-04:00: historical window above; roster, departures and coach captured for 2026-27. This generated file was not hand-edited.
