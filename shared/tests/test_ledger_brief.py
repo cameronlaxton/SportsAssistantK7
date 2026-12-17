@@ -1,6 +1,8 @@
 """Brief, recap and dashboard views over a fictional ledger. Never reads the private ledger."""
 import json
 
+import pytest
+
 import bet_ledger as bl
 import ledger_brief as lb
 from test_bet_ledger import prop, game_bet, write_board, state, run
@@ -82,3 +84,18 @@ def test_dashboard_and_cli(tmp_path):
     assert (out / "brief-chart.svg").read_text(encoding="utf-8").startswith("<svg")
     assert json.loads((out / "misses.json").read_text(encoding="utf-8")) == []
     assert len(bl.read_events(tmp_path / "l.jsonl")) == 4          # read-only
+
+
+def test_run_records_separate_no_run_from_no_picks(tmp_path):
+    st = _ledger(tmp_path, with_gpt=False)
+    runs = bl.read_runs(tmp_path / "l.jsonl")
+    assert [(r["agent"], r["status"], r["added"]) for r in runs] == [("claude", "ok", 2)]
+    assert "no GPT picks run was recorded" in lb.brief(st, lb.today_et(), [])
+    assert lb.no_picks_text("GPT", DAY, None).endswith("worth a call.")
+    assert run(tmp_path, "run", "--agent", "gpt", "--sport", "nba", "--summary", "fictional: no line cleared") == 0
+    runs = bl.read_runs(tmp_path / "l.jsonl")
+    today = lb.today_et()
+    text = lb.brief(st, today, runs)
+    assert "1 run(s) recorded" in text and "fictional: no line cleared" in text and "no_picks" in text
+    with pytest.raises(bl.LedgerError):
+        bl.record_run(tmp_path / "l.jsonl", "other", "ok", source="fixture")

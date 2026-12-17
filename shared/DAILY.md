@@ -88,3 +88,13 @@ dashboard (`dashboard`). It only reads the ledger. Its output holds private pick
 to a temp folder outside this repository and never commit it here. Charts show projection and
 actual against the line on the side picked (props and totals as % of the line, spreads in
 points); they compute no prices, edges or stake sizes.
+
+## Run records
+
+Every picks run leaves a line in `runs.jsonl` beside the private ledger (committed with it), so the
+brief can tell "no run" from "ran, nothing logged": K7-predictions writes `ok`, `no_picks` (with the
+model's summary) or `failed` for each due batch; `bet_ledger.py add` records a CLI run per agent when
+it logs new entries; a manual session that finds nothing records it with
+`python shared/bet_ledger.py run --agent gpt --sport nba --summary "why nothing was logged"`.
+Guard and schedule failures before any batch is due are not recorded (they would repeat every five
+minutes); the brief reports those days as "no run recorded".

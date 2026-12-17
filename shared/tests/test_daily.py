@@ -6,6 +6,7 @@ from contextlib import nullcontext
 from datetime import datetime, timedelta
 
 import pytest
+import bet_ledger as bl
 import daily as d
 from test_bet_ledger import prop, game_bet, run, state, write_board
 
@@ -52,6 +53,19 @@ def test_review_without_double_count(monkeypatch, tmp_path):
     assert record["reviews"][0]["action"] == "withdraw"
     assert record["created_at"] == AT.isoformat() and record["status"] == "watchlist"
     assert record["selection"]["line"] == 20.5 and record["agent"] == "claude"
+    runs = bl.read_runs(tmp_path / "l.jsonl")
+    assert [(r["status"], r["added"], r["reviewed"], r["stage"]) for r in runs] == [
+        ("ok", 1, 0, "initial"), ("no_picks", 0, 1, "final")]
+    assert all(r["agent"] == "claude" and r["source"] == "K7-predictions" for r in runs)
+
+
+def test_failed_run_is_recorded(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    monkeypatch.setattr(d, "analyze", lambda *args: (_ for _ in ()).throw(ValueError("fixture outage")))
+    with pytest.raises(ValueError):
+        d.scan("nba", AT.date())
+    run, = bl.read_runs(tmp_path / "l.jsonl")
+    assert run["status"] == "failed" and "fixture outage" in run["summary"]
 
 
 def test_scan_once(monkeypatch, tmp_path):

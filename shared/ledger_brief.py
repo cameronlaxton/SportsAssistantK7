@@ -128,7 +128,33 @@ def _pick_block(e, state) -> list[str]:
     return out
 
 
-def brief(state, day) -> str:
+def runs_on(runs, day, agent):
+    return [r for r in runs or [] if r.get("agent") == agent
+            and datetime.fromisoformat(r["at"]).astimezone(ET).date().isoformat() == day]
+
+
+def _run_line(r) -> str:
+    t = datetime.fromisoformat(r["at"]).astimezone(ET).strftime("%I:%M %p").lstrip("0")
+    what = " ".join(x for x in ((r.get("sport") or "").upper(), r.get("stage") or "") if x)
+    body = f"{t} ET {what} {r['status']}".replace("  ", " ")
+    if r["status"] != "failed":
+        body += f", {r.get('added', 0)} added" + (f", {r['reviewed']} reviews" if r.get("reviewed") else "")
+    return body + (f" ({r['summary']})" if r.get("summary") else "") + f" [{r.get('source', '')}]"
+
+
+def no_picks_text(name, day, runs) -> str:
+    if runs is None:      # ledger predates run records
+        return (f"No {name} picks are logged for {day}. The ledger cannot tell whether the job "
+                "did not run (PC asleep or offline, schedule outage) or ran and found nothing worth a call.")
+    if not runs:
+        return (f"No {name} picks are logged for {day}, and no {name} picks run was recorded: the job did not run "
+                "(PC asleep or offline, task disabled, or picks not requested).")
+    failed = sum(r["status"] == "failed" for r in runs)
+    return (f"No {name} picks are logged for {day}. {len(runs)} run(s) recorded" + (f", {failed} failed" if failed else "")
+            + ": " + "; ".join(_run_line(r) for r in runs))
+
+
+def brief(state, day, runs=None) -> str:
     lines = [f"# Picks brief: {day}", ""]
     rel = {}
     for p in bl.comparisons({k: v for k, v in state.items() if v["slate_date"] == day}):
@@ -142,10 +168,12 @@ def brief(state, day) -> str:
     for a in agents(state, day):
         es = sorted(singles(state, day, a), key=lambda e: (e["sport"], game_label(e), e["market"]))
         lines += [f"## {NAMES[a]}", ""]
+        today_runs = None if runs is None else runs_on(runs, day, a)
         if not es:
-            lines += [f"No {NAMES[a]} picks are logged for {day}. The ledger cannot tell whether the job "
-                      "did not run (PC asleep or offline, schedule outage) or ran and found nothing worth a call.", ""]
+            lines += [no_picks_text(NAMES[a], day, today_runs), ""]
             continue
+        if today_runs:
+            lines += ["Runs: " + "; ".join(_run_line(r) for r in today_runs), ""]
         for e in es:
             block = _pick_block(e, state)
             if e["id"] in rel:
@@ -374,7 +402,7 @@ def trend_svg(days, series) -> str:
     return "".join(out)
 
 
-def dashboard(state) -> str:
+def dashboard(state, runs=None) -> str:
     days = sorted({e["slate_date"] for e in state.values()}, reverse=True)
     gen = datetime.now(ET).strftime("%Y-%m-%d %I:%M %p ET")
     latest = days[0] if days else "-"
@@ -436,9 +464,12 @@ def dashboard(state) -> str:
         for j, a in enumerate(agents(state, d)):
             es = sorted(singles(state, d, a), key=lambda e: (e["sport"], game_label(e)))
             parts.append(f"<div class='panel' data-group='agent-{d}' data-key='{a}'{'' if j == 0 else ' hidden'}>")
+            day_runs = None if runs is None else runs_on(runs, d, a)
             if not es:
-                parts.append(f"<p class='muted'>No {NAMES[a]} picks logged for {d}.</p></div>")
+                parts.append(f"<p class='muted'>{_esc(no_picks_text(NAMES[a], d, day_runs))}</p></div>")
                 continue
+            if day_runs:
+                parts.append(f"<p class='muted'>Runs: {_esc('; '.join(_run_line(r) for r in day_runs))}</p>")
             svg = cushion_svg(state, es, f"{NAMES[a]} {d}: projection and actual vs line")
             if svg:
                 parts.append(f"<div class='chart'>{svg}</div>")
@@ -470,10 +501,12 @@ def main(argv=None) -> int:
     ap.add_argument("--out", required=True, help="Output folder (outside this public repo)")
     args = ap.parse_args(argv)
     state, out = load(args.ledger), Path(args.out)
+    rp = bl.runs_path(bl.ledger_path(args.ledger))
+    runs = bl.read_runs(bl.ledger_path(args.ledger)) if rp.exists() else None
     out.mkdir(parents=True, exist_ok=True)
     if args.view == "brief":
         day = args.date or today_et()
-        (out / "brief.md").write_text(brief(state, day), encoding="utf-8")
+        (out / "brief.md").write_text(brief(state, day, runs), encoding="utf-8")
         svg = cushion_svg(state, sorted(singles(state, day), key=lambda e: (agent_of(e), e["sport"])),
                           f"{day}: projection vs line, both agents")
         if svg:
@@ -491,7 +524,7 @@ def main(argv=None) -> int:
         print(json.dumps({"date": day, "misses": len(misses),
                           "open": sum(result(e) == "open" for e in singles(state, day))}))
     else:
-        (out / "dashboard.html").write_text(dashboard(state), encoding="utf-8")
+        (out / "dashboard.html").write_text(dashboard(state, runs), encoding="utf-8")
         print(json.dumps({"days": len({e['slate_date'] for e in state.values()})}))
     return 0
 

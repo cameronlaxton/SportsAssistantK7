@@ -273,9 +273,11 @@ def publish(board, games, sport, stage, day):
             with tempfile.TemporaryDirectory(dir=runtime) as tmp:
                 path = Path(tmp) / "board.json"
                 path.write_text(json.dumps(list(new.values()), allow_nan=False), encoding="utf8")
-                if bl.main(["--ledger", str(ledger), "add", str(path)], locked=True):
+                if bl.main(["--ledger", str(ledger), "add", "--no-run-record", str(path)], locked=True):
                     raise ValueError("Board rejected")
         bl.append_events(ledger, events)
+        bl.record_run(ledger, "claude", "ok" if new else "no_picks", source="K7-predictions", added=len(new),
+                      reviewed=len(events), sport=sport, stage=stage, summary=board.get("summary", ""))
         bl.update_report(ledger)
     audit("sync", f"{sport} {stage} {len(new)} added {len(events)} reviews synchronized")
 
@@ -364,13 +366,24 @@ def scan(sport, day):
         replace_bytes(path, json.dumps(done).encode())
         try:
             analyze(sport, due, stage, day)
-        except Exception:
+        except Exception as err:
             if any(done[k + stage]["tries"] >= 3 for k in due):
                 audit("predictions", f"Retry limit reached {stage} {sorted(due)}")
+            record_failure(sport, stage, due, err)
             raise
         for k, g in due.items():
             done[k + stage] = dict(start=str(g["start"]), tries=0)
         replace_bytes(path, json.dumps(done).encode())
+
+
+def record_failure(sport, stage, due, err):
+    """Best effort: leave a failed-run record in the private ledger so the brief can report it."""
+    try:
+        with transaction(ledger):
+            bl.record_run(ledger, "claude", "failed", source="K7-predictions", sport=sport, stage=stage,
+                          summary=f"{type(err).__name__}: {err} ({', '.join(sorted(due))})")
+    except Exception as exc:  # the original failure is what matters; keep it
+        audit("sync", f"Run record not saved: {exc}")
 
 
 def guard():
