@@ -99,3 +99,11 @@ def test_run_records_separate_no_run_from_no_picks(tmp_path):
     assert "1 run(s) recorded" in text and "fictional: no line cleared" in text and "no_picks" in text
     with pytest.raises(bl.LedgerError):
         bl.record_run(tmp_path / "l.jsonl", "other", "ok", source="fixture")
+
+
+def test_failed_runs_collapse_to_the_error_message():
+    raw = '{"is_error":true,"api_error":"usage_limit_reached","result":"You have hit your fictional limit"}'
+    runs = [dict(at=f"2026-01-10T21:{m:02d}:00+00:00", agent="claude", status="failed", sport="nba",
+                 source="K7-predictions", summary=f"RuntimeError: {raw}") for m in (0, 5, 10)]
+    text = lb._runs_text(runs)
+    assert text == "3 failed runs 4:00 PM to 4:10 PM ET failed: You have hit your fictional limit"
