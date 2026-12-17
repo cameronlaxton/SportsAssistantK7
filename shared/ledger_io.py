@@ -44,6 +44,13 @@ def replace_bytes(path, data):
             f.write(data)
             f.flush()
             os.fsync(f.fileno())
+        # Windows readers can briefly deny replacement. Reuse the flushed file.
+        for delay in (0.01, 0.02, 0.04, 0.08, 0.16, 0.32):
+            try:
+                os.replace(tmp, path)
+                return
+            except PermissionError:
+                time.sleep(delay)
         os.replace(tmp, path)
     finally:
         tmp.unlink(missing_ok=True)

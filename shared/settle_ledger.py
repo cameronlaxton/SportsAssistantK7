@@ -141,7 +141,7 @@ def main(argv=None) -> int:
     try:
         with (nullcontext(False) if args.dry_run else transaction(path)) as sync:
             result = grade(args, through, path)
-            if sync and not result:
+            if sync:
                 bl.update_report(path)
             return result
     except (ValueError, SyncError, OSError, subprocess.TimeoutExpired) as err:

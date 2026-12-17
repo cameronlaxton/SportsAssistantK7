@@ -1,7 +1,7 @@
 # File freshness manifest
 
-Generated at: 2026-12-17T00:18:34.596957+00:00
-Inventory ID: `93f42b9c6441b079534f58181c4297e8101722a2a952d38b95edbbe07cb6aed7`
+Generated at: 2026-12-17T00:39:50.999722+00:00
+Inventory ID: `66226c610fbea246a6605c115c565de1611e668ec3a155f17dde3860bc0fc1d6`
 
 Scope: Active KB, engine guides and code, season profiles/JSON, NBA data/schedule/changes/state and source manifests/verification notes. Excludes archives, raw captures/logs, temporary files, tests and generated inventories themselves.
 
@@ -22,7 +22,7 @@ Hashes and full metadata are in MANIFEST.json. Recheck the files actually used b
 | _core_kb/10-data-sources.md | 2026-12-16T19:10:43.057569-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — reusable guidance; verify dated examples separately | — |
 | _core_kb/11-llm-operating-guide.md | 2026-12-16T19:10:43.058569-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — reusable guidance; verify dated examples separately | — |
 | _core_kb/12-file-freshness-and-project-access.md | 2026-12-16T19:10:43.058569-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — reusable guidance; verify dated examples separately | — |
-| AGENTS.md | 2026-12-16T19:16:46.898582-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
+| AGENTS.md | 2026-12-16T19:39:50.703279-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | CHANGELOG.md | 2026-12-16T19:10:42.974976-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | CLAUDE.md | 2026-12-16T19:10:42.974976-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | freshness_manifest.py | 2026-12-16T19:10:43.059569-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
@@ -273,10 +273,10 @@ Hashes and full metadata are in MANIFEST.json. Recheck the files actually used b
 | nfl_prediction_engine/update_nfl_data.py | 2026-12-16T19:10:43.988813-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | PROJECT-SETUP.md | 2026-12-16T19:10:42.980493-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | README.md | 2026-12-16T19:10:42.981499-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
-| shared/bet_ledger.py | 2026-12-16T19:17:42.059088-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
-| shared/ledger_io.py | 2026-12-16T19:18:34.384070-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
-| shared/PROP-RESEARCH.md | 2026-12-16T19:16:46.898582-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
+| shared/bet_ledger.py | 2026-12-16T19:39:50.704278-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
+| shared/ledger_io.py | 2026-12-16T19:39:50.705281-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
+| shared/PROP-RESEARCH.md | 2026-12-16T19:39:50.703279-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | shared/prop_research.py | 2026-12-16T19:10:43.992813-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
-| shared/settle_ledger.py | 2026-12-16T19:16:46.897582-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
+| shared/settle_ledger.py | 2026-12-16T19:39:50.705281-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/sim_toolkit.py | 2026-12-16T19:10:43.994813-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/track_a_evaluator.py | 2026-12-16T19:10:43.996814-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |

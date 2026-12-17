@@ -133,3 +133,32 @@ def test_agent_projection_error_and_parlays(tmp_path):
     errors = bl.projection_errors(state(tmp_path))
     assert errors["claude / nba / points"]["mean_abs_error"] == 1.5
     assert errors["nba / points"]["projection_side_right"] is None
+
+
+def test_replace_retries_reader_contention(tmp_path, monkeypatch):
+    path = tmp_path / "ledger.jsonl"
+    path.write_bytes(b"old")
+    replace = ledger_io.os.replace
+    delays = []
+
+    def busy(src, dst):
+        assert dst.read_bytes() == b"old"
+        if len(delays) < 2:
+            raise PermissionError("reader open")
+        replace(src, dst)
+
+    monkeypatch.setattr(ledger_io.time, "sleep", delays.append)
+    monkeypatch.setattr(ledger_io.os, "replace", busy)
+    ledger_io.replace_bytes(path, b"new")
+    assert path.read_bytes() == b"new"
+    assert list(tmp_path.iterdir()) == [path]
+
+
+def test_managed_grading_failure_refreshes_report(tmp_path, monkeypatch):
+    path = tmp_path / "ledger.jsonl"
+    reports = []
+    monkeypatch.setattr(settle_ledger, "transaction", lambda p: settle_ledger.nullcontext(True))
+    monkeypatch.setattr(settle_ledger, "grade", lambda *args: 3)
+    monkeypatch.setattr(bl, "update_report", reports.append)
+    assert settle_ledger.main(["--ledger", str(path)]) == 3
+    assert reports == [path]
