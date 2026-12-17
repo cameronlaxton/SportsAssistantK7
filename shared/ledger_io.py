@@ -8,6 +8,11 @@ from contextlib import contextmanager
 from pathlib import Path
 
 
+# Scheduled jobs run under pythonw.exe, which has no console; without this flag Windows
+# opens a visible console window for every console program the job starts.
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+
 class SyncError(RuntimeError):
     pass
 
@@ -58,7 +63,8 @@ def replace_bytes(path, data):
 
 def git(root, *args):
     run = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True,
-                         env=dict(os.environ, GIT_TERMINAL_PROMPT="0"), timeout=90)
+                         env=dict(os.environ, GIT_TERMINAL_PROMPT="0"), timeout=90,
+                         creationflags=NO_WINDOW)
     if run.returncode:
         raise SyncError(f"git {args[0]} failed: {run.stderr.strip()} (check local status before retry)")
     return run.stdout.strip()
