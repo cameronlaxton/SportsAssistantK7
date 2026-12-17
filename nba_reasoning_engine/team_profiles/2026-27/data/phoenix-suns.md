@@ -60,7 +60,7 @@ How possessions ended, not the coverage faced. Percentile: higher is better for 
 | OffScreen | 26 | 3.7 | 3.3% | 1.11 | 0.17 |
 
 ## Roster and player lines
-Season columns are 2026-27 per game; a team in brackets means the player's 2026-27 numbers came elsewhere (last team shown). Last 10 = MIN / PTS / REB / AST / 3PM over the player's most recent games, any team. A roster listing is not a confirmed rotation.
+Season columns are 2026-27 per game; a team in brackets means some or all of the player's 2026-27 numbers came with that team (from the game logs). Last 10 = MIN / PTS / REB / AST / 3PM over the player's most recent games, any team. A roster listing is not a confirmed rotation.
 
 | Player | GP | MPG | PPG | RPG | APG | 3PM/3PA | USG% | TS% | Last 10 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -72,7 +72,7 @@ Season columns are 2026-27 per game; a team in brackets means the player's 2026-
 | Khaman Maluach | 26 | 19.6 | 7.9 | 6.3 | 0.8 | 0.1/0.3 | 15.0% | 66.6% | 21.6 / 8.2 / 7.5 / 0.6 / 0.0 |
 | Jordan Goodwin | 22 | 21.0 | 7.6 | 4.6 | 2.8 | 1.6/4.4 | 15.5% | 52.7% | 21.7 / 6.7 / 4.7 / 2.9 / 1.4 |
 | Ryan Dunn | 26 | 15.7 | 4.1 | 3.8 | 1.1 | 0.7/1.5 | 10.4% | 57.9% | 15.6 / 3.2 / 3.5 / 1.3 / 0.5 |
-| Dejounte Murray | 13 | 27.9 | 12.2 | 4.2 | 3.7 | 0.8/2.7 | 20.5% | 52.2% | 26.3 / 9.8 / 4.0 / 2.9 / 0.8 |
+| Dejounte Murray (NOP) | 13 | 27.9 | 12.2 | 4.2 | 3.7 | 0.8/2.7 | 20.5% | 52.2% | 26.3 / 9.8 / 4.0 / 2.9 / 0.8 |
 | Luke Kennard | 21 | 17.2 | 7.3 | 1.7 | 1.5 | 1.6/4.0 | 14.8% | 62.3% | 16.9 / 5.2 / 1.7 / 0.9 / 1.1 |
 | Jamaree Bouyea | 13 | 6.2 | 2.5 | 0.8 | 1.4 | 0.1/0.2 | 13.0% | 75.5% | 6.8 / 2.4 / 0.9 / 1.5 / 0.0 |
 | Koa Peat | 14 | 4.4 | 2.6 | 0.7 | 0.1 | 0.0/0.0 | 19.0% | 65.9% | 4.7 / 3.1 / 0.7 / 0.2 / 0.0 |

@@ -60,7 +60,7 @@ How possessions ended, not the coverage faced. Percentile: higher is better for 
 | Postup | 26 | 2.0 | 1.7% | 0.92 | 0.69 |
 
 ## Roster and player lines
-Season columns are 2026-27 per game; a team in brackets means the player's 2026-27 numbers came elsewhere (last team shown). Last 10 = MIN / PTS / REB / AST / 3PM over the player's most recent games, any team. A roster listing is not a confirmed rotation.
+Season columns are 2026-27 per game; a team in brackets means some or all of the player's 2026-27 numbers came with that team (from the game logs). Last 10 = MIN / PTS / REB / AST / 3PM over the player's most recent games, any team. A roster listing is not a confirmed rotation.
 
 | Player | GP | MPG | PPG | RPG | APG | 3PM/3PA | USG% | TS% | Last 10 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -77,7 +77,7 @@ Season columns are 2026-27 per game; a team in brackets means the player's 2026-
 | Adou Thiero | 11 | 8.0 | 1.7 | 1.5 | 0.6 | 0.0/0.3 | 11.8% | 43.9% | 8.2 / 1.5 / 1.2 / 0.5 / 0.0 |
 | Kevon Looney | 7 | 7.2 | 1.7 | 2.6 | 0.1 | 0.0/0.0 | 7.6% | 60.7% | 7.2 / 1.7 / 2.6 / 0.1 / 0.0 |
 | Cameron Carr | 8 | 5.9 | 2.6 | 0.8 | 0.1 | 0.4/1.6 | 17.2% | 52.8% | 5.9 / 2.6 / 0.8 / 0.1 / 0.4 |
-| Carson Cooper | 4 | 9.0 | 2.5 | 2.8 | 1.8 | 0.0/0.0 | 12.5% | 59.5% | 9.0 / 2.5 / 2.8 / 1.8 / 0.0 |
+| Carson Cooper (MEM) | 4 | 9.0 | 2.5 | 2.8 | 1.8 | 0.0/0.0 | 12.5% | 59.5% | 9.0 / 2.5 / 2.8 / 1.8 / 0.0 |
 | Jaden Hardy | 8 | 3.4 | 1.4 | 0.5 | 0.5 | 0.3/1.4 | 22.1% | 35.2% | 3.4 / 1.4 / 0.5 / 0.5 / 0.2 |
 | Bronny James | 7 | 2.7 | 1.1 | 0.0 | 0.0 | 0.0/0.3 | 14.8% | 69.4% | 2.7 / 1.1 / 0.0 / 0.0 / 0.0 |
 | Chris Mañon | 2 | 3.5 | 1.0 | 0.5 | 0.0 | 0.0/0.5 | 14.3% | 33.3% | 3.5 / 1.0 / 0.5 / 0.0 / 0.0 |

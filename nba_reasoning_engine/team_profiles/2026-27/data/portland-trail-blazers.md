@@ -60,7 +60,7 @@ How possessions ended, not the coverage faced. Percentile: higher is better for 
 | Postup | 25 | 3.1 | 2.7% | 1.00 | 0.37 |
 
 ## Roster and player lines
-Season columns are 2026-27 per game; a team in brackets means the player's 2026-27 numbers came elsewhere (last team shown). Last 10 = MIN / PTS / REB / AST / 3PM over the player's most recent games, any team. A roster listing is not a confirmed rotation.
+Season columns are 2026-27 per game; a team in brackets means some or all of the player's 2026-27 numbers came with that team (from the game logs). Last 10 = MIN / PTS / REB / AST / 3PM over the player's most recent games, any team. A roster listing is not a confirmed rotation.
 
 | Player | GP | MPG | PPG | RPG | APG | 3PM/3PA | USG% | TS% | Last 10 |
 |---|---|---|---|---|---|---|---|---|---|

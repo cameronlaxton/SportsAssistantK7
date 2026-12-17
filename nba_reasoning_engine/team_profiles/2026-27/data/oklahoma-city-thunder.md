@@ -60,7 +60,7 @@ How possessions ended, not the coverage faced. Percentile: higher is better for 
 | Postup | 26 | 3.7 | 3.2% | 0.90 | 0.83 |
 
 ## Roster and player lines
-Season columns are 2026-27 per game; a team in brackets means the player's 2026-27 numbers came elsewhere (last team shown). Last 10 = MIN / PTS / REB / AST / 3PM over the player's most recent games, any team. A roster listing is not a confirmed rotation.
+Season columns are 2026-27 per game; a team in brackets means some or all of the player's 2026-27 numbers came with that team (from the game logs). Last 10 = MIN / PTS / REB / AST / 3PM over the player's most recent games, any team. A roster listing is not a confirmed rotation.
 
 | Player | GP | MPG | PPG | RPG | APG | 3PM/3PA | USG% | TS% | Last 10 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -73,7 +73,7 @@ Season columns are 2026-27 per game; a team in brackets means the player's 2026-
 | Aday Mara | 21 | 23.5 | 11.1 | 8.0 | 2.0 | 0.0/0.0 | 18.0% | 63.2% | 26.9 / 14.3 / 9.8 / 2.6 / 0.0 |
 | Alex Caruso | 20 | 21.5 | 8.9 | 3.6 | 2.8 | 1.6/3.7 | 15.5% | 64.3% | 22.6 / 10.4 / 3.0 / 2.6 / 1.5 |
 | Micah Peavy | 18 | 17.0 | 3.2 | 3.6 | 0.5 | 0.5/1.8 | 10.9% | 38.8% | 17.1 / 3.1 / 3.8 / 0.8 / 0.5 |
-| Nique Clifford | 23 | 11.8 | 3.3 | 2.1 | 0.6 | 0.3/1.2 | 14.1% | 46.7% | 13.8 / 3.9 / 3.1 / 0.4 / 0.3 |
+| Nique Clifford (SAC) | 23 | 11.8 | 3.3 | 2.1 | 0.6 | 0.3/1.2 | 14.1% | 46.7% | 13.8 / 3.9 / 3.1 / 0.4 / 0.3 |
 | Jaylin Williams | 11 | 17.3 | 2.7 | 3.9 | 1.5 | 0.6/3.2 | 12.2% | 32.3% | 17.3 / 2.5 / 3.9 / 1.5 / 0.6 |
 | Josh Dix | 12 | 14.7 | 2.7 | 1.5 | 0.8 | 0.5/2.2 | 10.2% | 39.0% | 13.0 / 3.0 / 1.5 / 1.0 / 0.6 |
 | Jalen Williams | 3 | 31.6 | 13.7 | 4.7 | 3.3 | 1.0/3.0 | 21.0% | 47.2% | 31.6 / 13.7 / 4.7 / 3.3 / 1.0 |

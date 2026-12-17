@@ -60,15 +60,15 @@ How possessions ended, not the coverage faced. Percentile: higher is better for 
 | Postup | 28 | 4.1 | 3.5% | 1.06 | 0.10 |
 
 ## Roster and player lines
-Season columns are 2026-27 per game; a team in brackets means the player's 2026-27 numbers came elsewhere (last team shown). Last 10 = MIN / PTS / REB / AST / 3PM over the player's most recent games, any team. A roster listing is not a confirmed rotation.
+Season columns are 2026-27 per game; a team in brackets means some or all of the player's 2026-27 numbers came with that team (from the game logs). Last 10 = MIN / PTS / REB / AST / 3PM over the player's most recent games, any team. A roster listing is not a confirmed rotation.
 
 | Player | GP | MPG | PPG | RPG | APG | 3PM/3PA | USG% | TS% | Last 10 |
 |---|---|---|---|---|---|---|---|---|---|
 | Jeremiah Fears | 28 | 30.5 | 15.2 | 4.5 | 5.4 | 1.1/4.0 | 24.1% | 49.7% | 30.8 / 12.6 / 3.7 / 5.5 / 0.8 |
-| Michael Porter Jr. | 25 | 33.7 | 20.1 | 6.8 | 1.8 | 3.3/8.3 | 22.5% | 62.0% | 35.2 / 20.9 / 6.7 / 2.0 / 3.8 |
+| Michael Porter Jr. (BKN) | 25 | 33.7 | 20.1 | 6.8 | 1.8 | 3.3/8.3 | 22.5% | 62.0% | 35.2 / 20.9 / 6.7 / 2.0 / 3.8 |
 | Zion Williamson | 25 | 33.5 | 23.4 | 5.7 | 3.1 | 0.5/1.2 | 24.3% | 65.8% | 35.7 / 25.9 / 6.1 / 3.9 / 0.7 |
 | Saddiq Bey | 28 | 29.3 | 14.3 | 4.4 | 2.5 | 2.0/6.0 | 19.4% | 54.2% | 27.8 / 11.2 / 4.3 / 2.4 / 1.6 |
-| Jalen Green | 25 | 27.6 | 13.4 | 3.6 | 3.1 | 1.3/4.2 | 23.6% | 50.4% | 28.8 / 14.8 / 3.4 / 2.9 / 1.4 |
+| Jalen Green (PHX) | 25 | 27.6 | 13.4 | 3.6 | 3.1 | 1.3/4.2 | 23.6% | 50.4% | 28.8 / 14.8 / 3.4 / 2.9 / 1.4 |
 | Herbert Jones | 26 | 25.0 | 6.1 | 2.9 | 1.6 | 1.0/3.2 | 13.9% | 42.1% | 26.1 / 5.5 / 3.3 / 1.8 / 1.0 |
 | Derik Queen | 28 | 22.0 | 12.0 | 7.1 | 2.1 | 0.5/1.3 | 23.6% | 58.7% | 21.7 / 11.8 / 7.4 / 2.1 / 0.3 |
 | Yves Missi | 16 | 20.7 | 5.1 | 7.9 | 1.1 | 0.0/0.0 | 12.5% | 45.9% | 20.6 / 4.6 / 7.7 / 0.9 / 0.0 |
@@ -76,7 +76,7 @@ Season columns are 2026-27 per game; a team in brackets means the player's 2026-
 | Trendon Watford | 15 | 17.5 | 5.6 | 3.7 | 1.3 | 0.4/1.1 | 12.3% | 65.7% | 17.3 / 4.6 / 3.7 / 1.3 / 0.5 |
 | Bryce McGowens | 15 | 14.5 | 6.4 | 1.5 | 1.1 | 0.9/1.9 | 14.6% | 71.2% | 18.4 / 8.9 / 2.0 / 1.3 / 1.3 |
 | Bennedict Mathurin | 13 | 14.6 | 5.1 | 1.6 | 1.1 | 0.4/2.1 | 18.3% | 45.8% | 13.6 / 4.2 / 1.2 / 0.8 / 0.4 |
-| Terance Mann | 12 | 10.6 | 1.2 | 0.8 | 0.8 | 0.2/1.0 | 7.4% | 35.0% | 10.0 / 1.2 / 0.8 / 0.7 / 0.2 |
+| Terance Mann (BKN) | 12 | 10.6 | 1.2 | 0.8 | 0.8 | 0.2/1.0 | 7.4% | 35.0% | 10.0 / 1.2 / 0.8 / 0.7 / 0.2 |
 | Jaron Pierre Jr. | 7 | 14.2 | 6.1 | 2.4 | 0.1 | 1.3/3.7 | 22.3% | 44.1% | 14.2 / 6.1 / 2.4 / 0.1 / 1.3 |
 | DeAndre Jordan | 7 | 13.9 | 4.1 | 5.3 | 0.7 | 0.0/0.0 | 9.3% | 82.4% | 13.9 / 4.1 / 5.3 / 0.7 / 0.0 |
 | AJ Johnson | 7 | 6.1 | 1.0 | 0.4 | 0.6 | 0.0/0.3 | 13.1% | 32.2% | 6.1 / 1.0 / 0.4 / 0.6 / 0.0 |

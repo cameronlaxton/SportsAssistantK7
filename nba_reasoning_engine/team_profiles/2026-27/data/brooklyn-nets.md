@@ -60,18 +60,18 @@ How possessions ended, not the coverage faced. Percentile: higher is better for 
 | Postup | 26 | 3.3 | 3.0% | 0.95 | 0.62 |
 
 ## Roster and player lines
-Season columns are 2026-27 per game; a team in brackets means the player's 2026-27 numbers came elsewhere (last team shown). Last 10 = MIN / PTS / REB / AST / 3PM over the player's most recent games, any team. A roster listing is not a confirmed rotation.
+Season columns are 2026-27 per game; a team in brackets means some or all of the player's 2026-27 numbers came with that team (from the game logs). Last 10 = MIN / PTS / REB / AST / 3PM over the player's most recent games, any team. A roster listing is not a confirmed rotation.
 
 | Player | GP | MPG | PPG | RPG | APG | 3PM/3PA | USG% | TS% | Last 10 |
 |---|---|---|---|---|---|---|---|---|---|
 | Julius Randle | 26 | 34.0 | 22.9 | 6.2 | 4.3 | 1.7/5.1 | 27.8% | 60.9% | 35.3 / 25.0 / 6.8 / 3.8 / 1.9 |
 | Day'Ron Sharpe | 26 | 25.7 | 9.0 | 7.9 | 4.0 | 0.3/0.9 | 14.6% | 60.9% | 28.5 / 9.3 / 8.9 / 3.9 / 0.3 |
 | Noah Clowney | 26 | 23.2 | 8.4 | 3.9 | 1.2 | 1.3/3.9 | 14.5% | 57.8% | 26.3 / 10.9 / 3.7 / 1.5 / 1.9 |
-| Trey Murphy III | 18 | 33.0 | 17.1 | 4.7 | 2.8 | 2.6/7.0 | 19.2% | 61.1% | 32.9 / 19.3 / 4.9 / 2.2 / 3.0 |
+| Trey Murphy III (NOP) | 18 | 33.0 | 17.1 | 4.7 | 2.8 | 2.6/7.0 | 19.2% | 61.1% | 32.9 / 19.3 / 4.9 / 2.2 / 3.0 |
 | Mikel Brown Jr. | 22 | 25.9 | 14.5 | 2.1 | 3.8 | 2.5/6.4 | 24.6% | 55.8% | 28.8 / 17.1 / 2.3 / 3.9 / 3.0 |
 | Danny Wolf | 21 | 24.3 | 9.6 | 5.6 | 2.2 | 2.2/4.3 | 16.0% | 64.4% | 25.4 / 8.8 / 5.6 / 2.3 / 2.2 |
 | Keon Ellis | 25 | 18.7 | 4.1 | 1.7 | 1.5 | 0.8/3.0 | 11.2% | 45.8% | 18.0 / 3.6 / 1.9 / 1.4 / 0.6 |
-| Jordan Poole | 22 | 21.1 | 11.9 | 1.7 | 2.6 | 1.9/4.5 | 20.6% | 63.9% | 19.6 / 12.5 / 1.6 / 2.0 / 2.4 |
+| Jordan Poole (NOP) | 22 | 21.1 | 11.9 | 1.7 | 2.6 | 1.9/4.5 | 20.6% | 63.9% | 19.6 / 12.5 / 1.6 / 2.0 / 2.4 |
 | Egor Dëmin | 20 | 22.2 | 10.9 | 2.0 | 3.0 | 1.8/5.9 | 23.6% | 52.2% | 20.4 / 10.6 / 1.6 / 3.1 / 1.5 |
 | Nolan Traore | 14 | 22.3 | 12.9 | 1.6 | 2.7 | 1.5/3.7 | 22.0% | 60.7% | 24.2 / 14.2 / 1.6 / 3.0 / 1.8 |
 | Moritz Wagner | 17 | 17.1 | 9.5 | 3.1 | 1.5 | 1.2/1.9 | 18.6% | 72.8% | 15.9 / 8.4 / 2.7 / 1.6 / 1.1 |

@@ -60,16 +60,16 @@ How possessions ended, not the coverage faced. Percentile: higher is better for 
 | Postup | 24 | 2.2 | 1.9% | 1.09 | 0.07 |
 
 ## Roster and player lines
-Season columns are 2026-27 per game; a team in brackets means the player's 2026-27 numbers came elsewhere (last team shown). Last 10 = MIN / PTS / REB / AST / 3PM over the player's most recent games, any team. A roster listing is not a confirmed rotation.
+Season columns are 2026-27 per game; a team in brackets means some or all of the player's 2026-27 numbers came with that team (from the game logs). Last 10 = MIN / PTS / REB / AST / 3PM over the player's most recent games, any team. A roster listing is not a confirmed rotation.
 
 | Player | GP | MPG | PPG | RPG | APG | 3PM/3PA | USG% | TS% | Last 10 |
 |---|---|---|---|---|---|---|---|---|---|
 | Nikola Jokić | 24 | 36.3 | 24.1 | 10.4 | 8.8 | 1.3/4.0 | 27.0% | 61.2% | 35.5 / 23.9 / 10.4 / 8.4 / 1.3 |
 | Jamal Murray | 23 | 36.1 | 25.6 | 4.3 | 5.1 | 3.1/7.0 | 25.8% | 65.3% | 35.6 / 25.5 / 3.2 / 4.4 / 2.8 |
 | Christian Braun | 23 | 33.1 | 13.2 | 4.5 | 2.6 | 1.7/4.6 | 15.4% | 61.2% | 32.1 / 13.8 / 4.8 / 2.8 / 1.8 |
-| Derrick Jones Jr. | 24 | 27.8 | 10.8 | 4.4 | 1.1 | 1.5/3.5 | 14.8% | 64.9% | 27.0 / 11.6 / 4.3 / 1.0 / 1.1 |
-| Rui Hachimura | 22 | 29.7 | 14.0 | 6.2 | 1.6 | 2.3/5.5 | 20.0% | 56.1% | 30.4 / 14.5 / 6.5 / 1.7 / 2.5 |
-| Kris Dunn | 25 | 23.7 | 6.1 | 3.8 | 3.7 | 0.6/2.0 | 12.8% | 52.8% | 20.4 / 4.8 / 4.0 / 3.0 / 0.2 |
+| Derrick Jones Jr. (LAC) | 24 | 27.8 | 10.8 | 4.4 | 1.1 | 1.5/3.5 | 14.8% | 64.9% | 27.0 / 11.6 / 4.3 / 1.0 / 1.1 |
+| Rui Hachimura (LAC) | 22 | 29.7 | 14.0 | 6.2 | 1.6 | 2.3/5.5 | 20.0% | 56.1% | 30.4 / 14.5 / 6.5 / 1.7 / 2.5 |
+| Kris Dunn (LAC) | 25 | 23.7 | 6.1 | 3.8 | 3.7 | 0.6/2.0 | 12.8% | 52.8% | 20.4 / 4.8 / 4.0 / 3.0 / 0.2 |
 | Cameron Johnson | 21 | 28.1 | 12.2 | 3.3 | 2.5 | 2.0/5.8 | 18.3% | 57.1% | 28.0 / 12.4 / 3.0 / 3.0 / 2.3 |
 | DeMar DeRozan | 22 | 21.9 | 10.4 | 2.1 | 2.2 | 0.2/1.1 | 20.8% | 54.2% | 20.6 / 11.0 / 2.3 / 1.6 / 0.1 |
 | Trevon Brazile | 24 | 17.5 | 5.9 | 4.4 | 0.3 | 0.7/1.8 | 11.8% | 66.1% | 16.3 / 5.3 / 3.2 / 0.2 / 0.8 |
