@@ -9,6 +9,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 import pytest
+import bet_ledger as bl
 import daily as d
 from test_bet_ledger import prop, game_bet, run, state, write_board
 
@@ -39,22 +40,38 @@ def fake(monkeypatch, tmp_path):
     monkeypatch.setattr(d, "scoreboard", lambda *args: {KEY: GAME})
 
 
-def test_review_without_double_count(monkeypatch, tmp_path):
+@pytest.mark.parametrize("agent", bl.AGENTS)
+def test_review_without_double_count(monkeypatch, tmp_path, agent):
     fake(monkeypatch, tmp_path)
     call = prop(odds=None, projection=dict(value=23, method="fixture"), sources=["fixture"])
-    d.publish(dict(entries=[call], reviews=[]), {KEY: GAME}, "nba", "initial", AT.date())
+    d.publish(dict(entries=[call], reviews=[]), {KEY: GAME}, "nba", "initial", AT.date(), agent)
     eid, = state(tmp_path)
     with pytest.raises(ValueError):
         d.publish(dict(entries=[prop(**{"projection": call["projection"], "sources": ["fixture"],
                                         "line": 21, "odds": None})], reviews=[]),
-                  {KEY: GAME}, "nba", "initial", AT.date())
+                  {KEY: GAME}, "nba", "initial", AT.date(), agent)
     monkeypatch.setattr(d, "now", lambda: GAME["start"]-timedelta(minutes=40))
     d.publish(dict(entries=[], reviews=[dict(action="withdraw", id=eid, reason="injury")]),
-              {KEY: GAME}, "nba", "final", AT.date())
+              {KEY: GAME}, "nba", "final", AT.date(), agent)
     record, = state(tmp_path).values()
     assert record["reviews"][0]["action"] == "withdraw"
     assert record["created_at"] == AT.isoformat() and record["status"] == "watchlist"
-    assert record["selection"]["line"] == 20.5 and record["agent"] == "claude"
+    assert record["selection"]["line"] == 20.5 and record["agent"] == agent
+    runs = bl.read_runs(tmp_path / "l.jsonl")
+    assert [(r["status"], r["added"], r["reviewed"], r["stage"]) for r in runs] == [
+        ("ok", 1, 0, "initial"), ("no_picks", 0, 1, "final")]
+    assert all(r["agent"] == agent and r["source"] == "K7-predictions" for r in runs)
+
+
+@pytest.mark.parametrize("agent", bl.AGENTS)
+def test_failed_run_is_recorded(monkeypatch, tmp_path, agent):
+    fake(monkeypatch, tmp_path)
+    monkeypatch.setattr(d, "analyze", lambda *args: (_ for _ in ()).throw(ValueError("fixture outage")))
+    with pytest.raises(ValueError, match="fixture outage"):
+        d.scan("nba", AT.date(), agent)
+    run, = bl.read_runs(tmp_path / "l.jsonl")
+    assert run["agent"] == agent and run["source"] == "K7-predictions"
+    assert run["status"] == "failed" and "fixture outage" in run["summary"]
 
 
 def test_scan_once(monkeypatch, tmp_path):
@@ -292,6 +309,18 @@ def test_gpt_entries_keep_watchlist_and_conditional(monkeypatch, tmp_path):
     entries = list(state(tmp_path).values())
     assert {e["status"] for e in entries} == {"watchlist", "conditional"}
     assert all(e["agent"] == "gpt" for e in entries)
+
+
+@pytest.mark.parametrize("agent", bl.AGENTS)
+def test_conditional_without_price_and_stale_price(monkeypatch, tmp_path, agent):
+    fake(monkeypatch, tmp_path)
+    call = prop(odds=None, conditions=["Starter active"], projection={"value": 19, "method": "fixture"},
+                sources=["fixture"])
+    entry = d.validate(call, "nba", {KEY: GAME}, AT, agent)
+    assert entry["status"] == "conditional" and entry["agent"] == agent
+    call["price"] = {"odds": -110, "book": "Fixture", "seen_at": (AT - timedelta(hours=2)).isoformat()}
+    with pytest.raises(ValueError, match="Stale or future price"):
+        d.validate(call, "nba", {KEY: GAME}, AT, agent)
 
 
 def test_stale_nba_release(monkeypatch, tmp_path):

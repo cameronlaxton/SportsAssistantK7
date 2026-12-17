@@ -250,7 +250,7 @@ def validate(raw, sport, games, at, agent="claude"):
     if not e.get("projection") or not e.get("sources"):
         raise ValueError("Missing numeric projection or evidence")
     e.update(agent=agent, sport=sport, created_at=at.isoformat())
-    if e.get("conditions") and (e.get("price") or {}).get("odds") is not None:
+    if e.get("conditions"):
         e["status"] = "conditional"
     valid = bl.validate_single(e)
     game = games[bl.game_key(valid)]
@@ -258,7 +258,7 @@ def validate(raw, sport, games, at, agent="claude"):
         raise ValueError("NFL props require a play-by-play key")
     if not phase(game, at, sport):
         raise ValueError("Closed prediction window")
-    if valid["status"] != "watchlist":
+    if (valid.get("price") or {}).get("odds") is not None:
         seen = datetime.fromisoformat(valid["price"]["seen_at"])
         if not timedelta() <= at - seen <= timedelta(hours=1):
             raise ValueError("Stale or future price")
@@ -308,9 +308,11 @@ def publish(board, games, sport, stage, day, agent="claude"):
             with tempfile.TemporaryDirectory(dir=runtime) as tmp:
                 path = Path(tmp) / "board.json"
                 path.write_text(json.dumps(list(new.values()), allow_nan=False), encoding="utf8")
-                if bl.main(["--ledger", str(ledger), "add", str(path)], locked=True):
+                if bl.main(["--ledger", str(ledger), "add", "--no-run-record", str(path)], locked=True):
                     raise ValueError("Board rejected")
         bl.append_events(ledger, events)
+        bl.record_run(ledger, agent, "ok" if new else "no_picks", source="K7-predictions", added=len(new),
+                      reviewed=len(events), sport=sport, stage=stage, summary=board.get("summary", ""))
         bl.update_report(ledger)
     audit("sync", f"{agent} {sport} {stage} {len(new)} added {len(events)} reviews synchronized")
 
@@ -367,7 +369,7 @@ Each single has game {away,home,date}, market player_prop/total/team_total/sprea
 selection {player,stat,log_key for NFL props,team for spread/moneyline/team_total,
 side team for spread/moneyline else over/under,line numeric except moneyline},
 price {book,odds American integer,seen_at ISO offset} or null, sources (URLs),
-projection {value,method}, stance strong/solid/lean/watch, reason with sample sizes,
+projection {value,method} (stat or total; picked team's margin for spread/moneyline), stance strong/solid/lean/watch, reason with sample sizes,
 counterargument, falsifier, conditions if needed, factors [{factor,kind,points}]
 including both toward and against, kind recent_form, matchup, role_usage or game_script.
 Omit unavailable fields. No missing lines except moneyline. No fabricated numbers.
@@ -418,13 +420,24 @@ def scan(sport, day, agent="claude", only_stage=None):
         replace_bytes(path, json.dumps(done).encode())
         try:
             analyze(sport, due, stage, day, agent)
-        except Exception:
+        except Exception as err:
             if any(done[k + stage]["tries"] >= 3 for k in due):
                 audit("predictions", f"{agent} retry limit reached {sport} {stage} {sorted(due)}")
+            record_failure(sport, stage, due, err, agent)
             raise
         for k, g in due.items():
             done[k + stage] = dict(start=str(g["start"]), tries=0)
         replace_bytes(path, json.dumps(done).encode())
+
+
+def record_failure(sport, stage, due, err, agent):
+    """Best effort: leave a failed-run record in the private ledger so the brief can report it."""
+    try:
+        with transaction(ledger):
+            bl.record_run(ledger, agent, "failed", source="K7-predictions", sport=sport, stage=stage,
+                          summary=f"{type(err).__name__}: {err} ({', '.join(sorted(due))})")
+    except Exception as exc:  # the original failure is what matters; keep it
+        audit("sync", f"Run record not saved: {exc}")
 
 
 def guard():

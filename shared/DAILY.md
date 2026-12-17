@@ -77,7 +77,8 @@ credentials. The installer does not buy credits or configure a paid fallback.
   reports and quotes still require source scrutiny. No sportsbook execution.
 - The original call is always graded for accuracy. Confirmations, revisions and withdrawals
   are timestamped annotations in the private ledger. A revision never adds a second result.
-  Unpriced calls are watchlisted. Season windows start October 1 for NBA and August 1 for NFL.
+  Calls with unresolved conditions are marked conditional even without a price. Other unpriced
+  calls are watchlisted. Season windows start October 1 for NBA and August 1 for NFL.
   MAE is available where the ledger has numeric actuals (props). Game scores are strings.
 
 ## Run, inspect or disable
@@ -102,3 +103,23 @@ both checkouts with git status -sb. Never reset, force push or discard pending e
 The next transaction retries a clean pending automated push. For network failures verify
 access to GitHub, ESPN, Claude and Codex. The private runtime also holds per-day retry state and
 structured NFL feeds. No automatic deletion is performed.
+
+## Readable views (cloud scheduled tasks)
+
+`shared/ledger_brief.py` turns the private ledger into an evening brief (`brief`), a morning
+recap with every miss and the counterargument it carried (`recap`), and a self-contained HTML
+dashboard (`dashboard`). It only reads the ledger. Its output holds private picks, so write it
+to a temp folder outside this repository and never commit it here. Charts show projection and
+actual against the line on the side picked (props and totals as % of the line, spreads in
+points); they compute no prices, edges or stake sizes.
+
+## Run records
+
+Every picks run leaves a line in `runs.jsonl` beside the private ledger (committed with it), so the
+brief can tell "no run" from "ran, nothing logged": K7-predictions writes `ok`, `no_picks` (with the
+model's summary) or `failed` for each due batch under the agent that ran it.
+`bet_ledger.py add` records a CLI run per agent when it logs new entries.
+A manual session that finds nothing records it with
+`python shared/bet_ledger.py run --agent gpt --sport nba --summary "why nothing was logged"`.
+Guard and schedule failures before any batch is due are not recorded (they would repeat every five
+minutes); the brief reports those days as "no run recorded".
