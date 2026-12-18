@@ -35,8 +35,9 @@ python shared/prop_lab.py build --logs _analysis_runtime/prop-lab/today/logs.jso
 
 - `--slate` takes the games whose tip falls on that US Eastern date in the downloaded schedule, and
   every player the newest roster snapshot (`raw/<stamp>/all_players.json`) lists on those teams who
-  has at least one game-log row. Without a roster snapshot (ESPN-only data) it takes players whose
-  latest game was for one of those teams. The output carries `slate` (date, games, tip times) and
+  has at least one game-log row. Without a roster snapshot, or when none of its ids appear in the
+  logs (ESPN logs beside an nba_api snapshot), it takes players whose latest game was for one of
+  those teams and passes no roster. The output carries `slate` (date, games, tip times) and
   the roster limited to the slate's teams, which `build` uses as `--roster`. Logs cover every
   downloaded season (two in 2026-27).
 - `build` needs no `--leg` for slate logs. Each game becomes a matchup with its own starting legs:

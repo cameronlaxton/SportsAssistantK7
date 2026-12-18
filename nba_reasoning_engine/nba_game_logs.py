@@ -336,8 +336,8 @@ def load_roster(season_dir: Path) -> dict | None:
 
 def slate(logs, schedules, day: str, roster=None):
     """Tonight's games (US Eastern date) and every player on their teams: the roster snapshot's
-    players with at least one log row, or, without a roster, players whose latest row is for one
-    of those teams. Returns (games, player ids, roster limited to the slate's teams)."""
+    players with at least one log row, or, without a roster or when none of its ids appear in the
+    logs (ESPN logs beside an nba_api snapshot), players whose latest row is for one of those teams. Returns (games, player ids, roster limited to the slate's teams)."""
     games = sorted((dict(game_id=gid, away=s["away"], home=s["home"], neutral=s["neutral"],
                          tip_utc=s["tip_utc"].isoformat())
                     for gid, s in schedules.items() if _eastern(s["tip_utc"]).date().isoformat() == day),
@@ -349,12 +349,12 @@ def slate(logs, schedules, day: str, roster=None):
             k = (r["GAME_DATE"], season)
             if r["PLAYER_ID"] not in latest or k > latest[r["PLAYER_ID"]][0]:
                 latest[r["PLAYER_ID"]] = (k, r["TEAM_ABBREVIATION"])
-    if roster:
-        listed = {k: v for k, v in roster["players"].items() if v["team"] in teams}
-        ids = [pid for pid in latest if str(pid) in listed]
+    listed = {k: v for k, v in (roster or {}).get("players", {}).items() if v["team"] in teams}
+    ids = [pid for pid in latest if str(pid) in listed]
+    if ids:
         roster = dict(roster, players=listed)
-    else:
-        ids = [pid for pid, (_, team) in latest.items() if team in teams]
+    else:   # no roster, or one in another id namespace (nba_api snapshot beside ESPN logs)
+        ids, roster = [pid for pid, (_, team) in latest.items() if team in teams], None
     return games, sorted(ids, key=str), roster
 
 

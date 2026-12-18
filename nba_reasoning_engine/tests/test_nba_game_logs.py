@@ -152,6 +152,8 @@ def test_slate_takes_the_eastern_date_and_the_rostered_players(logs):
     assert ids == [1]                                                # traded away; no log rows for 77
     assert set(roster["players"]) == {"1", "77"} and roster["source"] == "fixture"
     assert gl.slate(logs, SCHEDULE, "2026-11-09")[0] == []
+    espn = dict(snap, players={"4431": dict(name="Test Scorer", team="IND")})    # other id namespace
+    assert gl.slate(logs, SCHEDULE, "2026-11-08", espn)[1:] == ([1, 2], None)
 
 
 def test_load_roster_reads_the_newest_snapshot(tmp_path):

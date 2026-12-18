@@ -1,7 +1,7 @@
 # File freshness manifest
 
-Generated at: 2026-12-18T11:14:29.386199+00:00
-Inventory ID: `99872909986c06e1a95ae076aebece38635fe3db961139bad06583bb1a1f8854`
+Generated at: 2026-12-18T11:22:27.270771+00:00
+Inventory ID: `7f4356e0a1e34675a142fdf9a012cea52357f49d96dc7a6ecaa18edfcd55481d`
 
 Scope: Active KB, engine guides and code, season profiles/JSON, NBA data/schedule/changes/state and source manifests/verification notes. Excludes archives, raw captures/logs, temporary files, tests and generated inventories themselves.
 
@@ -31,7 +31,7 @@ Hashes and full metadata are in MANIFEST.json. Recheck the files actually used b
 | nba_reasoning_engine/NBA-OPERATING-GUIDE.md | 2026-12-18T05:47:26.508853-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | nba_reasoning_engine/data/nba/2026-27/state.json | 2026-12-18T05:56:38.919050-05:00 | 2026-27 | 2026-12-16T17:23:28-05:00 | 2026-27 regular season; per-team windows in data profiles | — |
 | nba_reasoning_engine/fetch_espn_game_logs.py | 2026-12-18T05:47:26.508853-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
-| nba_reasoning_engine/nba_game_logs.py | 2026-12-18T06:08:26.830097-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
+| nba_reasoning_engine/nba_game_logs.py | 2026-12-18T06:22:20.644481-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | nba_reasoning_engine/nba_qualitative_metrics.md | 2026-12-17T13:57:16.651056-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | nba_reasoning_engine/team_profiles/2026-27/CHANGES.md | 2026-12-17T13:57:16.661757-05:00 | 2026-27 (folder scope only; not proof of data season) | 2026-12-17T12:52:46-05:00 | Changes since the update of 2026-12-16T17:23:28-05:00 | — |
 | nba_reasoning_engine/team_profiles/2026-27/OPENING-SEASON-INDEX.md | 2026-12-17T13:57:16.661793-05:00 | 2026-27 (folder scope only; not proof of data season) | 2026-12-14T23:15:52-05:00 | UNVERIFIED — not stated | — |
@@ -276,7 +276,7 @@ Hashes and full metadata are in MANIFEST.json. Recheck the files actually used b
 | nfl_prediction_engine/team_ratings_build.py | 2026-12-17T13:57:17.119128-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | nfl_prediction_engine/update_nfl_data.py | 2026-12-17T13:57:17.125452-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/DAILY.md | 2026-12-18T05:47:26.508853-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
-| shared/PROP-LAB.md | 2026-12-18T06:14:29.197265-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
+| shared/PROP-LAB.md | 2026-12-18T06:22:27.110143-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | shared/PROP-RESEARCH.md | 2026-12-18T05:47:41.168854-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | shared/bet_ledger.py | 2026-12-18T05:47:26.508853-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/daily.py | 2026-12-18T06:12:03.720906-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
