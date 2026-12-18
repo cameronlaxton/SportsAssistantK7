@@ -38,6 +38,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from urllib.parse import urlsplit
 
 LAB_VERSION = 2
 TEMPLATE = Path(__file__).resolve().with_name("prop_lab_template.html")
@@ -454,8 +455,18 @@ def build_pool(sport: str, players: dict, unresolved: dict, upcoming: dict, *, r
         unresolved=[dict(selector=k, warning="; ".join(v)) for k, v in sorted(unresolved.items())]))
 
 
+def picks_link(url):
+    """The Picks dashboard address the page header links to; only a plain https address is accepted."""
+    if not url:
+        return None
+    parts = urlsplit(url.strip())
+    if parts.scheme != "https" or not parts.hostname or parts.username or parts.password:
+        raise ValueError("--picks-url must be an https address of the published Picks dashboard")
+    return url.strip()
+
+
 def build_snapshot(docs: list[dict], legs: list[dict], *, sport=None, seasons=None, title=None, now=None,
-                   roster=None, matchup=None) -> dict:
+                   roster=None, matchup=None, picks_url=None) -> dict:
     """legs: [{player: query, stat, type, value}] (type/value as parse_line returns): the starting
     selections. Every resolved player in the inputs joins the pool the page offers.
     roster: load_roster() output; matchup: parse_matchup() output (else read from `upcoming`).
@@ -525,7 +536,7 @@ def build_snapshot(docs: list[dict], legs: list[dict], *, sport=None, seasons=No
         for r in p["games"]:
             del r["completed_at"], r["season"]
     snapshot = dict(
-        lab_version=LAB_VERSION, sport=sport, title=title or None,
+        lab_version=LAB_VERSION, sport=sport, title=title or None, picks_url=picks_link(picks_url),
         built_at=now.isoformat(timespec="seconds").replace("+00:00", "Z"),
         source_label="; ".join(dict.fromkeys(f for i in inputs for f in i["feeds"])) or SOURCE_LABEL[sport],
         inputs=inputs,
@@ -906,6 +917,7 @@ def main(argv=None) -> int:
     b.add_argument("--season", action="append", help="Keep only this season (2026-27 or 2026); repeatable")
     b.add_argument("--sport", choices=("NBA", "NFL"), help="Only when an input does not say")
     b.add_argument("--title", help="Line under the page title, e.g. the matchup")
+    b.add_argument("--picks-url", help="https address of the published Picks dashboard; the page header links to it")
     b.add_argument("--roster", type=Path, help="Roster snapshot for current teams (all_players.json or {players: [...]})")
     b.add_argument("--matchup", help="'AWAY at HOME' team codes; default: the shared next game in the logs, if any")
     b.add_argument("--out", type=Path, required=True, help="Folder for lab.json and prop-lab.html")
@@ -917,7 +929,8 @@ def main(argv=None) -> int:
         docs = [json.loads(p.read_text(encoding="utf-8-sig")) for p in args.logs]
         snapshot = build_snapshot(docs, args.leg, sport=args.sport, seasons=args.season, title=args.title,
                                   roster=load_roster(args.roster) if args.roster else None,
-                                  matchup=parse_matchup(args.matchup) if args.matchup else None)
+                                  matchup=parse_matchup(args.matchup) if args.matchup else None,
+                                  picks_url=args.picks_url)
         page = render_page(snapshot)
     except (SnapshotError, OSError, ValueError, KeyError) as err:
         print(f"error: {err}", file=sys.stderr)

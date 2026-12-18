@@ -53,6 +53,12 @@ python shared/prop_lab.py build --logs _analysis_runtime/prop-lab/today/logs.jso
 - The page's header carries a **matchup menu** (away at home, tip time ET). Picking a game resets
   the legs to its starting legs and fills the player menus with its two teams. Each game's starting
   legs are checked against the stored results the first time it is opened.
+- **Link to the Picks dashboard.** When the worker config (`config.json` beside the worker logs) holds
+  `picks_url`, the header shows a "Picks dashboard" link to that https address
+  (`prop_lab.py build --picks-url`; anything but a plain https address is refused). The Picks page
+  is public and this page is a local file, so the link goes one way only: a browser does not open a
+  `file://` page from an https page, and the public page must not carry this PC's paths.
+  `install_daily.ps1 -PicksUrl <address>` sets it and keeps it across reinstalls.
 - A day with no NBA games leaves the previous page in place; the page then says **Earlier slate**
   with its date. A failed rebuild is logged in `prop-lab.log` beside the worker config and never
   fails grading. The page is swapped in whole, so an open tab never reads a half-written file.
@@ -114,8 +120,9 @@ there, so labs do not end up in commits. It never reads or writes the picks ledg
 
 ## What the page shows
 
-- **Header:** on a slate page, the matchup menu under the title. Then source, seasons, the last completed game, when the logs were retrieved, when the
-  lab was built, the player pool by team and the roster snapshot with its retrieval time. A chip
+- **Header:** on a slate page, the matchup menu under the title. Then seasons, the last completed
+  game and when the logs were retrieved; **Data details** folds the source, when the lab was built,
+  the player pool by team and the roster snapshot with its retrieval time. A chip
   says **Current**, **Stale input** (logs older than 36 hours for NBA or 8 days for NFL when the
   lab was built), **Earlier slate** (a slate page whose date is before today in US Eastern time) or
   **Unavailable**. With several `--logs` inputs the oldest one decides. The
@@ -253,7 +260,7 @@ Status labels: **Implemented** is on `main`. **In review** is in an open pull re
 | Simple matchup selector: both teams' full rosters, grouped by team, rotation players first | Prop Lab | Implemented (PR 24: slate matchup menu, player pool, team-grouped menus) |
 | Add and remove legs | Prop Lab | Implemented (PR 24) |
 | Resolve outstanding bugs, usability issues and data accuracy concerns | Both | Ongoing; no tracked list yet |
-| Finalize responsive layouts and visual consistency across both dashboards | Both | Proposed; both already adapt from phone to desktop width and to light and dark |
+| Finalize responsive layouts and visual consistency across both dashboards | Both | In review (Picks by day as a table, Prop Lab header tidy and link to the Picks page); both already adapt from phone to desktop width and to light and dark |
 
 The daily slate keeps two seasons of logs (about 4.3 MB for the 12-game Dec 18, 2026 slate, per
 PR 24).

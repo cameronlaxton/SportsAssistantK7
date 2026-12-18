@@ -2,7 +2,8 @@
 [CmdletBinding()]
 param([switch]$Install, [switch]$SubscriptionConfirmed, [switch]$CodexSubscriptionConfirmed,
       [string]$Ledger = 'C:\workspace\sportsassistant-ledger\ledger.jsonl',
-      [string]$Python, [string]$Claude, [string]$Codex)
+      [string]$Python, [string]$Claude, [string]$Codex,
+      [string]$PicksUrl)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $worker = Join-Path $PSScriptRoot 'daily.py'
@@ -38,6 +39,8 @@ $Python = (Resolve-Path -LiteralPath $Python).Path
 $Hidden = (Resolve-Path -LiteralPath (Join-Path (Split-Path $Python) 'pythonw.exe')).Path
 $Ledger = (Resolve-Path -LiteralPath $Ledger).Path
 $config = Join-Path $private 'config.json'
+# The published Picks dashboard address (Prop Lab's header link) survives a reinstall.
+if (!$PicksUrl -and (Test-Path -LiteralPath $config)) { $PicksUrl = [string](Get-Content -LiteralPath $config -Raw | ConvertFrom-Json).picks_url }
 $previous = if (($SubscriptionConfirmed -or $CodexSubscriptionConfirmed) -and (Test-Path -LiteralPath $config)) {
     Get-Content -LiteralPath $config -Raw | ConvertFrom-Json
 } else { $null }
@@ -54,7 +57,7 @@ if ($CodexSubscriptionConfirmed) {
 else { $Codex = '' }
 New-Item -ItemType Directory -Path $private -Force | Out-Null
 $candidate = Join-Path $private 'candidate.json'
-@{ledger=$Ledger; claude=$Claude; gpt=$Codex} | ConvertTo-Json | Set-Content -LiteralPath $candidate -Encoding UTF8
+@{ledger=$Ledger; claude=$Claude; gpt=$Codex; picks_url=$PicksUrl} | ConvertTo-Json | Set-Content -LiteralPath $candidate -Encoding UTF8
 & $Python $worker check $candidate
 if ($LASTEXITCODE -ne 0) { throw "Preflight failed. See $private\check.log" }
 Copy-Item -LiteralPath $candidate -Destination $config -Force
