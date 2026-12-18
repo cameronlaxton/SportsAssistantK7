@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 — Dashboard roadmap (docs only)
+
+- New `shared/DASHBOARD.md` (what the Picks dashboard shows) and a roadmap section in
+  `shared/PROP-LAB.md`: the same Now / Next / Later list in both, each item marked Implemented,
+  In review or Proposed, plus the design-freeze stance. No code changed.
+
 ## 2026-12-18 — Prop Lab player selection (Phase 1.5)
 
 - `shared/prop_lab.py` (snapshot `lab_version` 2): every resolved player in the logs forms a player
