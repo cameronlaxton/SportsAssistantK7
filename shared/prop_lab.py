@@ -461,12 +461,14 @@ def build_snapshot(docs: list[dict], legs: list[dict], *, sport=None, seasons=No
     roster: load_roster() output; matchup: parse_matchup() output (else read from `upcoming`).
 
     Slate labs: when an input carries a `slate` block (a builder run with --slate), the lab holds
-    every game of that day as a matchup with its own default legs and reference results, and
-    `legs` may be empty (the first matchup's defaults are the starting legs). A `roster` block
+    every game of that day as a matchup with its own starting legs and reference results.
+    Explicit legs must fit one matchup and replace its defaults. A `roster` block
     in the input is used when roster is not given."""
     slate = next((d["slate"] for d in docs if isinstance(d.get("slate"), dict)), None)
     if roster is None:
         roster = next((d["roster"] for d in docs if isinstance(d.get("roster"), dict)), None)
+        if roster is None and slate and slate.get("ignored_roster"):
+            roster = dict(slate["ignored_roster"], players={})
     if not (0 if slate else 1) <= len(legs) <= MAX_LEGS:
         raise SnapshotError(f"a lab takes 1 to {MAX_LEGS} legs")
     sport, players, unresolved, games, inputs, filtered, upcoming = load_players(docs, sport=sport, seasons=seasons)
@@ -492,8 +494,6 @@ def build_snapshot(docs: list[dict], legs: list[dict], *, sport=None, seasons=No
     upcoming = {k: v for k, v in upcoming.items() if k in players}
     slate_games = [dict(away=g["away"], home=g["home"], teams=[g["away"], g["home"]], neutral=bool(g.get("neutral")),
                         game_id=str(g["game_id"]), tip_utc=g.get("tip_utc")) for g in (slate or {}).get("games", [])]
-    if slate and matchup is None and slate_games:
-        matchup = {k: slate_games[0][k] for k in ("away", "home", "teams", "neutral")}
     pool = build_pool(sport, players, unresolved, upcoming, roster=roster, matchup=matchup, legs=resolved,
                       team_order=[t for g in slate_games for t in g["teams"]])
     players = {k: players[k] for k in pool["order"]}
@@ -541,21 +541,37 @@ def build_snapshot(docs: list[dict], legs: list[dict], *, sport=None, seasons=No
         legs=resolved)
     lab = Lab(snapshot)
     if slate:
+        # Use current teams after roster resolution. Keep the menu in tip order even
+        # when the requested game is later or some games have no playable players.
+        required = {players[l["player"]]["team"] for l in resolved}
+        requested = bool(resolved or matchup)
+        initial = None
         matchups, skipped = [], []
         for g in slate_games:
-            start = default_legs(lab, snapshot["players"], g["teams"], sport)
+            matches = required.issubset(g["teams"]) and (
+                not matchup or matchup["teams"] == g["teams"] or
+                (matchup["neutral"] and set(matchup["teams"]) == set(g["teams"])))
+            start = resolved if matches and resolved else default_legs(lab, snapshot["players"], g["teams"], sport)
             if not start:
                 skipped.append(f"{g['away']} at {g['home']}")
                 continue
             matchups.append(dict(g, legs=start, reference=lab.reference(start)))
+            if matches and requested:
+                if initial is not None:
+                    raise SnapshotError("multiple slate games match the starting legs; specify a unique --matchup")
+                initial = matchups[-1]
         if not matchups:
             raise SnapshotError(f"no game on {slate.get('date')} has players with game logs")
+        if requested and initial is None:
+            raise SnapshotError("starting legs and --matchup must belong to one playable slate matchup")
+        initial = initial or matchups[0]
         snapshot.update(matchups=matchups, slate=dict(date=slate.get("date"), skipped=skipped))
         snapshot["title"] = title or f"{sport} slate, {_day_text(slate.get('date'))}"
-        if not resolved:
-            resolved = snapshot["legs"] = [dict(l) for l in matchups[0]["legs"]]
-            snapshot["pool"]["matchup"] = {k: matchups[0][k] for k in ("away", "home", "teams", "neutral")}
-    snapshot["reference"] = lab.reference(resolved)
+        snapshot["pool"]["matchup"] = {k: initial[k] for k in ("game_id", "away", "home", "teams", "neutral")}
+        snapshot["legs"] = [dict(l) for l in initial["legs"]]
+        snapshot["reference"] = initial["reference"]
+    else:
+        snapshot["reference"] = lab.reference(resolved)
     return snapshot
 
 

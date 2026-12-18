@@ -221,3 +221,23 @@ def test_slate_adds_the_players_of_that_gamedays_teams(sources):
         game_id="2026_04_DDD_BBB", away="DDD", home="BBB", neutral=True, tip_utc="2026-10-05T00:20:00+00:00")])
     assert sorted(out["players"]) == ["Q1", "R1"]       # latest game for BBB; J.Same last played for AAA and CCC
     assert "slate" not in build(sources, ["R1"])
+
+
+def test_slate_gsis_ids_keep_searchable_names_in_prop_lab(sources):
+    import prop_lab
+
+    doc = build(sources, [], slate_day="2026-10-04")
+    legs = [dict(player="Q.Back", stat="passing_attempts", **prop_lab.parse_line("2+")),
+            dict(player="X.Receiver", stat="receptions", **prop_lab.parse_line("1+"))]
+    snap = prop_lab.build_snapshot([doc], legs)
+    assert {p["key"]: p["name"] for p in snap["players"]} == {"NFL:Q1": "Q.Back", "NFL:R1": "X.Receiver"}
+    assert [l["player"] for l in snap["legs"]] == ["NFL:Q1", "NFL:R1"]
+
+
+def test_slate_combines_explicit_names_and_ids_by_identity(sources):
+    import prop_lab
+
+    doc = build(sources, ["X.Receiver@BBB", "J.Same"], slate_day="2026-10-04")
+    assert set(doc["players"]) == {"X.Receiver@BBB", "Q1", "J.Same"}
+    assert "several players" in doc["players"]["J.Same"]["warnings"][0]
+    assert len(prop_lab.build_snapshot([doc], [])["players"]) == 2

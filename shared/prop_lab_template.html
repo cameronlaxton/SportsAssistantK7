@@ -432,9 +432,10 @@ const initials = name => name.split(/\s+/).filter(Boolean).map(w => w[0]).filter
 /* ================= state ================= */
 const clone = x => JSON.parse(JSON.stringify(x));
 const START = (SNAP.legs || []).map(l => ({...l, locked: false}));
-const S = {view: 'builder', win: 'all', theme: null, legs: clone(START), orig: clone(START), prev: null, alt: Math.max(0, START.length - 1), logChanged: false, ins: null, q: '', msg: '', m: 0};
 const MAX_LEGS = 6, POOL = SNAP.pool || {teams: [], unresolved: []}, LIMITED = POOL.limited || 5;
 const MATCHUPS = SNAP.matchups || [];
+const initialMatchup = Math.max(0, MATCHUPS.findIndex(g => g.game_id === POOL.matchup?.game_id));
+const S = {view: 'builder', win: 'all', theme: null, legs: clone(START), orig: clone(START), prev: null, alt: Math.max(0, START.length - 1), logChanged: false, ins: null, q: '', msg: '', m: initialMatchup};
 const M = () => MATCHUPS[S.m] || null;
 const TEAMS = () => M() ? M().teams : POOL.teams.length ? POOL.teams.map(x => x.team) : [...new Set((SNAP.players || []).map(p => p.team))];
 const inPool = p => TEAMS().includes(p.team);

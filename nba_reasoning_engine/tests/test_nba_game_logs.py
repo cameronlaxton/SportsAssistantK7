@@ -172,3 +172,20 @@ def test_load_roster_reads_the_newest_snapshot(tmp_path):
 
 def test_player_ids_select_players(logs):
     assert gl.find_player(logs["2026-27"], "2") == (2, "Star Guard")
+
+
+def test_player_id_uses_latest_name_across_seasons(logs):
+    logs["2025-26"] = [row(1, "Old Spelling", "BOS", "G0", "2025-11-03", "BOS @ IND", 11)]
+    player = gl.build_logs(logs, ["1"], as_of=AS_OF)["1"]
+    assert player["ids"] == [1] and player["name"] == "Test Scorer"
+    assert [g["game_id"] for g in player["games"]] == ["G0", "G1", "G2", "G4"]
+
+
+def test_unmatched_roster_falls_back_only_for_disjoint_id_sets(logs):
+    roster = dict(source="fixture", retrieved_at=AS_OF, players={"88": dict(name="Other", team="IND")})
+    _, ids, _ = gl.slate(logs, SCHEDULE, "2026-11-08", roster)
+    assert ids == [1, 2]
+    # A compatible roster can legitimately have no logged players on the slate.
+    roster["players"]["1"] = dict(name="Test Scorer", team="BOS")
+    _, ids, _ = gl.slate(logs, SCHEDULE, "2026-11-08", roster)
+    assert ids == []

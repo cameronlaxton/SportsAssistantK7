@@ -329,7 +329,7 @@ def build_logs(pbp_paths, games_path, selectors, *, next_game=None, postseason=F
            f"({games_path.name})")
     note = ("Per-game sums from play-by-play (two-point tries, kneels and deleted plays excluded); "
             "can differ slightly from official box scores. Context tags from games.csv.")
-    out = {}
+    out, selected = {}, set()
     for selector in selectors:
         matches = _select(players, selector)
         warnings = []
@@ -342,6 +342,10 @@ def build_logs(pbp_paths, games_path, selectors, *, next_game=None, postseason=F
                                  warnings=[f"Selector matches several players {matches}; use NAME@TEAM or a gsis id."])
             continue
         pid = next(iter(matches))
+        if slate_day and pid in selected:
+            continue  # explicit selectors come before the slate's automatic GSIS IDs
+        selected.add(pid)
+        display_name, named_at = None, None
         rows, by_team_season = [], defaultdict(set)
         for (kid, kname, kteam), per_game in players.items():
             if kid != pid:
@@ -353,6 +357,8 @@ def build_logs(pbp_paths, games_path, selectors, *, next_game=None, postseason=F
                     continue
                 tags = game_context(game, kteam)
                 completed = kickoff_utc(game["gameday"], tags["kickoff_et"]) + timedelta(hours=4)
+                if kname and (named_at is None or completed > named_at):
+                    display_name, named_at = kname, completed
                 season = int(game["season"])
                 by_team_season[(kteam, season)].add(gid)
                 role = f"{kteam} with QB {tags['qb']}" if tags["qb"] else kteam
@@ -383,8 +389,8 @@ def build_logs(pbp_paths, games_path, selectors, *, next_game=None, postseason=F
             else:
                 upcoming = dict(game_id=next_game, team=current_team,
                                 situations=upcoming_situations(game, current_team))
-        out[selector] = dict(ids=[pid], games=rows, gaps=sorted(gaps, key=lambda g: g["date"]),
-                             upcoming=upcoming, warnings=warnings)
+        out[selector] = dict(ids=[pid], name=display_name or selector, games=rows,
+                             gaps=sorted(gaps, key=lambda g: g["date"]), upcoming=upcoming, warnings=warnings)
     return dict(tool_version=TOOL_VERSION, generated_at=datetime.now(timezone.utc).isoformat(),
                 seasons=sorted(seasons), postseason=postseason, sources=sources, players=out,
                 **({"slate": slate_block} if slate_block else {}),

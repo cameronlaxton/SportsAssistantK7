@@ -33,18 +33,23 @@ python nba_reasoning_engine/nba_game_logs.py --slate <today> --output _analysis_
 python shared/prop_lab.py build --logs _analysis_runtime/prop-lab/today/logs.json --out _analysis_runtime/prop-lab/today
 ```
 
-- `--slate` takes the games whose tip falls on that US Eastern date in the downloaded schedule, and
-  every player the newest roster snapshot (`raw/<stamp>/all_players.json`) lists on those teams who
-  has at least one game-log row. Without a roster snapshot, or when none of its ids appear in the
-  logs (ESPN logs beside an nba_api snapshot), it takes players whose latest game was for one of
-  those teams and passes no roster. The output carries `slate` (date, games, tip times) and
-  the roster limited to the slate's teams, which `build` uses as `--roster`. Logs cover every
-  downloaded season (two in 2026-27).
+- `--slate` uses the US Eastern tip date. If NBA and ESPN schedules both cover that date,
+  the builder uses the schedule from the game-log provider. It uses the other schedule only
+  when the preferred one has no games that day.
+- For NBA logs, the newest roster snapshot (`raw/<stamp>/all_players.json`) supplies the slate
+  teams' players who have game logs. With ESPN logs, no roster, or no overlap between roster and
+  log IDs, each player's latest logged team determines eligibility. The page flags an incompatible
+  roster. Only its source and retrieval time pass through in `slate.ignored_roster`. The output
+  includes the date, games, tip times and any usable roster entries for those teams. Logs cover
+  every downloaded season (two in 2026-27).
 - `build` needs no `--leg` for slate logs. Each game becomes a matchup with its own starting legs:
   the home team's top two players by usage, and the away team's top player when that player shares
   at least five games with both, else the home team's third. Each leg is the sport's lead stat
   (points) at the median of the player's played games, rounded half up, as N+. A game with no
   logged players is skipped and named in `lab.json`.
+- Explicit `--leg` values must fit one playable matchup using the players' current teams.
+  The page opens on that game and restores those legs when you return to it. An optional
+  `--matchup` selects the opening game and must agree with any explicit legs.
 - The page's header carries a **matchup menu** (away at home, tip time ET). Picking a game resets
   the legs to its starting legs and fills the player menus with its two teams. Each game's starting
   legs are checked against the stored results the first time it is opened.
@@ -55,7 +60,9 @@ python shared/prop_lab.py build --logs _analysis_runtime/prop-lab/today/logs.jso
   `logs.json` 35 MB), about 10 seconds to build, under half a second to open.
 
 The NFL builder has the same `--slate YYYY-MM-DD` (players whose latest play-by-play game was for
-one of the gameday's teams; no roster capture). No NFL page is scheduled.
+one of the gameday's teams, with names from play-by-play). No NFL page is scheduled.
+Both builders keep one entry per player ID on a slate. The first explicit selector from
+`--player` or `--players-file` takes precedence over an automatically added ID.
 
 ## Build a lab for a matchup
 

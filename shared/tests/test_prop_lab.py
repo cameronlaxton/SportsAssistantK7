@@ -808,6 +808,56 @@ def test_slate_without_any_playable_game_is_refused():
         snapshot(slate_doc(("SLT", "MSA")), legs=[])
 
 
+def test_slate_custom_legs_and_reference_belong_to_the_current_team_matchup():
+    # Mover M last played for RVR but is now on HCH. A skipped game precedes both playable games.
+    doc = slate_doc(("SLT", "MSA"), ("RVR", "ABC"), ("XYZ", "HCH"))
+    snap = snapshot(doc, legs=[("Mover M", "assists", "o2.5")])
+    page = embedded(pl.render_page(snap))
+    first, second = page["matchups"]
+    assert [first["game_id"], second["game_id"]] == ["S1", "S2"]
+    assert page["pool"]["matchup"]["game_id"] == "S2"
+    assert page["pool"]["matchup"]["teams"] == ["XYZ", "HCH"]
+    assert second["legs"] == page["legs"] == [leg("NBA:9000014", "assists", "o2.5")]
+    lab = pl.Lab(snap)
+    assert second["reference"] == page["reference"] == lab.reference(second["legs"])
+    assert first["reference"] == lab.reference(first["legs"])
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="optional JavaScript runtime for page state checks")
+def test_slate_page_selects_and_restores_the_custom_game():
+    doc = slate_doc(("RVR", "ABC"), ("XYZ", "HCH"))
+    page = pl.render_page(snapshot(doc, legs=[("Mover M", "assists", "o2.5")]))
+    # Run the page's own initialization and change handler, stubbing only the browser and drawing.
+    data = re.search(r'<script id="lab-data" type="application/json">(.*?)</script>', page, re.S).group(1)
+    script = re.search(r"<script>(.*?)</script>", page, re.S).group(1)
+    harness = """
+        const assert = require('node:assert/strict');
+        const document = {getElementById: () => ({textContent: %s}), addEventListener() {}};
+        const matchMedia = () => ({addEventListener() {}});
+        render = () => {};
+        %s
+        assert.equal(CHECK, null);
+        assert.equal(M().game_id, 'S1');
+        assert.ok(inPool(PLAYERS[S.legs[0].player]));
+        useMatchup(0);
+        assert.equal(M().game_id, 'S0');
+        useMatchup(1);
+        assert.equal(M().ok, true);
+        assert.deepEqual(plain(S.legs), SNAP.legs);
+    """ % (json.dumps(data), script)
+    subprocess.run(["node", "-"], input=harness, encoding="utf-8", check=True, timeout=15)
+
+
+def test_slate_rejects_legs_from_different_games_or_an_inconsistent_matchup():
+    doc = slate_doc(("RVR", "ABC"), ("XYZ", "HCH"))
+    with pytest.raises(pl.SnapshotError, match="matchup"):
+        snapshot(doc, legs=[("Forward A", "points", "15+"), ("Wing R", "points", "10+")])
+    with pytest.raises(pl.SnapshotError, match="matchup"):
+        snapshot(doc, matchup=pl.parse_matchup("RVR at ABC"))
+    snap = snapshot(doc, legs=[], matchup=pl.parse_matchup("XYZ at HCH"))
+    assert snap["legs"] == snap["matchups"][1]["legs"]
+
+
 def test_slate_page_embeds_every_matchup(tmp_path):
     snap = snapshot(slate_doc(("RVR", "HCH")), legs=[])
     back = embedded(pl.render_page(snap))
