@@ -459,3 +459,60 @@ def test_git_passes_no_window(monkeypatch, tmp_path):
     monkeypatch.setattr(ledger_io.subprocess, "run", run)
     assert ledger_io.git(tmp_path, "status") == "ok"
     assert seen["creationflags"] == ledger_io.NO_WINDOW
+
+
+def test_usage_limit_waits_for_reset_without_spending_a_try(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    calls = []
+    def analyze(sport, games, stage, day, agent):
+        calls.append(agent)
+        d.limit_check('API Error: 429 {"type":"error","error":{"type":"usage_limit_reached",'
+                      '"message":"You\'ve hit your 5-hour limit · resets 6pm · out of usage credits"}}')
+    monkeypatch.setattr(d, "analyze", analyze)
+    d.scan("nba", AT.date())
+    _, done = d.retry_state("nba", AT.date(), "claude")
+    assert done[KEY + "initial"]["tries"] == 0
+    assert d.paused("claude") == AT.replace(hour=18, minute=1)
+    assert d.paused("gpt") is None
+    d.scan("nba", AT.date())  # still paused: no model call
+    assert calls == ["claude"]
+    run_record, = bl.read_runs(tmp_path / "l.jsonl")
+    assert run_record["status"] == "failed" and "UsageLimit: retry after 18:01" in run_record["summary"]
+    monkeypatch.setattr(d, "now", lambda: AT.replace(hour=18, minute=2))
+    monkeypatch.setattr(d, "analyze", lambda *args: calls.append("again"))
+    d.scan("nba", AT.date())
+    assert calls == ["claude", "again"]
+
+
+@pytest.mark.parametrize("text, minutes", [
+    ("You've hit your limit · resets 4:30pm", 30),  # next 4:30 PM is a day away: past the six-hour cap
+    ("You've hit your limit · resets 7pm", 151),
+    ("rate_limit_error", 30),
+    ("Codex usage limit reached. Try again later.", 30),
+])
+def test_limit_check_reset_times(monkeypatch, tmp_path, text, minutes):
+    fake(monkeypatch, tmp_path)
+    with pytest.raises(d.UsageLimit) as err:
+        d.limit_check(text)
+    assert err.value.until == AT + timedelta(minutes=minutes)
+
+
+def test_ordinary_failure_is_not_a_usage_limit(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    d.limit_check("Invalid JSON in model output")
+    d.limit_check("")
+
+
+def test_first_pass_skips_games_with_hand_logged_calls_but_final_review_runs(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    call = prop(odds=None, projection=dict(value=23, method="fixture"), sources=["fixture"])
+    d.publish(dict(entries=[call], reviews=[]), {KEY: GAME}, "nba", "initial", AT.date(), "claude")
+    calls = []
+    monkeypatch.setattr(d, "analyze", lambda sport, games, stage, day, agent: calls.append((agent, stage)))
+    d.scan("nba", AT.date(), "claude")
+    d.scan("nba", AT.date(), "gpt")  # the other agent's first pass is unaffected
+    _, done = d.retry_state("nba", AT.date(), "claude")
+    assert done[KEY + "initial"]["skipped"] == "already logged"
+    monkeypatch.setattr(d, "now", lambda: GAME["start"] - timedelta(minutes=40))
+    d.scan("nba", AT.date(), "claude")
+    assert calls == [("gpt", "initial"), ("claude", "final")]

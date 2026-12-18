@@ -71,6 +71,12 @@ credentials. The installer does not buy credits or configure a paid fallback.
 - The locked worker runs one batch at a time across both sports and agents, starting
   with the window that closes first. It rechecks the schedule before counting a retry.
   Long runs can still delay the next scan or miss a window.
+- A usage or rate limit from Claude or Codex does not count as a try. The worker pauses that
+  agent until the reset the CLI states ("resets 6pm", read as Eastern), or 30 minutes when no
+  reset within six hours is given, in `usage-pause-<agent>.json`, and records one failed run.
+  A window that closes during the pause is missed.
+- The first pass skips a game that already holds the agent's own singles (for example picks
+  logged by hand in a thread). The final review still runs and reviews every one of them.
 - Each model receives only its own prior singles and uses web tools for availability
   and markets. Each agent has separate retry state, so a failure does not skip the
   other agent. The host executes local research and ledger commands. Model claims about live
