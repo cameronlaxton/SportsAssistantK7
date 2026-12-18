@@ -958,6 +958,28 @@ def cmd_annotate(args) -> int:
     return 0
 
 
+def cmd_attribute(args) -> int:
+    """Credit an entry that was logged without an author. Written as an annotate event, so every
+    reader of the ledger folds it; grades, reasoning and ids stay as they are."""
+    path = ledger_path(args.ledger)
+    state = fold(read_events(path))
+    e = state.get(args.entry)
+    if not e:
+        raise LedgerError(f"no entry {args.entry}")
+    if args.agent not in AGENTS:
+        raise LedgerError(f"agent must be one of {', '.join(AGENTS)}")
+    if e.get("agent") == args.agent:
+        print(f"{args.entry} is already credited to {args.agent}")
+        return 0
+    if e.get("agent"):
+        raise LedgerError(f"{args.entry} is already credited to {e['agent']}; attribute only fills a missing author")
+    note = dict(agent=args.agent, reason=args.reason, at=_now())
+    append_events(path, [dict(event="annotate", id=args.entry, at=note["at"],
+                              annotation=dict(agent=args.agent, attribution=note))])
+    print(f"attributed {args.entry} to {args.agent}")
+    return 0
+
+
 def cmd_report(args) -> int:
     state = fold(read_events(ledger_path(args.ledger)))
     summary = summarize(state, args.since)
@@ -1050,6 +1072,10 @@ def main(argv=None, *, locked=False, eligible=None) -> int:
     an = sub.add_parser("annotate", help="Add structured factors / projection to an entry before its result")
     an.add_argument("--entry", required=True)
     an.add_argument("--file", required=True, help='JSON with "factors" and/or "projection"')
+    at = sub.add_parser("attribute", help="Credit an entry that was logged without an author")
+    at.add_argument("--entry", required=True)
+    at.add_argument("--agent", required=True, choices=AGENTS)
+    at.add_argument("--reason", required=True, help="Why the author is known, e.g. who asked for the pick")
     r = sub.add_parser("report", help="Shadow grading summary")
     r.add_argument("--markdown")
     r.add_argument("--since", help="Only slates on or after this date")
@@ -1060,7 +1086,7 @@ def main(argv=None, *, locked=False, eligible=None) -> int:
         path = ledger_path(args.ledger).resolve()
         args.ledger = str(path)
         command = dict(add=cmd_add, close=cmd_close, settle=cmd_settle, void=cmd_void,
-                       annotate=cmd_annotate, report=cmd_report, list=cmd_list, run=cmd_run)[args.cmd]
+                       annotate=cmd_annotate, attribute=cmd_attribute, report=cmd_report, list=cmd_list, run=cmd_run)[args.cmd]
         if args.cmd == "report" and args.markdown:
             target = Path(args.markdown).resolve()
             if target == path or (managed(path) and target == path.with_name("REPORT.md")):

@@ -76,53 +76,81 @@ def test_dashboard_shows_conditions(tmp_path, conditions):
     assert run(tmp_path, "add", write_board(tmp_path, board)) == 0
     st = state(tmp_path)
     page = lb.dashboard(st)
-    pick, = _dash_data(page)["picks"]
+    pick, = _dash_data(page)["bets"]
     expected = [conditions] if isinstance(conditions, str) else conditions
     assert pick["status"] == "conditional" and pick["conditions"] == expected
     assert "- Conditions: " + "; ".join(expected) in lb.brief(st, DAY)
     assert "Only if" in page                                       # the card renders the conditions
 
 
-def test_latest_results_order_by_grade_before_limiting():
-    st = {}
-    for i in range(26):
-        e = bl.validate_single(prop(player=f"Player {i}", agent="claude"))
-        e["settlement"] = dict(result="win", actual=24, graded_at=f"2026-01-11T01:{i:02d}:00+00:00")
-        st[e["id"]] = e
-    ids = list(st)
-    # An older slate graded last, with a local timestamp that sorts earlier as text.
-    st[ids[0]]["slate_date"] = "2026-01-09"
-    st[ids[0]]["settlement"]["graded_at"] = "2026-01-10T21:00:00-05:00"
-    recent = lb.dashboard_data(st)["recent"]
-    assert [p["id"] for p in recent] == [ids[0], *reversed(ids[2:])]
+def _logs(players):
+    """A fictional builder output: {name: (team, [(completed_at, weekday, opponent, venue, stat value)])}."""
+    out = {}
+    for name, (team, games) in players.items():
+        out[name] = dict(name=name, games=[dict(completed_at=done, season="2025-26", participated=True,
+                                                 context=dict(team=team, opponent=opp, venue=venue, weekday=wd),
+                                                 stats={} if v is None else dict(points=v),
+                                                 evidence=dict(ref="fictional logs", as_of="2026-01-10T12:00:00Z"))
+                                            for done, wd, opp, venue, v in games])
+    return dict(players=out)
 
 
-def test_latest_results_grade_ties_and_legacy_fallback(tmp_path):
+def test_pick_history_only_counts_games_finished_before_the_pick(tmp_path):
+    games = [("2026-01-06T02:30:00+00:00", "Monday", "CCC", "home", 18),        # Jan 5 ET
+             ("2026-01-08T02:30:00+00:00", "Wednesday", "DDD", "away", 0),      # a real zero stays in
+             ("2026-01-09T02:30:00+00:00", "Thursday", "EEE", "home", None),    # stat not recorded
+             ("2026-01-11T03:30:00+00:00", "Saturday", "BBB", "away", 40)]      # after the pick
+    logs = tmp_path / "logs.json"
+    logs.write_text(json.dumps(_logs({"T. Player": ("AAA", games), "Tara Player": ("ZZZ", games)})))
+    history = lb.load_history([f"nba={logs}"])
+    e = bl.validate_single(prop(agent="claude"))
+    e["created_at"] = "2026-01-10T17:00:00-05:00"
+    h, missing = lb.pick_history(e, history)
+    assert missing is None and h["team"] == "AAA" and h["venue"] == "away"   # ZZZ is not in the game
+    assert [(g["day"], g["value"]) for g in h["games"]] == [("2026-01-05", 18), ("2026-01-07", 0)]
+    assert h["missing_stat"] == 1 and h["cutoff"] == e["created_at"]
+    e["selection"]["player"] = "Nobody Here"
+    assert lb.pick_history(e, history)[1].startswith("No game log for Nobody Here")
+    assert lb.pick_history(e, {})[1] == "No game-log file was supplied to this build."
+    with pytest.raises(ValueError):
+        lb.load_history(["mlb=x.json"])
+
+
+def test_untagged_entries_become_issues_until_attributed(tmp_path):
     st = _ledger(tmp_path)
-    first, second, legacy, earlier = st.values()
-    for e in (first, second):
-        e["settlement"] = dict(result="win", graded_at="2026-01-11T00:00:00Z")
-    legacy["settlement"] = dict(result="push")
-    earlier.update(slate_date="2026-01-09", voided=dict(reason="fictional"))
-    recent = lb.dashboard_data(st)["recent"]
-    assert [p["id"] for p in recent] == [e["id"] for e in (second, first, legacy, earlier)]
+    loose = bl.validate_single(prop(player="Loose Pick"))                 # logged without an agent
+    loose["settlement"] = dict(result="win", actual=25, source="C:\\Users\\x\\logs.json")
+    st[loose["id"]] = loose
+    data = lb.dashboard_data(st)
+    assert [i["id"] for i in data["issues"]] == [loose["id"]]
+    assert loose["id"] not in {b["id"] for b in data["bets"]}
+    assert {a["name"] for a in data["agents"]} == {"Claude", "GPT"}
+    applied = lb.apply_attribution(st, {loose["id"]: "claude"})
+    assert applied == [dict(id=loose["id"], agent="claude")] and lb.apply_attribution(st, {loose["id"]: "claude"}) == []
+    with pytest.raises(ValueError, match="already credited"):
+        lb.apply_attribution(st, {loose["id"]: "gpt"})
+    row = next(b for b in lb.dashboard_data(st)["bets"] if b["id"] == loose["id"])
+    assert row["agent"] == "claude" and row["result"] == "win"
+    assert row["result_source"] is None                                  # a local file path is not shown
+    page = lb.dashboard(st, attributed=applied)
+    assert "Untagged" not in page and "unattributed" not in page
 
 
-def test_dashboard_unscaled_moneyline_and_full_performance_history():
+def test_dashboard_rows_carry_no_line_or_price_in_labels():
     ml = bl.validate_single(dict(game_bet("moneyline", "team", None, "AAA"), agent="claude"))
     ml["settlement"] = dict(result="win", actual="21-17")
-    st = {ml["id"]: ml}
-    for i in range(25):
-        e = bl.validate_single(prop(player=f"Player {i}", agent="claude", slate_date="2026-01-11"))
-        e["settlement"] = dict(result="loss", actual=0)
-        st[e["id"]] = e
-    data = _dash_data(lb.dashboard(st))
-    card = data["picks"][0]
-    assert card["line"] is card["proj_pct"] is card["actual_pct"] is None
-    assert card["projection"] == 0 and card["actual"] == "21-17"
-    assert len(data["recent"]) == 25 and card not in data["recent"]
-    assert data["daily"]["claude"] == [dict(day=DAY, win=1, loss=0), dict(day="2026-01-11", win=0, loss=25)]
-    assert dict(agent="claude", market="NFL moneyline", win=1, loss=0) in data["markets"]
+    sp = bl.validate_single(dict(game_bet("spread", "team", -3.5, "AAA"), agent="gpt"))
+    sp["settlement"] = dict(result="win", actual="21-17")
+    pr = bl.validate_single(prop(agent="claude", stat="threes", line=2.5))
+    pr["settlement"] = dict(result="loss", actual=0)
+    st = {e["id"]: e for e in (ml, sp, pr)}
+    rows = {b["id"]: b for b in lb.dashboard_data(st)["bets"]}
+    assert (rows[ml["id"]]["name"], rows[ml["id"]]["pick"], rows[ml["id"]]["market"]) == ("AAA", "Moneyline", "NFL moneylines")
+    assert rows[ml["id"]]["actual_text"] == "21-17"
+    assert rows[sp["id"]]["fkey"] == "NFL|Picked team's margin" and rows[sp["id"]]["actual"] == 4
+    assert rows[pr["id"]]["pick"] == "Over · Three-pointers made" and rows[pr["id"]]["actual"] == 0
+    for r in rows.values():
+        assert not re.search(r"\d", r["name"] + r["pick"])                 # no line or price in a label
 
 
 def _json_block(page, block):
@@ -146,13 +174,13 @@ def test_dashboard_template_ships_beside_the_generator():
 
 
 def test_dashboard_embeds_ledger_text_safely(tmp_path):
-    reason = "Fictional </script><script>alert(1)</script> and a __DASH_META__ lookalike"
+    reason = "Fictional </script><script>alert(1)</script> and a __DASH_META__ lookalike\n\nSecond paragraph"
     assert run(tmp_path, "add", write_board(tmp_path, [prop(agent="claude", reason=reason)])) == 0
     st = state(tmp_path)
     page = lb.dashboard(st)
     assert "<script src" not in page and "__DASH_DATA__" not in page and "alert(1)</script>" not in page
     data = _dash_data(page)
-    assert data["picks"][0]["reason"] == reason
+    assert data["bets"][0]["reason"] == reason                            # verbatim, paragraphs kept
     expected = lb.dashboard_data(st)
     assert {k: v for k, v in data.items() if k != "generated"} == {k: v for k, v in expected.items() if k != "generated"}
 
@@ -206,21 +234,7 @@ def test_dashboard_cli_from_a_copied_folder_and_another_directory(tmp_path):
     assert _json_block(page, "dash-meta")["revision"] == lb.build_revision()
 
 
-def test_last7_is_seven_calendar_days_through_the_build_date(monkeypatch):
-    class FixedNow(datetime):
-        @classmethod
-        def now(cls, tz=None):
-            return datetime(2026, 1, 12, 12, 0, tzinfo=lb.ET)
-    monkeypatch.setattr(lb, "datetime", FixedNow)
-    st = {}
-    for day, res in (("2026-01-12", "win"), ("2026-01-06", "win"), ("2026-01-05", "loss"), ("2026-01-13", "loss")):
-        e = bl.validate_single(prop(player=f"Player {day}", agent="claude", slate_date=day))
-        e["settlement"] = dict(result=res, actual=24)
-        st[e["id"]] = e
-    assert lb.dashboard_data(st)["totals"]["claude"]["last7"] == dict(win=2, loss=0)
-
-
-def test_last7_reads_compact_dates_and_shares_one_clock_with_generated(monkeypatch):
+def test_dashboard_dates_share_one_clock(monkeypatch):
     stamps = iter([datetime(2026, 1, 13, 23, 59, 59, tzinfo=lb.ET), datetime(2026, 1, 14, 0, 0, 1, tzinfo=lb.ET)])
 
     class TickingNow(datetime):
@@ -229,15 +243,24 @@ def test_last7_reads_compact_dates_and_shares_one_clock_with_generated(monkeypat
             return next(stamps)          # a second call would land after midnight
     monkeypatch.setattr(lb, "datetime", TickingNow)
     st = {}
-    for day, res in (("20260107", "win"), ("2026-01-07", "win"), ("2026-01-06", "loss"), ("20260106", "loss")):
-        e = bl.validate_single(prop(player=f"Player {day}", agent="claude"))
-        e["slate_date"] = day
-        e["settlement"] = dict(result=res, actual=24)
+    for day in ("2026-01-07", "2026-01-06"):
+        e = bl.validate_single(prop(player=f"Player {day}", agent="claude", slate_date=day))
         st[e["id"]] = e
     data = lb.dashboard_data(st)
-    assert data["totals"]["claude"]["last7"] == dict(win=2, loss=0)
-    assert data["generated"] == "Jan 13, 2026 11:59 PM ET"
-    assert {p["day"] for p in data["picks"]} == {"20260107", "2026-01-07", "2026-01-06", "20260106"}
+    assert data["generated"] == "Jan 13, 2026 11:59 PM ET" and data["today"] == "2026-01-13"
+    assert data["first_day"] == "2026-01-06"
+
+
+def test_bet_row_keeps_factors_sources_and_reasoning(tmp_path):
+    entry = prop(agent="claude", evidence=[dict(ref="fictional box scores", as_of="2026-01-10T15:00:00Z")],
+                 data_note="fictional note")
+    assert run(tmp_path, "add", write_board(tmp_path, [entry])) == 0
+    row, = lb.dashboard_data(state(tmp_path))["bets"]
+    assert [f["factor"] for f in row["factors"]] == ["fictional recent form", "fictional blowout risk"]
+    assert row["factors"][1]["points"] == "against" and row["factors"][0]["n"] == 5
+    assert row["sources"] == [dict(ref="fictional box scores", as_of="2026-01-10T15:00:00Z")]
+    assert row["data_note"] == "fictional note"
+    assert (row["reason"], row["against"], row["falsifier"]) == ("fictional", "fictional", "fictional")
 
 
 def test_latest_et_skips_stamps_it_cannot_show_in_et():
@@ -264,12 +287,13 @@ def test_dashboard_template_labels_every_section_it_references():
         assert page.count(f'id="{ref}"') == 1, ref
 
 
-def test_picks_by_day_is_one_table_open_by_default():
+def test_template_has_four_pages_and_writes_ledger_text_as_text():
     page = lb.TEMPLATE.read_text(encoding="utf-8")
-    assert "class=\"ptab\"" not in page and "el('table', 'ptab')" in page and "t.id = 'cards'" in page   # export target kept
-    assert "shutRows" in page and "openRows" not in page                  # rows start open; the reader shuts them
-    assert "pk.append(o)" in page and "w.append(o)" not in page            # "Only if" stays beside a folded pick
-    assert "proj1(p.projection)" in page                                   # projections shown to one decimal
+    for label in ("Overview", "Picks by day", "Ledger", "Forecasts", "Factors and sources",
+                  "What could go against it", "What would change the pick"):
+        assert label in page, label
+    assert "innerHTML" not in page                                       # ledger text only via textContent
+    assert "Untagged" not in page and "claude:export" in page
 
 
 def test_dashboard_and_cli(tmp_path):
@@ -280,16 +304,17 @@ def test_dashboard_and_cli(tmp_path):
     assert lb.main(["--ledger", ledger, "recap", "--date", DAY, "--out", str(out)]) == 0
     assert lb.main(["--ledger", ledger, "dashboard", "--out", str(out)]) == 0
     page = (out / "dashboard.html").read_text(encoding="utf-8")
-    assert page.startswith("<!DOCTYPE html>") and DAY in page and "Hit rate by factor kind" in page
-    assert "Picks scorecard" in page and "aria-selected" in page
+    assert page.startswith("<!DOCTYPE html>") and "Picks by day" in page
     data = _dash_data(page)
-    assert DAY in data["days"] and {a["key"] for a in data["agents"]} >= {"claude", "gpt"}
-    assert all(isinstance(v, list) for d in data["runs"].values() for v in d.values() if v)
-    assert "Projection accuracy" in page and "older-days" in page  # per-stat MAE table; every slate reachable
-    assert "innerHTML" not in page                                 # ledger text only ever goes in via textContent
+    assert {b["day"] for b in data["bets"]} == {DAY} and {a["key"] for a in data["agents"]} == {"claude", "gpt"}
+    assert data["issues"] == []
     assert (out / "brief-chart.svg").read_text(encoding="utf-8").startswith("<svg")
     assert json.loads((out / "misses.json").read_text(encoding="utf-8")) == []
     assert len(bl.read_events(tmp_path / "l.jsonl")) == 4          # read-only
+    eid = next(iter(state(tmp_path)))
+    with pytest.raises(SystemExit):                                 # one entry, two authors: refused
+        lb.main(["--ledger", ledger, "dashboard", "--out", str(out), "--attribute", f"{eid}=gpt",
+                 "--attribute", f"{eid}=claude"])
 
 
 def test_run_records_separate_no_run_from_no_picks(tmp_path):

@@ -3,6 +3,8 @@
     python ledger_brief.py --ledger L brief     [--date D] --out DIR   brief.md + brief-chart.svg
     python ledger_brief.py --ledger L recap     [--date D] --out DIR   recap.md (+ misses.json)
     python ledger_brief.py --ledger L dashboard              --out DIR   dashboard.html
+        [--history nba=LOGS.json --history nfl=LOGS.json]   pre-pick player history from the game-log builders
+        [--attribute ID=AGENT]                              credit an entry with no author, in this build only
 
 The dashboard page is dashboard_template.html beside this file; ship the two together.
 
@@ -23,7 +25,7 @@ import json
 import re
 import sys
 from collections import defaultdict
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -33,17 +35,44 @@ import bet_ledger as bl  # noqa: E402
 ET = ZoneInfo("America/New_York")
 AGENTS = ("claude", "gpt")
 COLORS = {"claude": "#257de0", "gpt": "#f47230"}   # categorical slots 1 and 2 (validated pair)
-NAMES = {"claude": "Claude", "gpt": "GPT", "unattributed": "Untagged"}
+NAMES = {"claude": "Claude", "gpt": "GPT"}
 
 
-def agent_of(e) -> str:
-    return e.get("agent") or "unattributed"
+def agent_of(e) -> str | None:
+    """Claude or GPT. Anything else is an unresolved author: see data_issues()."""
+    a = e.get("agent")
+    return a if a in AGENTS else None
 
 
-def agents(state, day=None):
-    """Both agents always; older untagged entries only when present."""
-    extra = sorted({agent_of(e) for e in state.values() if day is None or e["slate_date"] == day} - set(AGENTS))
-    return [*AGENTS, *extra]
+def agents(state=None, day=None):
+    """Claude and GPT are the only agent categories."""
+    return list(AGENTS)
+
+
+def data_issues(state) -> list[dict]:
+    """Entries whose author is not Claude or GPT. They are kept out of every agent view and listed instead."""
+    return [dict(id=e["id"], issue="author is not recorded as claude or gpt", agent=e.get("agent"))
+            for e in state.values() if agent_of(e) is None]
+
+
+def apply_attribution(state, overrides: dict) -> list[dict]:
+    """Set the author of named entries in memory only (never written to the ledger). Only a missing author can be
+    filled in; an entry already credited to another agent is an error, and an already correct one is a no-op.
+    Ids, grades and history stay as stored."""
+    applied = []
+    for eid, agent in overrides.items():
+        if agent not in AGENTS:
+            raise ValueError(f"--attribute {eid}: agent must be one of {AGENTS}, not {agent!r}")
+        e = state.get(eid)
+        if e is None:
+            raise ValueError(f"--attribute {eid}: no such entry in the ledger")
+        if e.get("agent") == agent:
+            continue
+        if e.get("agent"):
+            raise ValueError(f"--attribute {eid}: already credited to {e['agent']}")
+        e["agent"] = agent
+        applied.append(dict(id=eid, agent=agent))
+    return applied
 
 
 def today_et() -> str:
@@ -369,140 +398,207 @@ def cushion_svg(state, entries, title) -> str:
     return "\n".join(out)
 
 
-def hit_series(state):
-    """Cumulative wins/losses by agent per slate date."""
-    days = sorted({e["slate_date"] for e in singles(state)})
-    series = {a: [] for a in agents(state)}
-    for a in series:
-        w = lo = 0
-        for d in days:
-            for e in singles(state, d, a):
-                w += result(e) == "win"
-                lo += result(e) == "loss"
-            series[a].append(dict(day=d, win=w, loss=lo, rate=round(w / (w + lo), 3) if w + lo else None))
-    return days, series
-
-
-def factor_table(state):
-    """Hit rate by factor kind and direction, per agent (decided singles only)."""
-    rows = defaultdict(lambda: dict(win=0, loss=0))
-    for e in singles(state):
-        r = result(e)
-        if r not in ("win", "loss"):
-            continue
-        seen = set()
-        for f in e.get("factors") or []:
-            for key in ((agent_of(e), f["kind"], f["points"]), ("all", f["kind"], f["points"])):
-                if key not in seen:
-                    seen.add(key)
-                    rows[key][r] += 1
-    if len({k[0] for k in rows} - {"all"}) < 2:            # "all" would only repeat one agent
-        rows = {k: v for k, v in rows.items() if k[0] != "all"}
-    return [dict(agent=k[0], kind=k[1], points=k[2], win=v["win"], loss=v["loss"],
-                 rate=round(v["win"] / (v["win"] + v["loss"]), 3)) for k, v in sorted(rows.items())]
-
-
 STAT_NAMES = {"ra": "rebounds + assists", "pra": "points + rebounds + assists", "pr": "points + rebounds",
               "pa": "points + assists", "threes": "3-pointers made"}
 
 
-def _pick_name(e) -> str:
-    """bet_ledger.describe with readable stat names (passing_yards -> passing yards, ra -> rebounds + assists)."""
-    if e["market"] != "player_prop":
-        return bl.describe(e)
-    sel = e["selection"]
-    stat = STAT_NAMES.get(sel["stat"], sel["stat"].replace("_", " "))
-    odds = (e.get("price") or {}).get("odds")
-    return f"{sel['player']} {sel['side']} {sel['line']} {stat}" + (f" ({odds:+d})" if isinstance(odds, int) else "")
+# ---------------------------------------------------------------- pre-pick player history
+
+_SUFFIX = {"jr", "sr", "ii", "iii", "iv", "v"}
 
 
-def _market_label(e) -> str:
-    if e["market"] == "player_prop":
-        return f"{e['sport'].upper()} props"
-    return f"{e['sport'].upper()} {e['market'].replace('_', ' ')}"
+def _name_key(name: str) -> tuple[str, str]:
+    """(first initial, surname): 'Justin Herbert' and 'J.Herbert', 'Kelly Oubre Jr.' and 'Kelly Oubre' agree.
+    A key can be shared; pick_history() also requires the player's team to be in the pick's game."""
+    parts = [p.strip(".'") for p in re.sub(r"[^a-z.' ]", "", str(name).lower()).replace(".", ". ").split()]
+    parts = [p for p in parts if p and p not in _SUFFIX]
+    return (parts[0][0], parts[-1]) if len(parts) > 1 else ("", parts[0] if parts else "")
 
 
-def _pick_data(e, state, runs=None) -> dict:
-    s = e.get("settlement") or {}
-    proj = e.get("projection") or {}
-    pc, ac = cushion(e, proj.get("value")), cushion(e, s.get("actual"))
-    price = e.get("price") or {}
-    return dict(
-        id=e["id"], agent=agent_of(e), day=e["slate_date"], sport=e["sport"].upper(), market=_market_label(e),
-        pick=_pick_name(e), game=game_label(e), book=price.get("book"), stance=e.get("stance"),
-        status=e.get("status"), conditions=_conditions(e), line=e["selection"].get("line"),
-        projection=proj.get("value"), method=proj.get("method"), proj_pct=_scaled(e, pc), actual_pct=_scaled(e, ac),
-        unit="pts" if e["market"] == "spread" else "%", actual=s.get("actual"), result=result(e),
-        reason=e.get("reason"), against=e.get("counterargument"), falsifier=e.get("falsifier"),
-        reviews=[dict(at=r["at"][:16].replace("T", " "), action=r["action"], reason=r.get("reason"))
-                 for r in e.get("reviews") or []])
-
-
-def _result_time(e) -> datetime:
-    """Order grades by instant. Older records and manual voids may only have a slate date."""
-    stamp = (e.get("settlement") or {}).get("graded_at")
-    if stamp:
-        try:
-            dt = datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
-            if dt.tzinfo is not None:
-                return dt.astimezone(timezone.utc)
-        except ValueError:
-            pass
-    return datetime.fromisoformat(e["slate_date"]).replace(tzinfo=ET)
-
-
-def _slate_day(e):
-    """slate_date as a calendar date (hyphenated or compact); None when it does not parse."""
+def _aware_dt(stamp) -> datetime | None:
     try:
-        return date.fromisoformat(str(e["slate_date"]))
-    except (KeyError, ValueError):
+        dt = datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+    except ValueError:
         return None
+    return dt if dt.tzinfo else None
 
 
-def dashboard_data(state, runs=None) -> dict:
-    """Everything the dashboard draws, as plain JSON. Every value comes from the ledger or run records."""
-    now = datetime.now(ET)                                   # one instant: window bounds and "generated" agree
-    today = now.date()
-    all_agents = agents(state)
-    days = sorted({e["slate_date"] for e in state.values()}, reverse=True)
-    singles_all = singles(state)
-    totals = {}
-    week_start = today - timedelta(days=6)                    # Last 7: seven calendar days ET through today
-    for a in all_agents:
-        es = singles(state, agent=a)
-        r = defaultdict(int)
-        for e in es:
-            r[result(e)] += 1
-        recent = [e for e in es if (d := _slate_day(e)) is not None and week_start <= d <= today]
-        rw, rl = (sum(result(e) == k for e in recent) for k in ("win", "loss"))
-        errs = [abs(e["settlement"]["actual"] - e["projection"]["value"]) for e in es
-                if e.get("projection") and isinstance((e.get("settlement") or {}).get("actual"), (int, float))]
-        totals[a] = dict(win=r["win"], loss=r["loss"], push=r["push"], void=r["void"], open=r["open"],
-                         picks=len(es), last7=dict(win=rw, loss=rl),
-                         mae=round(sum(errs) / len(errs), 2) if errs else None, mae_n=len(errs))
-    graded_days = sorted({e["slate_date"] for e in singles_all if result(e) in ("win", "loss")})
-    daily = {a: [dict(day=d, win=sum(result(e) == "win" for e in singles(state, d, a)),
-                      loss=sum(result(e) == "loss" for e in singles(state, d, a))) for d in graded_days]
-             for a in all_agents}
-    markets = defaultdict(lambda: dict(win=0, loss=0))
-    for e in singles_all:
-        if result(e) in ("win", "loss"):
-            markets[(agent_of(e), _market_label(e))][result(e)] += 1
-    factors = [f for f in factor_table(state) if f["agent"] != "all"]
-    picks = [_pick_data(e, state) for e in singles_all]
-    # Grades are recorded to the second. Break ties by newest entry in ledger creation order.
-    graded = sorted((p for p in reversed(picks) if p["result"] in ("win", "loss", "push", "void")),
-                    key=lambda p: _result_time(state[p["id"]]), reverse=True)[:25]
-    day_runs = {d: {a: (None if runs is None else _run_items(runs_on(runs, d, a)) or None) for a in all_agents}
-                for d in days}
-    no_picks = {d: {a: no_picks_text(NAMES.get(a, a), d, None if runs is None else runs_on(runs, d, a))
-                    for a in all_agents} for d in days}
-    return dict(
-        generated=now.strftime("%b %d, %Y %I:%M %p ET").replace(" 0", " "),
-        agents=[dict(key=a, name=NAMES.get(a, a)) for a in all_agents], totals=totals, graded_days=graded_days,
-        daily=daily, markets=[dict(agent=k[0], market=k[1], **v) for k, v in sorted(markets.items())],
-        factors=factors, picks=picks, recent=graded, days=days, runs=day_runs, no_picks=no_picks,
-        errors=bl.projection_errors(state))
+def _game_day(g) -> str | None:
+    """Game date (ET) of a game-log record. Both builders store a conservative `completed_at` (start + 3-4 h,
+    or date + 33 h without a schedule) and the game's weekday, so the date is whichever of the completion
+    date and the day before carries that weekday."""
+    done = _aware_dt(g.get("completed_at"))
+    if done is None:
+        return None
+    day, weekday = done.astimezone(ET).date(), (g.get("context") or {}).get("weekday")
+    for d in (day, day - timedelta(days=1)):
+        if not weekday or d.strftime("%A") == weekday:
+            return d.isoformat()
+    return None
+
+
+def load_history(specs) -> dict:
+    """Game logs written by nba_game_logs.py / nfl_game_logs.py (one shared format), given as SPORT=PATH."""
+    index = defaultdict(list)
+    for spec in specs or []:
+        sport, _, path = spec.partition("=")
+        sport = sport.strip().lower()
+        if sport not in bl.SPORTS or not path:
+            raise ValueError(f"--history wants nba=PATH or nfl=PATH, not {spec!r}")
+        doc = json.loads(Path(path).read_text(encoding="utf-8"))
+        for p in (doc.get("players") or {}).values():
+            if p.get("name") and p.get("games"):
+                index[(sport, _name_key(p["name"]))].append(p)
+    return index
+
+
+def pick_history(e, history) -> tuple[dict | None, str | None]:
+    """Games of the pick's player that had finished before the pick was logged: (history, None) or
+    (None, why it is unavailable). A game the player missed is not in the logs and never becomes a zero;
+    a game without this stat is left out and counted."""
+    if e["kind"] != "single" or e["market"] != "player_prop":
+        return None, None
+    if not history:
+        return None, "No game-log file was supplied to this build."
+    sel, g = e["selection"], e["game"]
+    cutoff = _aware_dt(e.get("created_at"))
+    if cutoff is None:
+        return None, "The pick has no logged time, so no game can be shown as known before it."
+    found = False
+    for p in history.get((e["sport"], _name_key(sel["player"]))) or []:
+        before = [x for x in p["games"] if x.get("participated", True)
+                  and (_aware_dt(x.get("completed_at")) or cutoff) < cutoff]
+        if not before:
+            continue
+        team = (before[-1].get("context") or {}).get("team")
+        if team not in (g["away"], g["home"]):
+            continue
+        found = True
+        rows, missing = [], 0
+        for x in before:
+            v = (x.get("stats") or {}).get(sel["stat"])
+            if not isinstance(v, (int, float)) or isinstance(v, bool):
+                missing += 1
+                continue
+            ctx = x.get("context") or {}
+            rows.append(dict(day=_game_day(x), season=x.get("season"), venue=ctx.get("venue"),
+                             opp=ctx.get("opponent"), value=v))
+        if not rows:
+            return None, f"The game logs for {p['name']} have no {sel['stat'].replace('_', ' ')} before this pick."
+        season = rows[-1]["season"]
+        keep = [r for r in rows if r["season"] == season]
+        keep = rows[-max(10, len(keep)):]                    # this season, and at least the last 10 games
+        ev = before[-1].get("evidence") or {}
+        return dict(player=p["name"], team=team, venue="home" if team == g["home"] else "away",
+                    season=season, games=keep, missing_stat=missing, source=ev.get("ref"),
+                    retrieved=ev.get("as_of"), cutoff=e["created_at"]), None
+    return None, (f"No game log for {sel['player']} with a game finished before this pick was logged."
+                  if not found else None)
+
+
+# ---------------------------------------------------------------- dashboard rows
+
+def _stat_label(stat) -> str:
+    """Readable stat name with no digits, so a pick label never shows a number that could read as a line."""
+    s = "three-pointers made" if stat == "threes" else STAT_NAMES.get(stat, str(stat).replace("_", " "))
+    return s[:1].upper() + s[1:]
+
+
+def _bet_label(e) -> tuple[str, str]:
+    """Name and pick from the structured selection: side and market, never a line or a price."""
+    sel, g, m = e["selection"], e["game"], e["market"]
+    side = str(sel.get("side", "")).capitalize()
+    if m == "player_prop":
+        return sel["player"], f"{side} · {_stat_label(sel['stat'])}"
+    if m == "total":
+        return f"{g['away']} at {g['home']}", f"{side} · Game total"
+    if m == "team_total":
+        return sel["team"], f"{side} · Team total"
+    return sel["team"], "Spread" if m == "spread" else "Moneyline"
+
+
+_MARKET_NAMES = {"player_prop": "props", "spread": "spreads", "total": "totals", "moneyline": "moneylines",
+                 "team_total": "team totals"}
+
+
+def _score(actual):
+    if isinstance(actual, str) and "-" in actual:
+        try:
+            a, h = (float(x) for x in actual.split("-", 1))
+            return a, h
+        except ValueError:
+            return None
+    return None
+
+
+def _forecast_pair(e):
+    """(stat key, forecast, actual) when both are numbers in the same units; actual zeros stay in."""
+    proj = _num((e.get("projection") or {}).get("value"))
+    actual = (e.get("settlement") or {}).get("actual")
+    if proj is None or e.get("voided"):
+        return None, proj, None
+    m, sel, g, sport = e["market"], e["selection"], e["game"], e["sport"].upper()
+    if m == "player_prop":
+        return f"{sport}|{_stat_label(sel['stat'])}", proj, _num(actual)
+    score = _score(actual)
+    if m == "total":
+        return f"{sport}|Game total", proj, (sum(score) if score else None)
+    if m == "team_total":
+        return f"{sport}|Team total", proj, (None if not score else score[0] if sel["team"] == g["away"] else score[1])
+    margin = None if not score else (score[0] - score[1]) * (1 if sel["team"] == g["away"] else -1)
+    return f"{sport}|Picked team's margin", proj, margin
+
+
+def _local_path(text) -> bool:
+    """A grade source that is a file on the grading machine says nothing to a reader and names a local folder."""
+    return bool(re.match(r"^\s*(?:[A-Za-z]:[\\/]|/(?:tmp|home|Users|c)/)", str(text or "")))
+
+
+def _bet_row(e, state, history) -> dict:
+    r = result(e)
+    row = dict(id=e["id"], kind=e["kind"], agent=agent_of(e), day=e["slate_date"],
+               result="pending" if r == "open" else r, stance=e.get("stance"), status=e.get("status"),
+               conditions=_conditions(e), reason=e.get("reason"), against=e.get("counterargument"),
+               falsifier=e.get("falsifier"), correlation=e.get("correlation_note"), logged=e.get("created_at"),
+               voided=(e.get("voided") or {}).get("reason"),
+               factors=[dict(factor=f.get("factor"), kind=f.get("kind"), points=f.get("points"),
+                             weight=f.get("weight"), n=f.get("n")) for f in e.get("factors") or []],
+               sources=[dict(ref=x.get("ref"), as_of=x.get("as_of")) for x in e.get("evidence") or []
+                        if isinstance(x, dict)],
+               data_note=e.get("data_note"),
+               reviews=[dict(at=x.get("at"), action=x.get("action"), reason=x.get("reason"))
+                        for x in e.get("reviews") or []])
+    if e["kind"] == "parlay":
+        legs = [state[i] for i in e["legs"] if i in state]
+        games = {f"{x['game']['away']} at {x['game']['home']}" for x in legs}
+        row.update(sports=sorted({x["sport"].upper() for x in legs}), name=f"{len(e['legs'])}-leg parlay",
+                   pick=" · ".join(" ".join(_bet_label(x)).replace(" · ", " ") for x in legs),
+                   game=games.pop() if len(games) == 1 else "Multiple games", market="Parlays",
+                   legs=[dict(id=x["id"], name=_bet_label(x)[0], pick=_bet_label(x)[1],
+                              game=f"{x['game']['away']} at {x['game']['home']}",
+                              result=(lambda v: "pending" if v == "open" else v)(result(x))) for x in legs])
+        return row
+    sel, g, proj, s = e["selection"], e["game"], e.get("projection") or {}, e.get("settlement") or {}
+    name, pick = _bet_label(e)
+    key, forecast, actual = _forecast_pair(e)
+    hist, missing = pick_history(e, history)
+    row.update(sports=[e["sport"].upper()], name=name, pick=pick, game=f"{g['away']} at {g['home']}",
+               market=f"{e['sport'].upper()} {_MARKET_NAMES[e['market']]}", prop=e["market"] == "player_prop",
+               line=sel.get("line"), stat=_stat_label(sel["stat"]) if sel.get("stat") else None,
+               fkey=key, forecast=forecast, method=proj.get("method"), actual=actual,
+               actual_text=None if s.get("actual") is None else str(s["actual"]),
+               result_source=None if _local_path(s.get("source")) else s.get("source"), history=hist, history_missing=missing)
+    return row
+
+
+def dashboard_data(state, runs=None, history=None) -> dict:
+    """Everything the dashboard draws, as plain JSON. Every value comes from the ledger or the game logs
+    supplied with --history. Entries without a Claude or GPT author are listed under issues, not drawn."""
+    now = datetime.now(ET)
+    rows = [_bet_row(e, state, history) for e in state.values() if agent_of(e)]
+    return dict(generated=now.strftime("%b %d, %Y %I:%M %p ET").replace(" 0", " "), today=now.date().isoformat(),
+                agents=[dict(key=a, name=NAMES[a]) for a in AGENTS], bets=rows,
+                first_day=min((r["day"] for r in rows), default=None), issues=data_issues(state))
 
 
 TEMPLATE = Path(__file__).resolve().with_name("dashboard_template.html")
@@ -541,9 +637,10 @@ def _latest_et(stamps) -> str | None:
     return best.strftime("%b %d, %Y %I:%M %p ET").replace(" 0", " ") if best else None
 
 
-def dashboard_meta(state) -> dict:
-    """Build revision and data cutoff, kept apart from the build time in dashboard_data()["generated"]."""
-    return dict(revision=build_revision(),
+def dashboard_meta(state, attributed=()) -> dict:
+    """Build revision and data cutoff, kept apart from the build time in dashboard_data()["generated"].
+    `attributed` lists authors set in memory for this build with --attribute (the ledger is unchanged)."""
+    return dict(revision=build_revision(), attributed=list(attributed),
                 logged_through=_latest_et(e.get("created_at") for e in state.values() if e.get("created_at")),
                 graded_through=_latest_et((e.get("settlement") or {}).get("graded_at") for e in state.values()
                                           if (e.get("settlement") or {}).get("graded_at")))
@@ -566,8 +663,8 @@ def render_dashboard(data: dict, meta: dict) -> str:
     return page.replace("__DASH_META__", _embed(meta)).replace("__DASH_DATA__", _embed(data))
 
 
-def dashboard(state, runs=None) -> str:
-    return render_dashboard(dashboard_data(state, runs), dashboard_meta(state))
+def dashboard(state, runs=None, history=None, attributed=()) -> str:
+    return render_dashboard(dashboard_data(state, runs, history), dashboard_meta(state, attributed))
 
 
 def main(argv=None) -> int:
@@ -576,21 +673,35 @@ def main(argv=None) -> int:
     ap.add_argument("view", choices=("brief", "recap", "dashboard"))
     ap.add_argument("--date", help="Slate date (default: today ET for brief, yesterday ET for recap)")
     ap.add_argument("--out", required=True, help="Output folder (outside this public repo)")
+    ap.add_argument("--history", action="append", default=[], metavar="SPORT=PATH",
+                    help="dashboard: game logs from nba_game_logs.py / nfl_game_logs.py (nba=... or nfl=...); "
+                         "only games finished before each pick was logged are shown; repeatable")
+    ap.add_argument("--attribute", action="append", default=[], metavar="ID=AGENT",
+                    help="Credit an entry with no recorded author to claude or gpt, in memory for this run only; "
+                         "the ledger is not changed; repeatable")
     args = ap.parse_args(argv)
     state, out = load(args.ledger), Path(args.out)
+    overrides = {}
+    for item in args.attribute:
+        eid, sep, agent = item.partition("=")
+        if not sep or not eid:
+            ap.error("--attribute wants ID=AGENT")
+        if overrides.get(eid, agent) != agent:
+            ap.error(f"--attribute names {eid} twice with different agents")
+        overrides[eid] = agent
+    attributed = apply_attribution(state, overrides)
     rp = bl.runs_path(bl.ledger_path(args.ledger))
     runs = bl.read_runs(bl.ledger_path(args.ledger)) if rp.exists() else None
     out.mkdir(parents=True, exist_ok=True)
     if args.view == "brief":
         day = args.date or today_et()
         (out / "brief.md").write_text(brief(state, day, runs), encoding="utf-8")
-        svg = cushion_svg(state, sorted(singles(state, day), key=lambda e: (agent_of(e), e["sport"])),
+        svg = cushion_svg(state, sorted(singles(state, day), key=lambda e: (agent_of(e) or "", e["sport"])),
                           f"{day}: projection vs line, both agents")
         if svg:
             (out / "brief-chart.svg").write_text(svg, encoding="utf-8")
         print(json.dumps({a: len(singles(state, day, a)) for a in agents(state, day)} | {"date": day, "chart": bool(svg)}))
     elif args.view == "recap":
-        from datetime import timedelta
         day = args.date or (datetime.now(ET).date() - timedelta(days=1)).isoformat()
         text, misses = recap(state, day)
         (out / "recap.md").write_text(text, encoding="utf-8")
@@ -601,8 +712,10 @@ def main(argv=None) -> int:
         print(json.dumps({"date": day, "misses": len(misses),
                           "open": sum(result(e) == "open" for e in singles(state, day))}))
     else:
-        (out / "dashboard.html").write_text(dashboard(state, runs), encoding="utf-8")
-        print(json.dumps({"days": len({e['slate_date'] for e in state.values()})}))
+        page = dashboard(state, runs, load_history(args.history), attributed)
+        (out / "dashboard.html").write_text(page, encoding="utf-8")
+        print(json.dumps({"days": len({e['slate_date'] for e in state.values()}), "attributed": len(attributed),
+                          "issues": len(data_issues(state))}))
     return 0
 
 

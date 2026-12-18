@@ -203,7 +203,8 @@ python shared/bet_ledger.py report --markdown ledger_report.md
   fast-forward, regenerate REPORT.md, commit only the ledger and report, and push automatically.
   Retry a failed push with the same board. Stop on divergence or dirty ledger files for review.
   The report leads with prediction accuracy. Numeric prop errors stay separate by stat.
-  Untagged historical records remain unattributed. Exact-line comparisons cover singles only.
+  An entry logged without an agent is credited with `bet_ledger.py attribute --entry ID --agent
+  claude|gpt --reason ...`, which fills only a missing author and keeps the id and grade. Exact-line comparisons cover singles only.
   A consensus pair counts once in comparisons and twice in combined recommendation totals.
 - **Log every call in the same turn it is given.** Every pick, lean, conditional pick and
   watchlist idea given in answer to any prompt goes into the ledger before the reply is sent; a

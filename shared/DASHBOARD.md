@@ -15,23 +15,29 @@ How it is produced, scheduled and published lives in `shared/DAILY.md` ("Readabl
 
 ## Implemented
 
-- **Picks scorecard header:** generated time, the cutoff and the open-picks line, with KPI tiles
-  and an agent filter (Claude, GPT or both).
-- **Performance:** cumulative hit rate, daily record, hit rate by market, and projection vs result.
-- **Latest results:** the newest graded picks.
-- **Projection accuracy:** numeric projections against actuals, by stat.
-- **Picks by day:** a compact day strip above one table, grouped by game: pick (stance, conditional
-  and watchlist tags), line, projection, actual, a small bar for the projection past the line with
-  the result dot, and the result. Each row opens by default to its reasoning, counterargument and
-  what would change the view; a row's chevron and "Hide all reasoning" fold them, and a link from a
-  chart or the open-picks line opens the row it lands on. Projections show one decimal on screen.
-  The daily chart shows only the latest slates that fit; the table keeps the full history.
-- **Factors:** hit rate by the factor kind and direction each pick cited, with sample sizes (a log, not a rate).
-- **Charts** are inline SVG with no scripts loaded from elsewhere; only the fonts are fetched, with
-  system fonts as the fallback. Layout adapts from phone to desktop width, in light and dark.
-- **Chart convention:** cushion is the projection (or the actual) beyond the line on the side
-  picked; props and totals as a percent of the line, spreads in points. No prices, edges or
-  stake sizes.
+Four pages share one set of filters (last 7, 14 or 30 days or all dates; sport; Claude, GPT or both).
+Only Claude and GPT appear: an entry with no author is listed in a data-issue banner by id until it is
+credited (`bet_ledger.py attribute`), never drawn under a third category.
+
+- **Overview:** win rate with the decided count, won, lost and pending (pushes and voids beside them),
+  a daily wins-up, losses-down chart whose days open that slate in Picks by day or in the Ledger,
+  record by agent, recent form (last 7 days against the 7 before, when the ledger covers them) and
+  hit rate by market with W-L, n and pending.
+- **Picks by day:** one slate at a time. Each pick folds to its name, side and market, its agent and
+  result, and keeps any "Only if" condition visible. Opened, it shows the line, forecast and actual
+  (final score for game bets, legs for parlays); for a prop, the player's last 5, last 10 and
+  home-or-road games this season with n and the last five games as bars against the line, counting
+  only games finished before the pick was logged (from `--history`; otherwise "Recent history
+  unavailable" with the reason). Then the pick's Why, What could go against it and What would change
+  the pick, verbatim with their paragraphs; **Factors and sources** (each logged factor with its
+  direction, weight and n, and each cited source with its time); and the record (projection method,
+  stance, logged time, reviews, grade source).
+- **Ledger:** slate date, bet (name and side), matchup, agent and result, ten to a page, with a result
+  filter. No lines, prices, ROI or EV.
+- **Forecasts:** forecast against actual by stat with MAE, bias (actual minus forecast) and n; each
+  row opens its exact pick in Picks by day. Actual zeros are kept.
+- **Charts** are inline SVG with no scripts loaded from elsewhere; only the fonts are fetched. Layout
+  adapts from 320 px phones to desktop, in light and dark.
 - **Morning recap and evening brief** use the same generator and the same ledger.
 
 ## Roadmap: Now, Next, Later
