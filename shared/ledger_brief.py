@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import re
 import sys
 from collections import defaultdict
 from datetime import datetime
@@ -133,13 +134,40 @@ def runs_on(runs, day, agent):
             and datetime.fromisoformat(r["at"]).astimezone(ET).date().isoformat() == day]
 
 
+def _short_error(text: str) -> str:
+    """Reduce a raw CLI/JSON error to its human message (e.g. a usage-limit notice)."""
+    m = re.search(r'"result"\s*:\s*"([^"]{3,200})"', text or "") or re.search(r'"api_error"\s*:\s*"([^"]+)"', text or "")
+    text = m.group(1) if m else (text or "")
+    return text if len(text) <= 160 else text[:157] + "..."
+
+
+def _runs_text(runs) -> str:
+    """Runs in time order; consecutive failures with the same error collapse into one line."""
+    out, i = [], 0
+    while i < len(runs):
+        r = runs[i]
+        if r["status"] != "failed":
+            out.append(_run_line(r))
+            i += 1
+            continue
+        msg, j = _short_error(r.get("summary", "")), i
+        while j + 1 < len(runs) and runs[j + 1]["status"] == "failed" and _short_error(runs[j + 1].get("summary", "")) == msg:
+            j += 1
+        first, last = (datetime.fromisoformat(x["at"]).astimezone(ET).strftime("%I:%M %p").lstrip("0") for x in (r, runs[j]))
+        when = first if i == j else f"{j - i + 1} failed runs {first} to {last}"
+        out.append(f"{when} ET failed: {msg}" if i != j else f"{first} ET {(r.get('sport') or '').upper()} failed: {msg}")
+        i = j + 1
+    return "; ".join(out)
+
+
 def _run_line(r) -> str:
     t = datetime.fromisoformat(r["at"]).astimezone(ET).strftime("%I:%M %p").lstrip("0")
     what = " ".join(x for x in ((r.get("sport") or "").upper(), r.get("stage") or "") if x)
     body = f"{t} ET {what} {r['status']}".replace("  ", " ")
     if r["status"] != "failed":
         body += f", {r.get('added', 0)} added" + (f", {r['reviewed']} reviews" if r.get("reviewed") else "")
-    return body + (f" ({r['summary']})" if r.get("summary") else "") + f" [{r.get('source', '')}]"
+    summary = _short_error(r["summary"]) if r["status"] == "failed" else r.get("summary")
+    return body + (f" ({summary})" if summary else "") + f" [{r.get('source', '')}]"
 
 
 def no_picks_text(name, day, runs) -> str:
@@ -151,7 +179,7 @@ def no_picks_text(name, day, runs) -> str:
                 "(PC asleep or offline, task disabled, or picks not requested).")
     failed = sum(r["status"] == "failed" for r in runs)
     return (f"No {name} picks are logged for {day}. {len(runs)} run(s) recorded" + (f", {failed} failed" if failed else "")
-            + ": " + "; ".join(_run_line(r) for r in runs))
+            + ": " + _runs_text(runs))
 
 
 def brief(state, day, runs=None) -> str:
@@ -173,7 +201,7 @@ def brief(state, day, runs=None) -> str:
             lines += [no_picks_text(NAMES[a], day, today_runs), ""]
             continue
         if today_runs:
-            lines += ["Runs: " + "; ".join(_run_line(r) for r in today_runs), ""]
+            lines += ["Runs: " + _runs_text(today_runs), ""]
         for e in es:
             block = _pick_block(e, state)
             if e["id"] in rel:
@@ -469,7 +497,7 @@ def dashboard(state, runs=None) -> str:
                 parts.append(f"<p class='muted'>{_esc(no_picks_text(NAMES[a], d, day_runs))}</p></div>")
                 continue
             if day_runs:
-                parts.append(f"<p class='muted'>Runs: {_esc('; '.join(_run_line(r) for r in day_runs))}</p>")
+                parts.append(f"<p class='muted'>Runs: {_esc(_runs_text(day_runs))}</p>")
             svg = cushion_svg(state, es, f"{NAMES[a]} {d}: projection and actual vs line")
             if svg:
                 parts.append(f"<div class='chart'>{svg}</div>")
