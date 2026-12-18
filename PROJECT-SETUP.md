@@ -72,7 +72,7 @@ Talking to me
 
 Data and tools
 - Fresh sandbox: pip install -r nba_reasoning_engine/requirements.txt.
-- NBA analysis: run nba_reasoning_engine/update_nba_data.py first (raw data is not in git), then nba_game_logs.py and ../shared/prop_research.py.
+- NBA analysis: run nba_reasoning_engine/update_nba_data.py first (raw data is not in git; in the cloud, where nba_api is blocked, run fetch_espn_game_logs.py for game logs), then nba_game_logs.py and ../shared/prop_research.py.
 - NFL analysis: refresh the nflverse captures if they predate the latest completed games, then nfl_game_logs.py and ../shared/prop_research.py.
 - Free sources only: nba_api, nflverse, public web pages and web search. No paid APIs or subscriptions.
 - A tool built for one sport needs a counterpart for the other, or it goes in shared/.

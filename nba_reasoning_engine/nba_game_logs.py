@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
+import hashlib
 import json
 from pathlib import Path
 
@@ -89,16 +90,43 @@ def load_schedules(data_root: Path) -> dict[str, dict]:
             for g in day.get("games", []):
                 if not g.get("gameDateTimeUTC"):
                     continue
-                tip = datetime.fromisoformat(g["gameDateTimeUTC"].replace("Z", "+00:00"))
+                try:
+                    tip = datetime.fromisoformat(g["gameDateTimeUTC"].replace("Z", "+00:00"))
+                    home = g["homeTeam"]["teamTricode"]
+                    away = g["awayTeam"]["teamTricode"]
+                except (ValueError, KeyError, TypeError, AttributeError):
+                    continue
                 national = (g.get("broadcasters") or {}).get("nationalBroadcasters")
                 out[str(g["gameId"])] = dict(
                     tip_utc=tip, national_tv=None if national is None else bool(national),
-                    neutral=bool(g.get("isNeutral")), home=g["homeTeam"]["teamTricode"],
-                    away=g["awayTeam"]["teamTricode"], source=path.as_posix())
+                    neutral=bool(g.get("isNeutral")), home=home,
+                    away=away, source=path.as_posix())
     return out
 
 
+def espn_source(season_dir: Path, files) -> dict | None:
+    """espn_source.json from fetch_espn_game_logs.py, only while the log files are still the
+    ones it wrote (update_nba_data.py rewrites them; then the file no longer describes them)."""
+    try:
+        doc = json.loads((season_dir / "espn_source.json").read_text(encoding="utf-8"))
+        if not doc.get("seasons"):
+            return None
+        written = {s["log_file"]: s["log_sha256"] for s in doc["seasons"]}
+        for f in files:
+            if hashlib.sha256(f.read_bytes()).hexdigest() != written.get(f.name):
+                return None
+        return doc
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
 def _fetched_at(season_dir: Path, files) -> str:
+    source = espn_source(season_dir, files)
+    if source:
+        try:
+            return datetime.fromisoformat(source["fetched_at"]).isoformat()
+        except (ValueError, KeyError, TypeError):
+            pass
     state = season_dir / "state.json"
     if state.exists():
         try:
@@ -109,6 +137,17 @@ def _fetched_at(season_dir: Path, files) -> str:
             pass
     newest = max(f.stat().st_mtime for f in files)
     return datetime.fromtimestamp(newest, timezone.utc).isoformat()
+
+
+def source_labels(season_dir: Path, files) -> dict:
+    names = ", ".join(f.name for f in files)
+    source = espn_source(season_dir, files)
+    if source:
+        latest = max(s["latest_game_date"] for s in source["seasons"])
+        return dict(source_ref=f"{source['source']} ({names}) written by fetch_espn_game_logs.py; "
+                               f"latest game {latest}; ESPN ids, whole-minute MIN",
+                    source_note="box-score line from ESPN via sportsdataverse-data releases")
+    return dict(source_ref=f"nba_api league game logs ({names}) written by update_nba_data.py")
 
 
 def find_player(rows, name: str) -> tuple[int, str]:
@@ -138,17 +177,22 @@ def _matchup(row):
 # --------------------------------------------------------------------------------------
 
 def build_logs(logs: dict[str, list[dict]], selectors, *, teammates=(), date_tags=None,
-               next_date=None, schedules=None, as_of=None, source_ref="nba_api game logs"):
+               next_date=None, schedules=None, as_of=None, source_ref="nba_api game logs",
+               source_note="box-score line from nba_api LeagueGameLog"):
     schedules = schedules or {}
     date_tags = date_tags or {}
     rows = [dict(r, _season=season) for season, rs in logs.items() for r in rs]
     team_points = defaultdict(float)
+    final_points = {}
     team_games = defaultdict(set)              # (season, team) -> {(date, game_id)}
     present = defaultdict(set)                 # player_id -> {(game_id, team)}
     on_team = defaultdict(set)                 # player_id -> {(season, team)}
     for r in rows:
         team, gid = r["TEAM_ABBREVIATION"], str(r["GAME_ID"])
-        team_points[(gid, team)] += float(r.get("PTS") or 0)
+        if r.get("TEAM_SCORE") is not None:    # ESPN rows carry the final, even if a player row is missing
+            final_points[(gid, team)] = float(r["TEAM_SCORE"])
+        else:
+            team_points[(gid, team)] += float(r.get("PTS") or 0)
         team_games[(r["_season"], team)].add((r["GAME_DATE"][:10], gid))
         if minutes(r.get("MIN")) > 0:
             present[r["PLAYER_ID"]].add((gid, team))
@@ -189,8 +233,9 @@ def build_logs(logs: dict[str, list[dict]], selectors, *, teammates=(), date_tag
             else:
                 completed = datetime.fromisoformat(day).replace(tzinfo=timezone.utc) + timedelta(hours=33)
                 tip_et = None
-            pts_for = team_points[(gid, team)]
-            pts_against = team_points.get((gid, opponent)) if opponent else None
+            pts_for = final_points.get((gid, team), team_points[(gid, team)])
+            pts_against = (final_points.get((gid, opponent), team_points.get((gid, opponent)))
+                           if opponent else None)
             days = rest.get((gid, team))
             context = dict(team=team, opponent=opponent, venue=venue, result=r.get("WL") or None,
                            team_points=int(pts_for),
@@ -214,7 +259,7 @@ def build_logs(logs: dict[str, list[dict]], selectors, *, teammates=(), date_tag
                               role=team, stats=stats, context=context,
                               participated=stats["minutes"] > 0,
                               evidence=dict(ref=source_ref, kind="observed", as_of=as_of,
-                                            note=f"{pname} ({pid}); box-score line from nba_api LeagueGameLog")))
+                                            note=f"{pname} ({pid}); {source_note}")))
         gaps = []
         stints = []  # [(season, team), first day, first day of the next stint or None]
         for r in mine:
@@ -274,8 +319,7 @@ def main(argv=None):
     as_of = _fetched_at(season_dir, files)
     players = build_logs(logs, args.player, teammates=args.teammate, date_tags=date_tags,
                          next_date=args.next_date, schedules=load_schedules(DATA_ROOT), as_of=as_of,
-                         source_ref=f"nba_api league game logs ({', '.join(f.name for f in files)}) "
-                                    "written by update_nba_data.py")
+                         **source_labels(season_dir, files))
     result = dict(tool_version=TOOL_VERSION, sport="NBA", generated_at=datetime.now(timezone.utc).isoformat(),
                   seasons=sorted(logs), sources=[dict(path=f.as_posix(), retrieved_at=as_of) for f in files],
                   players=players,

@@ -36,7 +36,7 @@ TEMPLATE = Path(__file__).resolve().with_name("prop_lab_template.html")
 SLOT = "__LAB_DATA__"
 MAX_LEGS = 6
 STALE_HOURS = {"NBA": 36, "NFL": 8 * 24}
-SOURCE_LABEL = {"NBA": "nba_api league game logs", "NFL": "nflverse play-by-play and schedule"}
+SOURCE_LABEL = {"NBA": "NBA game logs", "NFL": "nflverse play-by-play and schedule"}  # when games name no source
 BUILDER = {"NBA": "nba_game_logs.py", "NFL": "nfl_game_logs.py"}
 GAP_REASON = {"NBA": "dnp", "NFL": "unconfirmed"}
 STAT_ORDER = {
@@ -194,7 +194,11 @@ def load_players(docs: list[dict], *, sport: str | None = None, seasons=None):
     wanted = None if not seasons else {str(s) for s in seasons}
     players, unresolved, games, inputs, filtered = {}, {}, {}, [], 0
     for doc in docs:
-        inputs.append(dict(builder=BUILDER[sport], tool_version=doc.get("tool_version"),
+        # The builders name the feed at the start of each game's evidence ref, e.g. "nba_api league
+        # game logs (files) written by ..." or "ESPN player box scores via ... (files) ...".
+        feeds = sorted({str((g.get("evidence") or {}).get("ref") or "").split(" (", 1)[0].strip()
+                        for e in (doc.get("players") or {}).values() for g in e.get("games") or []} - {""})
+        inputs.append(dict(builder=BUILDER[sport], feeds=feeds, tool_version=doc.get("tool_version"),
                            generated_at=doc.get("generated_at"), seasons=doc.get("seasons") or [],
                            sources=[dict(label=str(s.get("path") or "").replace("\\", "/").rsplit("/", 1)[-1],
                                          retrieved_at=s.get("retrieved_at")) for s in doc.get("sources") or []]))
@@ -313,7 +317,8 @@ def build_snapshot(docs: list[dict], legs: list[dict], *, sport=None, seasons=No
     snapshot = dict(
         lab_version=LAB_VERSION, sport=sport, title=title or None,
         built_at=now.isoformat(timespec="seconds").replace("+00:00", "Z"),
-        source_label=SOURCE_LABEL[sport], inputs=inputs,
+        source_label="; ".join(dict.fromkeys(f for i in inputs for f in i["feeds"])) or SOURCE_LABEL[sport],
+        inputs=inputs,
         freshness=dict(retrieved_at=None if retrieved is None else retrieved.isoformat(timespec="seconds"),
                        completed_through=max((r["date"] for r in played), default=None),
                        age_hours=age, threshold_hours=STALE_HOURS[sport],

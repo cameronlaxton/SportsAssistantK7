@@ -339,6 +339,19 @@ def test_game_date_is_the_eastern_game_day():
     assert pl.game_date("2026-10-01T22:00:00+00:00") == "2026-10-01"     # 2 PM ET kickoff + 4 h (daylight time)
 
 
+def test_source_label_comes_from_the_builder_evidence():
+    assert snapshot()["source_label"] == "fictional fixture"
+    doc = nba_doc()
+    for entry in doc["players"].values():
+        for g in entry["games"]:
+            g["evidence"]["ref"] = ("ESPN player box scores via sportsdataverse-data releases (game_logs_2026-27.json) "
+                                    "written by fetch_espn_game_logs.py")
+    snap = snapshot(doc)
+    assert snap["source_label"] == "ESPN player box scores via sportsdataverse-data releases"
+    assert snap["inputs"][0]["feeds"] == [snap["source_label"]]
+    assert "fetch_espn" not in json.dumps(snap)
+
+
 def test_freshness_status():
     assert snapshot()["freshness"]["status"] == "current"
     stale = snapshot(nba_doc(retrieved="2026-12-10T12:00:00+00:00"))["freshness"]
