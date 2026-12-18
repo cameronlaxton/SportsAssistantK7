@@ -35,6 +35,7 @@ import csv
 import hashlib
 import io
 import json
+import math
 import sys
 import time
 import urllib.error
@@ -101,7 +102,13 @@ def _read(raw: bytes) -> list[Record]:
 
 
 def _num(value: str | None) -> float | None:
-    return None if value in (None, "") else float(value)
+    if value is None:
+        return None
+    s = value.strip()
+    if not s or s.upper() in ("NA", "NAN", "NULL", "NONE"):
+        return None
+    n = float(s)
+    return n if math.isfinite(n) else None
 
 
 def _int(value: str | None) -> int | None:
@@ -126,17 +133,20 @@ def build_rows(raw: bytes, season: str) -> tuple[list[Record], list[str]]:
     for r in _read(raw):
         if r["season_type"] != REGULAR_SEASON:
             continue
+        team, opp = tricode(r["team_abbreviation"]), tricode(r["opponent_team_abbreviation"])
+        if team not in NBA_TEAMS or opp not in NBA_TEAMS:
+            continue
         key = (r["game_id"], r["team_id"])
         score = _int(r["team_score"])
         if score is not None:
             final_score[key] = score
         if _flag(r["did_not_play"]) or (_num(r["minutes"]) or 0) <= 0:
             continue
-        if not r["athlete_id"]:
+        player_id, team_id = _int(r["athlete_id"]), _int(r["team_id"])
+        if player_id is None:
             skipped_no_id += 1
             continue
-        team, opp = tricode(r["team_abbreviation"]), tricode(r["opponent_team_abbreviation"])
-        if team not in NBA_TEAMS or opp not in NBA_TEAMS:
+        if team_id is None:
             continue
         home = r["home_away"] == "home"
         pts, reb, ast = _int(r["points"]), _int(r["rebounds"]), _int(r["assists"])
@@ -144,8 +154,8 @@ def build_rows(raw: bytes, season: str) -> tuple[list[Record], list[str]]:
         tens = sum(1 for v in (pts, reb, ast, stl, blk) if (v or 0) >= 10)
         kept_points[key] = kept_points.get(key, 0) + (pts or 0)
         rows.append({
-            "SEASON_YEAR": season, "PLAYER_ID": int(float(r["athlete_id"])),
-            "PLAYER_NAME": r["athlete_display_name"], "TEAM_ID": int(r["team_id"]),
+            "SEASON_YEAR": season, "PLAYER_ID": player_id,
+            "PLAYER_NAME": r["athlete_display_name"], "TEAM_ID": team_id,
             "TEAM_ABBREVIATION": team, "GAME_ID": r["game_id"],
             "GAME_DATE": f"{r['game_date'][:10]}T00:00:00",
             "MATCHUP": f"{team} vs. {opp}" if home else f"{team} @ {opp}",
@@ -176,11 +186,17 @@ def build_schedule(raw: bytes) -> dict:
     by_day: dict[str, list[Record]] = {}
     for r in _read(raw):
         home, away = tricode(r["home_abbreviation"]), tricode(r["away_abbreviation"])
-        if not r["start_date"] or home not in NBA_TEAMS or away not in NBA_TEAMS:
+        start = (r.get("start_date") or "").strip()
+        if not start or start.upper() == "NA" or home not in NBA_TEAMS or away not in NBA_TEAMS:
             continue
-        national = [r["broadcast"]] if r["broadcast"] else []
+        try:
+            datetime.fromisoformat(start.replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        broadcast = (r.get("broadcast") or "").strip()
+        national = [broadcast] if broadcast and broadcast.upper() != "NA" else []
         by_day.setdefault(r["game_date"][:10], []).append({
-            "gameId": r["game_id"], "gameDateTimeUTC": r["start_date"],
+            "gameId": r["game_id"], "gameDateTimeUTC": start,
             "isNeutral": _flag(r["neutral_site"]),
             "broadcasters": {"nationalBroadcasters": national},
             "homeTeam": {"teamTricode": home}, "awayTeam": {"teamTricode": away},

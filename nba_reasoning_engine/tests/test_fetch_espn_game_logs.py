@@ -123,3 +123,37 @@ def test_provenance_ignored_once_logs_are_rewritten(tmp_path, monkeypatch):
 def test_season_naming():
     assert fx.espn_year("2026-27") == 2027 and fx.previous_season("2026-27") == "2025-26"
     assert fx.tricode("UTAH") == "UTA" and fx.tricode("BOS") == "BOS"
+
+
+def test_na_values_and_non_nba_rows_handled_safely(tmp_path):
+    csv_rows = [
+        box(team_id="11.0", steals="NA", plus_minus="NaN"),
+        box(game_id="9", athlete_id="", team_abbreviation="WORLD", opponent_team_abbreviation="STARS"),
+    ]
+    rows, warnings = fx.build_rows(to_csv(BOX_COLS, csv_rows), "2026-27")
+    assert len(rows) == 1 and rows[0]["TEAM_ID"] == 11 and rows[0]["STL"] is None and rows[0]["PLUS_MINUS"] is None
+    assert not any("no ESPN player id" in w for w in warnings)
+
+    sched = fx.build_schedule(to_csv(SCHED_COLS, [
+        dict(game_id="1", game_date="2026-11-01", start_date="2026-11-02T00:30Z", neutral_site="False",
+             broadcast="NA", home_abbreviation="NY", away_abbreviation="SA", type_abbreviation="STD"),
+        dict(game_id="2", game_date="2026-11-02", start_date="NA", neutral_site="False",
+             broadcast="ESPN", home_abbreviation="NY", away_abbreviation="SA", type_abbreviation="STD"),
+    ]))
+    games = [g for day in sched["leagueSchedule"]["gameDates"] for g in day["games"]]
+    assert [g["gameId"] for g in games] == ["1"]
+    assert games[0]["broadcasters"]["nationalBroadcasters"] == []
+
+    bad_sched = tmp_path / "2026-27" / "raw" / "espn" / "schedule.json"
+    bad_sched.parent.mkdir(parents=True)
+    sched["leagueSchedule"]["gameDates"][0]["games"].append({
+        "gameId": "99", "gameDateTimeUTC": "not-a-date", "homeTeam": {"teamTricode": "NYK"}, "awayTeam": {"teamTricode": "SAS"},
+    })
+    bad_sched.write_text(json.dumps(sched), encoding="utf-8")
+    assert list(gl.load_schedules(tmp_path)) == ["1"]
+
+    season_dir = tmp_path / "2026-27"
+    log = season_dir / "game_logs_2026-27.json"
+    log.write_text("[]", encoding="utf-8")
+    (season_dir / "espn_source.json").write_text(json.dumps({"seasons": []}), encoding="utf-8")
+    assert gl.espn_source(season_dir, [log]) is None

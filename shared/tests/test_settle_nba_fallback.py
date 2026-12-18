@@ -85,3 +85,34 @@ def test_download_failure_keeps_pc_logs_and_notes_it(data_root):
         raise SystemExit("error: HTTP 503")
     _, _, source, notes = sl.nba_inputs(entries(), fetcher=down)
     assert source.startswith("nba_api") and any("fallback unavailable" in n for n in notes)
+
+
+def test_missing_older_season_uses_espn_without_dropping_fresh_season(data_root):
+    pc_logs(data_root, "2026-12-16")
+    seen_urls = []
+    def fetch_old(url):
+        seen_urls.append(url)
+        return box_csv("2026-04-10")
+    mixed = entries("2026-04-10") + entries("2026-12-16")
+    _, scores, source, notes = sl.nba_inputs(mixed, fetcher=fetch_old)
+    assert len(seen_urls) == 1 and "player_box_2026.csv" in seen_urls[0]
+    assert "2026-04-10:BOS@IND" in scores and "nba_api league game logs" in source and "ESPN player box scores" in source
+    assert any("missing" in n and "2026-04-10" in n for n in notes)
+
+
+def test_team_score_ignores_missing_player_pts(data_root):
+    out = io.StringIO()
+    w = csv.DictWriter(out, fieldnames=COLS, restval="", extrasaction="ignore")
+    w.writeheader()
+    w.writerows([
+        dict(game_id="8", season_type="2", game_date="2026-12-16", athlete_id="1", athlete_display_name="Fiction Al",
+             team_id="1", team_abbreviation="IND", opponent_team_abbreviation="BOS", home_away="home",
+             team_winner="True", team_score="112", minutes="30", points="", rebounds="5", assists="3",
+             did_not_play="False"),
+        dict(game_id="8", season_type="2", game_date="2026-12-16", athlete_id="2", athlete_display_name="Other Bo",
+             team_id="2", team_abbreviation="BOS", opponent_team_abbreviation="IND", home_away="away",
+             team_winner="False", team_score="105", minutes="30", points="30", rebounds="5", assists="3",
+             did_not_play="False"),
+    ])
+    _, scores, _, _ = sl.nba_inputs(entries(), fetcher=lambda url: out.getvalue().encode())
+    assert scores == {"2026-12-16:BOS@IND": (105, 112)}
