@@ -57,7 +57,7 @@ credentials. The installer does not buy credits or configure a paid fallback.
 
 ## Schedule and semantics
 
-- K7-grading at 09:47, 11:47 and 14:47 Eastern (off the 5-minute prediction ticks; it waits up to 25 minutes for a running prediction to release the lock). Both tasks run pythonw.exe from the same environment, so no console window appears; every git, claude, codex and Python child is started with CREATE_NO_WINDOW so none of them opens one either. All open singles through yesterday,
+- K7-grading at 10:15, 11:47 and 14:47 Eastern (after the 9:00 NBA refresh has returned production to main) (off the 5-minute prediction ticks; it waits up to 25 minutes for a running prediction to release the lock). Both tasks run pythonw.exe from the same environment, so no console window appears; every git, claude, codex and Python child is started with CREATE_NO_WINDOW so none of them opens one either. All open singles through yesterday,
   both agents. NBA requires today's post-09:00 state and logs. The worker compares local
   results to completed ESPN games. NFL uses fresh nflverse schedule/scores and only downloads
   season play-by-play for pending props. Requires END GAME for those props. No profile rebuild.
