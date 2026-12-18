@@ -333,6 +333,38 @@ def test_season_filter_and_gap_seasons():
     assert gap_season == LABEL["D"]
 
 
+def old_games(gid_prefix, days, row=(30, 1, 1)):
+    """2025-26 games for the season-filter tests, completed the night of each March 2026 day."""
+    return [dict(nba_game(f"{gid_prefix}{i:02d}", f"2026-03-{d:02d}", "HCH", "RVR", "home", *row, season="2025-26"))
+            for i, d in enumerate(days)]
+
+
+def test_a_gap_takes_its_season_before_the_season_filter():
+    doc = nba_doc()
+    c = doc["players"]["Forward C"]
+    c["games"] = old_games("00999002", [1, 2]) + c["games"]
+    c["gaps"].append(dict(game_id="0099900299", date="2026-03-05", team="HCH", reason="no game-log row: did not play"))
+    legs = [("Forward C", "points", "10+")]
+    every = snapshot(doc, legs=legs)["players"][2]["gaps"]
+    assert [g["g"] for g in every] == ["NBA:2025-26:0099900299", LABEL["D"]]
+    kept = snapshot(doc, legs=legs, seasons=["2026-27"])
+    assert [g["g"] for g in kept["players"][2]["gaps"]] == [LABEL["D"]]        # the March gap stays out
+    assert kept["filters"]["left_out"] == 3                                     # two games and the gap
+    assert "NBA:2026-27:0099900299" not in kept["games"]
+
+
+def test_a_player_with_no_games_in_the_filter_is_left_out():
+    doc = nba_doc()
+    doc["players"]["Center D"] = dict(ids=[9000004], name="Center D", games=old_games("00999003", [1, 2]),
+                                      gaps=[], upcoming=None, warnings=[])
+    snap = snapshot(doc, seasons=["2026-27"])
+    assert [p["name"] for p in snap["players"]] == ["Forward A", "Guard B", "Forward C"]
+    assert snap["filters"]["players_left_out"] == ["Center D"]
+    assert snapshot(doc)["filters"]["players_left_out"] == []
+    with pytest.raises(pl.SnapshotError, match="Center D has no 'points' values"):
+        snapshot(doc, legs=[("Center D", "points", "10+")], seasons=["2026-27"])
+
+
 def test_game_date_is_the_eastern_game_day():
     assert pl.game_date("2026-12-02T03:30:00+00:00") == "2026-12-01"     # 7:30 PM ET tip + 3 h
     assert pl.game_date("2026-12-02T06:30:00+00:00") == "2026-12-01"     # 10:30 PM ET tip + 3 h
@@ -357,6 +389,24 @@ def test_freshness_status():
     stale = snapshot(nba_doc(retrieved="2026-12-10T12:00:00+00:00"))["freshness"]
     assert stale["status"] == "stale" and stale["age_hours"] == 50.0 and stale["threshold_hours"] == 36
     assert snapshot()["freshness"]["completed_through"] == "2026-12-11"
+
+
+def split_inputs(c_retrieved):
+    ab = {k: ROWS[k] for k in ("Forward A", "Guard B")}
+    return [nba_doc(rows=ab), nba_doc(rows={"Forward C": ROWS["Forward C"]}, retrieved=c_retrieved)]
+
+
+def test_freshness_is_judged_by_the_oldest_input():
+    legs = [leg(*x) for x in START]
+    both = pl.build_snapshot(split_inputs("2026-12-12T10:00:00+00:00"), legs, now=NOW)["freshness"]
+    assert both["status"] == "current" and both["inputs"] == 2 and both["age_hours"] == 4.0
+    old = pl.build_snapshot(split_inputs("2026-12-01T12:00:00+00:00"), legs, now=NOW)
+    f = old["freshness"]
+    assert f["status"] == "stale" and f["age_hours"] == 266.0 and f["retrieved_at"] == "2026-12-01T12:00:00+00:00"
+    assert [i["retrieved_at"] for i in old["inputs"]] == ["2026-12-12T12:00:00+00:00", "2026-12-01T12:00:00+00:00"]
+    assert old["reference"] == snapshot()["reference"]           # splitting the inputs changes no count
+    none = pl.build_snapshot(split_inputs(None), legs, now=NOW)["freshness"]
+    assert none["status"] == "stale" and none["unknown_inputs"] == 1 and none["age_hours"] == 2.0
 
 
 # --------------------------------------------------------------------------------------

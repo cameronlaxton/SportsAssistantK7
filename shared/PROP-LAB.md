@@ -32,7 +32,8 @@ report (windows, situations, projection) still comes from `prop_research.py`.
 `--leg` is `PLAYER:STAT:LINE`. PLAYER is the builder selector, the name (a unique part is
 enough) or the player id. STAT is any stat the builder wrote (`points`, `pra`, `receptions`,
 `receiving_yards` ...). LINE is `N+` (at least N), `oX` (over X) or `uX` (under X). Repeat
-`--logs` for several builder runs of one sport, and `--season` to keep only some seasons.
+`--logs` for several builder runs of one sport, and `--season` to keep only some seasons. A player
+with no games left after `--season` is left out of the lab and named in the header.
 
 The command refuses to write inside a Git working tree unless Git ignores the folder, so labs do
 not end up in commits. It never reads or writes the picks ledger and logs nothing.
@@ -41,7 +42,9 @@ not end up in commits. It never reads or writes the picks ledger and logs nothin
 
 - **Header:** source, seasons, the last completed game, when the logs were retrieved and when the
   lab was built. A chip says **Current**, **Stale input** (logs older than 36 hours for NBA or 8
-  days for NFL when the lab was built) or **Unavailable**.
+  days for NFL when the lab was built) or **Unavailable**. With several `--logs` inputs the oldest
+  one decides: one fresh batch cannot make a stale one look current, and an input with no
+  retrieval time makes the lab stale.
 - **Tiles:** of the games shown, how many cleared every leg, missed one leg, or missed two or more.
   Games where a leg pushed and none missed are counted apart.
 - **Window:** the latest 5, the latest 10 or all shared games.

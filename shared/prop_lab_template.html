@@ -399,17 +399,20 @@ function headerView() {
  $('#sport').textContent = SNAP.sport || '';
  $('#logo').replaceChildren(icon('ball', 24));
  const items = [['Source', SNAP.source_label], [seasons.length > 1 ? 'Seasons' : 'Season', seasons.join(', ')],
-  ['Completed games through', dayText(f.completed_through)], ['Retrieved', etText(f.retrieved_at)], ['Built', etText(SNAP.built_at) + ago(SNAP.built_at)]];
+  ['Completed games through', dayText(f.completed_through)], [f.inputs > 1 ? 'Oldest input retrieved' : 'Retrieved', etText(f.retrieved_at)], ['Built', etText(SNAP.built_at) + ago(SNAP.built_at)]];
  $('#dataline').replaceChildren(...items.map(([k, v]) => h('span', null, `${k} `, h('b', null, v))));
  let chip, msg;
  if (CHECK) { chip = h('span', {class: 'chip c-na'}, 'Unavailable'); msg = CHECK; }
  else if (f.status === 'stale') {
   chip = h('span', {class: 'chip c-stale'}, 'Stale input');
   const lim = f.threshold_hours >= 48 ? `${Math.round(f.threshold_hours / 24)} days` : `${f.threshold_hours} hours`;
-  msg = f.age_hours == null ? 'The inputs carry no retrieval time, so their age is unknown.'
-   : `Game logs were retrieved ${f.age_hours >= 48 ? Math.round(f.age_hours / 24) + ' days' : f.age_hours + ' hours'} before this lab was built; the ${SNAP.sport} limit is ${lim}. Recent games may be missing.`;
+  const many = f.inputs > 1, parts = [];
+  if (f.unknown_inputs) parts.push(many ? `${f.unknown_inputs} of ${f.inputs} game-log inputs carry no retrieval time, so their age is unknown.` : 'The game logs carry no retrieval time, so their age is unknown.');
+  if (f.age_hours != null && f.age_hours > f.threshold_hours) parts.push(`${many ? 'The oldest game-log input was' : 'Game logs were'} retrieved ${f.age_hours >= 48 ? Math.round(f.age_hours / 24) + ' days' : f.age_hours + ' hours'} before this lab was built; the ${SNAP.sport} limit is ${lim}. Recent games may be missing.`);
+  msg = parts.join(' ') || 'The input age could not be confirmed.';
  } else { chip = h('span', {class: 'chip c-ok'}, 'Current'); msg = ''; }
- const filt = `${seasons.length > 1 ? 'Seasons' : 'Season'} ${seasons.join(', ')} · no role filter` + (SNAP.filters && SNAP.filters.left_out ? ` · ${plural(SNAP.filters.left_out, 'game')} outside the season filter` : '');
+ const filt = `${seasons.length > 1 ? 'Seasons' : 'Season'} ${seasons.join(', ')} · no role filter` + (SNAP.filters && SNAP.filters.left_out ? ` · ${plural(SNAP.filters.left_out, 'game')} outside the season filter` : '')
+  + (SNAP.filters && (SNAP.filters.players_left_out || []).length ? ` · left out, no games in this filter: ${SNAP.filters.players_left_out.join(', ')}` : '');
  $('#status').replaceChildren(chip, h('span', null, msg ? `${msg} ` : '', `Filters: ${filt}.`));
  const dark = S.theme ? S.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
  $('#themeb').replaceChildren(icon(dark ? 'sun' : 'moon', 18)); $('#themeb').setAttribute('aria-label', dark ? 'Use light mode' : 'Use dark mode');
@@ -480,7 +483,7 @@ function legCard(c, l, i) {
  return h('article', {class: `card leg${l.locked ? ' locked' : ''}`, 'aria-label': `Leg ${i + 1}: ${p.name}`},
   h('div', {class: 'lh'}, jersey(l.player), h('div', {class: 'who'},
     h('label', {class: 'sr', for: `p${i}`}, `Leg ${i + 1} player`),
-    h('span', {class: 'pick'}, h('select', {id: `p${i}`, 'data-act': 'p', 'data-i': i, 'data-f': `p:${i}`, disabled: dis}, SNAP.players.map(q => h('option', {value: q.key, selected: q.key === l.player}, q.name))), icon('down', 14)),
+    h('span', {class: 'pick'}, h('select', {id: `p${i}`, 'data-act': 'p', 'data-i': i, 'data-f': `p:${i}`, disabled: dis}, SNAP.players.filter(q => q.key === l.player || statsOf(q.key).length).map(q => h('option', {value: q.key, selected: q.key === l.player}, q.name))), icon('down', 14)),
     h('div', {class: 'mk'}, h('label', {class: 'sr', for: `s${i}`}, `Leg ${i + 1} stat`),
      h('select', {id: `s${i}`, 'data-act': 'stat', 'data-i': i, 'data-f': `s:${i}`, disabled: dis}, statsOf(l.player).map(s => h('option', {value: s, selected: s === l.stat}, statLabel(s)))),
      h('label', {class: 'sr', for: `t${i}`}, `Leg ${i + 1} line type`),
@@ -664,7 +667,7 @@ document.addEventListener('change', e => {
  const el = e.target, d = el.dataset;
  if (el.id === 'altsel') { S.alt = +el.value; render(); return; }
  const i = +d.i, l = S.legs[i]; if (!l) return;
- if (d.act === 'p') { S.alt = i; edit(() => { l.player = el.value; const st = statsOf(l.player); if (!st.includes(l.stat)) l.stat = st[0]; l.type = 'at_least'; l.value = defaultLine(l.player, l.stat); }); }
+ if (d.act === 'p') { const st = statsOf(el.value); if (!st.length) { el.value = l.player; return; } S.alt = i; edit(() => { l.player = el.value; if (!st.includes(l.stat)) l.stat = st[0]; l.type = 'at_least'; l.value = defaultLine(l.player, l.stat); }); }
  else if (d.act === 'stat') { S.alt = i; edit(() => { l.stat = el.value; l.type = 'at_least'; l.value = defaultLine(l.player, l.stat); }); }
  else if (d.act === 'type') { S.alt = i; edit(() => convert(l, el.value)); }
  else if (d.act === 'v' || d.act === 'slide') { const v = parseFloat(el.value); if (Number.isFinite(v) && v >= 0) setLine(i, v); else render(); }

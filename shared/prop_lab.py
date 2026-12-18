@@ -211,9 +211,10 @@ def load_players(docs: list[dict], *, sport: str | None = None, seasons=None):
             name = entry.get("name") or selector
             if key in players:
                 raise SnapshotError(f"{name} appears in two inputs; build each player once")
-            records, seen = [], set()
+            records, seen, every = [], set(), []
             for g in entry.get("games") or []:
                 season = g["season"]
+                every.append(dict(date=game_date(g["completed_at"]), season=season))
                 if wanted is not None and str(season) not in wanted:
                     filtered += 1
                     continue
@@ -235,7 +236,9 @@ def load_players(docs: list[dict], *, sport: str | None = None, seasons=None):
                     info["matchup"] = _matchup(team, opp, venue)
             gaps = []
             for gap in entry.get("gaps") or []:
-                season = _season_of_gap(gap["date"], records) if records else None
+                # Infer from every logged game, not only those the season filter kept, so a gap from a
+                # left-out season is not pulled into a kept one.
+                season = _season_of_gap(gap["date"], every) if every else None
                 if season is None or (wanted is not None and str(season) not in wanted):
                     filtered += season is not None
                     continue
@@ -252,7 +255,7 @@ def load_players(docs: list[dict], *, sport: str | None = None, seasons=None):
             records.sort(key=lambda r: (r["date"], r["g"]))
             gaps.sort(key=lambda r: (r["date"], r["g"]))
             latest = [r for r in records if r["played"]] or records
-            players[key] = dict(key=key, selector=selector, name=name, ids=ids,
+            players[key] = dict(key=key, selector=selector, name=name, ids=ids, input=len(inputs) - 1,
                                 team=latest[-1]["team"] if latest else None,
                                 games=records, gaps=gaps, warnings=list(entry.get("warnings") or []))
     return sport, players, unresolved, games, inputs, filtered
@@ -293,15 +296,26 @@ def build_snapshot(docs: list[dict], legs: list[dict], *, sport=None, seasons=No
     included = sorted({r["season"] for p in players.values() for r in p["games"]}, key=str)
     if seasons and not included:
         raise SnapshotError(f"no games in season(s) {', '.join(map(str, seasons))}")
+    # A player with no stat values (for example, no games left after the season filter) cannot be a
+    # leg, so they are left out of the snapshot rather than offered on the page.
+    legged = {leg["player"] for leg in resolved}
+    dropped = sorted(p["name"] for k, p in players.items() if k not in legged and not _stats_of(p))
+    players = {k: p for k, p in players.items() if k in legged or _stats_of(p)}
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
-    stamps = []
+    # Each input is as fresh as its newest source (as the builders stamp it), and the lab is only as
+    # fresh as its oldest contributing input, so one fresh batch cannot hide a stale one.
     for item in inputs:
+        stamps = []
         for s in item["sources"]:
             try:
                 stamps.append(_aware(s["retrieved_at"]))
             except (TypeError, ValueError):
                 pass
-    retrieved = max(stamps) if stamps else None
+        item["retrieved_at"] = max(stamps).isoformat(timespec="seconds") if stamps else None
+    used = [inputs[i] for i in sorted({p["input"] for p in players.values()})]
+    known = [_aware(i["retrieved_at"]) for i in used if i["retrieved_at"]]
+    unknown = len(used) - len(known)
+    retrieved = min(known) if known else None
     age = None if retrieved is None else round((now - retrieved).total_seconds() / 3600, 1)
     played = [r for p in players.values() for r in p["games"] if r["played"]]
     catalog = set().union(*(_stats_of(p) for p in players.values())) if players else set()
@@ -321,12 +335,12 @@ def build_snapshot(docs: list[dict], legs: list[dict], *, sport=None, seasons=No
         inputs=inputs,
         freshness=dict(retrieved_at=None if retrieved is None else retrieved.isoformat(timespec="seconds"),
                        completed_through=max((r["date"] for r in played), default=None),
-                       age_hours=age, threshold_hours=STALE_HOURS[sport],
-                       status="current" if age is not None and age <= STALE_HOURS[sport] else "stale"),
-        filters=dict(seasons=included, left_out=filtered),
+                       age_hours=age, threshold_hours=STALE_HOURS[sport], inputs=len(used), unknown_inputs=unknown,
+                       status="current" if age is not None and not unknown and age <= STALE_HOURS[sport] else "stale"),
+        filters=dict(seasons=included, left_out=filtered, players_left_out=dropped),
         stats={s: dict(**stat_label(s), step=alt_step(s)) for s in stats},
         games=dict(sorted(games.items(), key=lambda kv: (kv[1]["date"], kv[0]))),
-        players=[{k: v for k, v in p.items() if k != "selector"} for p in players.values()],
+        players=[{k: v for k, v in p.items() if k not in ("selector", "input")} for p in players.values()],
         legs=resolved)
     snapshot["reference"] = Lab(snapshot).reference(resolved)
     return snapshot
