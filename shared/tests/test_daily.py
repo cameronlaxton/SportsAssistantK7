@@ -633,3 +633,39 @@ def test_prop_lab_builds_slate_logs_then_page(monkeypatch, tmp_path):
     monkeypatch.setattr(d.subprocess, "run", lambda args, **kw: subprocess.CompletedProcess(args, 1, "", "error: no game"))
     with pytest.raises(RuntimeError, match="nba_game_logs.py exited 1: error: no game"):
         d.prop_lab(AT.date())
+
+def test_predictions_yield_quietly_when_grading_holds_the_lock(monkeypatch, tmp_path, caplog):
+    prediction_worker(monkeypatch, tmp_path, claude="claude.exe")
+    def busy(*a, **kw):
+        raise d.SyncError(f"Ledger busy: {tmp_path / 'worker.lock'}")
+    monkeypatch.setattr(d, "exclusive", busy)
+    assert d.main() == 0
+    assert not [r for r in caplog.records if r.exc_info]
+
+
+def test_dirty_production_is_a_one_line_skip_not_a_traceback(monkeypatch, tmp_path, caplog):
+    prediction_worker(monkeypatch, tmp_path, claude="claude.exe")
+    def busy():
+        raise d.ProductionBusy("Production must be clean and on main")
+    monkeypatch.setattr(d, "guard", busy)
+    assert d.main() == 2
+    assert not [r for r in caplog.records if r.exc_info]
+    assert "next tick retries" in caplog.text
+
+
+def test_incomplete_candidate_is_skipped_not_fatal(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    monkeypatch.setattr(d, "nba_ready", lambda day: None)
+    monkeypatch.setattr(d, "guard", lambda: None)
+    monkeypatch.setattr(d, "matchup_evidence", lambda *a: "")
+    evidence = dict(availability=["x"], markets=["y"], candidates=[
+        dict(player="A", team="AAA", stat="pts", line=20.5, volume_stat="min", volume=None, volume_why="x"),
+        dict(player="B", team="BBB", stat="pts", line=10.5)])
+    asked = []
+    def ask(prompt, agent="claude", **kw):
+        asked.append(prompt)
+        return evidence if len(asked) == 1 else dict(entries=[], reviews=[], summary="none")
+    monkeypatch.setattr(d, "ask", ask)
+    monkeypatch.setattr(d.subprocess, "run", lambda *a, **kw: None)
+    d.analyze("nba", {KEY: GAME}, "initial", AT.date())
+    assert len(asked) == 2  # both bad candidates skipped; the slate still reached the board step

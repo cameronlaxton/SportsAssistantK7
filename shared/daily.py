@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 
 import bet_ledger as bl
 import settle_ledger as settle
-from ledger_io import NO_WINDOW, exclusive, git, replace_bytes, transaction
+from ledger_io import NO_WINDOW, SyncError, exclusive, git, replace_bytes, transaction
 from matchup_evidence import matchup_evidence
 
 ET = ZoneInfo("America/New_York")
@@ -466,8 +466,10 @@ Do not issue recommendations yet."""
         for c in evidence["candidates"]:
             try:
                 results.append((c, research(sport, c, day, folder, Path(tmp))))
-            except (subprocess.SubprocessError, ValueError) as err:
-                audit("predictions", f"Skipping unsupported candidate {err}")
+            except (subprocess.SubprocessError, ValueError, TypeError, KeyError) as err:
+                # A candidate the model left incomplete (for example a null volume) is skipped,
+                # not allowed to fail the whole slate.
+                audit("predictions", f"Skipping unsupported candidate {err!r}")
     board = ask(prompt.split("First collect verified markets")[0] + """
 Use the following data. No prop recommendations without matching successful research.
 Return JSON only with entries (new singles), reviews (one per prior id for final),
@@ -575,9 +577,13 @@ def record_failure(sport, stage, due, err, agent):
         audit("sync", f"Run record not saved: {exc}")
 
 
+class ProductionBusy(ValueError):
+    """Production is on a branch or dirty, usually because the NBA refresh is running."""
+
+
 def guard():
     if git(ROOT, "branch", "--show-current") != "main" or git(ROOT, "status", "--porcelain", "-uno"):
-        raise ValueError("Production must be clean and on main")
+        raise ProductionBusy("Production must be clean and on main")
     head, upstream = git(ROOT, "rev-parse", "HEAD"), git(ROOT, "rev-parse", "origin/main")
     if head != upstream:
         # A fetch after a merge leaves clean production behind its origin/main; catch up
@@ -670,7 +676,14 @@ def main():
                     logging.exception("Prop Lab slate page failed")
                     audit("prop-lab", f"NBA slate {day} not built: {err}")
             return 2 if failed else 0
-    except Exception:
+    except Exception as err:
+        if args.job == "predictions" and isinstance(err, SyncError) and str(err).startswith("Ledger busy"):
+            # Grading holds the lock (up to 30 minutes); the next 5-minute tick retries.
+            logging.warning("Skipped: another worker holds the ledger lock")
+            return 0
+        if isinstance(err, ProductionBusy):
+            logging.warning("Skipped: %s (a refresh may be running); the next tick retries", err)
+            return 2
         logging.exception("Worker stopped")
         return 2
 
