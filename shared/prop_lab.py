@@ -4,12 +4,17 @@ Sport-agnostic (NBA and NFL). Reads the JSON the game-log builders write
 (nba_reasoning_engine/nba_game_logs.py, nfl_prediction_engine/nfl_game_logs.py), joins the
 players' games on (sport, season, game_id) and writes two files to --out:
 
-    lab.json        the lab snapshot (lab_version 1): games, players, starting legs and the
-                    reference results this module computed for them
-    prop-lab.html   the page, from prop_lab_template.html beside this file; change lines,
-                    lock legs and see which past games change outcome
+    lab.json        the lab snapshot (lab_version 2): the player pool (every resolved player in
+                    the logs, with current team, team history and rotation flag), games,
+                    the starting legs and the reference results this module computed for them
+    prop-lab.html   the page, from prop_lab_template.html beside this file; pick players from
+                    the pool, add or remove legs, change lines, lock legs and see which past
+                    games change outcome
 
+    python shared/prop_lab.py selectors --roster <all_players.json> --team IND --team LAC \\
+        --out _analysis_runtime/prop-lab/<folder>/players.txt
     python shared/prop_lab.py build --logs _analysis_runtime/prop-lab/<folder>/logs.json \\
+        --roster <all_players.json> --matchup "LAC at IND" \\
         --leg "Forward A:points:15+" --leg "Guard B:assists:o4.5" --leg "Forward C:points:10+" \\
         --out _analysis_runtime/prop-lab/<folder>
 
@@ -28,10 +33,11 @@ from datetime import date, datetime, timedelta, timezone
 import json
 import math
 from pathlib import Path
+import re
 import subprocess
 import sys
 
-LAB_VERSION = 1
+LAB_VERSION = 2
 TEMPLATE = Path(__file__).resolve().with_name("prop_lab_template.html")
 SLOT = "__LAB_DATA__"
 MAX_LEGS = 6
@@ -39,6 +45,16 @@ STALE_HOURS = {"NBA": 36, "NFL": 8 * 24}
 SOURCE_LABEL = {"NBA": "NBA game logs", "NFL": "nflverse play-by-play and schedule"}  # when games name no source
 BUILDER = {"NBA": "nba_game_logs.py", "NFL": "nfl_game_logs.py"}
 GAP_REASON = {"NBA": "dnp", "NFL": "unconfirmed"}
+# "Rotation" sorts a player to the top of their team in the player menu. It is a menu order, not
+# a projection. NBA: mean minutes over the player's last 10 played games. NFL (no minutes in the
+# play-by-play logs): games with an event among the team's last 4 games in the lab. Both also need
+# a played game within RECENT_DAYS of the lab's last completed game.
+ROTATION = {"NBA": dict(window=10, minutes=15),
+            "NFL": dict(window=4, games=3)}
+ROTATION_RULE = {"NBA": "averaged 15+ minutes over their last 10 games played, and played in the last 21 days",
+                 "NFL": "had a play-by-play event in 3 of the team's last 4 games, and played in the last 21 days"}
+RECENT_DAYS = 21
+LIMITED_SHARED = 5   # fewer shared games than this is flagged as limited history on the page
 STAT_ORDER = {
     "NBA": ("points", "rebounds", "assists", "pra", "pr", "pa", "ra", "threes", "steals", "blocks",
             "stocks", "turnovers", "fgm", "fga", "fg3a", "ftm", "fta", "oreb", "dreb",
@@ -193,6 +209,7 @@ def load_players(docs: list[dict], *, sport: str | None = None, seasons=None):
     sport = sports.pop()
     wanted = None if not seasons else {str(s) for s in seasons}
     players, unresolved, games, inputs, filtered = {}, {}, {}, [], 0
+    upcoming = {}
     for doc in docs:
         # The builders name the feed at the start of each game's evidence ref, e.g. "nba_api league
         # game logs (files) written by ..." or "ESPN player box scores via ... (files) ...".
@@ -236,9 +253,12 @@ def load_players(docs: list[dict], *, sport: str | None = None, seasons=None):
                     info["matchup"] = _matchup(team, opp, venue)
             gaps = []
             for gap in entry.get("gaps") or []:
-                # Infer from every logged game, not only those the season filter kept, so a gap from a
-                # left-out season is not pulled into a kept one.
-                season = _season_of_gap(gap["date"], every) if every else None
+                # The builders stamp each gap with its season. Older logs do not: then infer it from
+                # every logged game, not only those the season filter kept, so a gap from a left-out
+                # season is never pulled into a kept one.
+                season = gap.get("season")
+                if season is None:
+                    season = _season_of_gap(gap["date"], every) if every else None
                 if season is None or (wanted is not None and str(season) not in wanted):
                     filtered += season is not None
                     continue
@@ -258,7 +278,9 @@ def load_players(docs: list[dict], *, sport: str | None = None, seasons=None):
             players[key] = dict(key=key, selector=selector, name=name, ids=ids, input=len(inputs) - 1,
                                 team=latest[-1]["team"] if latest else None,
                                 games=records, gaps=gaps, warnings=list(entry.get("warnings") or []))
-    return sport, players, unresolved, games, inputs, filtered
+            if entry.get("upcoming"):
+                upcoming[key] = entry["upcoming"]
+    return sport, players, unresolved, games, inputs, filtered, upcoming
 
 
 def _find(players: dict, unresolved: dict, query: str) -> str:
@@ -280,18 +302,174 @@ def _stats_of(player: dict) -> set:
     return {k for r in player["games"] for k, v in r["stats"].items() if v is not None}
 
 
-def build_snapshot(docs: list[dict], legs: list[dict], *, sport=None, seasons=None, title=None, now=None) -> dict:
-    """legs: [{player: query, stat, type, value}] (type/value as parse_line returns)."""
+# --------------------------------------------------------------------------------------
+# Player pool: current team, team history, rotation flag and the matchup
+# --------------------------------------------------------------------------------------
+
+def load_roster(path: Path) -> dict:
+    """A roster snapshot as {source, retrieved_at, players: {id: {name, team}}}.
+
+    Reads nba_api CommonAllPlayers rows (update_nba_data.py saves them as
+    data/nba/<season>/raw/<stamp>/all_players.json) or the plain form
+    {"source": ..., "retrieved_at": ..., "players": [{"id", "name", "team"}]}, which suits NFL or
+    any hand-made roster. The retrieval time is the sibling meta.json's fetched_at when there is
+    one, else the file's modified time (and the label says so)."""
+    path = Path(path)
+    doc = json.loads(path.read_text(encoding="utf-8-sig"))
+    if isinstance(doc, list):
+        rows = [dict(id=r.get("PERSON_ID"), name=r.get("DISPLAY_FIRST_LAST"),
+                     team=r.get("TEAM_ABBREVIATION") or None) for r in doc]
+        source = f"nba_api CommonAllPlayers ({path.name})"
+        retrieved = None
+        try:
+            retrieved = json.loads((path.parent / "meta.json").read_text(encoding="utf-8")).get("fetched_at")
+        except (OSError, ValueError):
+            pass
+    elif isinstance(doc, dict) and isinstance(doc.get("players"), list):
+        rows, source, retrieved = doc["players"], str(doc.get("source") or path.name), doc.get("retrieved_at")
+    else:
+        raise SnapshotError(f"roster {path.name}: expected CommonAllPlayers rows or {{\"players\": [...]}}")
+    if not retrieved:
+        retrieved = datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).isoformat(timespec="seconds")
+        source += ", file time"
+    players = {}
+    for r in rows:
+        if r.get("id") in (None, "") or not r.get("name"):
+            continue
+        players[str(r["id"])] = dict(name=str(r["name"]), team=(str(r["team"]).upper() if r.get("team") else None))
+    return dict(source=source, retrieved_at=str(retrieved), players=players)
+
+
+def parse_matchup(text: str) -> dict:
+    """'LAC at IND' / 'LAC@IND' -> away LAC, home IND; 'IND v LAC' / 'IND vs LAC' -> no home side."""
+    m = re.fullmatch(r"\s*([A-Za-z0-9]+)\s*(@|at|vs\.?|v)\s*([A-Za-z0-9]+)\s*", str(text), flags=re.I)
+    if not m or m.group(1).upper() == m.group(3).upper():
+        raise SnapshotError(f"matchup {text!r}: use 'AWAY at HOME' (or 'A v B'), with team codes as in the logs")
+    a, sep, b = m.group(1).upper(), m.group(2).lower(), m.group(3).upper()
+    return dict(away=a, home=b, teams=[a, b], neutral=sep not in ("@", "at"))
+
+
+def _matchup_from_upcoming(upcoming: dict, teams: set):
+    """The one next game every player with an `upcoming` block shares, if they all agree and both
+    of its teams have players in the pool (a next game against an outside team is not the lab's
+    matchup)."""
+    seen = {}
+    for u in upcoming.values():
+        s = u.get("situations") or {}
+        team, opp, venue = u.get("team"), s.get("opponent"), s.get("venue")
+        if not team or not opp or not u.get("game_id"):
+            continue
+        home, away = (team, opp) if venue == "home" else (opp, team) if venue == "away" else (min(team, opp), max(team, opp))
+        seen.setdefault(str(u["game_id"]), dict(away=away, home=home, teams=[away, home], neutral=venue not in ("home", "away"),
+                                                 date=u.get("date"), game_id=str(u["game_id"])))
+    found = next(iter(seen.values())) if len(seen) == 1 else None
+    return found if found and set(found["teams"]) <= teams else None
+
+
+def _history(records: list[dict]) -> list[dict]:
+    """Team stints in date order, from the games: [{team, first, last, games}]."""
+    out = []
+    for r in records:
+        if out and out[-1]["team"] == r["team"]:
+            out[-1].update(last=r["date"], games=out[-1]["games"] + 1)
+        else:
+            out.append(dict(team=r["team"], first=r["date"], last=r["date"], games=1))
+    return out
+
+
+def build_pool(sport: str, players: dict, unresolved: dict, upcoming: dict, *, roster=None, matchup=None,
+               legs=()) -> dict:
+    """Sets each player's current team, history and rotation flag and returns the pool block.
+
+    Current team: the roster snapshot's team for the player's id; without a roster entry, the
+    team of the player's latest game. History: the teams the games show, so a traded player's
+    old games stay with the team he played for."""
+    roster_players = (roster or {}).get("players") or {}
+    matched = 0
+    for p in players.values():
+        hit = roster_players.get(str(p["ids"][0]))
+        p["latest_team"] = p["team"]
+        if hit is not None:
+            matched += 1
+            p["team"], p["team_source"] = hit["team"], "roster"
+        else:
+            p["team_source"] = "games"
+        p["history"] = _history(p["games"])
+    played_days = [r["date"] for p in players.values() for r in p["games"] if r["played"]]
+    through = max(played_days, default=None)
+    cutoff = None if through is None else (date.fromisoformat(through) - timedelta(days=RECENT_DAYS)).isoformat()
+    team_games = {}
+    for p in players.values():
+        for r in p["games"]:
+            team_games.setdefault(r["team"], set()).add((r["date"], r["g"]))
+        for gap in p["gaps"]:
+            team_games.setdefault(gap.get("team"), set()).add((gap["date"], gap["g"]))
+    rule = ROTATION[sport]
+    for p in players.values():
+        played = [r for r in p["games"] if r["played"]]
+        p["last_played"] = played[-1]["date"] if played else None
+        recent = bool(played) and cutoff is not None and played[-1]["date"] >= cutoff
+        if sport == "NBA":
+            mins = [r["stats"].get("minutes") for r in played[-rule["window"]:]]
+            mins = [m for m in mins if _number(m)]
+            p["usage"] = round(sum(mins) / len(mins), 1) if mins else None
+            p["rotation"] = recent and p["usage"] is not None and p["usage"] >= rule["minutes"]
+        else:
+            last = {g for _, g in sorted(team_games.get(p["team"], ()))[-rule["window"]:]}
+            p["usage"] = sum(r["g"] in last for r in played)
+            p["rotation"] = recent and p["usage"] >= rule["games"]
+    if matchup is None:
+        matchup = _matchup_from_upcoming(upcoming, {p["team"] for p in players.values()})
+    counts = {}
+    for p in players.values():
+        counts[p["team"]] = counts.get(p["team"], 0) + 1
+    first = list(dict.fromkeys([*(matchup or {}).get("teams", []),
+                                *(players[l["player"]]["team"] for l in legs if l["player"] in players)]))
+    rest = sorted((t for t in counts if t not in first), key=lambda t: (t is None, -counts[t], t or ""))
+    order = [t for t in first + rest if t in counts or t in (matchup or {}).get("teams", [])]
+    rank = {t: i for i, t in enumerate(order)}
+    teams = []
+    for t in order:
+        mine = [p for p in players.values() if p["team"] == t]
+        on_roster = sorted((v["name"] for k, v in roster_players.items() if v["team"] == t and t is not None), key=str.lower)
+        in_pool = {str(p["ids"][0]) for p in mine}
+        missing = sorted((v["name"] for k, v in roster_players.items()
+                          if t is not None and v["team"] == t and k not in in_pool), key=str.lower)
+        teams.append(dict(team=t, players=len(mine), rotation=sum(p["rotation"] for p in mine),
+                          roster=len(on_roster) if roster_players else None,
+                          not_in_pool=missing if roster_players else None))
+    roster_block = None
+    if roster is not None:
+        roster_block = dict(source=roster["source"], retrieved_at=roster["retrieved_at"], matched=matched,
+                            warning=None if matched else
+                            "No roster id matched a player in the game logs (nba_api and ESPN ids differ), so "
+                            "current teams come from each player's latest game.")
+    ordered = sorted(players, key=lambda k: (rank.get(players[k]["team"], len(rank)), not players[k]["rotation"],
+                                              -(players[k]["usage"] or 0), players[k]["name"].lower()))
+    return dict(order=ordered, block=dict(
+        matchup=matchup, teams=teams, roster=roster_block, through=through,
+        rotation_rule=ROTATION_RULE[sport], recent_days=RECENT_DAYS, limited=LIMITED_SHARED,
+        unresolved=[dict(selector=k, warning="; ".join(v)) for k, v in sorted(unresolved.items())]))
+
+
+def build_snapshot(docs: list[dict], legs: list[dict], *, sport=None, seasons=None, title=None, now=None,
+                   roster=None, matchup=None) -> dict:
+    """legs: [{player: query, stat, type, value}] (type/value as parse_line returns): the starting
+    selections. Every resolved player in the inputs joins the pool the page offers.
+    roster: load_roster() output; matchup: parse_matchup() output (else read from `upcoming`)."""
     if not 1 <= len(legs) <= MAX_LEGS:
         raise SnapshotError(f"a lab takes 1 to {MAX_LEGS} legs")
-    sport, players, unresolved, games, inputs, filtered = load_players(docs, sport=sport, seasons=seasons)
+    sport, players, unresolved, games, inputs, filtered, upcoming = load_players(docs, sport=sport, seasons=seasons)
     resolved = []
-    for leg in legs:
+    for n, leg in enumerate(legs, 1):
         key = _find(players, unresolved, leg["player"])
         available = _stats_of(players[key])
         if leg["stat"] not in available:
             raise SnapshotError(f"{players[key]['name']} has no {leg['stat']!r} values; available: "
                                 f"{', '.join(sorted(available)) or 'none'}")
+        if any(r["player"] == key and r["stat"] == leg["stat"] for r in resolved):
+            raise SnapshotError(f"leg {n} repeats {players[key]['name']} {leg['stat']}; a player can carry "
+                                "several legs only with different stats")
         resolved.append(dict(player=key, stat=leg["stat"], type=leg["type"], value=_num(leg["value"])))
     included = sorted({r["season"] for p in players.values() for r in p["games"]}, key=str)
     if seasons and not included:
@@ -301,6 +479,9 @@ def build_snapshot(docs: list[dict], legs: list[dict], *, sport=None, seasons=No
     legged = {leg["player"] for leg in resolved}
     dropped = sorted(p["name"] for k, p in players.items() if k not in legged and not _stats_of(p))
     players = {k: p for k, p in players.items() if k in legged or _stats_of(p)}
+    upcoming = {k: v for k, v in upcoming.items() if k in players}
+    pool = build_pool(sport, players, unresolved, upcoming, roster=roster, matchup=matchup, legs=resolved)
+    players = {k: players[k] for k in pool["order"]}
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     # Each input is as fresh as its newest source (as the builders stamp it), and the lab is only as
     # fresh as its oldest contributing input, so one fresh batch cannot hide a stale one.
@@ -338,6 +519,7 @@ def build_snapshot(docs: list[dict], legs: list[dict], *, sport=None, seasons=No
                        age_hours=age, threshold_hours=STALE_HOURS[sport], inputs=len(used), unknown_inputs=unknown,
                        status="current" if age is not None and not unknown and age <= STALE_HOURS[sport] else "stale"),
         filters=dict(seasons=included, left_out=filtered, players_left_out=dropped),
+        pool=pool["block"],
         stats={s: dict(**stat_label(s), step=alt_step(s)) for s in stats},
         games=dict(sorted(games.items(), key=lambda kv: (kv[1]["date"], kv[0]))),
         players=[{k: v for k, v in p.items() if k not in ("selector", "input")} for p in players.values()],
@@ -358,6 +540,11 @@ class Lab:
         self.rec = {k: {r["g"]: r for r in p["games"]} for k, p in self.players.items()}
         self.played = {k: sorted((r["g"] for r in p["games"] if r["played"]), key=self.order)
                        for k, p in self.players.items()}
+        self.met = {}   # frozenset({team, opponent}) -> games between them that any pool player logged
+        for p in self.players.values():
+            for r in p["games"]:
+                if r["team"] and r["opp"]:
+                    self.met.setdefault(frozenset((r["team"], r["opp"])), set()).add(r["g"])
 
     def order(self, g):
         return (self.games[g]["date"], g)
@@ -463,6 +650,20 @@ class Lab:
                 out.setdefault(missed[0], []).append(g)
         return out
 
+    def pairs(self, legs):
+        """For each pair of leg players: games both played (any line, any stat), split into games
+        on the same team and on opposing teams, and, when their current teams differ, how many
+        games between those two teams the pool logged. Explains thin or empty shared samples."""
+        pks, out = list(dict.fromkeys(l["player"] for l in legs)), []
+        for i, a in enumerate(pks):
+            for b in pks[i + 1:]:
+                both = set(self.played[a]) & set(self.played[b])
+                together = sum(self.rec[a][g]["team"] == self.rec[b][g]["team"] for g in both)
+                ta, tb = self.players[a]["team"], self.players[b]["team"]
+                met = None if not ta or not tb or ta == tb else len(self.met.get(frozenset((ta, tb)), ()))
+                out.append(dict(a=a, b=b, shared=len(both), together=together, against=len(both) - together, met=met))
+        return out
+
     @staticmethod
     def describe(values):
         known = sorted(v for v in values if v is not None)
@@ -478,6 +679,7 @@ class Lab:
         ids = s["scorable"]
         return dict(
             shared=len(s["shared"]), scorable=ids, missing=s["missing"], excluded=s["excluded"], other=s["other"],
+            pairs=self.pairs(legs),
             results={g: self.evaluate(legs, g)["result"] for g in ids},
             tiles={str(size or "all"): self.tiles(legs, self.window(ids, size)) for size in (None, 10, 5)},
             legs=[dict(shared=dict(hit=sum(outcome(self.value(l, g), l) == "hit" for g in ids),
@@ -497,6 +699,32 @@ def _embed(obj) -> str:
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
+GAME_FIELDS = ("g", "date", "team", "opp", "venue", "played", "stats")
+
+
+def pack_snapshot(snapshot: dict) -> dict:
+    """The page copy of the snapshot: each game record as a row and its stats as a list in the
+    order of snapshot["stats"], which keeps a two-team pool of 35 players over two seasons near
+    half a megabyte. The page unpacks it on load and then checks itself against `reference`."""
+    keys = list(snapshot["stats"])
+    players = [dict(p, games=[[r["g"], r["date"], r["team"], r["opp"], r["venue"], int(r["played"]),
+                               [r["stats"].get(k) for k in keys]] for r in p["games"]])
+               for p in snapshot["players"]]
+    return dict(snapshot, players=players, packed=dict(fields=list(GAME_FIELDS), stats=keys))
+
+
+def unpack_snapshot(page_copy: dict) -> dict:
+    """pack_snapshot reversed (stats that a game did not carry come back as None)."""
+    spec = page_copy.get("packed")
+    if not spec:
+        return page_copy
+    out = {k: v for k, v in page_copy.items() if k != "packed"}
+    out["players"] = [dict(p, games=[dict(g=g, date=d, team=t, opp=o, venue=v, played=bool(pl_),
+                                          stats=dict(zip(spec["stats"], vals)))
+                                     for g, d, t, o, v, pl_, vals in p["games"]]) for p in page_copy["players"]]
+    return out
+
+
 def render_page(snapshot: dict) -> str:
     try:
         page = TEMPLATE.read_text(encoding="utf-8")
@@ -506,7 +734,7 @@ def render_page(snapshot: dict) -> str:
     block = f'<script id="lab-data" type="application/json">{SLOT}</script>'
     if page.count(SLOT) != 1 or block not in page:
         raise ValueError(f"{TEMPLATE.name} must hold {SLOT} exactly once, in its lab-data JSON block")
-    return page.replace(SLOT, _embed(snapshot))
+    return page.replace(SLOT, _embed(pack_snapshot(snapshot)))
 
 
 def check_output_dir(out: Path) -> None:
@@ -537,9 +765,42 @@ def _leg_arg(text: str) -> dict:
     return dict(player=parts[0].strip(), stat=parts[1].strip(), **line)
 
 
+def selectors(roster: dict, teams, sport: str) -> list[str]:
+    """Builder selectors for every roster player on the teams, in roster-team then name order:
+    names for nba_game_logs.py --player, ids for nfl_game_logs.py --player (gsis ids)."""
+    want = [t.upper() for t in teams]
+    rows = sorted(((v["team"], v["name"], k) for k, v in roster["players"].items() if v["team"] in want),
+                  key=lambda x: (want.index(x[0]), x[1].lower()))
+    return [k if sport == "NFL" else name for _, name, k in rows]
+
+
+def _write_selectors(args) -> int:
+    roster = load_roster(args.roster)
+    out = selectors(roster, args.team, args.sport)
+    missing = [t for t in args.team if not any(v["team"] == t.upper() for v in roster["players"].values())]
+    if missing:
+        print(f"error: no roster players for {', '.join(missing)} in {roster['source']}", file=sys.stderr)
+        return 2
+    text = "\n".join(out) + "\n"
+    if args.out:
+        check_output_dir(args.out.parent)
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(text, encoding="utf-8")
+        print(f"wrote {len(out)} selectors for {', '.join(t.upper() for t in args.team)} to {args.out} "
+              f"(roster {roster['source']}, retrieved {roster['retrieved_at']})")
+    else:
+        sys.stdout.write(text)
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="command", required=True)
+    sl = sub.add_parser("selectors", help="List the roster players of some teams, one builder selector a line")
+    sl.add_argument("--roster", type=Path, required=True, help="all_players.json (nba_api) or {players: [...]} JSON")
+    sl.add_argument("--team", action="append", required=True, help="Team code, e.g. IND; repeatable")
+    sl.add_argument("--sport", choices=("NBA", "NFL"), default="NBA", help="NFL prints ids (gsis); NBA names")
+    sl.add_argument("--out", type=Path, help="Write the list here (for the builder's --players-file)")
     b = sub.add_parser("build", help="Write lab.json and prop-lab.html")
     b.add_argument("--logs", type=Path, action="append", required=True,
                    help="Output of nba_game_logs.py or nfl_game_logs.py; repeatable (one sport)")
@@ -548,12 +809,18 @@ def main(argv=None) -> int:
     b.add_argument("--season", action="append", help="Keep only this season (2026-27 or 2026); repeatable")
     b.add_argument("--sport", choices=("NBA", "NFL"), help="Only when an input does not say")
     b.add_argument("--title", help="Line under the page title, e.g. the matchup")
+    b.add_argument("--roster", type=Path, help="Roster snapshot for current teams (all_players.json or {players: [...]})")
+    b.add_argument("--matchup", help="'AWAY at HOME' team codes; default: the shared next game in the logs, if any")
     b.add_argument("--out", type=Path, required=True, help="Folder for lab.json and prop-lab.html")
     args = ap.parse_args(argv)
     try:
+        if args.command == "selectors":
+            return _write_selectors(args)
         check_output_dir(args.out)
         docs = [json.loads(p.read_text(encoding="utf-8-sig")) for p in args.logs]
-        snapshot = build_snapshot(docs, args.leg, sport=args.sport, seasons=args.season, title=args.title)
+        snapshot = build_snapshot(docs, args.leg, sport=args.sport, seasons=args.season, title=args.title,
+                                  roster=load_roster(args.roster) if args.roster else None,
+                                  matchup=parse_matchup(args.matchup) if args.matchup else None)
         page = render_page(snapshot)
     except (SnapshotError, OSError, ValueError, KeyError) as err:
         print(f"error: {err}", file=sys.stderr)
@@ -567,8 +834,15 @@ def main(argv=None) -> int:
         sys.stdout.reconfigure(encoding="utf-8")
     except AttributeError:
         pass
-    print(f"{snapshot['sport']} lab, {len(snapshot['players'])} players, data {snapshot['freshness']['status']} "
+    pool = snapshot["pool"]
+    print(f"{snapshot['sport']} lab, {len(snapshot['players'])} players in the pool, data {snapshot['freshness']['status']} "
           f"(completed through {snapshot['freshness']['completed_through']})")
+    print("  pool: " + ", ".join(f"{t['team'] or 'no team'} {t['players']} ({t['rotation']} rotation)" for t in pool["teams"])
+          + (f"; matchup {pool['matchup']['away']} at {pool['matchup']['home']}" if pool["matchup"] else ""))
+    if pool["roster"] and pool["roster"]["warning"]:
+        print(f"  warning: {pool['roster']['warning']}")
+    for item in pool["unresolved"]:
+        print(f"  not in the pool: {item['selector']}: {item['warning']}")
     for leg, r in zip(snapshot["legs"], ref["legs"]):
         print(f"  {names[leg['player']]} {line_text(leg)} {leg['stat']}: own games {r['own']['hit']} of {r['own']['n']}")
     print(f"  shared games {ref['shared']}, scorable {t['n']}: cleared all {t['cleared']}, missed one {t['one']}, "

@@ -1,33 +1,54 @@
 # Prop Lab: several legs against chosen lines, in the games they shared
 
-Prop Lab is a local research page. It takes two to six player legs (one also works), finds the
-past games where every leg's player played, and shows how often each leg, and all of them
-together, cleared the lines you set. Change a line, lock a leg or flip a leg between N+, over and
-under, and the page names the games that change result. It works for NBA and NFL alike.
+Prop Lab is a local research page. It takes one to six player legs, finds the past games where
+every leg's player played, and shows how often each leg, and all of them together, cleared the
+lines you set. Pick players from both teams of a matchup, add or remove legs, change a line, lock a
+leg or flip it between N+, over and under, and the page names the games that change result. It
+works for NBA and NFL alike.
 
 It is a companion to `prop_research.py`, not a replacement: one leg's full performance-vs-line
-report (windows, situations, projection) still comes from `prop_research.py`.
+report (windows, situations, projection) still comes from `prop_research.py`. It never reads or
+writes the picks ledger.
 
 | Piece | File |
 |---|---|
 | Engine and command line | `shared/prop_lab.py` |
 | Page (filled with the snapshot) | `shared/prop_lab_template.html`; ship the two together |
-| Tests | `shared/tests/test_prop_lab.py`, plus a builder hand-off test in each engine's `test_*_game_logs.py` |
+| Tests | `shared/tests/test_prop_lab.py`, plus builder hand-off tests in each engine's `test_*_game_logs.py` |
 
-## Build a lab
+## Build a lab for a matchup
 
-1. Build tagged game logs for the players with the sport's builder (`PROP-RESEARCH.md`, Step 2).
-   Write them under `_analysis_runtime/prop-lab/<date>-<name>/`, which Git ignores.
-2. Build the lab into the same folder:
+1. List both teams' roster players (NBA: the roster snapshot `update_nba_data.py` saves as
+   `data/nba/<season>/raw/<stamp>/all_players.json`):
+
+   ```
+   python shared/prop_lab.py selectors --roster nba_reasoning_engine/data/nba/2026-27/raw/<stamp>/all_players.json \
+       --team LAC --team IND --out _analysis_runtime/prop-lab/<date>-<name>/players.txt
+   ```
+
+   NFL has no roster capture in the repo; pass `--sport NFL` and a plain roster file
+   (`{"source": ..., "retrieved_at": ..., "players": [{"id": "<gsis id>", "name": ..., "team": ...}]}`)
+   and it prints gsis ids, which `nfl_game_logs.py --player` accepts.
+2. Build tagged game logs for those players with the sport's builder (`PROP-RESEARCH.md`, Step 2).
+   Both builders take `--players-file` (one selector a line; `#` comments and blank lines skipped)
+   besides `--player`:
+
+   ```
+   python nba_reasoning_engine/nba_game_logs.py --players-file _analysis_runtime/prop-lab/<date>-<name>/players.txt \
+       --next-date <game date> --output _analysis_runtime/prop-lab/<date>-<name>/logs.json
+   ```
+
+3. Build the lab into the same folder. `--leg` sets the starting selections; every resolved
+   player in the logs joins the player pool the page offers:
 
    ```
    python shared/prop_lab.py build --logs _analysis_runtime/prop-lab/<date>-<name>/logs.json \
-       --leg "Pascal Siakam:points:20+" --leg "Tyrese Haliburton:assists:o8.5" \
-       --leg "Siakam:rebounds:u7.5" --title "IND at BOS" \
+       --roster nba_reasoning_engine/data/nba/2026-27/raw/<stamp>/all_players.json --matchup "LAC at IND" \
+       --leg "Pascal Siakam:points:20+" --leg "Andrew Nembhard:assists:o4.5" --leg "Siakam:rebounds:u7.5" \
        --out _analysis_runtime/prop-lab/<date>-<name>
    ```
 
-3. Open `prop-lab.html` in a browser. `lab.json` beside it is the snapshot the page was built from.
+4. Open `prop-lab.html` in a browser. `lab.json` beside it is the snapshot the page was built from.
 
 `--leg` is `PLAYER:STAT:LINE`. PLAYER is the builder selector, the name (a unique part is
 enough) or the player id. STAT is any stat the builder wrote (`points`, `pra`, `receptions`,
@@ -35,42 +56,115 @@ enough) or the player id. STAT is any stat the builder wrote (`points`, `pra`, `
 `--logs` for several builder runs of one sport, and `--season` to keep only some seasons. A player
 with no games left after `--season` is left out of the lab and named in the header.
 
+`--roster` is optional. Without it, a player's current team is the team of their latest game.
+`--matchup` (`AWAY at HOME`, or `A v B` for a neutral site) is optional too: without it the lab
+uses the next game the builder found (`--next-date` / `--next`) when every player who has one
+agrees on it and both of its teams have players in the pool.
+
 The command refuses to write inside a Git working tree unless Git ignores the folder, so labs do
 not end up in commits. It never reads or writes the picks ledger and logs nothing.
 
 ## What the page shows
 
-- **Header:** source, seasons, the last completed game, when the logs were retrieved and when the
-  lab was built. A chip says **Current**, **Stale input** (logs older than 36 hours for NBA or 8
-  days for NFL when the lab was built) or **Unavailable**. With several `--logs` inputs the oldest
-  one decides: one fresh batch cannot make a stale one look current, and an input with no
-  retrieval time makes the lab stale.
+- **Header:** source, seasons, the last completed game, when the logs were retrieved, when the
+  lab was built, the player pool by team and the roster snapshot with its retrieval time. A chip
+  says **Current**, **Stale input** (logs older than 36 hours for NBA or 8 days for NFL when the
+  lab was built) or **Unavailable**. With several `--logs` inputs the oldest one decides. The
+  status line also names roster players with no game logs in the lab and selectors the builder
+  could not resolve.
 - **Tiles:** of the games shown, how many cleared every leg, missed one leg, or missed two or more.
   Games where a leg pushed and none missed are counted apart.
 - **Window:** the latest 5, the latest 10 or all shared games.
-- **Leg cards:** player, stat, line type and line; a lock; one bar per game against the line; the
-  leg's count in the shared games and over all the player's own games; mean and median.
+- **Legs toolbar:** a player search, **Add leg** (up to six) and **Original targets**.
+- **Leg cards:** the player menu, stat, line type and line; a lock; a remove button; one bar per
+  game against the line; the leg's count in the shared games and over all the player's own games;
+  mean and median; a note when the roster team differs from the latest game's team or the games
+  span more than one team.
+- **Shared-game history:** for each pair of leg players, how many games both played (any line or
+  stat), split into games as teammates and as opponents; for players on different current teams,
+  how many times those teams met in the snapshot. A pair with none is marked **None**, under five
+  **Limited**.
 - **Alternate lines:** five nearby lines for one leg, each with the games where every leg cleared
   and the games where that leg alone cleared.
-- **Original vs current:** the games gained and lost against the starting lines, the last change,
-  and the legs that alone blocked a game.
+- **Original vs current:** the games gained and lost against the starting lines, the last change
+  (including legs added or removed), and the legs that alone blocked a game.
 - **Game log:** every shared game, newest first, with each leg's value and result, and the excluded
   games with their reasons.
+
+## Player pool and selection
+
+- **Pool vs starting selections.** The pool is every player the builder resolved in the inputs
+  (minus players with no stat values after the season filter). The `--leg` values are only the
+  starting legs; the page can replace, add or remove legs from the pool.
+- **Grouping.** The player menu has one group per team: the matchup's teams first (away, home),
+  then the starting legs' teams, then any other team. Each team lists **rotation** players first,
+  then the rest of the roster. Every pool player stays selectable.
+- **Rotation** is a menu order, not a projection. NBA: averaged 15+ minutes over their last 10
+  games played. NFL (no minutes in play-by-play logs): an event in 3 of the team's last 4 games
+  in the lab. Both also need a played game within 21 days of the lab's last completed game.
+- **Search** narrows every leg's menu by name, or by team code typed in full; a leg's own player
+  always stays listed. **Add leg** takes the first search match, else the first rotation player
+  not yet in a leg.
+- **Current team vs history.** The current team comes from the roster snapshot, matched on the
+  player id; a player missing from the roster keeps the team of their latest game. Every game keeps
+  the team the player was on that night, so a traded player's old games count as games for the
+  old team, and an opposing pair can share games from before a trade. If no roster id matches a
+  game-log id (nba_api and ESPN ids differ), the header says so and every team comes from the games.
+- **Duplicates.** A leg is identified by player and stat. The same player can carry several legs
+  with different stats; a second leg on the same player and stat is refused (by `build`, and on
+  the page, where the stat is greyed out and a message says why), whatever its line.
+- **Limits.** One to six legs. Remove is disabled on the last leg and on a locked leg.
 
 ## Rules the numbers follow
 
 - **Shared games** are games where every leg's player played (NBA: minutes above zero; NFL: a
   recorded play-by-play event) and every leg's stat was recorded. Changing a line never changes
-  them; changing a player or stat can, and the page says so.
+  them; changing, adding or removing a leg can, and the page says so.
+- **Opposing players share only head-to-head games.** Shared history between teams is usually two
+  to four games a season. The history panel shows it; weigh it accordingly.
 - **Did not play is excluded and listed, never a zero.** NFL gaps are unconfirmed (the player may
   have been active without an event) and say so. A played game with a 0 stays in and misses.
+- **Season filter.** Each builder gap carries its season, so `--season` keeps a previous season's
+  absences out of the selected one. Logs from older builder versions have no gap season; then the
+  season is inferred from the player's games before the filter is applied.
 - **15+ is not Over 15.** 15+ equals Over 14.5 and cannot push; Over 15 pushes at exactly 15.
 - **Counts, not chances.** Every number is "k of n" over the games shown. A historical fraction is
   not a forecast, hit rates are never multiplied together, and nothing is priced.
 - **Duplicates are refused.** A player with the same game twice stops the build, as do inputs from
-  two sports.
-- **The page checks itself.** On load it recomputes the starting legs and compares them with the
-  results `prop_lab.py` stored in the snapshot. If they differ it shows no counts.
+  two sports and a repeated player and stat in the starting legs.
+- **The page checks itself.** On load it recomputes the starting legs (including the pair
+  history) and compares them with the results `prop_lab.py` stored in the snapshot. If they
+  differ it shows no counts.
 
 Teammates in the same game are not shown to have shared the floor or assisted each other: a shared
 game only means both played in it.
+
+## Snapshot and page size
+
+`lab.json` is `lab_version: 2`: Phase 1 plus `pool` (matchup, teams with rotation and roster
+counts, roster source, rotation rule, unresolved selectors) and, per player, `team`,
+`latest_team`, `team_source`, `history`, `rotation`, `usage` and `last_played`; `reference` adds
+`pairs`. The page carries a packed copy (each game a row, stats as a list in `stats` order) that
+it unpacks on load. A 35-player, two-team, two-season NBA lab is about 0.5 MB; a test keeps it
+under 1 MB.
+
+## Acceptance
+
+`shared/tests/test_prop_lab.py` holds the acceptance cases, on fictional game logs:
+
+| Case | Expected |
+|---|---|
+| Forward A points 15+, Guard B assists 5+, Forward C points 10+, games A-F | 1 of 5 cleared at 10+; 2 of 5 at 8+; Over 15 gives 0 of 5 with one push; game D excluded (C did not play); game F's zero kept |
+| Two teams with a roster and `--matchup "RVR at HCH"` | 7-player pool, starting legs unchanged; RVR group first; rotation players first; roster player with no logs named |
+| Roster lists a player on a new team | `team` from the roster, `latest_team` and `history` from the games; games keep the old team |
+| Roster ids match no game-log id | every team from the games, header warning |
+| Rotation | NBA 15+ minutes over the last 10 played and a game within 21 days; NFL 3 of the team's last 4 |
+| Matchup from the next game | used only when both teams have pool players |
+| Pair history | teammates 6 shared, none against; opponents 1 shared, met 1; no shared game explained |
+| Same player and stat twice | refused; same player, other stat allowed |
+| Gap stamped with a previous season | left out under `--season` of the current one |
+| 35-player, two-team, two-season page | under 1 MB; packed copy unpacks to the snapshot |
+| `selectors` | both rosters in team then name order; NFL prints ids; unknown team refused |
+
+The page's interactions (search, add and remove, duplicate guard, history panel, 390 to 1280 px in
+light and dark) are checked in a browser on a real local lab; CI has no JavaScript engine.

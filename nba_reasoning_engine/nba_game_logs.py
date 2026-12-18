@@ -16,8 +16,10 @@ weekday, plus `with:<teammate>` for each --teammate (None when the teammate was 
 team that season) and any --tag-dates label (e.g. a sourced list of national-TV dates for a
 season whose schedule is not on disk).
 
-A team game with no log row for the player (DNP, inactive, injured) is listed under `gaps`,
-never added as a zero. Short-minute games (injury exits, blowouts) stay in: they settled.
+--players-file adds one name a line (e.g. both rosters from `shared/prop_lab.py selectors`).
+
+A team game with no log row for the player (DNP, inactive, injured) is listed under `gaps`
+with its season, never added as a zero. Short-minute games (injury exits, blowouts) stay in: they settled.
 """
 from __future__ import annotations
 
@@ -272,7 +274,7 @@ def build_logs(logs: dict[str, list[dict]], selectors, *, teammates=(), date_tag
         for (season, team), start, end in stints:
             for day, gid in sorted(team_games[(season, team)]):
                 if day >= start and (end is None or day < end) and gid not in played:
-                    gaps.append(dict(game_id=gid, date=day, team=team, reason=GAP_REASON))
+                    gaps.append(dict(game_id=gid, date=day, season=season, team=team, reason=GAP_REASON))
         upcoming = None
         if next_date:
             team = games[-1]["context"]["team"] if games else None
@@ -297,9 +299,23 @@ def build_logs(logs: dict[str, list[dict]], selectors, *, teammates=(), date_tag
     return out
 
 
+def _selectors(ap, players, path):
+    """--player values, then the --players-file lines (blank lines and # comments skipped), once each."""
+    if path:
+        try:
+            lines = path.read_text(encoding="utf-8-sig").splitlines()
+        except OSError as err:
+            ap.error(f"--players-file: {err}")
+        players = [*players, *(x.strip() for x in lines if x.strip() and not x.strip().startswith("#"))]
+    if not players:
+        ap.error("give --player or --players-file")
+    return list(dict.fromkeys(players))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--player", action="append", required=True, help="Player name (unique substring accepted); repeatable")
+    ap.add_argument("--player", action="append", default=[], help="Player name (unique substring accepted); repeatable")
+    ap.add_argument("--players-file", type=Path, help="More players, one name a line (e.g. from prop_lab.py selectors)")
     ap.add_argument("--teammate", action="append", default=[], help="Add a with:<teammate> tag; repeatable")
     ap.add_argument("--tag-dates", action="append", default=[], metavar="LABEL=YYYY-MM-DD,...",
                     help="Boolean tag for a sourced list of dates, e.g. national_tv_2025=2025-10-21,...")
@@ -307,6 +323,7 @@ def main(argv=None):
     ap.add_argument("--season", default=season_now(), help="Season folder under data/nba/ (default: current)")
     ap.add_argument("--output", type=Path, help="Write JSON here (default: print a summary only)")
     args = ap.parse_args(argv)
+    args.player = _selectors(ap, args.player, args.players_file)
     season_dir = DATA_ROOT / args.season
     logs = load_logs(season_dir)
     files = sorted(season_dir.glob("game_logs_*.json"))

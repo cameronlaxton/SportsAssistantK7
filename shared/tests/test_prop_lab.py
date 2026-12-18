@@ -1,6 +1,6 @@
 """Prop Lab: shared-game counts against chosen lines, on fictional builder-shaped game logs.
 
-The acceptance table (PROP-LAB-DESIGN §3.5): Forward A points 15+, Guard B assists 5+,
+The acceptance table (PROP-LAB.md, "Acceptance"): Forward A points 15+, Guard B assists 5+,
 Forward C points 10+ over games A-F, where Forward C did not play game D and scored 0 in F.
 """
 from datetime import datetime, timedelta, timezone
@@ -455,8 +455,9 @@ def test_own_counts_agree_with_prop_research(name, stat, line):
 # --------------------------------------------------------------------------------------
 
 def embedded(page):
+    """The snapshot the page carries, unpacked as the page unpacks it."""
     block = re.search(r'<script id="lab-data" type="application/json">(.*?)</script>', page, re.S)
-    return json.loads(block.group(1))
+    return pl.unpack_snapshot(json.loads(block.group(1)))
 
 
 def test_page_embeds_the_snapshot_safely_and_loads_nothing_from_elsewhere():
@@ -486,7 +487,8 @@ def test_template_rules(monkeypatch, tmp_path):
 
 def test_the_page_mirrors_every_engine_function():
     text = pl.TEMPLATE.read_text(encoding="utf-8")
-    for name in ("outcome", "sample", "evaluate", "tiles", "own", "levels", "easier", "alternates", "describe", "reference"):
+    for name in ("outcome", "sample", "evaluate", "tiles", "own", "levels", "easier", "alternates", "describe", "pairs",
+                 "reference"):
         assert re.search(rf"function {name}\(", text), name
     assert "SNAP.reference" in text      # the page checks itself before it shows a number
 
@@ -529,3 +531,204 @@ def test_prop_lab_never_touches_the_ledger():
     source = Path(pl.__file__).read_text(encoding="utf-8")
     assert not re.search(r"^\s*(import|from)\s+(bet_ledger|ledger_io|ledger_brief|settle_ledger)\b", source, re.M)
     assert "BET_LEDGER" not in source and "ledger.jsonl" not in source
+
+
+
+# --------------------------------------------------------------------------------------
+# Phase 1.5: player pool, current teams, rotation, pair history, duplicate legs
+# --------------------------------------------------------------------------------------
+
+def rvr_player(pid, name, games, minutes=30, opp="HCH"):
+    """An RVR player: (index into DAYS, game id) pairs against opp."""
+    rows = [nba_game(gid, DAYS[i], "RVR", opp, "away", 20, 4, 5, minutes) for i, gid in games]
+    return dict(ids=[pid], name=name, games=rows, gaps=[], upcoming=None, warnings=[])
+
+
+def two_team_doc():
+    """HCH (the acceptance trio) against RVR: Wing R shared game A with them; Bench R played it in
+    garbage time; Rookie R only played RVR games against other teams; Mover M played for RVR, and
+    the roster now lists him with HCH."""
+    doc = nba_doc()
+    doc["players"].update({
+        "Wing R": rvr_player(9000011, "Wing R", [(0, "0099900001")]),
+        "Bench R": rvr_player(9000012, "Bench R", [(0, "0099900001")], minutes=6),
+        "Rookie R": rvr_player(9000013, "Rookie R", [(2, "0099900301"), (4, "0099900302")], opp="SLT"),
+        "Mover M": rvr_player(9000014, "Mover M", [(1, "0099900401"), (3, "0099900402")], opp="SLT")})
+    return doc
+
+
+ROSTER = dict(source="fictional roster", retrieved_at="2026-12-12T11:00:00+00:00", players={
+    "9000001": dict(name="Forward A", team="HCH"), "9000002": dict(name="Guard B", team="HCH"),
+    "9000003": dict(name="Forward C", team="HCH"), "9000014": dict(name="Mover M", team="HCH"),
+    "9000011": dict(name="Wing R", team="RVR"), "9000012": dict(name="Bench R", team="RVR"),
+    "9000013": dict(name="Rookie R", team="RVR"), "9000099": dict(name="Unlogged R", team="RVR")})
+
+
+def test_pool_holds_both_teams_apart_from_the_starting_legs():
+    snap = snapshot(two_team_doc(), roster=ROSTER, matchup=pl.parse_matchup("RVR at HCH"))
+    pool = snap["pool"]
+    assert [l["player"] for l in snap["legs"]] == ["NBA:9000001", "NBA:9000002", "NBA:9000003"]   # starting selections
+    assert len(snap["players"]) == 7                                                          # the pool
+    assert pool["matchup"] == dict(away="RVR", home="HCH", teams=["RVR", "HCH"], neutral=False)
+    assert [t["team"] for t in pool["teams"]] == ["RVR", "HCH"]
+    names = [p["name"] for p in snap["players"]]
+    assert names[:3] == ["Rookie R", "Wing R", "Bench R"]          # RVR: rotation first, then the rest
+    by = {p["name"]: p for p in snap["players"]}
+    assert by["Wing R"]["rotation"] and not by["Bench R"]["rotation"] and by["Bench R"]["usage"] == 6
+    assert pool["teams"][0]["not_in_pool"] == ["Unlogged R"] and pool["teams"][0]["roster"] == 4
+    assert "15+ minutes" in pool["rotation_rule"]
+
+
+def test_roster_sets_the_current_team_and_games_keep_their_team():
+    by = {p["name"]: p for p in snapshot(two_team_doc(), roster=ROSTER)["players"]}
+    mover = by["Mover M"]
+    assert (mover["team"], mover["latest_team"], mover["team_source"]) == ("HCH", "RVR", "roster")
+    assert mover["history"] == [dict(team="RVR", first=DAYS[1], last=DAYS[3], games=2)]
+    assert {r["team"] for r in mover["games"]} == {"RVR"}
+    plain = {p["name"]: p for p in snapshot(two_team_doc())["players"]}
+    assert (plain["Mover M"]["team"], plain["Mover M"]["team_source"]) == ("RVR", "games")
+    assert snapshot(two_team_doc())["pool"]["roster"] is None
+
+
+def test_a_roster_with_other_ids_falls_back_to_the_games_and_says_so():
+    other = dict(ROSTER, players={"espn-1": dict(name="Forward A", team="RVR")})
+    snap = snapshot(two_team_doc(), roster=other)
+    assert snap["pool"]["roster"]["matched"] == 0 and "ids differ" in snap["pool"]["roster"]["warning"]
+    assert {p["team_source"] for p in snap["players"]} == {"games"}
+
+
+def test_rotation_needs_recent_games():
+    doc = two_team_doc()
+    old = doc["players"]["Rookie R"]["games"][0]
+    doc["players"]["Rookie R"]["games"] = [dict(old, completed_at="2026-11-01T03:30:00+00:00", game_id="0099900309")]
+    by = {p["name"]: p for p in snapshot(doc)["players"]}
+    assert by["Rookie R"]["last_played"] == "2026-10-31" and by["Rookie R"]["rotation"] is False
+
+
+def test_nfl_rotation_counts_games_in_the_teams_last_four():
+    by = {p["name"]: p for p in snapshot(nfl_doc(), legs=[("Forward.A", "receptions", "1+")])["players"]}
+    assert (by["Forward.A"]["usage"], by["Forward.C"]["usage"]) == (4, 3)
+    assert by["Forward.A"]["rotation"] and by["Forward.C"]["rotation"]
+    doc = nfl_doc()
+    c = doc["players"]["Forward.C"]
+    gone = c["games"].pop(-1)
+    c["gaps"].append(dict(game_id=gone["game_id"], date=DAYS[5], team="HCH", opponent=OPPS[5], reason="none"))
+    by = {p["name"]: p for p in snapshot(doc, legs=[("Forward.A", "receptions", "1+")])["players"]}
+    assert by["Forward.C"]["usage"] == 2 and not by["Forward.C"]["rotation"]
+
+
+def test_matchup_is_read_from_the_next_game_only_when_both_teams_are_in_the_pool():
+    doc = two_team_doc()
+    up = dict(game_id="0099900777", team="HCH", date="2026-12-14", situations=dict(opponent="RVR", venue="away"))
+    for name in ("Forward A", "Guard B"):
+        doc["players"][name]["upcoming"] = up
+    assert snapshot(doc)["pool"]["matchup"]["home"] == "RVR"
+    doc["players"]["Forward A"]["upcoming"] = doc["players"]["Guard B"]["upcoming"] = dict(up, situations=dict(opponent="MSA", venue="home"))
+    assert snapshot(doc)["pool"]["matchup"] is None        # MSA has no players here: not the lab's matchup
+
+
+def test_parse_matchup():
+    assert pl.parse_matchup("lac@ind") == dict(away="LAC", home="IND", teams=["LAC", "IND"], neutral=False)
+    assert pl.parse_matchup("IND v LAC")["neutral"] is True
+    for bad in ("IND", "IND at IND", "Indiana Pacers at LA"):
+        with pytest.raises(pl.SnapshotError, match="AWAY at HOME"):
+            pl.parse_matchup(bad)
+
+
+def test_pair_history_explains_thin_and_empty_shared_samples():
+    doc = two_team_doc()
+    ref = snapshot(doc, roster=ROSTER, legs=[("Forward A", "points", "15+"), ("Guard B", "assists", "5+"),
+                                             ("Wing R", "points", "20+"), ("Rookie R", "points", "20+")])["reference"]
+    pairs = {(x["a"], x["b"]): x for x in ref["pairs"]}
+    assert pairs[("NBA:9000001", "NBA:9000002")] == dict(a="NBA:9000001", b="NBA:9000002", shared=6, together=6,
+                                                         against=0, met=None)
+    assert pairs[("NBA:9000001", "NBA:9000011")] == dict(a="NBA:9000001", b="NBA:9000011", shared=1, together=0,
+                                                         against=1, met=1)
+    assert pairs[("NBA:9000001", "NBA:9000013")]["shared"] == 0 and pairs[("NBA:9000001", "NBA:9000013")]["met"] == 1
+    assert pairs[("NBA:9000011", "NBA:9000013")] == dict(a="NBA:9000011", b="NBA:9000013", shared=0, together=0,
+                                                         against=0, met=None)
+    assert ref["shared"] == 0 and len(ref["pairs"]) == 6
+
+
+def test_identical_legs_are_refused_but_a_second_stat_is_fine():
+    with pytest.raises(pl.SnapshotError, match="leg 2 repeats Forward A points"):
+        snapshot(legs=[("Forward A", "points", "15+"), ("Forward A", "points", "o20.5")])
+    assert len(snapshot(legs=[("Forward A", "points", "15+"), ("Forward A", "rebounds", "7+")])["legs"]) == 2
+
+
+def test_a_stamped_gap_season_beats_inference():
+    doc = nba_doc()
+    c = doc["players"]["Forward C"]
+    c["gaps"][0]["season"] = "2025-26"                      # the builder says so, whatever the dates suggest
+    kept = snapshot(doc, legs=[("Forward C", "points", "10+")], seasons=["2026-27"])
+    assert kept["players"][2]["gaps"] == [] and kept["filters"]["left_out"] == 1
+    every = snapshot(doc, legs=[("Forward C", "points", "10+")])
+    assert [g["g"] for g in every["players"][2]["gaps"]] == ["NBA:2025-26:0099900004"]
+
+
+def big_pool_doc(players=32, games=100):
+    """Two teams over two seasons with every NBA stat filled; with the acceptance trio, 35 players
+    (the size of Codex's IND/LAC check)."""
+    stats = list(pl.STAT_ORDER["NBA"])
+    out = {}
+    for k in range(players):
+        team, opp = ("HCH", "RVR") if k % 2 else ("RVR", "HCH")
+        rows = []
+        for i in range(games):
+            day = (datetime(2025, 10, 21, tzinfo=timezone.utc) + timedelta(days=2 * i))
+            rows.append(dict(game_id=f"G{i:04d}{team}", completed_at=(day + timedelta(hours=27)).isoformat(),
+                             season="2025-26" if i < 60 else "2026-27", role=team,
+                             stats={s: (i * 7 + k) % 31 + 0.25 * (s == "minutes") for s in stats},
+                             context=dict(team=team, opponent=opp, venue="home"), participated=True,
+                             evidence=dict(ref="fictional", kind="observed", as_of="2026-12-12T12:00:00+00:00", note="x")))
+        out[f"Player {k:02d}"] = dict(ids=[9100000 + k], name=f"Player {k:02d}", games=rows,
+                                      gaps=[dict(game_id=f"X{k}", date="2026-11-30", season="2026-27", team=team,
+                                                 reason="dnp")], upcoming=None, warnings=[])
+    return nba_doc(rows={}, extra=out)
+
+
+def test_a_two_team_pool_page_stays_under_one_megabyte_and_round_trips():
+    snap = snapshot(big_pool_doc(), legs=[("Player 01", "points", "10+"), ("Player 02", "assists", "5+"),
+                                          ("Player 03", "rebounds", "o5.5")])
+    page = pl.render_page(snap)
+    assert len(page.encode("utf-8")) < 1_000_000 and len(snap["players"]) == 35
+    back, snap = embedded(page), json.loads(json.dumps(snap))
+    assert {k: v for k, v in back.items() if k != "players"} == {k: v for k, v in snap.items() if k != "players"}
+    for p, q in zip(snap["players"], back["players"], strict=True):
+        assert {k: v for k, v in p.items() if k != "games"} == {k: v for k, v in q.items() if k != "games"}
+        for r, t in zip(p["games"], q["games"], strict=True):   # a stat a game did not carry comes back as None
+            assert dict(r, stats={k: r["stats"].get(k) for k in snap["stats"]}) == t
+
+
+def test_selectors_list_both_rosters(tmp_path, capsys):
+    folder = tmp_path / "raw" / "20261216-172325"
+    folder.mkdir(parents=True)
+    rows = [dict(PERSON_ID=1, DISPLAY_FIRST_LAST="Zed Home", TEAM_ABBREVIATION="HCH", ROSTERSTATUS=1),
+            dict(PERSON_ID=2, DISPLAY_FIRST_LAST="Amy Away", TEAM_ABBREVIATION="RVR", ROSTERSTATUS=1),
+            dict(PERSON_ID=3, DISPLAY_FIRST_LAST="Al Home", TEAM_ABBREVIATION="HCH", ROSTERSTATUS=1),
+            dict(PERSON_ID=4, DISPLAY_FIRST_LAST="Free Agent", TEAM_ABBREVIATION="", ROSTERSTATUS=0)]
+    (folder / "all_players.json").write_text(json.dumps(rows), encoding="utf-8")
+    (folder / "meta.json").write_text(json.dumps(dict(fetched_at="2026-12-16T17:23:28-05:00")), encoding="utf-8")
+    roster = pl.load_roster(folder / "all_players.json")
+    assert roster["retrieved_at"] == "2026-12-16T17:23:28-05:00" and roster["players"]["4"]["team"] is None
+    assert pl.main(["selectors", "--roster", str(folder / "all_players.json"), "--team", "RVR", "--team", "hch"]) == 0
+    assert capsys.readouterr().out.splitlines() == ["Amy Away", "Al Home", "Zed Home"]
+    plain = tmp_path / "nfl.json"
+    plain.write_text(json.dumps(dict(source="hand roster", retrieved_at="2026-12-10T00:00:00Z",
+                                     players=[dict(id="00-0033288", name="G.Kittle", team="SF")])), encoding="utf-8")
+    assert pl.main(["selectors", "--sport", "NFL", "--roster", str(plain), "--team", "SF"]) == 0
+    assert capsys.readouterr().out.strip() == "00-0033288"
+    assert pl.main(["selectors", "--roster", str(plain), "--team", "KC"]) == 2
+
+
+def test_cli_builds_a_two_team_pool_with_roster_and_matchup(tmp_path, capsys):
+    logs, roster = tmp_path / "logs.json", tmp_path / "roster.json"
+    logs.write_text(json.dumps(two_team_doc()), encoding="utf-8")
+    roster.write_text(json.dumps(dict(ROSTER, players=[dict(id=k, **v) for k, v in ROSTER["players"].items()])), encoding="utf-8")
+    out = tmp_path / "lab"
+    assert pl.main(["build", "--logs", str(logs), "--roster", str(roster), "--matchup", "RVR at HCH",
+                    "--leg", "Forward A:points:15+", "--leg", "Wing R:points:20+", "--out", str(out)]) == 0
+    text = capsys.readouterr().out
+    assert "7 players in the pool" in text and "RVR 3 (2 rotation), HCH 4" in text and "matchup RVR at HCH" in text
+    snap = json.loads((out / "lab.json").read_text(encoding="utf-8"))
+    assert snap["lab_version"] == 2 and snap["pool"]["roster"]["source"] == "fictional roster"

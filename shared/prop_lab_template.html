@@ -186,6 +186,23 @@ details.excl li{margin:3px 0}details.excl li b{color:var(--ink)}
 .refused{border-left:4px solid var(--loss);margin-top:18px}
 footer{max-width:1240px;margin:0 auto;padding:0 20px 40px;font-size:13px;color:var(--t2)}
 footer p{margin:4px 0;max-width:92ch}
+/* player pool: search, add/remove, history */
+.legtools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.find{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 10px;min-height:38px;color:var(--t2)}
+.find input{border:0;background:transparent;color:var(--ink);font:500 14px var(--ff);width:15ch;min-height:34px;padding:0}
+.find input:focus{outline:none}.find:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+.addb{display:inline-flex;align-items:center;gap:6px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 12px;min-height:38px;font-weight:600;font-size:14px;cursor:pointer}
+.rmb{flex:none;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--t2);cursor:pointer}
+.lbtns{display:flex;gap:6px;flex:none}
+.poolnote{margin:-4px 0 12px;font-size:13px;color:var(--t2)}
+.msg{margin:0 0 12px;padding:6px 10px;border-radius:8px;font-size:14px;color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,transparent)}
+.msg:empty{display:none}
+.hist{margin-top:14px}
+.hist ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.hist li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:14px;color:var(--t2);border-top:1px solid var(--line);padding-top:8px}
+.hist li:first-child{border-top:0;padding-top:0}
+.hist li b{color:var(--ink)}
+.warnchip{color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style></head>
 <body>
@@ -211,13 +228,20 @@ footer p{margin:4px 0;max-width:92ch}
 <main class="wrap" id="main"></main>
 <footer>
  <p><b>Line types.</b> <b>15+</b> means at least 15 and cannot push; it equals <b>Over 14.5</b>. <b>Over 15</b> pushes at exactly 15. Pushes are counted separately, because how a push settles a combination depends on the book.</p>
- <p><b>Shared games</b> are games where every leg's player played and every leg's stat was recorded. Changing a line never changes them. A did-not-play game is left out and listed, never counted as a zero; a player who played and recorded 0 stays in.</p>
+ <p><b>Shared games</b> are games where every leg's player played and every leg's stat was recorded. Changing a line never changes them. A did-not-play game is left out and listed, never counted as a zero; a player who played and recorded 0 stays in. Opposing players share only the games their teams played against each other.</p>
+ <p><b>Player menu.</b> Players are grouped by current team (the roster snapshot when the lab has one, else the team of their latest game), with rotation players first. Past games keep the team the player was on that night.</p>
  <p>Counts are “k of n” over the games shown. A historical fraction is not a forecast, and individual hit rates are never multiplied together.</p>
 </footer>
 <script id="lab-data" type="application/json">__LAB_DATA__</script>
 <script>
 'use strict';
 const SNAP = JSON.parse(document.getElementById('lab-data').textContent);
+/* prop_lab.py packs each game record as a row and its stats as a list (pack_snapshot); unpack before anything reads them. */
+if (SNAP.packed) {
+ const keys = SNAP.packed.stats;
+ for (const p of SNAP.players || []) p.games = p.games.map(([g, date, team, opp, venue, played, vals]) =>
+  ({g, date, team, opp, venue, played: !!played, stats: Object.fromEntries(keys.map((k, i) => [k, vals[i] === undefined ? null : vals[i]]))}));
+}
 
 /* ================= DOM helpers (text only goes in as text nodes) ================= */
 const SVGNS = 'http://www.w3.org/2000/svg';
@@ -243,6 +267,7 @@ const ICON = {
  moon: [['path', {d: 'M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z'}]],
  sun: [['circle', {cx: 12, cy: 12, r: 4}], ['path', {d: 'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1'}]],
  undo: [['path', {d: 'M3 4v6h6M3.5 10A9 9 0 1 1 6 19'}]],
+ search: [['circle', {cx: 11, cy: 11, r: 6.5}], ['path', {d: 'm16 16 4.5 4.5'}]], x: [['path', {d: 'M6 6l12 12M18 6 6 18'}]],
  ball: [['circle', {cx: 12, cy: 12, r: 9}], ['path', {d: 'M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18'}]]};
 const icon = (id, n = 16) => sv('svg', {width: n, height: n, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true'}, ICON[id].map(([t, a]) => sv(t, a)));
 
@@ -254,6 +279,11 @@ for (const p of SNAP.players || []) {
  PLAYERS[p.key] = p;
  REC[p.key] = Object.fromEntries(p.games.map(r => [r.g, r]));
  PLAYED[p.key] = p.games.filter(r => r.played).map(r => r.g).sort(cmp);
+}
+const STATSOF = {}, MET = {}, teamPair = (a, b) => [a, b].sort().join('|');
+for (const p of SNAP.players || []) {
+ STATSOF[p.key] = Object.keys(STATS).filter(s => p.games.some(r => r.stats[s] != null));
+ for (const r of p.games) if (r.team && r.opp) (MET[teamPair(r.team, r.opp)] = MET[teamPair(r.team, r.opp)] || new Set()).add(r.g);
 }
 function outcome(v, l) {
  if (v == null) return null;
@@ -285,6 +315,15 @@ function evaluate(legs, g) {
  const values = legs.map(l => valueOf(l, g)), outcomes = legs.map((l, i) => outcome(values[i], l));
  const missed = outcomes.map((o, i) => o === 'miss' ? i : -1).filter(i => i >= 0);
  return {values, outcomes, missed, result: missed.length ? 'missed' : outcomes.includes('push') ? 'push' : 'cleared'};
+}
+function pairs(legs) {
+ const pks = [...new Set(legs.map(l => l.player))], out = [];
+ pks.forEach((a, i) => pks.slice(i + 1).forEach(b => {
+  const sb = new Set(PLAYED[b]), both = PLAYED[a].filter(g => sb.has(g)), together = both.filter(g => REC[a][g].team === REC[b][g].team).length;
+  const ta = PLAYERS[a].team, tb = PLAYERS[b].team, met = !ta || !tb || ta === tb ? null : (MET[teamPair(ta, tb)] || new Set()).size;
+  out.push({a, b, shared: both.length, together, against: both.length - together, met});
+ }));
+ return out;
 }
 const windowOf = (ids, size) => size == null ? ids.slice() : size > 0 ? ids.slice(-size) : [];
 function tiles(legs, ids) {
@@ -335,7 +374,7 @@ function changeText(cv) {
 function reference(legs) {
  const s = sample(legs), ids = s.scorable;
  return {shared: s.shared.length, scorable: ids, missing: s.missing, excluded: s.excluded, other: s.other,
-  results: Object.fromEntries(ids.map(g => [g, evaluate(legs, g).result])),
+  pairs: pairs(legs), results: Object.fromEntries(ids.map(g => [g, evaluate(legs, g).result])),
   tiles: {all: tiles(legs, ids), '10': tiles(legs, windowOf(ids, 10)), '5': tiles(legs, windowOf(ids, 5))},
   legs: legs.map((l, j) => ({shared: {hit: ids.filter(g => outcome(valueOf(l, g), l) === 'hit').length, push: ids.filter(g => outcome(valueOf(l, g), l) === 'push').length},
    own: own(l), easier: easier(l), alternates: alternates(legs, j, ids), ...describe(ids.map(g => valueOf(l, g)))}))};
@@ -350,7 +389,7 @@ function same(a, b) {
 }
 let CHECK = null;
 try {
- if (SNAP.lab_version !== 1) CHECK = `This page reads lab_version 1; the snapshot says ${SNAP.lab_version}.`;
+ if (SNAP.lab_version !== 2) CHECK = `This page reads lab_version 2; the snapshot says ${SNAP.lab_version}.`;
  else if (!same(reference(SNAP.legs), SNAP.reference)) CHECK = "The page's own counts for the starting legs did not match the reference counts the snapshot was built with, so no counts are shown.";
 } catch (err) { CHECK = `The snapshot could not be read (${err.message}).`; }
 
@@ -380,7 +419,9 @@ const initials = name => name.split(/\s+/).filter(Boolean).map(w => w[0]).filter
 /* ================= state ================= */
 const clone = x => JSON.parse(JSON.stringify(x));
 const START = (SNAP.legs || []).map(l => ({...l, locked: false}));
-const S = {view: 'builder', win: 'all', theme: null, legs: clone(START), orig: clone(START), prev: null, alt: Math.max(0, START.length - 1), logChanged: false, ins: null};
+const S = {view: 'builder', win: 'all', theme: null, legs: clone(START), orig: clone(START), prev: null, alt: Math.max(0, START.length - 1), logChanged: false, ins: null, q: '', msg: ''};
+const MAX_LEGS = 6, POOL = SNAP.pool || {teams: [], unresolved: []}, LIMITED = POOL.limited || 5;
+const taken = (pk, stat, skip) => S.legs.some((l, j) => j !== skip && l.player === pk && l.stat === stat);
 const plain = legs => legs.map(({locked, ...x}) => x);
 const sameLegs = (a, b) => JSON.stringify(plain(a)) === JSON.stringify(plain(b));
 let C = null;
@@ -394,12 +435,15 @@ const cleared = c => c.win.filter(g => c.ev[g].result === 'cleared');
 function headerView() {
  const f = SNAP.freshness || {}, seasons = (SNAP.filters && SNAP.filters.seasons) || [];
  const teams = [...new Set(S.legs.map(l => PLAYERS[l.player] && PLAYERS[l.player].team).filter(Boolean))];
- $('#teamline').textContent = SNAP.title || `${teams.join(' and ')} · ${plural(S.legs.length, 'leg')}`;
+ const mu = POOL.matchup, game = mu ? (mu.neutral ? `${mu.away} v ${mu.home}` : `${mu.away} at ${mu.home}`) : teams.join(' and ');
+ $('#teamline').textContent = SNAP.title || `${game} · ${plural(S.legs.length, 'leg')}`;
  document.title = `Prop Lab · ${$('#teamline').textContent}`;
  $('#sport').textContent = SNAP.sport || '';
  $('#logo').replaceChildren(icon('ball', 24));
  const items = [['Source', SNAP.source_label], [seasons.length > 1 ? 'Seasons' : 'Season', seasons.join(', ')],
-  ['Completed games through', dayText(f.completed_through)], [f.inputs > 1 ? 'Oldest input retrieved' : 'Retrieved', etText(f.retrieved_at)], ['Built', etText(SNAP.built_at) + ago(SNAP.built_at)]];
+  ['Completed games through', dayText(f.completed_through)], [f.inputs > 1 ? 'Oldest input retrieved' : 'Retrieved', etText(f.retrieved_at)], ['Built', etText(SNAP.built_at) + ago(SNAP.built_at)],
+  ['Player pool', `${plural((SNAP.players || []).length, 'player')}${POOL.teams.length ? ' · ' + POOL.teams.map(t => `${t.team || 'no team'} ${t.players}`).join(', ') : ''}`],
+  ...(POOL.roster ? [['Rosters', `${POOL.roster.source}, ${etText(POOL.roster.retrieved_at)}`]] : [])];
  $('#dataline').replaceChildren(...items.map(([k, v]) => h('span', null, `${k} `, h('b', null, v))));
  let chip, msg;
  if (CHECK) { chip = h('span', {class: 'chip c-na'}, 'Unavailable'); msg = CHECK; }
@@ -413,7 +457,12 @@ function headerView() {
  } else { chip = h('span', {class: 'chip c-ok'}, 'Current'); msg = ''; }
  const filt = `${seasons.length > 1 ? 'Seasons' : 'Season'} ${seasons.join(', ')} · no role filter` + (SNAP.filters && SNAP.filters.left_out ? ` · ${plural(SNAP.filters.left_out, 'game')} outside the season filter` : '')
   + (SNAP.filters && (SNAP.filters.players_left_out || []).length ? ` · left out, no games in this filter: ${SNAP.filters.players_left_out.join(', ')}` : '');
- $('#status').replaceChildren(chip, h('span', null, msg ? `${msg} ` : '', `Filters: ${filt}.`));
+ const few = (xs, n = 6) => xs.slice(0, n).join(', ') + (xs.length > n ? ` and ${xs.length - n} more` : '');
+ const absent = POOL.teams.filter(t => (t.not_in_pool || []).length).map(t => `${t.team}: ${few(t.not_in_pool)}`);
+ const poolNotes = [POOL.roster && POOL.roster.warning,
+  absent.length ? `On the roster but not in the pool (no game logs given): ${absent.join('; ')}.` : '',
+  POOL.unresolved.length ? `The builder could not resolve ${plural(POOL.unresolved.length, 'selector')}: ${few(POOL.unresolved.map(u => u.selector))}.` : ''].filter(Boolean);
+ $('#status').replaceChildren(chip, h('span', null, msg ? `${msg} ` : '', `Filters: ${filt}.`, poolNotes.length ? ` ${poolNotes.join(' ')}` : ''));
  const dark = S.theme ? S.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
  $('#themeb').replaceChildren(icon(dark ? 'sun' : 'moon', 18)); $('#themeb').setAttribute('aria-label', dark ? 'Use light mode' : 'Use dark mode');
 }
@@ -426,7 +475,7 @@ function kpiView(c) {
  const n = c.win.length;
  if (!n) {
   $('#kpis').replaceChildren(h('div', {class: 'kpi'}, h('div', null, h('div', {class: 't'}, 'Shared games'), h('b', null, '0'),
-   h('div', {class: 'pc'}, c.sm.shared.length ? "Every shared game is missing a leg's stat." : `No game in this snapshot where all ${plural(new Set(S.legs.map(l => l.player)).size, 'player')} played.`))));
+   h('div', {class: 'pc'}, c.sm.shared.length ? "Every shared game is missing a leg's stat." : `No game in this snapshot where all ${plural(new Set(S.legs.map(l => l.player)).size, 'player')} played. See Shared-game history.`))));
   $('#pushnote').textContent = ''; return;
  }
  const t = tiles(S.legs, c.win), one = S.legs.length === 1;
@@ -461,7 +510,36 @@ function jersey(pk) {
  return sv('svg', {class: 'jersey', viewBox: '0 0 44 50', 'aria-hidden': 'true'}, sv('path', {d: 'M5 4 15 1Q22 12 29 1L39 4Q36 16 43 20L41 46Q22 51 3 46L1 20Q8 16 5 4Z'}),
   sv('text', {class: 'jt', x: 22, y: 30, 'text-anchor': 'middle'}, initials(p.name)), sv('text', {class: 'jm', x: 22, y: 41, 'text-anchor': 'middle'}, p.team || ''));
 }
-const statsOf = pk => Object.keys(STATS).filter(s => PLAYERS[pk].games.some(r => r.stats[s] != null));
+const statsOf = pk => STATSOF[pk] || [];
+const matches = (p, q) => !q || p.name.toLowerCase().includes(q) || (p.team || '').toLowerCase() === q;
+function optionText(p) {
+ const moved = p.team_source === 'roster' && p.latest_team && p.latest_team !== p.team ? ` (last game with ${p.latest_team})` : '';
+ return p.name + moved + (p.rotation ? '' : p.last_played ? ` · last played ${dayText(p.last_played).replace(/, \d{4}$/, '')}` : '');
+}
+/* The leg's player menu: one group per team (pool order), rotation players first, then the rest of the roster.
+   A search narrows every menu; the leg's own player always stays listed. */
+function playerOptions(l) {
+ const q = S.q.trim().toLowerCase(), out = [];
+ for (const t of POOL.teams.length ? POOL.teams.map(x => x.team) : [...new Set(SNAP.players.map(p => p.team))]) {
+  const mine = SNAP.players.filter(p => p.team === t && (p.key === l.player || (statsOf(p.key).length && matches(p, q))));
+  const rot = mine.filter(p => p.rotation), rest = mine.filter(p => !p.rotation), name = t || 'No current team';
+  const group = (label, ps) => h('optgroup', {label}, ps.map(p => h('option', {value: p.key, selected: p.key === l.player}, optionText(p))));
+  if (rot.length) out.push(group(`${name} · rotation`, rot));
+  if (rest.length) out.push(group(`${name} · ${rot.length ? 'rest of roster' : 'roster'}`, rest));
+ }
+ return out;
+}
+function poolCount() {
+ const q = S.q.trim().toLowerCase(), all = SNAP.players.filter(p => statsOf(p.key).length);
+ return q ? `${all.filter(p => matches(p, q)).length} of ${all.length} players match` : `${all.length} players`;
+}
+/* A new leg: the first search match, else the first rotation player not yet in a leg, else another stat of a leg's player. */
+function nextLeg() {
+ const q = S.q.trim().toLowerCase(), used = new Set(S.legs.map(l => l.player)), ok = SNAP.players.filter(p => statsOf(p.key).length);
+ const order = [...ok.filter(p => q && matches(p, q)), ...ok.filter(p => !used.has(p.key) && p.rotation), ...ok.filter(p => !used.has(p.key)), ...ok];
+ for (const p of order) for (const st of statsOf(p.key)) if (!taken(p.key, st, -1)) return {player: p.key, stat: st, type: 'at_least', value: defaultLine(p.key, st), locked: false};
+ return null;
+}
 function defaultLine(pk, stat) {
  const d = describe(PLAYED[pk].map(g => valueOf({player: pk, stat}, g))).median;
  return d == null ? 1 : Math.max(0, Math.round(d));
@@ -479,16 +557,21 @@ function legCard(c, l, i) {
   n ? [...c.win.map((g, j) => h('span', {class: 'bar', 'data-ix': j}, h('b', {class: outs[j], style: `height:${(100 * Math.max(0, vals[j]) / top).toFixed(1)}%`}))),
    h('i', {class: 'guide', style: `bottom:${(100 * l.value / top).toFixed(1)}%`})] : h('span', {class: 'none'}, 'No shared games'));
  const ownNote = [se.dnp ? `${se.dnp} ${SNAP.sport === 'NFL' ? 'no event' : 'DNP'}` : '', se.no_minutes ? `${se.no_minutes} no min` : '', se.missing ? `${se.missing} not recorded` : ''].filter(Boolean).join(' · ') || 'all played games';
- const notes = [...(PLAYED[l.player].length ? [] : ['No played games for this player in the snapshot.']), ...p.warnings];
+ const stints = p.history || [], moved = p.team_source === 'roster' && p.latest_team && p.latest_team !== p.team;
+ const notes = [...(PLAYED[l.player].length ? [] : ['No played games for this player in the snapshot.']),
+  moved ? `The roster lists ${p.team || 'no team'}; the latest game in these logs was with ${p.latest_team}.` : '',
+  stints.length > 1 ? `Teams in these games: ${stints.map(x => `${x.team} (${dayText(x.first)} to ${dayText(x.last)})`).join(', ')}. Each game keeps the team he played for.` : '',
+  ...p.warnings].filter(Boolean);
  return h('article', {class: `card leg${l.locked ? ' locked' : ''}`, 'aria-label': `Leg ${i + 1}: ${p.name}`},
   h('div', {class: 'lh'}, jersey(l.player), h('div', {class: 'who'},
     h('label', {class: 'sr', for: `p${i}`}, `Leg ${i + 1} player`),
-    h('span', {class: 'pick'}, h('select', {id: `p${i}`, 'data-act': 'p', 'data-i': i, 'data-f': `p:${i}`, disabled: dis}, SNAP.players.filter(q => q.key === l.player || statsOf(q.key).length).map(q => h('option', {value: q.key, selected: q.key === l.player}, q.name))), icon('down', 14)),
+    h('span', {class: 'pick'}, h('select', {id: `p${i}`, 'data-act': 'p', 'data-i': i, 'data-f': `p:${i}`, disabled: dis}, playerOptions(l)), icon('down', 14)),
     h('div', {class: 'mk'}, h('label', {class: 'sr', for: `s${i}`}, `Leg ${i + 1} stat`),
-     h('select', {id: `s${i}`, 'data-act': 'stat', 'data-i': i, 'data-f': `s:${i}`, disabled: dis}, statsOf(l.player).map(s => h('option', {value: s, selected: s === l.stat}, statLabel(s)))),
+     h('select', {id: `s${i}`, 'data-act': 'stat', 'data-i': i, 'data-f': `s:${i}`, disabled: dis}, statsOf(l.player).map(s => h('option', {value: s, selected: s === l.stat, disabled: taken(l.player, s, i)}, statLabel(s) + (taken(l.player, s, i) ? ' (already a leg)' : '')))),
      h('label', {class: 'sr', for: `t${i}`}, `Leg ${i + 1} line type`),
      h('select', {id: `t${i}`, 'data-act': 'type', 'data-i': i, 'data-f': `t:${i}`, disabled: dis}, [['at_least', 'At least'], ['over', 'Over'], ['under', 'Under']].map(([v, t]) => h('option', {value: v, selected: v === l.type}, t))))),
-   h('button', {type: 'button', class: 'lockb', 'data-act': 'lock', 'data-i': i, 'data-f': `lock:${i}`, 'aria-pressed': String(l.locked), 'aria-label': `${l.locked ? 'Unlock' : 'Lock'} Leg ${i + 1}`}, icon(l.locked ? 'lock' : 'open', 17))),
+   h('div', {class: 'lbtns'}, h('button', {type: 'button', class: 'lockb', 'data-act': 'lock', 'data-i': i, 'data-f': `lock:${i}`, 'aria-pressed': String(l.locked), 'aria-label': `${l.locked ? 'Unlock' : 'Lock'} Leg ${i + 1}`}, icon(l.locked ? 'lock' : 'open', 17)),
+    h('button', {type: 'button', class: 'rmb', 'data-act': 'rm', 'data-i': i, 'data-f': `rm:${i}`, 'aria-label': `Remove Leg ${i + 1}`, title: S.legs.length < 2 ? 'A lab keeps at least one leg' : l.locked ? 'Unlock the leg to remove it' : 'Remove leg', disabled: S.legs.length < 2 || l.locked}, icon('x', 16)))),
   h('div', {class: 'ctl'}, h('button', {type: 'button', class: 'step', 'data-act': 'dec', 'data-i': i, 'data-f': `dec:${i}`, 'aria-label': `Lower Leg ${i + 1} line`, disabled: dis || l.value - step < 0}, icon('minus')),
    h('label', {class: 'linebox'}, l.type === 'at_least' ? null : h('span', {class: 'pre'}, l.type === 'over' ? 'Over' : 'Under'),
     h('input', {type: 'number', min: 0, step, inputmode: 'decimal', value: l.value, 'data-act': 'v', 'data-i': i, 'data-f': `v:${i}`, 'aria-label': `Leg ${i + 1} line`, disabled: dis}),
@@ -505,12 +588,43 @@ function legCard(c, l, i) {
 function builderView(c) {
  $('#main').replaceChildren(
   h('div', {class: 'sectop'}, h('div', null, h('h2', null, 'Legs'), h('p', {class: 'muted'}, scopeLine(c))),
-   h('button', {type: 'button', class: 'linkbtn', 'data-act': 'orig', 'data-f': 'orig', disabled: sameLegs(S.legs, S.orig)}, icon('undo', 15), 'Original targets')),
+   h('div', {class: 'legtools'},
+    h('label', {class: 'find'}, icon('search', 15), h('span', {class: 'sr'}, 'Search players'), h('input', {type: 'search', id: 'find', 'data-f': 'find', placeholder: 'Search players', value: S.q, autocomplete: 'off', 'aria-describedby': 'poolcount'})),
+    h('button', {type: 'button', class: 'addb', 'data-act': 'add', 'data-f': 'add', disabled: S.legs.length >= MAX_LEGS, title: S.legs.length >= MAX_LEGS ? `A lab holds up to ${MAX_LEGS} legs` : null}, icon('plus', 15), `Add leg (${S.legs.length}/${MAX_LEGS})`),
+    h('button', {type: 'button', class: 'linkbtn', 'data-act': 'orig', 'data-f': 'orig', disabled: sameLegs(S.legs, S.orig)}, icon('undo', 15), 'Original targets'))),
+  h('p', {class: 'poolnote', id: 'poolcount'}, `${poolCount()} · each team's rotation players first: those who ${POOL.rotation_rule || 'played most recently'}. Search narrows every leg's menu.`),
+  h('p', {class: 'msg', id: 'msg', role: 'status'}, S.msg),
   h('div', {class: 'cards'}, S.legs.map((l, i) => legCard(c, l, i))),
+  historyView(),
   h('div', {class: 'inspect', id: 'inspect', 'aria-live': 'polite'}),
   h('div', {class: 'two'}, h('section', {class: 'card', 'aria-labelledby': 'alt-h', id: 'altcard'}, altView(c)), h('section', {class: 'card', 'aria-labelledby': 'cmp-h', id: 'cmpcard'}, compareView(c))),
   exclusions(c));
  insView(c);
+}
+/* Why a shared sample is thin or empty, pair by pair: games both played, as teammates or opponents. */
+function historyView() {
+ const ps = pairs(S.legs);
+ if (!ps.length) return null;
+ const seasons = ((SNAP.filters && SNAP.filters.seasons) || []).join(', ');
+ const rows = ps.map(x => {
+  const A = pname(x.a), B = pname(x.b), ta = PLAYERS[x.a].team, tb = PLAYERS[x.b].team;
+  const split = [x.together ? `${x.together} as teammates` : '', x.against ? `${x.against} as opponents` : ''].filter(Boolean).join(', ');
+  let tag, text;
+  if (!x.shared) {
+   tag = h('span', {class: 'd lose'}, 'None');
+   text = x.met == null ? 'They never both played in the same game in this snapshot.'
+    : x.met === 0 ? `${ta} and ${tb} have not played each other in this snapshot.`
+    : `${ta} and ${tb} met ${plural(x.met, 'time')} in this snapshot, never with both of them playing (absent, or on another team then).`;
+  } else {
+   tag = x.shared < LIMITED ? h('span', {class: 'd warnchip'}, 'Limited') : h('span', {class: 'd same'}, 'History');
+   text = `${plural(x.shared, 'game')} both played (${split})` + (x.met != null ? `; their current teams, ${ta} and ${tb}, met ${plural(x.met, 'time')} in this snapshot` : '') + '.';
+  }
+  return h('li', null, tag, h('b', null, `${A} + ${B}`), h('span', null, text));
+ });
+ const worst = Math.min(...ps.map(x => x.shared));
+ return h('section', {class: 'card hist', 'aria-labelledby': 'hist-h'}, h('div', {class: 'ph'}, h('div', null, h('h3', {id: 'hist-h'}, 'Shared-game history'),
+   h('p', {class: 'muted'}, `Games each pair of leg players both played, any line or stat, in ${seasons || 'the snapshot'}. ${worst === 0 ? 'A pair with none leaves the combination with no shared games.' : worst < LIMITED ? `Fewer than ${LIMITED} is a thin sample; weigh it lightly.` : ''}`))),
+  h('ul', null, rows));
 }
 function insView(c) {
  const box = $('#inspect'); if (!box) return;
@@ -556,7 +670,7 @@ function compareView(c) {
     cmpv.gained.length || cmpv.lost.length ? h('button', {type: 'button', class: 'action', 'data-act': 'changes', 'data-f': 'changes'}, 'See changed games ', icon('arrow', 15)) : null);
   } else {
    out.push(h('p', {class: 'muted', style: 'margin-top:8px'}, `Original: ${S.orig.map(legLabel).join(' · ')}`),
-    h('p', {class: 'muted'}, `A player or stat changed, so the shared games changed (${oc.win.length} then, ${n} now). Games are not compared one by one.`));
+    h('p', {class: 'muted'}, `${S.legs.length !== S.orig.length ? 'Legs were added or removed' : 'A player or stat changed'}, so the shared games changed (${oc.win.length} then, ${n} now). Games are not compared one by one.`));
   }
  } else {
   const i = S.alt, l = S.legs[i], tv = easier(l);
@@ -572,7 +686,10 @@ function compareView(c) {
  }
  if (S.prev) {
   const pc = compute(S.prev), ps = pc.win.join() === c.win.join();
-  const changes = S.legs.map((l, j) => { const p = S.prev[j]; if (p.player !== l.player || p.stat !== l.stat) return `Leg ${j + 1} is now ${legLabel(l)}`; if (p.type !== l.type || p.value !== l.value) return `${legName(j)} ${lineText(p)} → ${lineText(l)}`; return null; }).filter(Boolean);
+  const key = l => `${l.player}|${l.stat}`, prevKeys = S.prev.map(key), nowKeys = S.legs.map(key);
+  const changes = S.prev.length !== S.legs.length
+   ? [...S.legs.filter(l => !prevKeys.includes(key(l))).map(l => `added ${legLabel(l)}`), ...S.prev.filter(l => !nowKeys.includes(key(l))).map(l => `removed ${legLabel(l)}`)]
+   : S.legs.map((l, j) => { const p = S.prev[j]; if (p.player !== l.player || p.stat !== l.stat) return `Leg ${j + 1} is now ${legLabel(l)}`; if (p.type !== l.type || p.value !== l.value) return `${legName(j)} ${lineText(p)} → ${lineText(l)}`; return null; }).filter(Boolean);
   const cv = ps ? compareStates(S.prev, S.legs, c.win) : null;
   out.push(h('div', {class: 'story'}, h('b', null, `Last change: ${changes.join('; ')}.`), ' ',
    cv ? `${changeText(cv)} Sample unchanged: ${plural(n, 'shared game')}.` : `The shared games changed: ${pc.win.length} before, ${n} now.`));
@@ -624,6 +741,7 @@ function render() {
  headerView();
  if (CHECK) { refusedView(CHECK); return; }
  $('#nav').hidden = false;
+ S.alt = Math.max(0, Math.min(S.alt, S.legs.length - 1));
  C = compute();
  if (S.ins != null && S.ins >= C.win.length) S.ins = null;
  kpiView(C); navView(C);
@@ -632,7 +750,8 @@ function render() {
 }
 
 /* ================= interaction ================= */
-function edit(fn) { const before = clone(S.legs); fn(); if (!sameLegs(before, S.legs)) S.prev = before; render(); }
+function edit(fn) { const before = clone(S.legs); S.msg = ''; fn(); if (!sameLegs(before, S.legs)) S.prev = before; render(); }
+function say(text) { S.msg = text; const m = $('#msg'); if (m) m.textContent = text; }
 function setLine(i, v) {
  const l = S.legs[i]; if (!l || l.locked || !Number.isFinite(v)) return;
  v = Math.max(0, l.type === 'at_least' ? Math.round(v) : Math.round(v * 2) / 2);
@@ -654,6 +773,16 @@ document.addEventListener('click', e => {
  const i = +d.i, l = S.legs[i];
  switch (d.act) {
   case 'lock': l.locked = !l.locked; render(); return;
+  case 'add': {
+   if (S.legs.length >= MAX_LEGS) { say(`A lab holds up to ${MAX_LEGS} legs.`); return; }
+   const nl = nextLeg(); if (!nl) { say('Every player and stat in the pool is already a leg.'); return; }
+   S.alt = S.legs.length; edit(() => S.legs.push(nl)); const t = $(`[data-f="p:${S.legs.length - 1}"]`); if (t) t.focus(); return;
+  }
+  case 'rm': {
+   if (!l || l.locked || S.legs.length < 2) return;
+   if (S.alt > i) S.alt--; edit(() => S.legs.splice(i, 1)); S.ins = null;
+   const t = $(`[data-f="rm:${Math.min(i, S.legs.length - 1)}"]`) || $('[data-f="add"]'); if (t && !t.disabled) t.focus(); else if ($('[data-f="add"]')) $('[data-f="add"]').focus(); return;
+  }
   case 'dec': setLine(i, l.value - (l.type === 'at_least' ? 1 : 0.5)); return;
   case 'inc': setLine(i, l.value + (l.type === 'at_least' ? 1 : 0.5)); return;
   case 'orig': S.legs = clone(S.orig); S.prev = null; render(); return;
@@ -667,13 +796,25 @@ document.addEventListener('change', e => {
  const el = e.target, d = el.dataset;
  if (el.id === 'altsel') { S.alt = +el.value; render(); return; }
  const i = +d.i, l = S.legs[i]; if (!l) return;
- if (d.act === 'p') { const st = statsOf(el.value); if (!st.length) { el.value = l.player; return; } S.alt = i; edit(() => { l.player = el.value; if (!st.includes(l.stat)) l.stat = st[0]; l.type = 'at_least'; l.value = defaultLine(l.player, l.stat); }); }
- else if (d.act === 'stat') { S.alt = i; edit(() => { l.stat = el.value; l.type = 'at_least'; l.value = defaultLine(l.player, l.stat); }); }
+ if (d.act === 'p') {
+  const pk = el.value, free = statsOf(pk).filter(s => !taken(pk, s, i));
+  if (!free.length) { el.value = l.player; say(`Every stat for ${pname(pk)} is already a leg.`); return; }
+  const stat = free.includes(l.stat) ? l.stat : free[0];
+  const was = l.stat;
+  S.alt = i; edit(() => { l.player = pk; l.stat = stat; l.type = 'at_least'; l.value = defaultLine(pk, stat); });
+  if (stat !== was && statsOf(pk).includes(was)) say(`${pname(pk)} ${statLabel(was).toLowerCase()} is already a leg, so this leg uses ${statLabel(stat).toLowerCase()}.`);
+ }
+ else if (d.act === 'stat') {
+  if (taken(l.player, el.value, i)) { const want = el.value; el.value = l.stat; say(`${pname(l.player)} ${statLabel(want).toLowerCase()} is already a leg; pick another stat.`); return; }
+  S.alt = i; edit(() => { l.stat = el.value; l.type = 'at_least'; l.value = defaultLine(l.player, l.stat); });
+ }
  else if (d.act === 'type') { S.alt = i; edit(() => convert(l, el.value)); }
  else if (d.act === 'v' || d.act === 'slide') { const v = parseFloat(el.value); if (Number.isFinite(v) && v >= 0) setLine(i, v); else render(); }
 });
 document.addEventListener('input', e => {
- const el = e.target; if (el.dataset.act !== 'slide') return;
+ const el = e.target;
+ if (el.id === 'find') { S.q = el.value; $$('select[data-act="p"]').forEach(sel => { const l = S.legs[+sel.dataset.i]; if (l) sel.replaceChildren(...playerOptions(l)); }); const pc = $('#poolcount'); if (pc) pc.firstChild.textContent = pc.firstChild.textContent.replace(/^[^·]*/, poolCount() + ' '); return; }
+ if (el.dataset.act !== 'slide') return;
  const box = el.closest('.leg') && el.closest('.leg').querySelector('[data-act="v"]'); if (box) box.value = el.value;
 });
 document.addEventListener('keydown', e => {

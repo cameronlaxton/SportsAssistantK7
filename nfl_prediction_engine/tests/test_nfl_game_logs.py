@@ -140,6 +140,7 @@ def test_games_without_events_become_gaps_not_zeros(sources):
     data = build(sources, ["X.Receiver"])["players"]["X.Receiver"]
     assert [g["game_id"] for g in data["gaps"]] == ["2026_03_AAA_BBB"]  # unplayed week 4 is not a gap
     assert "Confirm with snap counts" in data["gaps"][0]["reason"]
+    assert data["gaps"][0]["season"] == 2026          # stamped, so Prop Lab never has to infer it
     assert all(r["game_id"] != "2026_03_AAA_BBB" for r in data["games"])
 
 
@@ -172,6 +173,15 @@ def test_output_feeds_prop_research_with_suggested_situations(sources):
     prime = next(s for s in report["situations"] if s["label"] == "Prime time")
     assert [g["game_id"] for g in prime["games"]] == ["2026_02_BBB_CCC"]
     assert report["line_comparison"][0]["windows"]["season"]["over"] == 1
+
+
+def test_players_file_adds_selectors_once(tmp_path):
+    ap = gl.argparse.ArgumentParser()
+    ids = tmp_path / "players.txt"
+    ids.write_text("# AAA\nS1\nX.Receiver\nS1\n", encoding="utf-8")
+    assert gl._selectors(ap, ["X.Receiver"], ids) == ["X.Receiver", "S1"]
+    with pytest.raises(SystemExit):
+        gl._selectors(ap, [], None)
 
 
 def test_eastern_offset_follows_us_dst():

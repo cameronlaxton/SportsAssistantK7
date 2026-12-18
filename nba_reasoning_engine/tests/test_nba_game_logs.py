@@ -82,6 +82,16 @@ def test_dnp_is_a_gap_not_a_zero(logs):
     data = build(logs)
     assert [g["game_id"] for g in data["gaps"]] == ["G3"]
     assert "not a zero" in data["gaps"][0]["reason"]
+    assert data["gaps"][0]["season"] == "2026-27"     # stamped, so Prop Lab never has to infer it
+
+
+def test_players_file_adds_selectors_once(tmp_path):
+    ap = gl.argparse.ArgumentParser()
+    names = tmp_path / "players.txt"
+    names.write_text("# IND\nTest Scorer\n\nStar Guard\nTest Scorer\n", encoding="utf-8")
+    assert gl._selectors(ap, ["Star Guard"], names) == ["Star Guard", "Test Scorer"]
+    with pytest.raises(SystemExit):
+        gl._selectors(ap, [], None)
 
 
 def test_custom_date_tags_and_next_game(logs):

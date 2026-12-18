@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-18 — Prop Lab player selection (Phase 1.5)
+
+- `shared/prop_lab.py` (snapshot `lab_version` 2): every resolved player in the logs forms a player
+  pool, apart from the starting `--leg` selections. `--roster` sets current teams from a roster
+  snapshot (nba_api `all_players.json` or a plain `{players: [...]}` file) by player id; games keep
+  the team the player was on. `--matchup "AWAY at HOME"` orders the teams; rotation flag per player.
+  Pair history (teammate and opponent games, team meetings) joins the page's self-check. A repeated
+  player and stat is refused. New `selectors` command lists both rosters for the builders.
+- `prop_lab_template.html`: player search, team-grouped menus with rotation players first, add and
+  remove legs (1 to 6), duplicate guard, Shared-game history panel. The embedded snapshot is packed
+  (a 35-player, two-team, two-season page is about 0.5 MB).
+- `nba_game_logs.py` and `nfl_game_logs.py`: every gap carries its season; `--players-file`.
+
 ## 2026-12-18 — Cloud NBA game logs
 
 - New `nba_reasoning_engine/fetch_espn_game_logs.py`: ESPN player box scores and schedules from the
