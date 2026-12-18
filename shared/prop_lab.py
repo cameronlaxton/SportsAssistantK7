@@ -528,7 +528,8 @@ def check_output_dir(out: Path) -> None:
     out = out.resolve()
     for parent in (out, *out.parents):
         if (parent / ".git").exists():
-            # One check per file: with several paths, `check-ignore -q` succeeds if any one is ignored.
+            # One check per file: `check-ignore -q` takes a single path, and without -q a call with
+            # several paths succeeds if any one of them is ignored.
             try:
                 ignored = all(subprocess.run(["git", "-C", str(parent), "check-ignore", "-q", "--no-index",
                                               (out / name).relative_to(parent).as_posix()],

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T10:52:15.899686+00:00",
-  "inventory_id": "8092f8fc0f0f0ea655b81ef9b8f0c19112019fcc40dabe200a3e6142ddd93d57",
+  "generated_at": "2026-12-18T10:55:32.033710+00:00",
+  "inventory_id": "d713992d25516c5b796c7bf33474626701183c73131394b52af3a5ddfc122097",
   "timezone": "America/Indianapolis",
   "scope": "Active KB, engine guides and code, season profiles/JSON, NBA data/schedule/changes/state and source manifests/verification notes. Excludes archives, raw captures/logs, temporary files, tests and generated inventories themselves.",
   "files": [
@@ -3581,10 +3581,10 @@
     },
     {
       "path": "shared/prop_lab.py",
-      "modified_at": "2026-12-18T05:51:07.262679-05:00",
-      "mtime_ns": 1797591067262678700,
-      "size_bytes": 32002,
-      "sha256": "99e6b9b949bad8506cb4881630f14c4b51b5c8793ac23c320cb775e6416041ee",
+      "modified_at": "2026-12-18T05:55:28.209505-05:00",
+      "mtime_ns": 1797591328209505400,
+      "size_bytes": 32066,
+      "sha256": "b47a8f1f99ecdbe3b402f831cc06d603a540f5c1dedafcfe555e812e3fa78348",
       "season": "N/A — reference/code",
       "content_as_of": "UNVERIFIED — not stated",
       "statistical_window": "N/A — code; runtime inputs determine window",

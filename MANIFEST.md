@@ -1,7 +1,7 @@
 # File freshness manifest
 
-Generated at: 2026-12-18T10:52:15.899686+00:00
-Inventory ID: `8092f8fc0f0f0ea655b81ef9b8f0c19112019fcc40dabe200a3e6142ddd93d57`
+Generated at: 2026-12-18T10:55:32.033710+00:00
+Inventory ID: `d713992d25516c5b796c7bf33474626701183c73131394b52af3a5ddfc122097`
 
 Scope: Active KB, engine guides and code, season profiles/JSON, NBA data/schedule/changes/state and source manifests/verification notes. Excludes archives, raw captures/logs, temporary files, tests and generated inventories themselves.
 
@@ -282,7 +282,7 @@ Hashes and full metadata are in MANIFEST.json. Recheck the files actually used b
 | shared/matchup_evidence.py | 2026-12-17T14:06:00.985966-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/PROP-LAB.md | 2026-12-18T05:50:38.856956-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | shared/PROP-RESEARCH.md | 2026-12-18T05:30:15.159099-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
-| shared/prop_lab.py | 2026-12-18T05:51:07.262679-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
+| shared/prop_lab.py | 2026-12-18T05:55:28.209505-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/prop_research.py | 2026-12-17T14:06:00.985966-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/settle_ledger.py | 2026-12-18T05:35:29.280198-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/sim_toolkit.py | 2026-12-17T14:06:00.989299-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
