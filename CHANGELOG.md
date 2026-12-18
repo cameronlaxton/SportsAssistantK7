@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 — Dashboard roadmap (docs only)
+
+- New `shared/DASHBOARD.md` (what the Picks dashboard shows) and a roadmap section in
+  `shared/PROP-LAB.md`: the same Now / Next / Later list in both, each item marked Implemented,
+  In review or Proposed, plus the design-freeze stance. No code changed.
+
 ## 2026-12-18 — Cloud NBA game logs
 
 - New `nba_reasoning_engine/fetch_espn_game_logs.py`: ESPN player box scores and schedules from the
