@@ -111,3 +111,21 @@ def test_feeds_the_shared_prop_research_tool(logs):
     vs = report["line_comparison"][0]["windows"]["season"]
     assert (vs["over"], vs["under"]) == (2, 1)
     assert report["projection"]["error"] is None and report["projection"]["mean"] > 0
+
+
+def test_feeds_the_shared_prop_lab(logs):
+    import prop_lab
+    players = gl.build_logs(logs, ["Test Scorer", "Star Guard"], schedules=SCHEDULE, as_of=AS_OF)
+    doc = json.loads(json.dumps(dict(tool_version=gl.TOOL_VERSION, sport="NBA", generated_at=AS_OF, seasons=["2026-27"],
+                                     sources=[dict(path="data/nba/2026-27/game_logs_2026-27.json", retrieved_at=AS_OF)],
+                                     players=players)))
+    legs = [dict(player="Test Scorer", stat="points", **prop_lab.parse_line("20+")),
+            dict(player="Star Guard", stat="assists", **prop_lab.parse_line("10+"))]
+    snap = prop_lab.build_snapshot([doc], legs, now=datetime(2026, 12, 1, 13, tzinfo=timezone.utc))
+    ref = snap["reference"]
+    assert ref["scorable"] == ["NBA:2026-27:G1", "NBA:2026-27:G4"]
+    assert ref["excluded"] == [dict(g="NBA:2026-27:G2", player="NBA:2", reason="dnp"),
+                               dict(g="NBA:2026-27:G3", player="NBA:1", reason="dnp")]
+    assert ref["tiles"]["all"] == dict(n=2, cleared=1, one=0, two_plus=1, push=0)
+    assert snap["games"]["NBA:2026-27:G1"]["date"] == "2026-11-01" and snap["games"]["NBA:2026-27:G4"]["date"] == "2026-11-07"
+    assert snap["games"]["NBA:2026-27:G4"]["matchup"] == "IND at NYK" and snap["freshness"]["status"] == "current"

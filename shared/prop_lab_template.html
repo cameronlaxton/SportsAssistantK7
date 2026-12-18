@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prop Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#eef1f5,#0b1018);--panel:light-dark(#ffffff,#121926);--panel2:light-dark(#f3f5f8,#19212f);
+ --line:light-dark(#e1e5eb,#232d3d);--axis:light-dark(#b8c0cc,#3e4a5d);
+ --ink:light-dark(#0d1320,#e8edf5);--t2:light-dark(#525d70,#9ba7ba);--t3:light-dark(#687387,#7f8ba0);
+ --band:#070b12;--band-line:#1b2433;--bpanel:#121926;--bline:#232d3d;--bt2:#9ba7ba;
+ --win:light-dark(#08783a,#45d07c);--loss:light-dark(#c71d44,#ff6f88);--warn:light-dark(#8f5f00,#f2c14e);
+ --focus:light-dark(#1f6fd1,#6cb6ff);--sel:light-dark(#0d1320,#e8edf5);--sel-ink:light-dark(#ffffff,#0b1018);
+ --bar:light-dark(#2f6fd6,#5b9cf0);
+ --ff:"Red Hat Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--fd:"Red Hat Display","Red Hat Text",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--ff);overflow-x:clip;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+button{font-family:var(--ff)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+/* header */
+header{background:var(--band);color:#e8edf5;border-bottom:1px solid var(--band-line)}
+header .wrap{padding-top:20px;padding-bottom:18px;display:grid;gap:12px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--bpanel);border:1px solid var(--bline);display:grid;place-items:center;color:#f2c14e;flex:none}
+h1{font:800 clamp(28px,4vw,38px)/1 var(--fd);letter-spacing:-.015em;margin:0}
+.team{font-size:14px;color:var(--bt2);font-weight:600;margin-top:3px}
+.tools{display:flex;align-items:center;gap:8px}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border-radius:99px;padding:2px 10px;line-height:1.5;white-space:nowrap}
+.chip::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:currentColor}
+.c-ok{color:#45d07c;background:rgb(69 208 124/.14)}.c-stale{color:#f2c14e;background:rgb(242 193 78/.14)}.c-na{color:#ff6f88;background:rgb(255 111 136/.14)}
+.c-sport{color:#b8c2d3;background:rgb(184 194 211/.12)}
+.iconbtn{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--bline);background:var(--bpanel);color:#e8edf5;cursor:pointer}
+.sub{margin:0;color:#b8c2d3;font-size:15px;max-width:72ch}
+.dataline{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;color:#b8c2d3}
+.dataline b{color:#e8edf5;font-weight:600}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px;color:#b8c2d3}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px}
+.kpi{background:var(--bpanel);border:1px solid var(--bline);border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kpi .t{font-size:13px;font-weight:600;color:var(--bt2)}
+.kpi b{display:block;font:800 28px/1.1 var(--fd);font-variant-numeric:tabular-nums;margin-top:4px}
+.kpi b small{font:600 15px var(--ff);color:var(--bt2)}
+.kpi .pc{font-size:13px;color:var(--bt2)}
+.kpi svg{width:44px;height:44px;flex:none}
+.pushnote{font-size:13px;color:var(--bt2)}
+.pushnote:empty{display:none}
+@media (max-width:560px){.kpi{flex-direction:column;align-items:flex-start;padding:10px 12px}.kpi svg{display:none}.kpi b{font-size:24px}}
+/* nav */
+@media (max-width:560px){nav.bar{position:static!important;backdrop-filter:none!important}.seg button{padding:6px 10px}}
+nav.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;padding-bottom:10px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:3px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
+.seg button{background:transparent;border:0;border-radius:9px;padding:6px 12px;min-height:36px;cursor:pointer;color:var(--t2);font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:7px}
+.seg button[aria-pressed=true]{background:var(--sel);color:var(--sel-ink);font-weight:600}
+.seg button svg{width:16px;height:16px}
+/* main */
+main.wrap{padding-top:6px;padding-bottom:36px}
+.sectop{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;margin:18px 0 12px}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px}
+h2{font:700 23px/1.2 var(--fd);margin:0;letter-spacing:-.005em}
+h3{font:700 17px/1.25 var(--fd);margin:0}
+.muted,.note{color:var(--t2);font-size:14px;margin:2px 0 0}
+.note{font-size:13px}
+.linkbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--focus);font-size:14px;font-weight:600;border-radius:6px;padding:2px 4px}
+.linkbtn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.linkbtn:disabled{color:var(--t3);cursor:default}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 1px 2px light-dark(rgb(16 24 40/.05),transparent),0 6px 16px light-dark(rgb(16 24 40/.035),transparent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+/* leg card */
+.leg{container-type:inline-size}
+.leg.locked{background:var(--panel2)}
+.lh{display:flex;align-items:flex-start;gap:10px}
+.jersey{width:40px;height:46px;flex:none}
+.jersey path{fill:var(--panel2);stroke:var(--axis);stroke-width:1.2}
+.jersey .jt{fill:var(--ink);font:800 13px var(--ff)}.jersey .jm{fill:var(--t2);font:700 7.5px var(--ff)}
+.who{flex:1}
+.pick{position:relative;display:inline-flex;align-items:center;max-width:100%}
+.pick select{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--ink);font:700 17px var(--fd);padding:0 20px 0 0;min-height:30px;cursor:pointer;max-width:100%;text-overflow:ellipsis}
+.pick svg{position:absolute;right:2px;pointer-events:none;color:var(--t2)}
+.mk{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.mk select{font:500 13px var(--ff);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:3px 6px;min-height:30px;max-width:100%}
+.lockb{flex:none;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--t2);cursor:pointer}
+.lockb[aria-pressed=true]{background:var(--sel);color:var(--sel-ink);border-color:var(--sel)}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:12px}
+.step{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer}
+.linebox{display:flex;align-items:baseline;justify-content:center;gap:4px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);min-height:44px;padding:2px 8px}
+.linebox input{border:0;background:transparent;color:var(--ink);font:800 26px/1.4 var(--fd);text-align:center;width:4.4ch;padding:0;-moz-appearance:textfield}
+.linebox input::-webkit-outer-spin-button,.linebox input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.linebox .pre{font:600 14px var(--ff);color:var(--t2)}.linebox .suf{font:800 22px var(--fd);color:var(--bar)}
+input[type=range]{width:100%;accent-color:var(--bar);margin:10px 0 2px}
+button:disabled,select:disabled,input:disabled{opacity:.55;cursor:not-allowed}
+.mini{position:relative;height:78px;display:flex;align-items:flex-end;gap:2px;margin-top:10px;border-bottom:1px solid var(--axis);border-radius:2px}
+.mini.dense{gap:1px}
+.mini:focus-visible{outline-offset:5px}
+.mini .bar{flex:1;height:100%;display:flex;align-items:flex-end;cursor:pointer}
+.mini .bar b{display:block;width:100%;min-height:2px;border-radius:3px 3px 0 0;background:var(--t3)}
+.mini.dense .bar b{border-radius:1px 1px 0 0}
+.mini .bar b.hit{background:var(--win)}.mini .bar b.miss{background:var(--loss)}
+.mini .bar b.push{background:transparent;border:1.5px dashed var(--t2);border-bottom:0}
+.mini.has-on .bar:not(.on) b{opacity:.35}
+.mini .guide{position:absolute;left:0;right:0;border-top:2px dashed var(--ink);opacity:.65;pointer-events:none}
+.mini .none{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:var(--t2);background:var(--panel2);border-radius:8px}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--t3);margin-top:3px}
+dl.st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 0;border-top:1px solid var(--line);padding-top:10px}
+dl.st dt{font-size:12px;color:var(--t2);white-space:nowrap}
+dl.st dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
+dl.st dd small{display:block;font-weight:400;color:var(--t2);font-size:12px;white-space:normal;line-height:1.3}
+@container (max-width:420px){dl.st{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}}
+.legnote{margin:10px 0 0;padding:6px 10px;border-radius:8px;font-size:13px;color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,transparent)}
+.inspect{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;min-height:42px;margin:12px 0;padding:8px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font-size:14px;color:var(--t2)}
+.inspect b{color:var(--ink)}
+.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.key.hit{background:var(--win)}.key.miss{background:var(--loss)}.key.push{border:1.5px dashed var(--t2)}
+.key.tgt{width:16px;height:0;border-top:2px dashed var(--ink);border-radius:0;vertical-align:3px}
+.yes{color:var(--win);font-weight:700}.no{color:var(--loss);font-weight:700}.eq{color:var(--t2);font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.altsel{font:500 14px var(--ff);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:4px 8px;min-height:34px;max-width:100%}
+.alts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.alt{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-rows:auto 104px auto auto;gap:4px;justify-items:center;padding:8px 2px;border-radius:12px;border:1px solid var(--line);background:var(--panel);text-align:center}
+.alt:hover{background:var(--panel2)}
+.alt:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.alt[aria-pressed=true]{border:2px solid var(--ink);background:var(--panel2)}
+.alt:disabled{cursor:not-allowed;opacity:.6}
+.alt .k{font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}.alt .k small{font-weight:400;color:var(--t2)}
+.alt .pole{width:22px;height:100%;background:var(--panel2);border:1px solid var(--line);border-radius:6px;position:relative;overflow:hidden}
+.alt .pole i{position:absolute;left:0;right:0;bottom:0;background:var(--bar);border-radius:4px 4px 0 0}
+.alt .lv{font:800 17px var(--fd);white-space:nowrap}
+.alt .al{font-size:12px;color:var(--t2);font-variant-numeric:tabular-nums}
+@media (max-width:430px){.alt .lv{font-size:14px}}
+.move{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font:800 28px/1.1 var(--fd);margin:10px 0 6px;font-variant-numeric:tabular-nums}
+.move small{font-size:16px;color:var(--t2)}
+.move svg{color:var(--t2)}
+.d{font:700 14px var(--ff);padding:2px 9px;border-radius:99px}
+.gain{color:var(--win);background:color-mix(in srgb,var(--win) 14%,transparent)}
+.lose{color:var(--loss);background:color-mix(in srgb,var(--loss) 13%,transparent)}
+.same{color:var(--t2);background:var(--panel2)}
+.action{display:inline-flex;align-items:center;gap:6px;margin-top:12px;background:var(--sel);color:var(--sel-ink);border:0;border-radius:10px;padding:8px 14px;min-height:38px;font-weight:600;font-size:14px;cursor:pointer}
+.story{margin-top:12px;border-left:3px solid var(--focus);background:color-mix(in srgb,var(--focus) 7%,transparent);border-radius:0 10px 10px 0;padding:8px 12px;font-size:14px}
+.blk{margin-top:10px;font-size:14px;color:var(--t2)}
+.blk b{color:var(--ink)}
+/* tables */
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th{font-size:12px;font-weight:600;color:var(--t2);text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:bottom}
+th small{display:block;font-weight:500}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.gm b{font-weight:700}.gm small{display:block;color:var(--t2);font-size:12px;white-space:nowrap}
+.val{display:inline-flex;align-items:center;gap:5px;border-radius:8px;padding:2px 8px;font-weight:700;white-space:nowrap}
+.v-hit{color:var(--win);background:color-mix(in srgb,var(--win) 12%,transparent)}
+.v-miss{color:var(--loss);background:color-mix(in srgb,var(--loss) 11%,transparent)}
+.v-push{color:var(--t2);background:var(--panel2);outline:1px dashed var(--t3)}
+.r-win{color:var(--win);background:color-mix(in srgb,var(--win) 14%,transparent)}
+.r-loss{color:var(--loss);background:color-mix(in srgb,var(--loss) 13%,transparent)}
+.r-push{color:var(--t2);background:var(--panel2)}
+.tg{display:inline-block;font-size:12px;font-weight:600;margin-left:6px;white-space:nowrap}
+.tg.g{color:var(--win)}.tg.l{color:var(--loss)}.tg.o{color:var(--t2)}
+tr.chg td{background:color-mix(in srgb,var(--focus) 7%,transparent)}
+tr.chg td:first-child{box-shadow:inset 3px 0 0 var(--focus)}
+tr.excl td{color:var(--t3);font-size:13px;background:var(--panel2)}
+.ctx{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.ctx span{font-size:13px;color:var(--t2);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+.ctx b{color:var(--ink)}
+@media (max-width:640px){
+ #logtable table,#logtable tbody,#logtable tr,#logtable td{display:block}
+ #logtable thead{display:none}
+ #logtable tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px;padding:10px 4px;border-bottom:1px solid var(--line)}
+ #logtable td{border:0;padding:0}
+ #logtable td.gm{grid-column:1/-1;order:0}
+ #logtable td.res{grid-column:1/-1;order:1}
+ #logtable td.lc{order:2}
+ #logtable td.lc::before{content:attr(data-l);display:block;font-size:12px;color:var(--t2);line-height:1.3;margin-bottom:3px}
+ #logtable tr.excl td.why{grid-column:1/-1;order:1}
+ #logtable tr.chg{background:color-mix(in srgb,var(--focus) 7%,transparent);box-shadow:inset 3px 0 0 var(--focus)}
+ #logtable tr.chg td{background:transparent}#logtable tr.chg td:first-child{box-shadow:none}
+}
+.empty{display:grid;place-items:center;min-height:120px;color:var(--t2);font-size:14px;text-align:center;padding:16px;background:var(--panel2);border-radius:10px;text-wrap:balance}
+details.excl{margin-top:18px}
+details.excl summary{cursor:pointer;font-weight:600;font-size:15px}
+details.excl ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--t2)}
+details.excl li{margin:3px 0}details.excl li b{color:var(--ink)}
+.refused{border-left:4px solid var(--loss);margin-top:18px}
+footer{max-width:1240px;margin:0 auto;padding:0 20px 40px;font-size:13px;color:var(--t2)}
+footer p{margin:4px 0;max-width:92ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style></head>
+<body>
+<header><div class="wrap">
+ <div class="top">
+  <div class="brand">
+   <div class="logo" id="logo" aria-hidden="true"></div>
+   <div><h1>Prop Lab</h1><div class="team" id="teamline"></div></div>
+  </div>
+  <div class="tools"><span class="chip c-sport" id="sport"></span>
+   <button type="button" class="iconbtn" id="themeb" data-f="theme" aria-label="Switch theme"></button></div>
+ </div>
+ <p class="sub">Historical counts against lines you choose. They describe past games; they are not forecasts or probabilities, and nothing here is logged as a pick.</p>
+ <div class="dataline" id="dataline"></div>
+ <div class="status" id="status"></div>
+ <div class="kpis" id="kpis"></div>
+ <div class="pushnote" id="pushnote"></div>
+</div></header>
+<nav class="bar" id="nav"><div class="wrap">
+ <div class="seg" role="group" aria-label="Prop Lab views" id="views"></div>
+ <div class="seg" role="group" aria-label="Shared games shown" id="wins"></div>
+</div></nav>
+<main class="wrap" id="main"></main>
+<footer>
+ <p><b>Line types.</b> <b>15+</b> means at least 15 and cannot push; it equals <b>Over 14.5</b>. <b>Over 15</b> pushes at exactly 15. Pushes are counted separately, because how a push settles a combination depends on the book.</p>
+ <p><b>Shared games</b> are games where every leg's player played and every leg's stat was recorded. Changing a line never changes them. A did-not-play game is left out and listed, never counted as a zero; a player who played and recorded 0 stays in.</p>
+ <p>Counts are “k of n” over the games shown. A historical fraction is not a forecast, and individual hit rates are never multiplied together.</p>
+</footer>
+<script id="lab-data" type="application/json">__LAB_DATA__</script>
+<script>
+'use strict';
+const SNAP = JSON.parse(document.getElementById('lab-data').textContent);
+
+/* ================= DOM helpers (text only goes in as text nodes) ================= */
+const SVGNS = 'http://www.w3.org/2000/svg';
+function setProps(el, props) {
+ for (const [k, v] of Object.entries(props || {})) {
+  if (v == null || v === false) continue;
+  if (k === 'class') el.setAttribute('class', v);
+  else if (k === 'style') el.setAttribute('style', v);
+  else el.setAttribute(k, v === true ? '' : String(v));
+ }
+}
+function add(el, kids) { for (const k of kids.flat(Infinity)) if (k != null && k !== false) el.append(k instanceof Node ? k : String(k)); return el; }
+const h = (tag, props, ...kids) => { const el = document.createElement(tag); setProps(el, props); return add(el, kids); };
+const sv = (tag, props, ...kids) => { const el = document.createElementNS(SVGNS, tag); setProps(el, props); return add(el, kids); };
+const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
+const ICON = {
+ build: [['path', {d: 'M3 7h6m4 0h8M3 17h11m4 0h3'}], ['circle', {cx: 11, cy: 7, r: 2.6}], ['circle', {cx: 16, cy: 17, r: 2.6}]],
+ games: [['rect', {x: 3, y: 4, width: 18, height: 16, rx: 2}], ['path', {d: 'M3 10h18M3 15h18M9 10v10'}]],
+ down: [['path', {d: 'm6 9 6 6 6-6'}]], arrow: [['path', {d: 'M4 12h16m-6-6 6 6-6 6'}]],
+ plus: [['path', {d: 'M4 12h16M12 4v16'}]], minus: [['path', {d: 'M4 12h16'}]],
+ lock: [['rect', {x: 5, y: 10, width: 14, height: 11, rx: 2}], ['path', {d: 'M8 10V7a4 4 0 0 1 8 0v3'}]],
+ open: [['rect', {x: 5, y: 10, width: 14, height: 11, rx: 2}], ['path', {d: 'M8 10V7a4 4 0 0 1 8 0'}]],
+ moon: [['path', {d: 'M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z'}]],
+ sun: [['circle', {cx: 12, cy: 12, r: 4}], ['path', {d: 'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1'}]],
+ undo: [['path', {d: 'M3 4v6h6M3.5 10A9 9 0 1 1 6 19'}]],
+ ball: [['circle', {cx: 12, cy: 12, r: 9}], ['path', {d: 'M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18'}]]};
+const icon = (id, n = 16) => sv('svg', {width: n, height: n, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true'}, ICON[id].map(([t, a]) => sv(t, a)));
+
+/* ================= engine: mirrors shared/prop_lab.py (Lab); checked against SNAP.reference ================= */
+const GAMES = SNAP.games || {}, STATS = SNAP.stats || {}, PLAYERS = {}, REC = {}, PLAYED = {};
+const cmpStr = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+const cmp = (a, b) => cmpStr(GAMES[a].date, GAMES[b].date) || cmpStr(a, b);
+for (const p of SNAP.players || []) {
+ PLAYERS[p.key] = p;
+ REC[p.key] = Object.fromEntries(p.games.map(r => [r.g, r]));
+ PLAYED[p.key] = p.games.filter(r => r.played).map(r => r.g).sort(cmp);
+}
+function outcome(v, l) {
+ if (v == null) return null;
+ const x = l.value;
+ if (l.type === 'at_least') return v >= x ? 'hit' : 'miss';
+ if (l.type === 'over') return v > x ? 'hit' : v === x ? 'push' : 'miss';
+ return v < x ? 'hit' : v === x ? 'push' : 'miss';
+}
+function valueOf(l, g) { const r = REC[l.player] && REC[l.player][g]; if (!r) return null; const v = r.stats[l.stat]; return v === undefined ? null : v; }
+function sample(legs) {
+ const pks = [...new Set(legs.map(l => l.player))], sets = pks.map(pk => new Set(PLAYED[pk] || []));
+ const shared = [...sets[0]].filter(g => sets.every(s => s.has(g))).sort(cmp);
+ const scorable = [], missing = [];
+ for (const g of shared) {
+  const gone = legs.map((l, i) => valueOf(l, g) == null ? i : -1).filter(i => i >= 0);
+  if (gone.length) missing.push({g, legs: gone}); else scorable.push(g);
+ }
+ const excluded = [];
+ pks.forEach((pk, k) => {
+  const others = sets.filter((_, j) => j !== k), p = PLAYERS[pk];
+  const out = [...p.gaps.map(x => [x.g, x.reason]), ...p.games.filter(r => !r.played).map(r => [r.g, 'no_minutes'])];
+  for (const [g, reason] of out) if (others.every(s => s.has(g))) excluded.push({g, player: pk, reason});
+ });
+ excluded.sort((a, b) => cmp(a.g, b.g) || cmpStr(a.player, b.player));
+ const accounted = new Set([...shared, ...excluded.map(x => x.g)]), all = new Set(sets.flatMap(s => [...s]));
+ return {shared, scorable, missing, excluded, other: [...all].filter(g => !accounted.has(g)).length};
+}
+function evaluate(legs, g) {
+ const values = legs.map(l => valueOf(l, g)), outcomes = legs.map((l, i) => outcome(values[i], l));
+ const missed = outcomes.map((o, i) => o === 'miss' ? i : -1).filter(i => i >= 0);
+ return {values, outcomes, missed, result: missed.length ? 'missed' : outcomes.includes('push') ? 'push' : 'cleared'};
+}
+const windowOf = (ids, size) => size == null ? ids.slice() : size > 0 ? ids.slice(-size) : [];
+function tiles(legs, ids) {
+ const ev = ids.map(g => evaluate(legs, g));
+ return {n: ids.length, cleared: ev.filter(e => e.result === 'cleared').length, one: ev.filter(e => e.missed.length === 1).length,
+  two_plus: ev.filter(e => e.missed.length > 1).length, push: ev.filter(e => e.result === 'push').length};
+}
+function own(l) {
+ const p = PLAYERS[l.player], out = {hit: 0, push: 0, n: 0, missing: 0};
+ for (const g of PLAYED[l.player]) {
+  const o = outcome(valueOf(l, g), l);
+  if (o == null) { out.missing++; continue; }
+  out.n++; if (o === 'hit') out.hit++; if (o === 'push') out.push++;
+ }
+ out.dnp = p.gaps.length; out.no_minutes = p.games.filter(r => !r.played).length;
+ return out;
+}
+const stepOf = l => (STATS[l.stat] && STATS[l.stat].step) || 1;
+const lowOf = l => l.type === 'at_least' ? 0 : l.value - Math.floor(l.value);
+function levels(l) {
+ const st = stepOf(l), v = l.value, start = v - st * Math.min(2, Math.floor((v - lowOf(l)) / st));
+ return [0, 1, 2, 3, 4].map(i => start + i * st);
+}
+function easier(l) { const st = stepOf(l), v = l.value; if (l.type === 'under') return v + st; return v - st < lowOf(l) ? null : v - st; }
+function alternates(legs, j, ids) {
+ return levels(legs[j]).map(v => {
+  const alt = {...legs[j], value: v}, trial = legs.map((l, i) => i === j ? alt : l);
+  return {value: v, all: ids.filter(g => evaluate(trial, g).result === 'cleared').length, alone: ids.filter(g => outcome(valueOf(alt, g), alt) === 'hit').length};
+ });
+}
+function describe(values) {
+ const known = values.filter(v => v != null).sort((a, b) => a - b), n = known.length;
+ if (!n) return {mean: null, median: null};
+ return {mean: values.filter(v => v != null).reduce((a, b) => a + b, 0) / n, median: (known[Math.floor((n - 1) / 2)] + known[Math.floor(n / 2)]) / 2};
+}
+function compareStates(before, after, ids) {
+ const a = ids.map(g => evaluate(before, g).result), b = ids.map(g => evaluate(after, g).result), pick = f => ids.filter((g, i) => f(a[i], b[i]));
+ return {gained: pick((x, y) => y === 'cleared' && x !== 'cleared'), lost: pick((x, y) => x === 'cleared' && y !== 'cleared'),
+  to_push: pick((x, y) => x === 'missed' && y === 'push'), from_push: pick((x, y) => x === 'push' && y === 'missed'),
+  before: a.filter(x => x === 'cleared').length, after: b.filter(x => x === 'cleared').length};
+}
+const listGames = (ids, max = 8) => ids.slice(0, max).map(gLabel).join(', ') + (ids.length > max ? ` and ${ids.length - max} more` : '');
+function changeText(cv) {
+ const parts = [cv.gained.length ? `Now clears ${listGames(cv.gained)}.` : '', cv.lost.length ? `No longer clears ${listGames(cv.lost)}.` : '',
+  cv.to_push.length ? `Now a push: ${listGames(cv.to_push)}.` : '', cv.from_push.length ? `No longer a push (now missed): ${listGames(cv.from_push)}.` : ''].filter(Boolean);
+ return parts.length ? parts.join(' ') : 'No game changed result.';
+}
+function reference(legs) {
+ const s = sample(legs), ids = s.scorable;
+ return {shared: s.shared.length, scorable: ids, missing: s.missing, excluded: s.excluded, other: s.other,
+  results: Object.fromEntries(ids.map(g => [g, evaluate(legs, g).result])),
+  tiles: {all: tiles(legs, ids), '10': tiles(legs, windowOf(ids, 10)), '5': tiles(legs, windowOf(ids, 5))},
+  legs: legs.map((l, j) => ({shared: {hit: ids.filter(g => outcome(valueOf(l, g), l) === 'hit').length, push: ids.filter(g => outcome(valueOf(l, g), l) === 'push').length},
+   own: own(l), easier: easier(l), alternates: alternates(legs, j, ids), ...describe(ids.map(g => valueOf(l, g)))}))};
+}
+function same(a, b) {
+ if (typeof a === 'number' && typeof b === 'number') return Math.abs(a - b) < 1e-9;
+ if (a === null || b === null || typeof a !== 'object' || typeof b !== 'object') return a === b;
+ if (Array.isArray(a) !== Array.isArray(b)) return false;
+ if (Array.isArray(a)) return a.length === b.length && a.every((x, i) => same(x, b[i]));
+ const ka = Object.keys(a), kb = Object.keys(b);
+ return ka.length === kb.length && ka.every(k => Object.prototype.hasOwnProperty.call(b, k) && same(a[k], b[k]));
+}
+let CHECK = null;
+try {
+ if (SNAP.lab_version !== 1) CHECK = `This page reads lab_version 1; the snapshot says ${SNAP.lab_version}.`;
+ else if (!same(reference(SNAP.legs), SNAP.reference)) CHECK = "The page's own counts for the starting legs did not match the reference counts the snapshot was built with, so no counts are shown.";
+} catch (err) { CHECK = `The snapshot could not be read (${err.message}).`; }
+
+/* ================= text helpers ================= */
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dayText = d => d ? `${MON[+d.slice(5, 7) - 1]} ${+d.slice(8, 10)}, ${d.slice(0, 4)}` : 'unknown';
+const ETF = new Intl.DateTimeFormat('en-US', {timeZone: 'America/New_York', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit'});
+const etText = iso => { const d = new Date(iso); return iso && !isNaN(d) ? ETF.format(d) + ' ET' : 'unknown'; };
+function ago(iso) {
+ const hrs = (Date.now() - new Date(iso)) / 3.6e6;
+ if (!isFinite(hrs) || hrs < 0) return '';
+ return hrs < 1 ? ' (under an hour ago)' : hrs < 48 ? ` (${Math.round(hrs)} h ago)` : ` (${Math.round(hrs / 24)} days ago)`;
+}
+const fmt = v => v == null ? '–' : Number.isInteger(v) ? String(v) : (Math.round(v * 10) / 10).toFixed(1);
+const lineNum = v => Number.isInteger(v) ? String(v) : v.toFixed(1);
+const lineText = l => l.type === 'at_least' ? `${lineNum(l.value)}+` : `${l.type === 'over' ? 'Over' : 'Under'} ${lineNum(l.value)}`;
+const statLabel = s => (STATS[s] && STATS[s].label) || s, statShort = s => (STATS[s] && STATS[s].short) || s;
+const pname = pk => (PLAYERS[pk] && PLAYERS[pk].name) || pk;
+const plural = (n, w, ws) => `${n} ${n === 1 ? w : (ws || w + 's')}`;
+const pct = (k, n) => n ? Math.round(100 * k / n) + '%' : '–';
+const gLabel = g => GAMES[g].label, gText = g => `${GAMES[g].label} · ${GAMES[g].matchup}`;
+const legName = (i, legs = S.legs) => legs.filter(l => l.player === legs[i].player).length > 1 ? `${pname(legs[i].player)} ${statShort(legs[i].stat)}` : pname(legs[i].player);
+const legLabel = l => `${pname(l.player)} ${lineText(l)} ${statShort(l.stat)}`;
+const REASON = {dnp: 'did not play', unconfirmed: 'no play-by-play event (did not play, unconfirmed)', no_minutes: 'appeared with no minutes'};
+const initials = name => name.split(/\s+/).filter(Boolean).map(w => w[0]).filter(c => /\p{L}/u.test(c)).slice(0, 2).join('').toUpperCase() || '?';
+
+/* ================= state ================= */
+const clone = x => JSON.parse(JSON.stringify(x));
+const START = (SNAP.legs || []).map(l => ({...l, locked: false}));
+const S = {view: 'builder', win: 'all', theme: null, legs: clone(START), orig: clone(START), prev: null, alt: Math.max(0, START.length - 1), logChanged: false, ins: null};
+const plain = legs => legs.map(({locked, ...x}) => x);
+const sameLegs = (a, b) => JSON.stringify(plain(a)) === JSON.stringify(plain(b));
+let C = null;
+function compute(legs = S.legs) {
+ const sm = sample(legs), win = windowOf(sm.scorable, S.win === 'all' ? null : S.win);
+ return {sm, win, ev: Object.fromEntries(win.map(g => [g, evaluate(legs, g)]))};
+}
+const cleared = c => c.win.filter(g => c.ev[g].result === 'cleared');
+
+/* ================= header ================= */
+function headerView() {
+ const f = SNAP.freshness || {}, seasons = (SNAP.filters && SNAP.filters.seasons) || [];
+ const teams = [...new Set(S.legs.map(l => PLAYERS[l.player] && PLAYERS[l.player].team).filter(Boolean))];
+ $('#teamline').textContent = SNAP.title || `${teams.join(' and ')} · ${plural(S.legs.length, 'leg')}`;
+ document.title = `Prop Lab · ${$('#teamline').textContent}`;
+ $('#sport').textContent = SNAP.sport || '';
+ $('#logo').replaceChildren(icon('ball', 24));
+ const items = [['Source', SNAP.source_label], [seasons.length > 1 ? 'Seasons' : 'Season', seasons.join(', ')],
+  ['Completed games through', dayText(f.completed_through)], ['Retrieved', etText(f.retrieved_at)], ['Built', etText(SNAP.built_at) + ago(SNAP.built_at)]];
+ $('#dataline').replaceChildren(...items.map(([k, v]) => h('span', null, `${k} `, h('b', null, v))));
+ let chip, msg;
+ if (CHECK) { chip = h('span', {class: 'chip c-na'}, 'Unavailable'); msg = CHECK; }
+ else if (f.status === 'stale') {
+  chip = h('span', {class: 'chip c-stale'}, 'Stale input');
+  const lim = f.threshold_hours >= 48 ? `${Math.round(f.threshold_hours / 24)} days` : `${f.threshold_hours} hours`;
+  msg = f.age_hours == null ? 'The inputs carry no retrieval time, so their age is unknown.'
+   : `Game logs were retrieved ${f.age_hours >= 48 ? Math.round(f.age_hours / 24) + ' days' : f.age_hours + ' hours'} before this lab was built; the ${SNAP.sport} limit is ${lim}. Recent games may be missing.`;
+ } else { chip = h('span', {class: 'chip c-ok'}, 'Current'); msg = ''; }
+ const filt = `${seasons.length > 1 ? 'Seasons' : 'Season'} ${seasons.join(', ')} · no role filter` + (SNAP.filters && SNAP.filters.left_out ? ` · ${plural(SNAP.filters.left_out, 'game')} outside the season filter` : '');
+ $('#status').replaceChildren(chip, h('span', null, msg ? `${msg} ` : '', `Filters: ${filt}.`));
+ const dark = S.theme ? S.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+ $('#themeb').replaceChildren(icon(dark ? 'sun' : 'moon', 18)); $('#themeb').setAttribute('aria-label', dark ? 'Use light mode' : 'Use dark mode');
+}
+function ring(k, n, color) {
+ const r = n ? 100 * k / n : 0;
+ return sv('svg', {viewBox: '0 0 46 46', 'aria-hidden': 'true'}, sv('circle', {cx: 23, cy: 23, r: 19, fill: 'none', stroke: '#2c394d', 'stroke-width': 5}),
+  sv('circle', {cx: 23, cy: 23, r: 19, fill: 'none', stroke: color, 'stroke-width': 5, 'stroke-linecap': 'round', pathLength: 100, 'stroke-dasharray': `${r} 100`, transform: 'rotate(-90 23 23)'}));
+}
+function kpiView(c) {
+ const n = c.win.length;
+ if (!n) {
+  $('#kpis').replaceChildren(h('div', {class: 'kpi'}, h('div', null, h('div', {class: 't'}, 'Shared games'), h('b', null, '0'),
+   h('div', {class: 'pc'}, c.sm.shared.length ? "Every shared game is missing a leg's stat." : `No game in this snapshot where all ${plural(new Set(S.legs.map(l => l.player)).size, 'player')} played.`))));
+  $('#pushnote').textContent = ''; return;
+ }
+ const t = tiles(S.legs, c.win), one = S.legs.length === 1;
+ const rows = one ? [['Cleared', t.cleared, '#45d07c'], ['Missed', t.one, '#f2c14e']]
+  : [[`Cleared all ${S.legs.length}`, t.cleared, '#45d07c'], ['Missed one leg', t.one, '#f2c14e'], ['Missed two or more', t.two_plus, '#8b9fbf']];
+ $('#kpis').replaceChildren(...rows.map(([title, k, col]) => h('div', {class: 'kpi'}, h('div', null, h('div', {class: 't'}, title), h('b', null, `${k} `, h('small', null, `of ${n}`)), h('div', {class: 'pc'}, `${pct(k, n)} of games shown`)), ring(k, n, col))));
+ $('#pushnote').textContent = t.push ? `Push on a leg with no miss: ${plural(t.push, 'game')}, counted apart from the tiles.` : '';
+}
+function navView(c) {
+ const all = c.sm.scorable.length;
+ $('#views').replaceChildren(...[['builder', 'build', 'Builder'], ['log', 'games', 'Game log']].map(([k, ic, t]) =>
+  h('button', {type: 'button', 'data-view': k, 'data-f': `view:${k}`, 'aria-pressed': String(S.view === k)}, icon(ic), t)));
+ $('#wins').replaceChildren(...[[5, 'Last 5'], [10, 'Last 10'], ['all', `All ${all}`]].map(([k, t]) =>
+  h('button', {type: 'button', 'data-win': k, 'data-f': `win:${k}`, 'aria-pressed': String(S.win === k)}, t)));
+}
+function scopeLine(c) {
+ const ex = c.sm.excluded.length + c.sm.missing.length;
+ return `${plural(c.win.length, 'shared game')} shown${S.win !== 'all' && c.sm.scorable.length > c.win.length ? ` (latest ${c.win.length} of ${c.sm.scorable.length})` : ''} · ${plural(ex, 'game')} excluded`;
+}
+function exclusions(c) {
+ const first = c.win.length ? GAMES[c.win[0]].date : '9999';
+ const items = [...c.sm.excluded.map(x => ({g: x.g, t: `${pname(x.player)}: ${REASON[x.reason] || x.reason}. Left out, not a zero.`})),
+  ...c.sm.missing.map(x => ({g: x.g, t: `${x.legs.map(i => `${legName(i)} ${statLabel(S.legs[i].stat).toLowerCase()}`).join(', ')} not recorded. Left out, not a miss.`}))].sort((a, b) => cmp(a.g, b.g));
+ const li = items.map(x => h('li', null, h('b', null, gLabel(x.g)), ` (${GAMES[x.g].matchup}): ${x.t}`, GAMES[x.g].date < first ? h('i', null, ' Before the games shown.') : null));
+ if (c.sm.other) li.push(h('li', null, `${plural(c.sm.other, 'game')} where not every leg's player played.`));
+ return h('details', {class: 'excl card'}, h('summary', null, `${plural(items.length, 'game')} excluded from the shared sample`), li.length ? h('ul', null, li) : h('p', {class: 'muted'}, 'None.'));
+}
+
+/* ================= builder ================= */
+function jersey(pk) {
+ const p = PLAYERS[pk];
+ return sv('svg', {class: 'jersey', viewBox: '0 0 44 50', 'aria-hidden': 'true'}, sv('path', {d: 'M5 4 15 1Q22 12 29 1L39 4Q36 16 43 20L41 46Q22 51 3 46L1 20Q8 16 5 4Z'}),
+  sv('text', {class: 'jt', x: 22, y: 30, 'text-anchor': 'middle'}, initials(p.name)), sv('text', {class: 'jm', x: 22, y: 41, 'text-anchor': 'middle'}, p.team || ''));
+}
+const statsOf = pk => Object.keys(STATS).filter(s => PLAYERS[pk].games.some(r => r.stats[s] != null));
+function defaultLine(pk, stat) {
+ const d = describe(PLAYED[pk].map(g => valueOf({player: pk, stat}, g))).median;
+ return d == null ? 1 : Math.max(0, Math.round(d));
+}
+function sliderMax(l) {
+ const vals = PLAYED[l.player].map(g => valueOf(l, g)).filter(v => v != null);
+ return Math.max(5, Math.ceil(l.value) + 1, Math.ceil(Math.max(0, ...vals) * 1.15));
+}
+function legCard(c, l, i) {
+ const p = PLAYERS[l.player], n = c.win.length, vals = c.win.map(g => valueOf(l, g)), outs = c.win.map(g => c.ev[g].outcomes[i]);
+ const k = outs.filter(o => o === 'hit').length, pu = outs.filter(o => o === 'push').length, se = own(l), ds = describe(vals);
+ const dis = l.locked, step = l.type === 'at_least' ? 1 : 0.5, mx = sliderMax(l), top = Math.max(l.value, ...vals.map(v => Math.max(0, v)), 1) * 1.12;
+ const mini = h('div', {class: `mini${n > 30 ? ' dense' : ''}`, tabindex: n ? 0 : -1, 'data-mini': i, 'data-f': `mini:${i}`, role: 'img',
+  'aria-label': `${p.name} ${statLabel(l.stat).toLowerCase()} in ${n} shared games, oldest to newest: ${vals.map(fmt).join(', ')}. ${k} of ${n} cleared ${lineText(l)}. Use the arrow keys to compare one game across legs.`},
+  n ? [...c.win.map((g, j) => h('span', {class: 'bar', 'data-ix': j}, h('b', {class: outs[j], style: `height:${(100 * Math.max(0, vals[j]) / top).toFixed(1)}%`}))),
+   h('i', {class: 'guide', style: `bottom:${(100 * l.value / top).toFixed(1)}%`})] : h('span', {class: 'none'}, 'No shared games'));
+ const ownNote = [se.dnp ? `${se.dnp} ${SNAP.sport === 'NFL' ? 'no event' : 'DNP'}` : '', se.no_minutes ? `${se.no_minutes} no min` : '', se.missing ? `${se.missing} not recorded` : ''].filter(Boolean).join(' · ') || 'all played games';
+ const notes = [...(PLAYED[l.player].length ? [] : ['No played games for this player in the snapshot.']), ...p.warnings];
+ return h('article', {class: `card leg${l.locked ? ' locked' : ''}`, 'aria-label': `Leg ${i + 1}: ${p.name}`},
+  h('div', {class: 'lh'}, jersey(l.player), h('div', {class: 'who'},
+    h('label', {class: 'sr', for: `p${i}`}, `Leg ${i + 1} player`),
+    h('span', {class: 'pick'}, h('select', {id: `p${i}`, 'data-act': 'p', 'data-i': i, 'data-f': `p:${i}`, disabled: dis}, SNAP.players.map(q => h('option', {value: q.key, selected: q.key === l.player}, q.name))), icon('down', 14)),
+    h('div', {class: 'mk'}, h('label', {class: 'sr', for: `s${i}`}, `Leg ${i + 1} stat`),
+     h('select', {id: `s${i}`, 'data-act': 'stat', 'data-i': i, 'data-f': `s:${i}`, disabled: dis}, statsOf(l.player).map(s => h('option', {value: s, selected: s === l.stat}, statLabel(s)))),
+     h('label', {class: 'sr', for: `t${i}`}, `Leg ${i + 1} line type`),
+     h('select', {id: `t${i}`, 'data-act': 'type', 'data-i': i, 'data-f': `t:${i}`, disabled: dis}, [['at_least', 'At least'], ['over', 'Over'], ['under', 'Under']].map(([v, t]) => h('option', {value: v, selected: v === l.type}, t))))),
+   h('button', {type: 'button', class: 'lockb', 'data-act': 'lock', 'data-i': i, 'data-f': `lock:${i}`, 'aria-pressed': String(l.locked), 'aria-label': `${l.locked ? 'Unlock' : 'Lock'} Leg ${i + 1}`}, icon(l.locked ? 'lock' : 'open', 17))),
+  h('div', {class: 'ctl'}, h('button', {type: 'button', class: 'step', 'data-act': 'dec', 'data-i': i, 'data-f': `dec:${i}`, 'aria-label': `Lower Leg ${i + 1} line`, disabled: dis || l.value - step < 0}, icon('minus')),
+   h('label', {class: 'linebox'}, l.type === 'at_least' ? null : h('span', {class: 'pre'}, l.type === 'over' ? 'Over' : 'Under'),
+    h('input', {type: 'number', min: 0, step, inputmode: 'decimal', value: l.value, 'data-act': 'v', 'data-i': i, 'data-f': `v:${i}`, 'aria-label': `Leg ${i + 1} line`, disabled: dis}),
+    l.type === 'at_least' ? h('span', {class: 'suf', 'aria-hidden': 'true'}, '+') : null),
+   h('button', {type: 'button', class: 'step', 'data-act': 'inc', 'data-i': i, 'data-f': `inc:${i}`, 'aria-label': `Raise Leg ${i + 1} line`, disabled: dis}, icon('plus'))),
+  h('input', {type: 'range', min: 0, max: mx, step, value: l.value, 'data-act': 'slide', 'data-i': i, 'data-f': `r:${i}`, 'aria-label': `Leg ${i + 1} line slider`, 'aria-valuetext': `${lineText(l)} ${statLabel(l.stat).toLowerCase()}`, disabled: dis}),
+  mini, h('div', {class: 'ends'}, h('span', null, n ? gLabel(c.win[0]) : ''), h('span', null, n ? gLabel(c.win[n - 1]) : '')),
+  h('dl', {class: 'st'},
+   h('div', null, h('dt', null, 'Shared'), h('dd', null, n ? `${k} of ${n}` : '–', h('small', null, pu ? `${pu} push` : pct(k, n)))),
+   h('div', null, h('dt', null, 'Own games'), h('dd', null, `${se.hit} of ${se.n}`, h('small', null, se.push ? `${se.push} push · ${ownNote}` : ownNote))),
+   h('div', null, h('dt', null, 'Mean'), h('dd', null, fmt(ds.mean))), h('div', null, h('dt', null, 'Median'), h('dd', null, fmt(ds.median)))),
+  notes.length ? h('p', {class: 'legnote'}, notes.join(' ')) : null);
+}
+function builderView(c) {
+ $('#main').replaceChildren(
+  h('div', {class: 'sectop'}, h('div', null, h('h2', null, 'Legs'), h('p', {class: 'muted'}, scopeLine(c))),
+   h('button', {type: 'button', class: 'linkbtn', 'data-act': 'orig', 'data-f': 'orig', disabled: sameLegs(S.legs, S.orig)}, icon('undo', 15), 'Original targets')),
+  h('div', {class: 'cards'}, S.legs.map((l, i) => legCard(c, l, i))),
+  h('div', {class: 'inspect', id: 'inspect', 'aria-live': 'polite'}),
+  h('div', {class: 'two'}, h('section', {class: 'card', 'aria-labelledby': 'alt-h', id: 'altcard'}, altView(c)), h('section', {class: 'card', 'aria-labelledby': 'cmp-h', id: 'cmpcard'}, compareView(c))),
+  exclusions(c));
+ insView(c);
+}
+function insView(c) {
+ const box = $('#inspect'); if (!box) return;
+ $$('.mini').forEach(m => { m.classList.toggle('has-on', S.ins != null); m.querySelectorAll('.bar').forEach(b => b.classList.toggle('on', +b.dataset.ix === S.ins)); });
+ if (S.ins == null || !c.win[S.ins]) {
+  box.replaceChildren(h('span', null, h('i', {class: 'key hit'}), 'Cleared'), h('span', null, h('i', {class: 'key miss'}), 'Missed'), h('span', null, h('i', {class: 'key push'}), 'Push'),
+   h('span', null, h('i', {class: 'key tgt'}), 'Line'), h('span', null, 'Oldest to newest · point at a bar, or focus a chart and use the arrow keys, to compare one game across legs'));
+  return;
+ }
+ const g = c.win[S.ins], e = c.ev[g], sym = {hit: '✓', miss: '×', push: '='}, cls = {hit: 'yes', miss: 'no', push: 'eq'};
+ box.replaceChildren(h('b', null, gText(g)), ...S.legs.map((l, i) => h('span', null, `${legName(i)} ${fmt(e.values[i])} `, h('span', {class: cls[e.outcomes[i]]}, sym[e.outcomes[i]]))),
+  h('b', null, e.result === 'cleared' ? (S.legs.length > 1 ? `Cleared all ${S.legs.length}` : 'Cleared') : e.result === 'push' ? 'Push on a leg' : e.missed.length === 1 ? (S.legs.length > 1 ? `Missed on ${legName(e.missed[0])} alone` : 'Missed') : `Missed ${e.missed.length} legs`));
+}
+function altView(c) {
+ const i = S.alt, l = S.legs[i], n = c.win.length;
+ const held = S.legs.map((x, j) => j === i ? null : legLabel(x)).filter(Boolean);
+ const head = h('div', {class: 'ph'}, h('div', null, h('h3', {id: 'alt-h'}, 'Alternate lines'),
+   h('p', {class: 'muted'}, l.locked ? `${legName(i)} is locked; these lines are read-only.` : held.length ? `Other legs held: ${held.join(' · ')}` : 'One leg: “all legs” and “alone” are the same count.')),
+  S.legs.length > 1 ? [h('label', {class: 'sr', for: 'altsel'}, 'Leg to vary'), h('select', {class: 'altsel', id: 'altsel', 'data-f': 'altsel'}, S.legs.map((x, j) => h('option', {value: j, selected: j === i}, `Vary ${legName(j)}`)))] : null);
+ if (!n) return [head, h('div', {class: 'empty', style: 'margin-top:12px'}, 'No shared games to compare.')];
+ const cols = alternates(S.legs, i, c.win).map(r => {
+  const L = {...l, value: r.value};
+  return h('button', {type: 'button', class: 'alt', 'data-alt': r.value, 'data-f': `alt:${r.value}`, 'aria-pressed': String(r.value === l.value), disabled: l.locked,
+    'aria-label': `${legName(i)} ${lineText(L)}: all legs cleared ${r.all} of ${n}; this leg alone ${r.alone} of ${n}`},
+   h('span', {class: 'k'}, String(r.all), h('small', null, `/${n}`)), h('span', {class: 'pole'}, h('i', {style: `height:${(100 * r.all / n).toFixed(1)}%`})),
+   h('span', {class: 'lv'}, lineText(L)), h('span', {class: 'al'}, `alone ${r.alone}/${n}`));
+ });
+ return [head, h('div', {class: 'alts', role: 'group', 'aria-label': 'Games where every leg cleared, at each line'}, cols),
+  h('p', {class: 'note', style: 'margin-top:10px'}, `Bar height: games shown where every leg cleared. “Alone”: games where this leg cleared. Both count the same ${plural(n, 'game')}.`)];
+}
+function compareView(c) {
+ const n = c.win.length, out = [h('h3', {id: 'cmp-h'}, 'Original vs current')];
+ if (!n) return [...out, h('div', {class: 'empty', style: 'margin-top:12px'}, 'No shared games to compare.')];
+ const oc = compute(S.orig), sameWin = oc.win.join() === c.win.join(), now = cleared(c);
+ const frac = k => [String(k), h('small', null, `/${n}`)];
+ if (!sameLegs(S.legs, S.orig)) {
+  if (sameWin) {
+   const cmpv = compareStates(S.orig, S.legs, c.win), dlt = cmpv.after - cmpv.before;
+   out.push(h('div', {class: 'move'}, frac(cmpv.before), icon('arrow', 20), frac(cmpv.after), h('span', {class: `d ${dlt > 0 ? 'gain' : dlt < 0 ? 'lose' : 'same'}`}, `${dlt > 0 ? '+' : dlt < 0 ? '−' : ''}${plural(Math.abs(dlt), 'game')}`)),
+    h('p', {class: 'muted'}, `Original: ${S.orig.map(legLabel).join(' · ')}`),
+    h('p', {class: 'muted'}, cmpv.gained.length || cmpv.lost.length ? `${cmpv.gained.length} gained${cmpv.gained.length ? ` (${listGames(cmpv.gained)})` : ''} · ${cmpv.lost.length} lost${cmpv.lost.length ? ` (${listGames(cmpv.lost)})` : ''}` : 'The same games cleared every leg.'),
+    cmpv.to_push.length || cmpv.from_push.length ? h('p', {class: 'muted'}, changeText({...cmpv, gained: [], lost: []})) : null,
+    cmpv.gained.length || cmpv.lost.length ? h('button', {type: 'button', class: 'action', 'data-act': 'changes', 'data-f': 'changes'}, 'See changed games ', icon('arrow', 15)) : null);
+  } else {
+   out.push(h('p', {class: 'muted', style: 'margin-top:8px'}, `Original: ${S.orig.map(legLabel).join(' · ')}`),
+    h('p', {class: 'muted'}, `A player or stat changed, so the shared games changed (${oc.win.length} then, ${n} now). Games are not compared one by one.`));
+  }
+ } else {
+  const i = S.alt, l = S.legs[i], tv = easier(l);
+  if (l.locked) out.push(h('p', {class: 'muted', style: 'margin-top:8px'}, `${legName(i)} is locked at ${lineText(l)}. Unlock it to try other lines.`), h('button', {type: 'button', class: 'action', 'data-act': 'unlock', 'data-f': 'unlock'}, icon('open', 15), `Unlock ${legName(i)}`));
+  else if (tv == null) out.push(h('p', {class: 'muted', style: 'margin-top:8px'}, `${legName(i)} at ${lineText(l)} cannot get easier on this scale.`));
+  else {
+   const T = {...l, value: tv}, trial = S.legs.map((x, j) => j === i ? T : x), tc = c.win.filter(g => evaluate(trial, g).result === 'cleared'), more = tc.filter(g => !now.includes(g));
+   out.push(h('p', {class: 'muted', style: 'margin-top:6px'}, `${legName(i)} at ${lineText(T)} ${statLabel(l.stat).toLowerCase()}:`),
+    h('div', {class: 'move'}, frac(now.length), icon('arrow', 20), frac(tc.length), h('span', {class: `d ${more.length ? 'gain' : 'same'}`}, `+${plural(more.length, 'game')}`)),
+    h('p', {class: 'muted'}, more.length ? `Would also clear ${listGames(more)}.` : 'No other game would clear every leg.'),
+    h('button', {type: 'button', class: 'action', 'data-act': 'trial', 'data-v': tv, 'data-f': 'trial'}, `Try ${lineText(T)} ${statLabel(l.stat).toLowerCase()} `, icon('arrow', 15)));
+  }
+ }
+ if (S.prev) {
+  const pc = compute(S.prev), ps = pc.win.join() === c.win.join();
+  const changes = S.legs.map((l, j) => { const p = S.prev[j]; if (p.player !== l.player || p.stat !== l.stat) return `Leg ${j + 1} is now ${legLabel(l)}`; if (p.type !== l.type || p.value !== l.value) return `${legName(j)} ${lineText(p)} → ${lineText(l)}`; return null; }).filter(Boolean);
+  const cv = ps ? compareStates(S.prev, S.legs, c.win) : null;
+  out.push(h('div', {class: 'story'}, h('b', null, `Last change: ${changes.join('; ')}.`), ' ',
+   cv ? `${changeText(cv)} Sample unchanged: ${plural(n, 'shared game')}.` : `The shared games changed: ${pc.win.length} before, ${n} now.`));
+ }
+ const blockers = {};
+ c.win.forEach(g => { const m = c.ev[g].missed; if (m.length === 1) (blockers[m[0]] = blockers[m[0]] || []).push(gLabel(g)); });
+ const keys = Object.keys(blockers).map(Number).sort((a, b) => a - b);
+ if (S.legs.length > 1) out.push(h('div', {class: 'blk'}, 'Missed on one leg only: ', keys.length ? keys.map((j, x) => [x ? ' · ' : '', h('b', null, legName(j)), ` ×${blockers[j].length} `, h('small', null, `(${blockers[j].slice(0, 8).join(', ')}${blockers[j].length > 8 ? ` and ${blockers[j].length - 8} more` : ''})`)]) : 'none'));
+ return out;
+}
+
+/* ================= game log ================= */
+function logView(c) {
+ const n = c.win.length;
+ if (!n) { $('#main').replaceChildren(h('div', {class: 'sectop'}, h('h2', null, 'Game log')), h('div', {class: 'empty'}, 'No shared games in this snapshot.'), exclusions(c)); return; }
+ const oc = compute(S.orig), sameWin = oc.win.join() === c.win.join();
+ const cv = sameWin ? compareStates(S.orig, S.legs, c.win) : {gained: [], lost: []}, changed = new Set([...cv.gained, ...cv.lost]);
+ if (!changed.size) S.logChanged = false;
+ const first = GAMES[c.win[0]].date;
+ const ex = [...c.sm.excluded.map(x => ({g: x.g, t: `Excluded: ${pname(x.player)} ${REASON[x.reason] || x.reason}`})),
+  ...c.sm.missing.map(x => ({g: x.g, t: `Excluded: ${x.legs.map(i => `${legName(i)} ${statLabel(S.legs[i].stat).toLowerCase()}`).join(', ')} not recorded`}))].filter(x => GAMES[x.g].date >= first);
+ const rows = (S.logChanged ? c.win.filter(g => changed.has(g)).map(g => ({g})) : [...c.win.map(g => ({g})), ...ex]).sort((a, b) => cmp(b.g, a.g));
+ const sym = {hit: '✓', miss: '×', push: '='};
+ const body = rows.map(r => {
+  const lab = h('td', {class: 'gm'}, h('b', null, gLabel(r.g)), h('small', null, GAMES[r.g].matchup));
+  if (r.t) return h('tr', {class: 'excl'}, lab, h('td', {class: 'why', colspan: S.legs.length + 1}, r.t));
+  const e = c.ev[r.g], ch = changed.has(r.g), gained = cv.gained.includes(r.g);
+  const res = e.result === 'cleared' ? h('span', {class: 'chip r-win'}, 'Cleared') : e.result === 'push' ? h('span', {class: 'chip r-push'}, 'Push on a leg') : h('span', {class: 'chip r-loss'}, 'Missed');
+  return h('tr', {class: ch ? 'chg' : null}, lab, S.legs.map((l, i) => h('td', {class: 'lc', 'data-l': legLabel(l)}, h('span', {class: `val v-${e.outcomes[i]}`}, `${fmt(e.values[i])} ${sym[e.outcomes[i]]}`))),
+   h('td', {class: 'res'}, res, e.missed.length === 1 && S.legs.length > 1 ? h('span', {class: 'tg o'}, `only ${legName(e.missed[0])}`) : null, ch ? h('span', {class: `tg ${gained ? 'g' : 'l'}`}, gained ? 'Gained' : 'Lost') : null));
+ });
+ $('#main').replaceChildren(
+  h('div', {class: 'sectop'}, h('div', null, h('h2', null, 'Game log'), h('p', {class: 'muted'}, S.logChanged ? `${plural(changed.size, 'game')} that changed against the original targets, out of ${n}` : scopeLine(c))),
+   changed.size ? h('button', {type: 'button', class: 'linkbtn', 'data-act': 'togglelog', 'data-f': 'togglelog'}, S.logChanged ? `All ${n} games` : `Changed vs original (${changed.size})`) : null),
+  h('div', {class: 'ctx'}, S.legs.map(l => h('span', null, `${pname(l.player)} `, h('b', null, `${lineText(l)} ${statShort(l.stat)}`)))),
+  h('div', {class: 'card tw', id: 'logtable'}, h('table', null, h('caption', {class: 'sr'}, 'Shared games, newest first'),
+   h('thead', null, h('tr', null, h('th', null, 'Game'), S.legs.map(l => h('th', null, pname(l.player), h('small', null, `${lineText(l)} ${statShort(l.stat)}`))), h('th', null, S.legs.length > 1 ? 'All legs' : 'Result'))),
+   h('tbody', null, body))),
+  h('p', {class: 'note', style: 'margin-top:8px'}, `Original targets: ${S.orig.map(legLabel).join(' · ')}`), exclusions(c));
+}
+
+function refusedView(msg) {
+ $('#kpis').replaceChildren(); $('#pushnote').textContent = ''; $('#nav').hidden = true;
+ $('#main').replaceChildren(h('section', {class: 'card refused'}, h('h2', null, 'No counts shown'), h('p', {class: 'muted', style: 'margin-top:8px'}, msg),
+  h('p', {class: 'note'}, 'Rebuild the lab with prop_lab.py and the template from the same checkout. A page that cannot reproduce its own reference counts shows none.')));
+}
+function render() {
+ const k = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.f : null;
+ headerView();
+ if (CHECK) { refusedView(CHECK); return; }
+ $('#nav').hidden = false;
+ C = compute();
+ if (S.ins != null && S.ins >= C.win.length) S.ins = null;
+ kpiView(C); navView(C);
+ if (S.view === 'builder') builderView(C); else logView(C);
+ if (k) { const el = document.querySelector(`[data-f="${CSS.escape(k)}"]`); if (el && !el.disabled) el.focus({preventScroll: true}); }
+}
+
+/* ================= interaction ================= */
+function edit(fn) { const before = clone(S.legs); fn(); if (!sameLegs(before, S.legs)) S.prev = before; render(); }
+function setLine(i, v) {
+ const l = S.legs[i]; if (!l || l.locked || !Number.isFinite(v)) return;
+ v = Math.max(0, l.type === 'at_least' ? Math.round(v) : Math.round(v * 2) / 2);
+ S.alt = i; edit(() => { l.value = v; });
+}
+function convert(l, type) {
+ if (type === l.type) return;
+ if (type === 'at_least') l.value = l.type === 'over' ? Math.floor(l.value) + 1 : Math.max(0, Math.ceil(l.value) - 1);
+ else if (l.type === 'at_least') l.value = type === 'over' ? Math.max(0, l.value - 0.5) : l.value + 0.5;
+ l.type = type;
+}
+document.addEventListener('click', e => {
+ const b = e.target.closest('button'); if (!b || b.disabled) return;
+ const d = b.dataset;
+ if (b.id === 'themeb') { const dark = S.theme ? S.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; S.theme = dark ? 'light' : 'dark'; document.documentElement.dataset.theme = S.theme; headerView(); return; }
+ if (d.view) { S.view = d.view; S.logChanged = false; render(); return; }
+ if (d.win) { S.win = d.win === 'all' ? 'all' : +d.win; S.ins = null; render(); return; }
+ if (d.alt !== undefined) { setLine(S.alt, +d.alt); return; }
+ const i = +d.i, l = S.legs[i];
+ switch (d.act) {
+  case 'lock': l.locked = !l.locked; render(); return;
+  case 'dec': setLine(i, l.value - (l.type === 'at_least' ? 1 : 0.5)); return;
+  case 'inc': setLine(i, l.value + (l.type === 'at_least' ? 1 : 0.5)); return;
+  case 'orig': S.legs = clone(S.orig); S.prev = null; render(); return;
+  case 'trial': setLine(S.alt, +d.v); return;
+  case 'unlock': S.legs[S.alt].locked = false; render(); return;
+  case 'changes': S.view = 'log'; S.logChanged = true; render(); const t = $('[data-f="view:log"]'); if (t) t.focus(); return;
+  case 'togglelog': S.logChanged = !S.logChanged; render(); return;
+ }
+});
+document.addEventListener('change', e => {
+ const el = e.target, d = el.dataset;
+ if (el.id === 'altsel') { S.alt = +el.value; render(); return; }
+ const i = +d.i, l = S.legs[i]; if (!l) return;
+ if (d.act === 'p') { S.alt = i; edit(() => { l.player = el.value; const st = statsOf(l.player); if (!st.includes(l.stat)) l.stat = st[0]; l.type = 'at_least'; l.value = defaultLine(l.player, l.stat); }); }
+ else if (d.act === 'stat') { S.alt = i; edit(() => { l.stat = el.value; l.type = 'at_least'; l.value = defaultLine(l.player, l.stat); }); }
+ else if (d.act === 'type') { S.alt = i; edit(() => convert(l, el.value)); }
+ else if (d.act === 'v' || d.act === 'slide') { const v = parseFloat(el.value); if (Number.isFinite(v) && v >= 0) setLine(i, v); else render(); }
+});
+document.addEventListener('input', e => {
+ const el = e.target; if (el.dataset.act !== 'slide') return;
+ const box = el.closest('.leg') && el.closest('.leg').querySelector('[data-act="v"]'); if (box) box.value = el.value;
+});
+document.addEventListener('keydown', e => {
+ const m = e.target.closest && e.target.closest('.mini'); if (!m || !C || !C.win.length) return;
+ const n = C.win.length, map = {ArrowLeft: -1, ArrowRight: 1};
+ if (e.key in map) S.ins = S.ins == null ? n - 1 : Math.max(0, Math.min(n - 1, S.ins + map[e.key]));
+ else if (e.key === 'Home') S.ins = 0; else if (e.key === 'End') S.ins = n - 1; else if (e.key === 'Escape') S.ins = null; else return;
+ e.preventDefault(); insView(C);
+});
+const isMini = el => el && el.classList && el.classList.contains('mini');
+document.addEventListener('focusin', e => { if (isMini(e.target) && S.ins == null && C && C.win.length) { S.ins = C.win.length - 1; insView(C); } });
+document.addEventListener('focusout', e => { if (isMini(e.target) && !isMini(e.relatedTarget)) { S.ins = null; insView(C); } });
+document.addEventListener('pointerover', e => { const b = e.target.closest && e.target.closest('.mini .bar'); if (b && C) { S.ins = +b.dataset.ix; insView(C); } });
+document.addEventListener('pointerout', e => { const b = e.target.closest && e.target.closest('.mini .bar'); if (b && C && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.mini .bar')) && !isMini(document.activeElement)) { S.ins = null; insView(C); } });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (!S.theme) headerView(); });
+render();
+</script>
+</body></html>
