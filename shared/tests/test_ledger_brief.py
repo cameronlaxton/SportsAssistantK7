@@ -68,7 +68,16 @@ def test_dashboard_shows_conditions(tmp_path):
     board = [prop(agent="claude", status="conditional", conditions=["Fictional star listed questionable"])]
     assert run(tmp_path, "add", write_board(tmp_path, board)) == 0
     page = lb.dashboard(state(tmp_path))
-    assert "<b>conditional</b>" in page and "Fictional star listed questionable" in page
+    pick, = _dash_data(page)["picks"]
+    assert pick["status"] == "conditional" and pick["conditions"] == ["Fictional star listed questionable"]
+    assert "Only if" in page                                       # the card renders the conditions
+
+
+def _dash_data(page):
+    start = page.index('<script id="dash-data" type="application/json">') + len('<script id="dash-data" type="application/json">')
+    blob = page[start:page.index("</script>", start)]
+    assert "</" not in blob                                        # data can never close the script tag
+    return json.loads(blob.replace("<\\/", "</"))
 
 
 def test_dashboard_and_cli(tmp_path):
@@ -80,7 +89,11 @@ def test_dashboard_and_cli(tmp_path):
     assert lb.main(["--ledger", ledger, "dashboard", "--out", str(out)]) == 0
     page = (out / "dashboard.html").read_text(encoding="utf-8")
     assert page.startswith("<!DOCTYPE html>") and DAY in page and "Hit rate by factor kind" in page
-    assert "[data-key]" in page                                    # tab bars never hide themselves
+    assert "Picks scorecard" in page and "aria-selected" in page
+    data = _dash_data(page)
+    assert DAY in data["days"] and {a["key"] for a in data["agents"]} >= {"claude", "gpt"}
+    assert all(isinstance(v, list) for d in data["runs"].values() for v in d.values() if v)
+    assert "innerHTML" not in page                                 # ledger text only ever goes in via textContent
     assert (out / "brief-chart.svg").read_text(encoding="utf-8").startswith("<svg")
     assert json.loads((out / "misses.json").read_text(encoding="utf-8")) == []
     assert len(bl.read_events(tmp_path / "l.jsonl")) == 4          # read-only
@@ -106,4 +119,17 @@ def test_failed_runs_collapse_to_the_error_message():
     runs = [dict(at=f"2026-01-10T21:{m:02d}:00+00:00", agent="claude", status="failed", sport="nba",
                  source="K7-predictions", summary=f"RuntimeError: {raw}") for m in (0, 5, 10)]
     text = lb._runs_text(runs)
-    assert text == "3 failed runs 4:00 PM to 4:10 PM ET failed: You have hit your fictional limit"
+    assert text == "3 failed runs 4:00 PM to 4:10 PM ET: You have hit your fictional limit"
+    # same error, different due games -> one group; escaped quotes decode; long messages survive
+    keyed = [dict(r, summary=f"RuntimeError: limit reached ({k})") for r, k in
+             zip(runs, ("2026-01-10:AAA@BBB", "2026-01-10:AAA@BBB, 2026-01-10:CCC@DDD", "2026-01-10:CCC@DDD"))]
+    assert lb._runs_text(keyed) == "3 failed runs 4:00 PM to 4:10 PM ET: RuntimeError: limit reached"
+    assert lb._error_message('x {"result":"Unable to use \\"model\\"; try again"}') == 'Unable to use "model"; try again'
+    long = "a" * 170
+    assert lb._error_message('{"result":"%s"}' % long) == long
+    assert lb._error_message("RuntimeError: 0,\"budget\":0},\"by_type\"") == "RuntimeError (details cut off in the run record)"
+    assert lb._error_message("TimeoutExpired: Command '['x.exe', '-p']' timed out after 420 seconds (2026-01-10:AAA@BBB)") == \
+        "TimeoutExpired: the model call timed out after 420 s"
+    assert lb._error_message("RuntimeError:  (2026-01-10:AAA@BBB)") == "RuntimeError (no message)"
+    a, b = (dict(runs[0], summary="RuntimeError: " + "x" * 158 + t) for t in ("one", "two"))
+    assert lb._runs_text([a, b]).count("failed") == 2           # compared in full, not truncated
