@@ -139,3 +139,34 @@ def test_feeds_the_shared_prop_lab(logs):
     assert ref["tiles"]["all"] == dict(n=2, cleared=1, one=0, two_plus=1, push=0)
     assert snap["games"]["NBA:2026-27:G1"]["date"] == "2026-11-01" and snap["games"]["NBA:2026-27:G4"]["date"] == "2026-11-07"
     assert snap["games"]["NBA:2026-27:G4"]["matchup"] == "IND at NYK" and snap["freshness"]["status"] == "current"
+
+
+def test_slate_takes_the_eastern_date_and_the_rostered_players(logs):
+    games, ids, roster = gl.slate(logs, SCHEDULE, "2026-11-08")       # G5 tips 7 PM ET on Nov 8 (00:00 UTC Nov 9)
+    assert games == [dict(game_id="G5", away="MIA", home="IND", neutral=False, tip_utc="2026-11-09T00:00:00+00:00")]
+    assert ids == [1, 2] and roster is None                          # no roster: latest team from the logs
+    snap = dict(source="fixture", retrieved_at=AS_OF, players={
+        "1": dict(name="Test Scorer", team="IND"), "2": dict(name="Star Guard", team="BOS"),
+        "77": dict(name="No Logs", team="MIA"), "9": dict(name="Opp Wing", team="BOS")})
+    _, ids, roster = gl.slate(logs, SCHEDULE, "2026-11-08", snap)
+    assert ids == [1]                                                # traded away; no log rows for 77
+    assert set(roster["players"]) == {"1", "77"} and roster["source"] == "fixture"
+    assert gl.slate(logs, SCHEDULE, "2026-11-09")[0] == []
+
+
+def test_load_roster_reads_the_newest_snapshot(tmp_path):
+    assert gl.load_roster(tmp_path) is None
+    for stamp, team in (("20261201-090000", "BOS"), ("20261205-090000", "IND")):
+        folder = tmp_path / "raw" / stamp
+        folder.mkdir(parents=True)
+        (folder / "all_players.json").write_text(json.dumps([
+            dict(PERSON_ID=2, DISPLAY_FIRST_LAST="Star Guard", TEAM_ABBREVIATION=team, ROSTERSTATUS=1),
+            dict(PERSON_ID=5, DISPLAY_FIRST_LAST="Free Agent", TEAM_ABBREVIATION="", ROSTERSTATUS=0)]))
+        (folder / "meta.json").write_text(json.dumps(dict(fetched_at=f"{stamp[:4]}-12-0{stamp[7]}T14:00:00+00:00")))
+    roster = gl.load_roster(tmp_path)
+    assert roster["players"] == {"2": dict(name="Star Guard", team="IND"), "5": dict(name="Free Agent", team=None)}
+    assert roster["retrieved_at"] == "2026-12-05T14:00:00+00:00" and "20261205-090000" in roster["source"]
+
+
+def test_player_ids_select_players(logs):
+    assert gl.find_player(logs["2026-27"], "2") == (2, "Star Guard")

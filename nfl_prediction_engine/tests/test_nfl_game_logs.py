@@ -213,3 +213,11 @@ def test_output_feeds_the_shared_prop_lab(sources):
     assert ref["tiles"]["all"] == dict(n=2, cleared=1, one=0, two_plus=1, push=0)
     assert [g["date"] for g in snap["games"].values()] == ["2026-09-13", "2026-09-21", "2026-09-24"]
     assert snap["inputs"][0]["sources"][0]["label"] == "pbp.csv.gz"
+
+
+def test_slate_adds_the_players_of_that_gamedays_teams(sources):
+    out = build(sources, [], slate_day="2026-10-04")
+    assert out["slate"] == dict(date="2026-10-04", games=[dict(
+        game_id="2026_04_DDD_BBB", away="DDD", home="BBB", neutral=True, tip_utc="2026-10-05T00:20:00+00:00")])
+    assert sorted(out["players"]) == ["Q1", "R1"]       # latest game for BBB; J.Same last played for AAA and CCC
+    assert "slate" not in build(sources, ["R1"])

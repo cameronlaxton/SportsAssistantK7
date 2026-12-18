@@ -760,3 +760,56 @@ def test_cli_builds_a_two_team_pool_with_roster_and_matchup(tmp_path, capsys):
     assert "7 players in the pool" in text and "RVR 3 (2 rotation), HCH 4" in text and "matchup RVR at HCH" in text
     snap = json.loads((out / "lab.json").read_text(encoding="utf-8"))
     assert snap["lab_version"] == 2 and snap["pool"]["roster"]["source"] == "fictional roster"
+
+
+# --------------------------------------------------------------------------------------
+# Daily slate page: every game of the day, each with default legs
+# --------------------------------------------------------------------------------------
+
+def slate_doc(*games, extra=None):
+    doc = two_team_doc()
+    doc["players"].update(extra or {})
+    doc["slate"] = dict(date="2026-12-18", games=[
+        dict(game_id=f"S{i}", away=a, home=h, neutral=False, tip_utc=f"2026-12-19T0{i}:00:00+00:00")
+        for i, (a, h) in enumerate(games)])
+    doc["roster"] = ROSTER
+    return doc
+
+
+def test_slate_lab_holds_each_game_with_its_own_default_legs():
+    snap = snapshot(slate_doc(("RVR", "HCH"), ("SLT", "MSA")), legs=[])
+    assert snap["title"] == "NBA slate, Dec 18, 2026"
+    assert snap["slate"] == dict(date="2026-12-18", skipped=["SLT at MSA"])       # no players logged for either
+    (m,) = snap["matchups"]
+    assert (m["away"], m["home"], m["game_id"]) == ("RVR", "HCH", "S0")
+    assert snap["legs"] == m["legs"] and snap["pool"]["matchup"]["teams"] == ["RVR", "HCH"]
+    assert snap["pool"]["roster"]["source"] == "fictional roster"                   # the input's roster block
+    lab = pl.Lab(snap)
+    team = {p["key"]: p["team"] for p in snap["players"]}
+    # RVR's top player shares no game with HCH's top two, so the third leg is HCH's third.
+    assert [team[l["player"]] for l in m["legs"]] == ["HCH"] * 3
+    for l in m["legs"]:
+        assert (l["stat"], l["type"]) == ("points", "at_least")
+        assert l["value"] == pl.default_line(lab, l["player"], "points")
+    assert m["reference"] == lab.reference(m["legs"]) and snap["reference"] == m["reference"]
+
+
+def test_slate_default_takes_an_opponent_who_shares_enough_games():
+    twin = dict(ids=[9000021], name="Twin X", gaps=[], upcoming=None, warnings=[],
+                games=[nba_game(f"00999000{i + 1:02d}", DAYS[i], "XYZ", "HCH", "away", 10 + i, 1, 1) for i in range(6)])
+    snap = snapshot(slate_doc(("XYZ", "HCH"), extra={"Twin X": twin}), legs=[])
+    names = {p["key"]: p["name"] for p in snap["players"]}
+    legs = snap["matchups"][0]["legs"]
+    assert names[legs[2]["player"]] == "Twin X" and {names[l["player"]] for l in legs[:2]} <= {"Forward A", "Guard B", "Forward C", "Mover M"}
+
+
+def test_slate_without_any_playable_game_is_refused():
+    with pytest.raises(pl.SnapshotError, match="no game on 2026-12-18 has players"):
+        snapshot(slate_doc(("SLT", "MSA")), legs=[])
+
+
+def test_slate_page_embeds_every_matchup(tmp_path):
+    snap = snapshot(slate_doc(("RVR", "HCH")), legs=[])
+    back = embedded(pl.render_page(snap))
+    assert back["matchups"] == snap["matchups"] and back["slate"] == snap["slate"]
+    assert "Earlier slate" in pl.render_page(snap)          # the page says when it is not today's slate

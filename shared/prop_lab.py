@@ -380,7 +380,7 @@ def _history(records: list[dict]) -> list[dict]:
 
 
 def build_pool(sport: str, players: dict, unresolved: dict, upcoming: dict, *, roster=None, matchup=None,
-               legs=()) -> dict:
+               legs=(), team_order=()) -> dict:
     """Sets each player's current team, history and rotation flag and returns the pool block.
 
     Current team: the roster snapshot's team for the player's id; without a roster entry, the
@@ -425,10 +425,10 @@ def build_pool(sport: str, players: dict, unresolved: dict, upcoming: dict, *, r
     counts = {}
     for p in players.values():
         counts[p["team"]] = counts.get(p["team"], 0) + 1
-    first = list(dict.fromkeys([*(matchup or {}).get("teams", []),
+    first = list(dict.fromkeys([*(matchup or {}).get("teams", []), *team_order,
                                 *(players[l["player"]]["team"] for l in legs if l["player"] in players)]))
     rest = sorted((t for t in counts if t not in first), key=lambda t: (t is None, -counts[t], t or ""))
-    order = [t for t in first + rest if t in counts or t in (matchup or {}).get("teams", [])]
+    order = [t for t in first + rest if t in counts or t in (matchup or {}).get("teams", []) or t in team_order]
     rank = {t: i for i, t in enumerate(order)}
     teams = []
     for t in order:
@@ -458,8 +458,16 @@ def build_snapshot(docs: list[dict], legs: list[dict], *, sport=None, seasons=No
                    roster=None, matchup=None) -> dict:
     """legs: [{player: query, stat, type, value}] (type/value as parse_line returns): the starting
     selections. Every resolved player in the inputs joins the pool the page offers.
-    roster: load_roster() output; matchup: parse_matchup() output (else read from `upcoming`)."""
-    if not 1 <= len(legs) <= MAX_LEGS:
+    roster: load_roster() output; matchup: parse_matchup() output (else read from `upcoming`).
+
+    Slate labs: when an input carries a `slate` block (a builder run with --slate), the lab holds
+    every game of that day as a matchup with its own default legs and reference results, and
+    `legs` may be empty (the first matchup's defaults are the starting legs). A `roster` block
+    in the input is used when roster is not given."""
+    slate = next((d["slate"] for d in docs if isinstance(d.get("slate"), dict)), None)
+    if roster is None:
+        roster = next((d["roster"] for d in docs if isinstance(d.get("roster"), dict)), None)
+    if not (0 if slate else 1) <= len(legs) <= MAX_LEGS:
         raise SnapshotError(f"a lab takes 1 to {MAX_LEGS} legs")
     sport, players, unresolved, games, inputs, filtered, upcoming = load_players(docs, sport=sport, seasons=seasons)
     resolved = []
@@ -482,7 +490,12 @@ def build_snapshot(docs: list[dict], legs: list[dict], *, sport=None, seasons=No
     dropped = sorted(p["name"] for k, p in players.items() if k not in legged and not _stats_of(p))
     players = {k: p for k, p in players.items() if k in legged or _stats_of(p)}
     upcoming = {k: v for k, v in upcoming.items() if k in players}
-    pool = build_pool(sport, players, unresolved, upcoming, roster=roster, matchup=matchup, legs=resolved)
+    slate_games = [dict(away=g["away"], home=g["home"], teams=[g["away"], g["home"]], neutral=bool(g.get("neutral")),
+                        game_id=str(g["game_id"]), tip_utc=g.get("tip_utc")) for g in (slate or {}).get("games", [])]
+    if slate and matchup is None and slate_games:
+        matchup = {k: slate_games[0][k] for k in ("away", "home", "teams", "neutral")}
+    pool = build_pool(sport, players, unresolved, upcoming, roster=roster, matchup=matchup, legs=resolved,
+                      team_order=[t for g in slate_games for t in g["teams"]])
     players = {k: players[k] for k in pool["order"]}
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     # Each input is as fresh as its newest source (as the builders stamp it), and the lab is only as
@@ -526,8 +539,58 @@ def build_snapshot(docs: list[dict], legs: list[dict], *, sport=None, seasons=No
         games=dict(sorted(games.items(), key=lambda kv: (kv[1]["date"], kv[0]))),
         players=[{k: v for k, v in p.items() if k not in ("selector", "input")} for p in players.values()],
         legs=resolved)
-    snapshot["reference"] = Lab(snapshot).reference(resolved)
+    lab = Lab(snapshot)
+    if slate:
+        matchups, skipped = [], []
+        for g in slate_games:
+            start = default_legs(lab, snapshot["players"], g["teams"], sport)
+            if not start:
+                skipped.append(f"{g['away']} at {g['home']}")
+                continue
+            matchups.append(dict(g, legs=start, reference=lab.reference(start)))
+        if not matchups:
+            raise SnapshotError(f"no game on {slate.get('date')} has players with game logs")
+        snapshot.update(matchups=matchups, slate=dict(date=slate.get("date"), skipped=skipped))
+        snapshot["title"] = title or f"{sport} slate, {_day_text(slate.get('date'))}"
+        if not resolved:
+            resolved = snapshot["legs"] = [dict(l) for l in matchups[0]["legs"]]
+            snapshot["pool"]["matchup"] = {k: matchups[0][k] for k in ("away", "home", "teams", "neutral")}
+    snapshot["reference"] = lab.reference(resolved)
     return snapshot
+
+
+def _day_text(day) -> str:
+    try:
+        d = date.fromisoformat(str(day))
+    except ValueError:
+        return str(day)
+    return f"{MONTHS[d.month - 1]} {d.day}, {d.year}"
+
+
+def default_line(lab, player: str, stat: str):
+    """The page's starting line for a newly picked player and stat: the median over the player's
+    played games, rounded half up, as N+ (the page's defaultLine does the same)."""
+    med = lab.describe([lab.value(dict(player=player, stat=stat), g) for g in lab.played[player]])["median"]
+    return 1 if med is None else max(0, int(math.floor(med + 0.5)))
+
+
+def default_legs(lab, players: list[dict], teams, sport: str) -> list[dict]:
+    """Three starting legs for a matchup, on the sport's lead stat (points; NFL its first recorded
+    stat): the home team's top two players by usage (rotation first) and the away team's top
+    player when that player shares at least LIMITED_SHARED games with both, else the home team's third.
+    Opponents share only head-to-head games, so a cross-team default often starts with none."""
+    by_team = {t: [p for p in players if p["team"] == t and _stats_of(p)] for t in teams}
+    away, home = (by_team.get(t, []) for t in teams)
+    picks = home[:2]
+    if away and all(len(set(lab.played[away[0]["key"]]) & set(lab.played[p["key"]])) >= LIMITED_SHARED for p in picks):
+        picks.append(away[0])
+    picks = (picks + [p for p in home[2:] + away if p not in picks])[:3]
+    legs = []
+    for p in picks:
+        have = _stats_of(p)
+        stat = next((s for s in STAT_ORDER[sport] if s in have), sorted(have)[0])
+        legs.append(dict(player=p["key"], stat=stat, type="at_least", value=default_line(lab, p["key"], stat)))
+    return legs
 
 
 # --------------------------------------------------------------------------------------
@@ -821,8 +884,9 @@ def main(argv=None) -> int:
     b = sub.add_parser("build", help="Write lab.json and prop-lab.html")
     b.add_argument("--logs", type=Path, action="append", required=True,
                    help="Output of nba_game_logs.py or nfl_game_logs.py; repeatable (one sport)")
-    b.add_argument("--leg", type=_leg_arg, action="append", required=True, metavar="PLAYER:STAT:LINE",
-                   help="e.g. 'Forward A:points:15+', 'Guard B:assists:o4.5'; repeatable, up to 6")
+    b.add_argument("--leg", type=_leg_arg, action="append", default=[], metavar="PLAYER:STAT:LINE",
+                   help="e.g. 'Forward A:points:15+', 'Guard B:assists:o4.5'; repeatable, up to 6. Optional for "
+                        "logs built with --slate (each game then starts from its own default legs)")
     b.add_argument("--season", action="append", help="Keep only this season (2026-27 or 2026); repeatable")
     b.add_argument("--sport", choices=("NBA", "NFL"), help="Only when an input does not say")
     b.add_argument("--title", help="Line under the page title, e.g. the matchup")
@@ -844,7 +908,9 @@ def main(argv=None) -> int:
         return 2
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "lab.json").write_text(json.dumps(snapshot, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    (args.out / "prop-lab.html").write_text(page, encoding="utf-8")
+    tmp = args.out / "prop-lab.html.tmp"         # swap in whole: the daily page may be open in a browser
+    tmp.write_text(page, encoding="utf-8")
+    os.replace(tmp, args.out / "prop-lab.html")
     ref, names = snapshot["reference"], {p["key"]: p["name"] for p in snapshot["players"]}
     t = ref["tiles"]["all"]
     try:
@@ -860,6 +926,11 @@ def main(argv=None) -> int:
         print(f"  warning: {pool['roster']['warning']}")
     for item in pool["unresolved"]:
         print(f"  not in the pool: {item['selector']}: {item['warning']}")
+    if snapshot.get("matchups"):
+        sl = snapshot["slate"]
+        print(f"  slate {sl['date']}: {len(snapshot['matchups'])} games: "
+              + ", ".join(f"{m['away']} at {m['home']}" for m in snapshot["matchups"])
+              + (f"; skipped, no players with logs: {', '.join(sl['skipped'])}" if sl["skipped"] else ""))
     for leg, r in zip(snapshot["legs"], ref["legs"]):
         print(f"  {names[leg['player']]} {line_text(leg)} {leg['stat']}: own games {r['own']['hit']} of {r['own']['n']}")
     print(f"  shared games {ref['shared']}, scorable {t['n']}: cleared all {t['cleared']}, missed one {t['one']}, "

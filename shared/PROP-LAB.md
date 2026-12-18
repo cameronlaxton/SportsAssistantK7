@@ -16,6 +16,46 @@ writes the picks ledger.
 | Page (filled with the snapshot) | `shared/prop_lab_template.html`; ship the two together |
 | Tests | `shared/tests/test_prop_lab.py`, plus builder hand-off tests in each engine's `test_*_game_logs.py` |
 
+## The daily NBA slate page
+
+One bookmarked page holds the day's whole NBA slate:
+
+```
+file:///C:/Users/camer/Documents/betting-kb/_analysis_runtime/prop-lab/today/prop-lab.html
+```
+
+The grading run of `shared/daily.py` (the K7-grading task, 9:47 AM ET, after the 9:00 AM NBA
+refresh; again at 11:47 AM and 2:47 PM ET) rebuilds it from the production clone's local data once
+grading is done:
+
+```
+python nba_reasoning_engine/nba_game_logs.py --slate <today> --output _analysis_runtime/prop-lab/today/logs.json
+python shared/prop_lab.py build --logs _analysis_runtime/prop-lab/today/logs.json --out _analysis_runtime/prop-lab/today
+```
+
+- `--slate` takes the games whose tip falls on that US Eastern date in the downloaded schedule, and
+  every player the newest roster snapshot (`raw/<stamp>/all_players.json`) lists on those teams who
+  has at least one game-log row. Without a roster snapshot (ESPN-only data) it takes players whose
+  latest game was for one of those teams. The output carries `slate` (date, games, tip times) and
+  the roster limited to the slate's teams, which `build` uses as `--roster`. Logs cover every
+  downloaded season (two in 2026-27).
+- `build` needs no `--leg` for slate logs. Each game becomes a matchup with its own starting legs:
+  the home team's top two players by usage, and the away team's top player when that player shares
+  at least five games with both, else the home team's third. Each leg is the sport's lead stat
+  (points) at the median of the player's played games, rounded half up, as N+. A game with no
+  logged players is skipped and named in `lab.json`.
+- The page's header carries a **matchup menu** (away at home, tip time ET). Picking a game resets
+  the legs to its starting legs and fills the player menus with its two teams. Each game's starting
+  legs are checked against the stored results the first time it is opened.
+- A day with no NBA games leaves the previous page in place; the page then says **Earlier slate**
+  with its date. A failed rebuild is logged in `prop-lab.log` beside the worker config and never
+  fails grading. The page is swapped in whole, so an open tab never reads a half-written file.
+- Size on the 12-game Dec 18, 2026 slate: about 410 players, a 4.3 MB page (`lab.json` 18 MB,
+  `logs.json` 35 MB), about 10 seconds to build, under half a second to open.
+
+The NFL builder has the same `--slate YYYY-MM-DD` (players whose latest play-by-play game was for
+one of the gameday's teams; no roster capture). No NFL page is scheduled.
+
 ## Build a lab for a matchup
 
 1. List both teams' roster players (NBA: the roster snapshot `update_nba_data.py` saves as
@@ -66,10 +106,11 @@ there, so labs do not end up in commits. It never reads or writes the picks ledg
 
 ## What the page shows
 
-- **Header:** source, seasons, the last completed game, when the logs were retrieved, when the
+- **Header:** on a slate page, the matchup menu under the title. Then source, seasons, the last completed game, when the logs were retrieved, when the
   lab was built, the player pool by team and the roster snapshot with its retrieval time. A chip
   says **Current**, **Stale input** (logs older than 36 hours for NBA or 8 days for NFL when the
-  lab was built) or **Unavailable**. With several `--logs` inputs the oldest one decides. The
+  lab was built), **Earlier slate** (a slate page whose date is before today in US Eastern time) or
+  **Unavailable**. With several `--logs` inputs the oldest one decides. The
   status line also names roster players with no game logs in the lab and selectors the builder
   could not resolve.
 - **Tiles:** of the games shown, how many cleared every leg, missed one leg, or missed two or more.
@@ -80,10 +121,10 @@ there, so labs do not end up in commits. It never reads or writes the picks ledg
   game against the line; the leg's count in the shared games and over all the player's own games;
   mean and median; a note when the roster team differs from the latest game's team or the games
   span more than one team.
-- **Shared-game history:** for each pair of leg players, how many games both played (any line or
-  stat), split into games as teammates and as opponents; for players on different current teams,
-  how many times those teams met in the snapshot. A pair with none is marked **None**, under five
-  **Limited**.
+- **Shared-game history:** shown only when some pair of leg players has fewer than five shared
+  games. For each pair: how many games both played (any line or stat), split into games as
+  teammates and as opponents; for players on different current teams, how many times those teams
+  met in the snapshot. A pair with none is marked **None**, under five **Limited**.
 - **Alternate lines:** five nearby lines for one leg, each with the games where every leg cleared
   and the games where that leg alone cleared.
 - **Original vs current:** the games gained and lost against the starting lines, the last change
@@ -146,9 +187,10 @@ game only means both played in it.
 `lab.json` is `lab_version: 2`: Phase 1 plus `pool` (matchup, teams with rotation and roster
 counts, roster source, rotation rule, unresolved selectors) and, per player, `team`,
 `latest_team`, `team_source`, `history`, `rotation`, `usage` and `last_played`; `reference` adds
-`pairs`. The page carries a packed copy (each game a row, stats as a list in `stats` order) that
+`pairs`. Slate labs add `slate` (date, skipped games) and `matchups` (each game with its teams,
+tip time, starting `legs` and `reference`). The page carries a packed copy (each game a row, stats as a list in `stats` order) that
 it unpacks on load. A 35-player, two-team, two-season NBA lab is about 0.5 MB; a test keeps it
-under 1 MB.
+under 1 MB. A 12-game slate is about 4.3 MB.
 
 ## Acceptance
 
@@ -167,6 +209,12 @@ under 1 MB.
 | Gap stamped with a previous season | left out under `--season` of the current one |
 | 35-player, two-team, two-season page | under 1 MB; packed copy unpacks to the snapshot |
 | `selectors` | both rosters in team then name order; NFL prints ids; unknown team refused |
+| Slate logs for two games, one with no logged players | one matchup, the other named as skipped; title "NBA slate, Dec 18, 2026"; starting legs = that game's legs; its reference matches |
+| Slate starting legs | home top two by usage; the away top player only when sharing 5+ games with both; points at the rounded median |
+| Slate with no playable game | refused |
+| NBA `--slate` | games by US Eastern tip date; roster players with log rows (a traded player follows the roster); no roster: latest team (`test_nba_game_logs.py`) |
+| NFL `--slate` | gameday games; players whose latest game was for those teams (`test_nfl_game_logs.py`) |
+| Daily worker | grading runs first, then the page; a failed page build is logged and leaves the job's result alone (`test_daily.py`) |
 
-The page's interactions (search, add and remove, duplicate guard, history panel, 390 to 1280 px in
-light and dark) are checked in a browser on a real local lab; CI has no JavaScript engine.
+The page's interactions (matchup menu, search, add and remove, duplicate guard, history panel,
+Earlier slate, 390 to 1280 px in light and dark) are checked in a browser on a real local lab; CI has no JavaScript engine.

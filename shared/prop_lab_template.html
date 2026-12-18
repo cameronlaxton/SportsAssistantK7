@@ -28,6 +28,10 @@ header .wrap{padding-top:20px;padding-bottom:18px;display:grid;gap:12px}
 .logo{width:42px;height:42px;border-radius:12px;background:var(--bpanel);border:1px solid var(--bline);display:grid;place-items:center;color:#f2c14e;flex:none}
 h1{font:800 clamp(28px,4vw,38px)/1 var(--fd);letter-spacing:-.015em;margin:0}
 .team{font-size:14px;color:var(--bt2);font-weight:600;margin-top:3px}
+.mupick{position:relative;display:inline-flex;align-items:center;margin-top:3px}
+.mupick select{appearance:none;-webkit-appearance:none;background:transparent;border:0;border-radius:6px;color:#e8edf5;font:700 15px var(--ff);padding:2px 22px 2px 0;cursor:pointer;max-width:100%}
+.mupick select option{color:#0d1320;background:#ffffff}
+.mupick svg{position:absolute;right:2px;pointer-events:none;color:var(--bt2)}
 .tools{display:flex;align-items:center;gap:8px}
 .chip{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border-radius:99px;padding:2px 10px;line-height:1.5;white-space:nowrap}
 .chip::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:currentColor}
@@ -193,7 +197,7 @@ footer p{margin:4px 0;max-width:92ch}
 .find input:focus{outline:none}.find:focus-within{outline:2px solid var(--focus);outline-offset:2px}
 .addb{display:inline-flex;align-items:center;gap:6px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 12px;min-height:38px;font-weight:600;font-size:14px;cursor:pointer}
 .rmb{flex:none;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--t2);cursor:pointer}
-.lbtns{display:flex;gap:6px;flex:none}
+.lbtns{display:flex;flex-direction:column;gap:6px;flex:none}
 .poolnote{margin:-4px 0 12px;font-size:13px;color:var(--t2)}
 .msg{margin:0 0 12px;padding:6px 10px;border-radius:8px;font-size:14px;color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,transparent)}
 .msg:empty{display:none}
@@ -210,7 +214,7 @@ footer p{margin:4px 0;max-width:92ch}
  <div class="top">
   <div class="brand">
    <div class="logo" id="logo" aria-hidden="true"></div>
-   <div><h1>Prop Lab</h1><div class="team" id="teamline"></div></div>
+   <div><h1>Prop Lab</h1><div class="team" id="teamline"></div><div class="mupick" id="mupick" hidden></div></div>
   </div>
   <div class="tools"><span class="chip c-sport" id="sport"></span>
    <button type="button" class="iconbtn" id="themeb" data-f="theme" aria-label="Switch theme"></button></div>
@@ -428,8 +432,12 @@ const initials = name => name.split(/\s+/).filter(Boolean).map(w => w[0]).filter
 /* ================= state ================= */
 const clone = x => JSON.parse(JSON.stringify(x));
 const START = (SNAP.legs || []).map(l => ({...l, locked: false}));
-const S = {view: 'builder', win: 'all', theme: null, legs: clone(START), orig: clone(START), prev: null, alt: Math.max(0, START.length - 1), logChanged: false, ins: null, q: '', msg: ''};
+const S = {view: 'builder', win: 'all', theme: null, legs: clone(START), orig: clone(START), prev: null, alt: Math.max(0, START.length - 1), logChanged: false, ins: null, q: '', msg: '', m: 0};
 const MAX_LEGS = 6, POOL = SNAP.pool || {teams: [], unresolved: []}, LIMITED = POOL.limited || 5;
+const MATCHUPS = SNAP.matchups || [];
+const M = () => MATCHUPS[S.m] || null;
+const TEAMS = () => M() ? M().teams : POOL.teams.length ? POOL.teams.map(x => x.team) : [...new Set((SNAP.players || []).map(p => p.team))];
+const inPool = p => TEAMS().includes(p.team);
 const taken = (pk, stat, skip) => S.legs.some((l, j) => j !== skip && l.player === pk && l.stat === stat);
 const plain = legs => legs.map(({locked, ...x}) => x);
 const sameLegs = (a, b) => JSON.stringify(plain(a)) === JSON.stringify(plain(b));
@@ -444,18 +452,29 @@ const cleared = c => c.win.filter(g => c.ev[g].result === 'cleared');
 function headerView() {
  const f = SNAP.freshness || {}, seasons = (SNAP.filters && SNAP.filters.seasons) || [];
  const teams = [...new Set(S.legs.map(l => PLAYERS[l.player] && PLAYERS[l.player].team).filter(Boolean))];
- const mu = POOL.matchup, game = mu ? (mu.neutral ? `${mu.away} v ${mu.home}` : `${mu.away} at ${mu.home}`) : teams.join(' and ');
+ const mu = M() || POOL.matchup, gameName = g => g.neutral ? `${g.away} v ${g.home}` : `${g.away} at ${g.home}`, game = mu ? gameName(mu) : teams.join(' and ');
  $('#teamline').textContent = SNAP.title || `${game} · ${plural(S.legs.length, 'leg')}`;
- document.title = `Prop Lab · ${$('#teamline').textContent}`;
+ if (MATCHUPS.length) {
+  const tip = g => { const d = new Date(g.tip_utc); return g.tip_utc && !isNaN(d) ? ' · ' + new Intl.DateTimeFormat('en-US', {timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit'}).format(d) + ' ET' : ''; };
+  $('#mupick').hidden = false;
+  $('#mupick').replaceChildren(h('label', {class: 'sr', for: 'mu'}, 'Matchup'),
+   h('select', {id: 'mu', 'data-f': 'mu'}, MATCHUPS.map((g, k) => h('option', {value: k, selected: k === S.m}, gameName(g) + tip(g)))), icon('down', 14));
+ }
+ document.title = `Prop Lab · ${MATCHUPS.length ? game : $('#teamline').textContent}`;
  $('#sport').textContent = SNAP.sport || '';
  $('#logo').replaceChildren(icon('ball', 24));
  const items = [['Source', SNAP.source_label], [seasons.length > 1 ? 'Seasons' : 'Season', seasons.join(', ')],
   ['Completed games through', dayText(f.completed_through)], [f.inputs > 1 ? 'Oldest input retrieved' : 'Retrieved', etText(f.retrieved_at)], ['Built', etText(SNAP.built_at) + ago(SNAP.built_at)],
-  ['Player pool', `${plural((SNAP.players || []).length, 'player')}${POOL.teams.length ? ' · ' + POOL.teams.map(t => `${t.team || 'no team'} ${t.players}`).join(', ') : ''}`],
+  ['Player pool', (() => { const ts = POOL.teams.filter(t => TEAMS().includes(t.team)); return `${plural(ts.reduce((a, t) => a + t.players, 0), 'player')}${ts.length ? ' · ' + ts.map(t => `${t.team || 'no team'} ${t.players}`).join(', ') : ''}`; })()],
   ...(POOL.roster ? [['Rosters', `${POOL.roster.source}, ${etText(POOL.roster.retrieved_at)}`]] : [])];
  $('#dataline').replaceChildren(...items.map(([k, v]) => h('span', null, `${k} `, h('b', null, v))));
  let chip, msg;
+ const etToday = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/New_York'}).format(new Date());
  if (CHECK) { chip = h('span', {class: 'chip c-na'}, 'Unavailable'); msg = CHECK; }
+ else if (SNAP.slate && SNAP.slate.date < etToday) {
+  chip = h('span', {class: 'chip c-stale'}, 'Earlier slate');
+  msg = `This page holds the ${dayText(SNAP.slate.date)} slate. No newer page has been built: there may be no NBA games today, or the daily job has not run yet.`;
+ }
  else if (f.status === 'stale') {
   chip = h('span', {class: 'chip c-stale'}, 'Stale input');
   const lim = f.threshold_hours >= 48 ? `${Math.round(f.threshold_hours / 24)} days` : `${f.threshold_hours} hours`;
@@ -467,7 +486,7 @@ function headerView() {
  const filt = `${seasons.length > 1 ? 'Seasons' : 'Season'} ${seasons.join(', ')} · no role filter` + (SNAP.filters && SNAP.filters.left_out ? ` · ${plural(SNAP.filters.left_out, 'game')} outside the season filter` : '')
   + (SNAP.filters && (SNAP.filters.players_left_out || []).length ? ` · left out, no games in this filter: ${SNAP.filters.players_left_out.join(', ')}` : '');
  const few = (xs, n = 6) => xs.slice(0, n).join(', ') + (xs.length > n ? ` and ${xs.length - n} more` : '');
- const absent = POOL.teams.filter(t => (t.not_in_pool || []).length).map(t => `${t.team}: ${few(t.not_in_pool)}`);
+ const absent = POOL.teams.filter(t => TEAMS().includes(t.team) && (t.not_in_pool || []).length).map(t => `${t.team}: ${few(t.not_in_pool)}`);
  const poolNotes = [POOL.roster && POOL.roster.warning,
   absent.length ? `On the roster but not in the pool (no game logs given): ${absent.join('; ')}.` : '',
   POOL.unresolved.length ? `The builder could not resolve ${plural(POOL.unresolved.length, 'selector')}: ${few(POOL.unresolved.map(u => u.selector))}.` : ''].filter(Boolean);
@@ -529,7 +548,7 @@ function optionText(p) {
    A search narrows every menu; the leg's own player always stays listed. */
 function playerOptions(l) {
  const q = S.q.trim().toLowerCase(), out = [];
- for (const t of POOL.teams.length ? POOL.teams.map(x => x.team) : [...new Set(SNAP.players.map(p => p.team))]) {
+ for (const t of TEAMS()) {
   const mine = SNAP.players.filter(p => p.team === t && (p.key === l.player || (statsOf(p.key).length && matches(p, q))));
   const rot = mine.filter(p => p.rotation), rest = mine.filter(p => !p.rotation), name = t || 'No current team';
   const group = (label, ps) => h('optgroup', {label}, ps.map(p => h('option', {value: p.key, selected: p.key === l.player}, optionText(p))));
@@ -539,12 +558,12 @@ function playerOptions(l) {
  return out;
 }
 function poolCount() {
- const q = S.q.trim().toLowerCase(), all = SNAP.players.filter(p => statsOf(p.key).length);
+ const q = S.q.trim().toLowerCase(), all = SNAP.players.filter(p => inPool(p) && statsOf(p.key).length);
  return q ? `${all.filter(p => matches(p, q)).length} of ${all.length} players match` : `${all.length} players`;
 }
 /* A new leg: the first search match, else the first rotation player not yet in a leg, else another stat of a leg's player. */
 function nextLeg() {
- const q = S.q.trim().toLowerCase(), used = new Set(S.legs.map(l => l.player)), ok = SNAP.players.filter(p => statsOf(p.key).length);
+ const q = S.q.trim().toLowerCase(), used = new Set(S.legs.map(l => l.player)), ok = SNAP.players.filter(p => inPool(p) && statsOf(p.key).length);
  const order = [...ok.filter(p => q && matches(p, q)), ...ok.filter(p => !used.has(p.key) && p.rotation), ...ok.filter(p => !used.has(p.key)), ...ok];
  for (const p of order) for (const st of statsOf(p.key)) if (!taken(p.key, st, -1)) return {player: p.key, stat: st, type: 'at_least', value: defaultLine(p.key, st), locked: false};
  return null;
@@ -613,7 +632,7 @@ function builderView(c) {
 /* Why a shared sample is thin or empty, pair by pair: games both played, as teammates or opponents. */
 function historyView() {
  const ps = pairs(S.legs);
- if (!ps.length) return null;
+ if (!ps.length || ps.every(x => x.shared >= LIMITED)) return null;   // only when a pair's history is thin or missing
  const seasons = ((SNAP.filters && SNAP.filters.seasons) || []).join(', ');
  const rows = ps.map(x => {
   const A = pname(x.a), B = pname(x.b), ta = PLAYERS[x.a].team, tb = PLAYERS[x.b].team;
@@ -749,6 +768,7 @@ function render() {
  const k = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.f : null;
  headerView();
  if (CHECK) { refusedView(CHECK); return; }
+ if (M() && M().ok === false) { refusedView(`The page's own counts for ${M().away} at ${M().home}'s starting legs did not match the reference counts, so no counts are shown.`); return; }
  $('#nav').hidden = false;
  S.alt = Math.max(0, Math.min(S.alt, S.legs.length - 1));
  C = compute();
@@ -801,8 +821,16 @@ document.addEventListener('click', e => {
   case 'togglelog': S.logChanged = !S.logChanged; render(); return;
  }
 });
+function useMatchup(k) {
+ const m = MATCHUPS[k]; if (!m) return;
+ S.m = k; S.legs = clone(m.legs).map(l => ({...l, locked: false})); S.orig = clone(S.legs); S.prev = null;
+ S.alt = Math.max(0, S.legs.length - 1); S.ins = null; S.q = ''; S.msg = ''; S.logChanged = false;
+ if (m.ok === undefined) { try { m.ok = same(reference(m.legs), m.reference); } catch (err) { m.ok = false; } }
+ render();
+}
 document.addEventListener('change', e => {
  const el = e.target, d = el.dataset;
+ if (el.id === 'mu') { useMatchup(+el.value); return; }
  if (el.id === 'altsel') { S.alt = +el.value; render(); return; }
  const i = +d.i, l = S.legs[i]; if (!l) return;
  if (d.act === 'p') {
