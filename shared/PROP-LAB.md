@@ -250,6 +250,11 @@ Status labels: **Implemented** is on `main`. **In review** is in an open pull re
 - When every **Now** item is done, the initial design is finished. Use both dashboards regularly
   and let that experience decide which **Next** or **Later** items earn development. Nothing
   below Now is scheduled.
+- **Prop Lab is paused at Phase 1.5** (Cam, Dec 18, 2026). The current Lab and its daily NBA slate
+  refresh keep running; no new Lab features until Cam resumes it, starting with conditional pair
+  relationships.
+- Cam chooses what to build from the questions the daily use actually raises. The "Revisit when"
+  milestones below are reminders to look at an idea again, not triggers to build it.
 
 ### Now: finish the core experience
 
@@ -260,29 +265,29 @@ Status labels: **Implemented** is on `main`. **In review** is in an open pull re
 | Simple matchup selector: both teams' full rosters, grouped by team, rotation players first | Prop Lab | Implemented (PR 24: slate matchup menu, player pool, team-grouped menus) |
 | Add and remove legs | Prop Lab | Implemented (PR 24) |
 | Resolve outstanding bugs, usability issues and data accuracy concerns | Both | Ongoing; no tracked list yet |
-| Finalize responsive layouts and visual consistency across both dashboards | Both | In review (Picks by day as a table, Prop Lab header tidy and link to the Picks page); both already adapt from phone to desktop width and to light and dark |
+| Finalize responsive layouts and visual consistency across both dashboards | Both | Implemented for Prop Lab (PR 27); the four-page Picks redesign is live and in review (PR 31). Both adapt from phone to desktop width and to light and dark |
 
 The daily slate keeps two seasons of logs (about 4.3 MB for the 12-game Dec 18, 2026 slate, per
 PR 24).
 
 ### Next: improve research and performance tracking
 
-| Item | Dashboard | Status |
-|---|---|---|
-| Conditional relationships and pair performance (how a leg does when another leg clears or misses) | Prop Lab | Proposed; the pair shared-game history added in PR 24 is its starting point |
-| Situational filters, minutes thresholds and teammate availability | Prop Lab | Proposed |
-| Claude vs. GPT agreement and disagreement analysis | Picks | Proposed |
-| Historical performance filters and search | Picks | Proposed |
-| Structured analysis of why picks missed (reason tags and the counterargument each pick carried) | Picks | Proposed; the hit rate by factor kind is the starting point |
-| Projection accuracy and calibration improvements | Picks | Proposed |
-| NFL as a full part of Prop Lab: a roster capture so `selectors` and the player pool work like NBA, and a scheduled NFL slate page | Prop Lab | Proposed, deferred (Cam: it can wait; the engine and `--slate` already handle NFL logs, but NFL has no roster capture and no NFL page is scheduled) |
+| Item | Dashboard | Question it answers | Revisit when | Status |
+|---|---|---|---|---|
+| Conditional pair relationships. For an anchor leg and a second leg: the second leg's k of n over all shared games, in the games where the anchor cleared, and in the games where it missed. Each group shows its own count and is flagged on its own when small (under 5): a pair can share plenty of games but only two where the anchor missed. Counts only, never multiplied | Prop Lab | When my anchor clears or misses, does the second leg go with it? | Prop Lab resumes | Proposed; first when Prop Lab resumes. The pair shared-game history from PR 24 is its starting point |
+| Situational filters: home or road, rest, a minutes threshold, with or without a teammate | Prop Lab | Does this leg's count hold in games like tonight's? | Pick reasoning keeps citing a split the Lab cannot show | Proposed |
+| Claude vs. GPT agreement and disagreement | Picks | How do picks do when the agents agree or split? | A few dozen selections both agents took | Proposed |
+| Why picks missed: did the logged "against" factor happen? | Picks | Are the misses the ones each pick warned about? | About 50 graded picks | Proposed; the factors on each pick are the starting point |
+| Forecast accuracy and calibration | Picks | Is a stat's forecast consistently high or low? | 10 or more forecasts of one stat | Proposed; Forecasts already shows MAE, bias and n |
+| Historical performance filters and search | Picks | Can I find an old pick or a past spot quickly? | A few hundred bets in the ledger | Proposed |
+| NFL as a full part of Prop Lab: a roster capture so `selectors` and the player pool work like NBA, and a scheduled NFL slate page | Prop Lab | Can I research NFL parlays each week like NBA ones? | Cam wants weekly NFL parlay research | Proposed, deferred (the engine and `--slate` already handle NFL logs) |
 
 ### Later: optional advanced capabilities
 
 | Item | Dashboard | Status |
 |---|---|---|
 | Advanced statistical visualizations | Both | Proposed |
-| Validated predictive probabilities and correlation modeling (same-game legs need a copula, and a parlay is graded apart from its legs) | Both | Proposed |
+| Simulation scores, validated predictive probabilities and correlation modeling | Both | Skipped for now (Cam, Dec 18, 2026): when shared-game history is thin, show how thin it is (each group's n), not a modeled percentage |
 | Sportsbook line and injury data integrations (free sources only) | Both | Proposed |
 | Private remote access and additional automation (the published Picks page embeds every pick with its reasoning; decide who may open it before changing where it goes) | Both | Proposed |
 | Performance optimizations as the datasets grow | Both | Proposed |

@@ -11,6 +11,9 @@
   source are not shown. Unused helpers of the old page removed.
 - `shared/bet_ledger.py attribute`: credits an entry logged without an author, as an `annotate`
   event that existing readers already fold; refuses to change an author already set.
+- Roadmap (`DASHBOARD.md`, `PROP-LAB.md`): Prop Lab paused at Phase 1.5; conditional pair relationships
+  specified as the first item when it resumes; each Next item names its question and a revisit
+  milestone; simulation scores skipped for now.
 
 ## 2026-12-18 — NBA daily data refresh
 
