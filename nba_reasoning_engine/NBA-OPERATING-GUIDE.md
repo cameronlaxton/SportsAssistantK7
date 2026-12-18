@@ -42,6 +42,14 @@ shared/                         tools both sports use
 `nba_game_logs.py` is the NBA counterpart of `nfl_prediction_engine/nfl_game_logs.py`: both write
 the same JSON, and both feed the same `shared/prop_research.py`.
 
+**Cloud (no PC):** stats.nba.com and cdn.nba.com refuse cloud IPs, so `update_nba_data.py` runs only on
+the PC. In the cloud, run `python fetch_espn_game_logs.py` instead: it downloads ESPN player box
+scores and the schedule from the sportsdataverse-data GitHub releases (refreshed daily, 07:00 UTC in
+Nov-Dec) and writes the same `game_logs_<season>.json` that `nba_game_logs.py` reads. Check the
+`latest game` date it prints against the slate. It uses ESPN ids, whole-minute MIN, and counts the NBA
+Cup final as a regular-season game; it does not produce team tables, play types or profiles
+(`update_nba_data.py` on the PC does). Provenance and hashes are in `data/nba/<season>/espn_source.json`.
+
 **Python:** `pip install -r requirements.txt` (nba_api, numpy, scipy). Keep the repository layout:
 the NBA tools call `../shared/prop_research.py`.
 
