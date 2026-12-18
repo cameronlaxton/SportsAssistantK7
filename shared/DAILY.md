@@ -122,6 +122,16 @@ to a temp folder outside this repository and never commit it here. Charts show p
 actual against the line on the side picked (props and totals as % of the line, spreads in
 points); they compute no prices, edges or stake sizes.
 
+The dashboard page lives in `shared/dashboard_template.html`, beside the generator, which finds it
+relative to its own file. Copy or extract the whole `shared/` folder, not only the Python file:
+`dashboard` stops with an error if the template is missing or malformed rather than writing a
+broken page. The generator fills two JSON blocks: `dash-data` holds `dashboard_data()` unchanged,
+and `dash-meta` holds the build revision (a hash of the generator and template, the same on any
+checkout of one commit) plus the latest pick logged and latest grade in the ledger. The page draws
+its charts as inline SVG and loads no scripts from elsewhere; only the fonts are fetched, with
+system fonts as the fallback. The page embeds every pick with its reasoning, so whoever can open
+the published page can read all of it. Decide who that should be before changing where it goes.
+
 ## Run records
 
 Every picks run leaves a line in `runs.jsonl` beside the private ledger (committed with it), so the
