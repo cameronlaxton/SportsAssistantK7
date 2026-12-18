@@ -188,3 +188,18 @@ def test_cli_refuses_to_overwrite_inputs(sources, capsys):
         gl.main(["--pbp", str(pbp), "--games", str(games), "--player", "X.Receiver", "--output", str(games)])
     assert gl.main(["--pbp", str(pbp), "--games", str(games), "--player", "X.Receiver"]) == 0
     assert "X.Receiver: 2 games, 1 gaps" in capsys.readouterr().out
+
+
+def test_output_feeds_the_shared_prop_lab(sources):
+    import prop_lab
+    data = json.loads(json.dumps(build(sources, ["X.Receiver", "Q1"])))
+    legs = [dict(player="X.Receiver", stat="receptions", **prop_lab.parse_line("1+")),
+            dict(player="Q1", stat="passing_attempts", **prop_lab.parse_line("2+"))]
+    snap = prop_lab.build_snapshot([data], legs, now=datetime(2026, 10, 1, 12, tzinfo=timezone.utc))
+    ref = snap["reference"]
+    assert snap["sport"] == "NFL" and snap["filters"]["seasons"] == [2026]
+    assert ref["scorable"] == ["NFL:2026:2026_01_AAA_BBB", "NFL:2026:2026_02_BBB_CCC"]
+    assert ref["excluded"] == [dict(g="NFL:2026:2026_03_AAA_BBB", player="NFL:R1", reason="unconfirmed")]
+    assert ref["tiles"]["all"] == dict(n=2, cleared=1, one=0, two_plus=1, push=0)
+    assert [g["date"] for g in snap["games"].values()] == ["2026-09-13", "2026-09-21", "2026-09-24"]
+    assert snap["inputs"][0]["sources"][0]["label"] == "pbp.csv.gz"

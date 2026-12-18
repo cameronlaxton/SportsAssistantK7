@@ -172,6 +172,10 @@ season, role); at-least counts; recent results and opportunity; prices; key inpu
   guaranteed minimums. The projection is a reference point computed in code, not a probability.
 - **Do not cherry-pick.** Never choose windows, exclude games or pick splits to force an answer.
 
+For several legs together (how often they all cleared in the games the players shared, and which
+games change result when a line moves), build a local Prop Lab page from the same game logs:
+`shared/PROP-LAB.md`.
+
 ## Step 4: log and grade every suggestion (`shared/bet_ledger.py`)
 
 Every pick, conditional pick and watchlist idea goes into the suggestion ledger, and is graded
