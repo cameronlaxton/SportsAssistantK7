@@ -6,6 +6,7 @@ import subprocess
 import sys
 from contextlib import nullcontext
 from datetime import datetime, timedelta
+from io import BytesIO
 from pathlib import Path
 
 import pytest
@@ -35,6 +36,8 @@ def test_dst():
 
 def fake(monkeypatch, tmp_path):
     monkeypatch.setattr(d, "runtime", tmp_path, raising=False)
+    monkeypatch.setattr(d, "wait_for_network", lambda: None)
+    monkeypatch.setattr(d, "nba_report", lambda day: "https://example.invalid/fixture.pdf")
     monkeypatch.setattr(d, "ledger", tmp_path / "l.jsonl", raising=False)
     monkeypatch.setattr(d, "now", lambda: AT)
     monkeypatch.setattr(d, "scoreboard", lambda *args: {KEY: GAME})
@@ -140,7 +143,7 @@ def test_simulated_prediction_cycle(monkeypatch, tmp_path):
         assert "fictional matchup" in prompt
         requests.append(prompt)
         if len(requests) % 2:
-            return dict(availability="fixture", markets=["fixture"], candidates=[candidate])
+            return dict(availability="fixture", report_verified=True, markets=["fixture"], candidates=[candidate])
         assert "fixture stats" in prompt
         if len(requests) == 2:
             return dict(entries=[call], reviews=[])
@@ -173,7 +176,7 @@ def test_gpt_own_calls_and_reviews(monkeypatch, tmp_path, sport):
         assert agent == "gpt" and "secret-claude" not in prompt and "own-gpt" in prompt
         requests.append(prompt)
         if len(requests) == 1:
-            return dict(availability="fixture", markets=["fixture"], candidates=[])
+            return dict(availability="fixture", report_verified=True, markets=["fixture"], candidates=[])
         eid = next(k for k, e in state(tmp_path).items() if e["agent"] == "gpt")
         return dict(entries=[], reviews=[dict(id=eid, action="confirm", reason="fictional")])
     monkeypatch.setattr(d, "ask", model)
@@ -214,6 +217,7 @@ def test_codex_subscription_and_read_only_web(monkeypatch, tmp_path):
     assert d.ask('Return {"ready":true}', "gpt") == {"ready": True}
     args, kwargs = seen[0]
     assert args[:2] == ["codex.exe", "exec"]
+    assert kwargs["timeout"] == 600
     assert "--ignore-user-config" in args and args[args.index("--sandbox") + 1] == "read-only"
     assert 'web_search="live"' in args and kwargs["input"] == 'Return {"ready":true}'
     assert not Path(args[args.index("--output-last-message") + 1]).exists()
@@ -231,7 +235,7 @@ def test_codex_requires_verified_login(monkeypatch, code, status):
 def test_gpt_install_requires_completed_search(monkeypatch, tmp_path, event, expected):
     fake(monkeypatch, tmp_path)
     config = tmp_path / "candidate.json"
-    config.write_text(json.dumps({"ledger": str(d.ledger), "gpt": "codex.exe"}))
+    config.write_text(json.dumps({"ledger": str(d.ledger), "gpt": sys.executable}))
     monkeypatch.setattr(sys, "argv", ["daily.py", "check", str(config)])
     monkeypatch.setattr(d, "guard", lambda: None)
     monkeypatch.setattr(d, "git", lambda *a: None)
@@ -255,7 +259,7 @@ def test_codex_rejects_api_environment(monkeypatch):
 def prediction_worker(monkeypatch, tmp_path, **agents):
     fake(monkeypatch, tmp_path)
     config = tmp_path / "config.json"
-    config.write_text(json.dumps({"ledger": str(d.ledger), **agents}))
+    config.write_text(json.dumps({"ledger": str(d.ledger), **dict.fromkeys(agents, sys.executable)}))
     monkeypatch.setattr(sys, "argv", ["daily.py", "predictions", str(config)])
     monkeypatch.setattr(d, "exclusive", lambda *a, **kw: nullcontext())
     monkeypatch.setattr(d, "guard", lambda: None)
@@ -711,3 +715,139 @@ def test_grading_waits_quietly_for_the_nba_refresh(monkeypatch, tmp_path):
     assert "nba waiting for data" in (tmp_path / "grading.log").read_text()
     monkeypatch.setattr(d, "grade", lambda sport, day: (_ for _ in ()).throw(RuntimeError("real fault")))
     assert d.main() == 2
+
+
+def test_desktop_update_repairs_only_enabled_paths(monkeypatch, tmp_path):
+    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path))
+    root = tmp_path / "OpenAI/Codex/bin"
+    new = root / "new/codex.exe"
+    new.parent.mkdir(parents=True)
+    new.touch()
+    path = tmp_path / "config.json"
+    old = dict(gpt=str(root / "old/codex.exe"), claude="", picks_url="preserve")
+    path.write_text(json.dumps(old), encoding="utf-8-sig")
+    monkeypatch.setattr(sys, "argv", ["daily.py", "repair", str(path)])
+    monkeypatch.setattr(d, "ask", lambda *a: pytest.fail("no live call during repair"))
+    assert d.main() == 0
+    assert json.loads(path.read_text(encoding="utf8")) == dict(old, gpt=str(new))
+
+
+@pytest.mark.parametrize("agent,exe", [("gpt", "codex.exe"), ("claude", "claude.exe")])
+def test_executable_lookup_and_missing_custom_path(monkeypatch, tmp_path, agent, exe):
+    installed = tmp_path / exe
+    installed.touch()
+    monkeypatch.setattr(d.shutil, "which", lambda name: str(installed))
+    assert d.resolve_executable(agent, exe) == str(installed)
+    with pytest.raises(FileNotFoundError, match=exe) as err:
+        d.resolve_executable(agent, str(tmp_path / "missing" / exe))
+    assert "config.json" in str(err.value) and "missing" in str(err.value)
+
+
+def test_claude_first_object_and_timeout(monkeypatch):
+    monkeypatch.setattr(d, "config", {"claude": "claude.exe"}, raising=False)
+    monkeypatch.setattr(d, "runtime", Path.cwd(), raising=False)
+    monkeypatch.setattr(d, "auth", lambda exe: None)
+    obj = {"entries": [{"reason": 'braces }{ and "quotes"'}], "reviews": []}
+    def invoke(args, **kwargs):
+        assert kwargs["timeout"] == 600
+        result = "preface\n" + json.dumps(obj) + '\n{"extra":1}\n'
+        return subprocess.CompletedProcess(args, 0, json.dumps(dict(result=result)) + "\n{}", "")
+    monkeypatch.setattr(d.subprocess, "run", invoke)
+    assert d.ask("fixture") == obj
+    with pytest.raises(ValueError, match="no complete JSON"):
+        d.first_object('{"incomplete":')
+
+
+@pytest.mark.parametrize("online", [True, False])
+def test_wake_network_deadline(monkeypatch, online):
+    elapsed, probes = [], []
+    monkeypatch.setattr(d.time, "monotonic", lambda: sum(elapsed))
+    monkeypatch.setattr(d.time, "sleep", elapsed.append)
+    def probe(req, timeout):
+        assert req.full_url.startswith("https://") and timeout <= 8
+        probes.append(timeout)
+        if online and len(probes) == 3:
+            return BytesIO()
+        raise OSError("temporary DNS failure")
+    monkeypatch.setattr(d, "urlopen", probe)
+    if online:
+        d.wait_for_network()
+        assert len(probes) == 3 and sum(elapsed) == 10
+    else:
+        with pytest.raises(d.NotReady, match="120 seconds"):
+            d.wait_for_network()
+        assert sum(elapsed) == 120
+
+
+def test_offline_tick_never_spends_attempt(monkeypatch, tmp_path):
+    prediction_worker(monkeypatch, tmp_path, gpt="codex.exe")
+    def offline():
+        raise d.NotReady("still offline")
+    monkeypatch.setattr(d, "wait_for_network", offline)
+    monkeypatch.setattr(d, "scoreboard", lambda *a: pytest.fail("offline"))
+    assert d.main() == 0
+    assert not d.retry_state("nba", AT.date(), "gpt")[1]
+
+
+@pytest.mark.parametrize("available", [True, False])
+def test_nba_pdf_backoff_and_content_check(monkeypatch, available):
+    monkeypatch.setattr(d, "now", lambda: AT)
+    delays, urls = [], []
+    monkeypatch.setattr(d.time, "sleep", delays.append)
+    def report(req, timeout):
+        urls.append(req.full_url)
+        assert req.full_url.startswith("https://ak-static.cms.nba.com/referee/injury/")
+        if len(urls) == 1:
+            raise TimeoutError()
+        if len(urls) == 2:
+            raise d.HTTPError(req.full_url, 404, "not published", {}, None)
+        return BytesIO(b"%PDF-1.7\nfixture\n%%EOF" if available else b"<html>offline")
+    monkeypatch.setattr(d, "urlopen", report)
+    result = d.nba_report(AT.date())
+    assert delays == [2, 4] and len(urls) == 3
+    assert urls[0] == urls[1] and urls[2].endswith("2026-01-10_04_15PM.pdf")
+    assert result == (urls[2] if available else None)
+
+
+@pytest.mark.parametrize("failure", ["host", "model", "retry", "verified"])
+def test_nba_injury_outage_logs_conditional(monkeypatch, tmp_path, failure):
+    fake(monkeypatch, tmp_path)
+    monkeypatch.setattr(d, "guard", lambda: None)
+    monkeypatch.setattr(d, "nba_ready", lambda day: None)
+    monkeypatch.setattr(d, "matchup_evidence", lambda *args: "")
+    if failure == "host":
+        monkeypatch.setattr(d, "nba_report", lambda day: None)
+    entry = game_bet("total", "over", 200.5)
+    entry.update(price=None, sources=["fixture"])
+    responses = [dict(markets=["fixture"], availability=["fixture"], candidates=[],
+                      report_verified=failure != "model"), dict(entries=[entry], reviews=[])]
+    if failure == "retry":
+        responses.insert(0, dict(retry="Official injury report PDF timed out"))
+    monkeypatch.setattr(d, "ask", lambda *a: responses.pop(0))
+    d.analyze("nba", {KEY: GAME}, "initial", AT.date())
+    saved, = state(tmp_path).values()
+    if failure == "verified":
+        assert saved["status"] == "watchlist"
+    else:
+        assert saved["status"] == "conditional"
+        assert d.NBA_CONDITION in saved["conditions"]
+
+
+@pytest.mark.parametrize("sport", ["nba", "nfl"])
+def test_injury_fallback_never_waives_markets_or_nfl_inactives(monkeypatch, tmp_path, sport):
+    fake(monkeypatch, tmp_path)
+    monkeypatch.setattr(d, "nba_ready", lambda day: None)
+    monkeypatch.setattr(d, "captures", lambda *a: tmp_path)
+    monkeypatch.setattr(d, "matchup_evidence", lambda *a: "")
+    monkeypatch.setattr(d, "ask", lambda *a: dict(markets=["fixture"] if sport == "nfl" else []))
+    with pytest.raises(ValueError, match="Missing injuries or markets"):
+        d.analyze(sport, {KEY: GAME}, "final", AT.date())
+
+
+def test_missing_cli_at_launch_names_executable(monkeypatch, tmp_path):
+    missing = str(tmp_path / "removed" / "codex.exe")
+    monkeypatch.setattr(d, "config", {"gpt": missing}, raising=False)
+    monkeypatch.setattr(d, "codex_auth", lambda exe: (_ for _ in ()).throw(FileNotFoundError()))
+    with pytest.raises(FileNotFoundError, match="codex.exe") as err:
+        d.ask("test", "gpt")
+    assert missing in str(err.value)

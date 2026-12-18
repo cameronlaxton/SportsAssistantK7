@@ -9,12 +9,15 @@ import logging
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
 import time
 from datetime import date, datetime, timedelta
+from http.client import HTTPException
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.request import urlopen, Request
 from zoneinfo import ZoneInfo
 
@@ -30,6 +33,8 @@ NFL = settle.NFL_ENGINE
 GAMES = "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv"
 PBP = "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_{}.csv.gz"
 
+MODEL_TIMEOUT = 600
+NBA_CONDITION = "Official NBA injury report unverified. Confirm player availability and projected roles before tip."
 
 class NotReady(ValueError):
     """Input data that a later refresh will supply; not a fault of the worker."""
@@ -42,6 +47,50 @@ def now():
 def audit(channel, message):
     with (runtime / (channel + ".log")).open("a", encoding="utf8") as f:
         print(now().isoformat(), message, file=f)
+
+
+def wait_for_network():
+    """Probe the schedule host before planning or spending any game attempts."""
+    deadline = time.monotonic() + 120
+    probe = Request("https://site.api.espn.com/", method="HEAD")
+    while (remaining := deadline - time.monotonic()) > 0:
+        try:
+            with urlopen(probe, timeout=min(8, remaining)):
+                return
+        except HTTPError as response:
+            # A 404/405 at the root still proves DNS and HTTPS are working.
+            response.close()
+            return
+        except (OSError, HTTPException):
+            time.sleep(max(0, min(5, deadline - time.monotonic())))
+    raise NotReady("DNS/HTTPS unavailable after 120 seconds. No prediction attempts used.")
+
+
+def nba_report(day):
+    """Find a recent ET report for the model. Never persist the PDF or infer player status."""
+    stamp = now()
+    if stamp.date() != day:
+        return None
+    stamp = stamp.replace(minute=stamp.minute // 15 * 15)
+    for delay in (0, 2, 4):
+        if delay:
+            time.sleep(delay)
+        if stamp.date() != day:
+            break
+        url = f"https://ak-static.cms.nba.com/referee/injury/Injury-Report_{stamp:%Y-%m-%d_%I_%M%p}.pdf"
+        try:
+            with urlopen(Request(url, headers={"User-Agent": "K7-schedule/1"}), timeout=12) as report:
+                data = report.read()
+                if data.startswith(b"%PDF-") and b"%%EOF" in data[-1024:]:
+                    return url
+        except HTTPError as err:
+            # A just-due edition may not have been posted yet.
+            if err.code == 404:
+                stamp -= timedelta(minutes=15)
+            err.close()
+        except (OSError, HTTPException):
+            pass
+    return None
 
 
 def fetch(url):
@@ -276,8 +325,61 @@ def codex_auth(exe):
         raise ValueError("Could not verify ChatGPT subscription. Check 'codex login status' before scheduling.")
 
 
+def resolve_executable(agent, configured):
+    """Follow Codex Desktop's versioned install only for its own paths or a bare CLI name."""
+    name = "codex.exe" if agent == "gpt" else "claude.exe"
+    path = Path(configured)
+    if path.is_absolute() and path.is_file():
+        return str(path)
+    bare = str(path).lower() in (name, name[:-4])
+    if bare:
+        found = shutil.which(name)
+        if found and Path(found).is_absolute():
+            return found
+    if agent == "gpt":
+        root = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData/Local")) / "OpenAI/Codex/bin"
+        if bare or (path.parent.parent == root and path.name.lower() == name):
+            installs = [p for p in root.glob("*/codex.exe") if p.is_file()]
+            if installs:
+                return str(max(installs, key=lambda p: p.stat().st_mtime_ns).resolve())
+    elif bare:
+        local = Path.home() / ".local/bin/claude.exe"
+        if local.is_file():
+            return str(local)
+    raise FileNotFoundError(f"{agent}: missing {name} at {configured!r}. Set {agent} to its absolute path in config.json.")
+
+
+def repair_paths(path, agents):
+    changes = {a: resolve_executable(a, config[a]) for a in agents if config.get(a)}
+    if any(config[a] != exe for a, exe in changes.items()):
+        updated = {**config, **changes}
+        replace_bytes(path, (json.dumps(updated, indent=2) + "\n").encode("utf8"))
+        config.update(changes)
+        logging.info("Updated worker executables: %s", changes)
+
+
+def first_object(text):
+    decoder = json.JSONDecoder()
+    for start in re.finditer(r"\{", text):
+        try:
+            return decoder.raw_decode(text, start.start())[0]
+        except json.JSONDecodeError:
+            continue
+    raise ValueError("Model returned no complete JSON object")
+
+
 def ask(prompt, agent="claude", *, require_search=False):
     exe = config[agent]
+    try:
+        return run_model(exe, prompt, agent, require_search)
+    except FileNotFoundError as err:
+        # A Desktop update can remove the executable between preflight and launch.
+        if not Path(exe).is_file():
+            raise FileNotFoundError(f"{agent}: missing executable {exe}. Check config.json.") from err
+        raise
+
+
+def run_model(exe, prompt, agent, require_search):
     if agent == "gpt":
         codex_auth(exe)
         with tempfile.TemporaryDirectory(dir=runtime) as tmp:
@@ -288,7 +390,7 @@ def ask(prompt, agent="claude", *, require_search=False):
             if require_search:
                 args.append("--json")
             p = subprocess.run([*args, "-"], input=prompt, text=True, encoding="utf8",
-                               capture_output=True, timeout=420, cwd=runtime, creationflags=NO_WINDOW)
+                               capture_output=True, timeout=MODEL_TIMEOUT, cwd=runtime, creationflags=NO_WINDOW)
             if p.returncode:
                 raise_cli_error(p)
             if require_search:
@@ -303,12 +405,12 @@ def ask(prompt, agent="claude", *, require_search=False):
         p = subprocess.run([exe, "-p", "--no-session-persistence", "--permission-mode", "dontAsk",
                             "--tools", tools, "--allowedTools", tools, "--strict-mcp-config",
                             "--output-format", "json"], input=prompt, text=True, encoding="utf8",
-                           capture_output=True, timeout=420, cwd=runtime, creationflags=NO_WINDOW)
-        answer = {} if p.returncode else json.loads(p.stdout)
+                           capture_output=True, timeout=MODEL_TIMEOUT, cwd=runtime, creationflags=NO_WINDOW)
+        answer = {} if p.returncode else first_object(p.stdout)
         if p.returncode or answer.get("is_error"):
             raise_cli_error(p)
         result = answer["result"]
-    return json.loads(result.strip().removeprefix("```json").removesuffix("```"))
+    return first_object(result)
 
 
 def candidate_number(candidate, key):
@@ -461,6 +563,16 @@ def analyze(sport, games, stage, day, agent="claude"):
         guides.append("nba_reasoning_engine/NBA-OPERATING-GUIDE.md")
     guide = "\n".join((ROOT / g).read_text(encoding="utf8") for g in guides)
     matchup = matchup_evidence(ROOT, sport, games, day)
+    report = nba_report(day) if sport == "nba" else None
+    injury_rule = "Return a retry string for missing reports, final NFL inactives or current markets."
+    if sport == "nba":
+        target = (f"Read the official NBA injury report at {report} and check for newer reports." if report else
+                  "Host retries failed. Skip the NBA PDF and proceed with conditional analysis.")
+        injury_rule = f"""{target}
+Set report_verified to true only if you read the current official report and
+verified availability for these games. A reachable link alone is not verification.
+If unavailable, set report_verified to false and continue collecting markets and candidates.
+Keep picks conditional on availability, never infer health. Retry only for missing markets."""
     prompt = f"""You are {agent}. Research only these {sport} games for {stage} at {now()}.
 {json.dumps(games, default=str)}
 Prior {agent} calls only: {json.dumps(prior)}
@@ -478,20 +590,37 @@ First collect verified markets, numeric evidence, and URLs with times for every 
 Return an object with availability (official report URLs and times), markets (all relevant
 observed lines, prices and context), and candidates (array of player, team (abbreviation), stat, line, volume_stat,
 volume, volume_why for the host research scripts; use nflverse short names for NFL).
-If reports, NFL final inactives or current markets unavailable return a retry string explaining why.
+{injury_rule}
 Do not issue recommendations yet."""
     evidence = ask(prompt, agent)
-    if evidence.get("retry") or not evidence.get("availability") or not evidence.get("markets"):
+    # Older responses sometimes stop at a PDF error without collecting any lines.
+    report_error = re.compile(r"injur|ak-static|official.{0,20}report|pdf", re.I)
+    if sport == "nba" and report_error.search(str(evidence.get("retry"))):
+        if not evidence.get("markets"):
+            evidence = ask(prompt + "\nSkip the unavailable report. Return verified markets and candidates now.", agent)
+        if evidence.get("markets") and report_error.search(str(evidence.get("retry"))):
+            evidence.pop("retry")
+        evidence["report_verified"] = False
+    conditional = sport == "nba" and (not report or evidence.get("report_verified") is not True
+                                       or not evidence.get("availability"))
+    if evidence.get("retry") or not evidence.get("markets") or (sport == "nfl" and not evidence.get("availability")):
         raise ValueError(evidence.get("retry") or "Missing injuries or markets")
+    if conditional:
+        audit("predictions", f"{agent} {stage}: {NBA_CONDITION}")
+        evidence["required_condition"] = NBA_CONDITION
+
     results = []
     with tempfile.TemporaryDirectory(dir=runtime) as tmp:
-        for c in evidence["candidates"]:
+        for c in evidence.get("candidates", []):
             try:
                 results.append((c, research(sport, c, day, folder, Path(tmp))))
             except (subprocess.SubprocessError, ValueError, KeyError, TypeError) as err:
                 audit("predictions", f"Skipping unsupported candidate {c.get('player') if isinstance(c, dict) else c}: "
                                      f"{type(err).__name__} {err}")
-    board = ask(prompt.split("First collect verified markets")[0] + """
+    context = prompt.split("First collect verified markets")[0]
+    if conditional:
+        context += "Skip further injury report fetches. Apply the required condition to every call.\n"
+    board = ask(context + """
 Use the following data. No prop recommendations without matching successful research.
 Return JSON only with entries (new singles), reviews (one per prior id for final),
 and summary explaining skips. No forced picks. A review has id, action confirm/revise/withdraw,
@@ -505,7 +634,17 @@ counterargument, falsifier, conditions if needed, factors [{factor,kind,points}]
 including both toward and against, kind recent_form, matchup, role_usage or game_script.
 Omit unavailable fields. No missing lines except moneyline. No fabricated numbers.
 """ + json.dumps([evidence, results]), agent)
+    if conditional:
+        for review in board["reviews"]:
+            if review["action"] == "confirm":
+                review["reason"] = f"{NBA_CONDITION} {review['reason']}"
     for entry in board["entries"] + [r["replacement"] for r in board["reviews"] if r["action"] == "revise"]:
+        if conditional:
+            conditions = entry.get("conditions") or []
+            if isinstance(conditions, str):
+                conditions = [conditions]
+            if NBA_CONDITION not in conditions:
+                entry["conditions"] = [*conditions, NBA_CONDITION]
         if entry["market"] == "player_prop":
             s = entry["selection"]
             if not any(c["player"] == (s.get("log_key") or s.get("player")) and c["stat"] == s.get("stat")
@@ -625,20 +764,31 @@ def guard():
 def main():
     global ledger, config, runtime
     parser = argparse.ArgumentParser()
-    parser.add_argument("job", choices=("grading", "predictions", "check"))
+    parser.add_argument("job", choices=("grading", "predictions", "check", "repair"))
     parser.add_argument("config", type=Path)
     args = parser.parse_args()
     runtime = args.config.resolve().parent
-    config = json.loads(args.config.read_text(encoding="utf-8-sig"))
-    ledger = Path(config["ledger"])
-    os.environ.update(BET_LEDGER=str(ledger), GIT_TERMINAL_PROMPT="0", PYTHONUTF8="1")
     logging.basicConfig(filename=runtime / (args.job + ".log"), level=logging.INFO,
                         format="%(asctime)s %(message)s")
     try:
         # A prediction tick can hold the lock for a model call; grading waits for it
         # (its task limit is 30 minutes), while a 5-minute tick just yields to the next one.
         with exclusive(runtime / "worker.lock", timeout=1500 if args.job == "grading" else 1):
+            config = json.loads(args.config.read_text(encoding="utf-8-sig"))
+            if args.job == "repair":
+                repair_paths(args.config, ("claude", "gpt"))
+                return 0
+            ledger = Path(config["ledger"])
+            os.environ.update(BET_LEDGER=str(ledger), GIT_TERMINAL_PROMPT="0", PYTHONUTF8="1")
             guard()
+            if args.job == "check":
+                repair_paths(args.config, ("claude", "gpt"))
+            if args.job == "predictions":
+                try:
+                    wait_for_network()
+                except NotReady as err:
+                    logging.warning("%s Next tick will retry.", err)
+                    return 0
             day = now().date()
             if args.job == "check":
                 git(ledger.parent, "ls-remote", "--exit-code", "origin", "refs/heads/main")
@@ -683,6 +833,7 @@ def main():
                             if agent is None:
                                 grade(sport, day)
                             else:
+                                repair_paths(args.config, (agent,))
                                 scan(sport, day, agent, stage)  # no-op once the agent is paused
                 except Exception as err:
                     if agent is None and isinstance(err, NotReady):
