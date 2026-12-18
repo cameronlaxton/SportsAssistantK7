@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T11:14:58.036394+00:00",
+  "generated_at": "2026-12-18T11:15:59.438369+00:00",
   "inventory_id": "b391233fd8203e7395746a1affb2430b17bf1d065b42e1b3a96e83a6245ea3a8",
   "timezone": "America/Indianapolis",
   "scope": "NBA written identities, generated team data, schedule, changes and updater state; archives/raw responses excluded. state.json remains the updater comparison record.",

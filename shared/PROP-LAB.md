@@ -79,7 +79,7 @@ game only means both played in it.
 
 ## Roadmap: Now, Next, Later
 
-Status labels: **Implemented** is on `main`. **In review** is in an open pull request and not on
+Status labels: **Implemented** is on `main`. **In review** is in an open pull request (PR 24) and not on
 `main`. **Proposed** is not built. This block is the same in `shared/DASHBOARD.md` and
 `shared/PROP-LAB.md`; change both together.
 
@@ -98,16 +98,15 @@ Status labels: **Implemented** is on `main`. **In review** is in an open pull re
 
 | Item | Dashboard | Status |
 |---|---|---|
-| Automatic daily NBA slate generation, run by the existing scheduled data refresh | Prop Lab | Proposed |
-| One permanent, bookmarked Prop Lab page that the daily slate overwrites | Prop Lab | Proposed |
-| Simple matchup selector: both teams' full rosters, grouped by team, rotation players first | Prop Lab | In review (player pool, team-grouped menus and `--matchup`; the slate-driven matchup picker is Proposed) |
-| Add and remove legs | Prop Lab | In review |
+| Automatic daily NBA slate generation, run by the existing scheduled data refresh | Prop Lab | In review (PR 24: `--slate`, built by the K7-grading run of `shared/daily.py`) |
+| One permanent, bookmarked Prop Lab page that the daily slate overwrites | Prop Lab | In review (PR 24) |
+| Simple matchup selector: both teams' full rosters, grouped by team, rotation players first | Prop Lab | In review (PR 24: slate matchup menu, player pool, team-grouped menus) |
+| Add and remove legs | Prop Lab | In review (PR 24) |
 | Resolve outstanding bugs, usability issues and data accuracy concerns | Both | Ongoing; no tracked list yet |
 | Finalize responsive layouts and visual consistency across both dashboards | Both | Proposed; both already adapt from phone to desktop width and to light and dark |
 
-Open sizing decision for the daily slate: one season of logs gives a page near 1.5 MB, two seasons
-near 5 MB for 12 games. Pick before building, against the check that a lab stays small enough to
-open quickly.
+The daily slate keeps two seasons of logs (decided; about 4.3 MB for the 12-game Dec 18, 2026
+slate, per PR 24).
 
 ### Next: improve research and performance tracking
 
