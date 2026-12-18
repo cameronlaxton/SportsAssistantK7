@@ -220,6 +220,50 @@ def test_last7_is_seven_calendar_days_through_the_build_date(monkeypatch):
     assert lb.dashboard_data(st)["totals"]["claude"]["last7"] == dict(win=2, loss=0)
 
 
+def test_last7_reads_compact_dates_and_shares_one_clock_with_generated(monkeypatch):
+    stamps = iter([datetime(2026, 1, 13, 23, 59, 59, tzinfo=lb.ET), datetime(2026, 1, 14, 0, 0, 1, tzinfo=lb.ET)])
+
+    class TickingNow(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return next(stamps)          # a second call would land after midnight
+    monkeypatch.setattr(lb, "datetime", TickingNow)
+    st = {}
+    for day, res in (("20260107", "win"), ("2026-01-07", "win"), ("2026-01-06", "loss"), ("20260106", "loss")):
+        e = bl.validate_single(prop(player=f"Player {day}", agent="claude"))
+        e["slate_date"] = day
+        e["settlement"] = dict(result=res, actual=24)
+        st[e["id"]] = e
+    data = lb.dashboard_data(st)
+    assert data["totals"]["claude"]["last7"] == dict(win=2, loss=0)
+    assert data["generated"] == "Jan 13, 2026 11:59 PM ET"
+    assert {p["day"] for p in data["picks"]} == {"20260107", "2026-01-07", "2026-01-06", "20260106"}
+
+
+def test_latest_et_skips_stamps_it_cannot_show_in_et():
+    assert lb._latest_et(["0001-01-01T00:00:00+00:00", "2026-01-11T03:15:00+00:00", "bad", "2026-01-12T00:00:00"]) \
+        == "Jan 10, 2026 10:15 PM ET"
+    assert lb._latest_et(["0001-01-01T00:00:00+00:00"]) is None
+    # compared by instant, not text: 02:00+05:00 is earlier than 23:00Z the day before
+    assert lb._latest_et(["2026-01-11T02:00:00+05:00", "2026-01-10T23:00:00+00:00"]) == "Jan 10, 2026 6:00 PM ET"
+
+
+def test_dashboard_rejects_swapped_placeholders(tmp_path, monkeypatch):
+    page = lb.TEMPLATE.read_text(encoding="utf-8")
+    swapped = page.replace("__DASH_META__", "__TMP__").replace("__DASH_DATA__", "__DASH_META__").replace("__TMP__", "__DASH_DATA__")
+    bad = tmp_path / "swapped.html"
+    bad.write_text(swapped, encoding="utf-8")
+    monkeypatch.setattr(lb, "TEMPLATE", bad)
+    with pytest.raises(ValueError, match="JSON block"):
+        lb.render_dashboard({}, {})
+
+
+def test_dashboard_template_labels_every_section_it_references():
+    page = lb.TEMPLATE.read_text(encoding="utf-8")
+    for ref in set(re.findall(r'aria-labelledby="([^"]+)"', page)):
+        assert page.count(f'id="{ref}"') == 1, ref
+
+
 def test_dashboard_and_cli(tmp_path):
     _ledger(tmp_path)
     out = tmp_path / "out"

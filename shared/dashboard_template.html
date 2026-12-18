@@ -262,7 +262,7 @@ footer p{margin:0 0 8px;max-width:90ch}
  <div id="slate"></div>
 </section>
 <section id="factors" aria-labelledby="h-fac">
- <details class="card" id="facbox"><summary><span><b style="color:var(--ink);font:700 20px var(--fd)">Hit rate by factor kind</b></span><span id="facn"></span></summary>
+ <details class="card" id="facbox"><summary><span><b id="h-fac" style="color:var(--ink);font:700 20px var(--fd)">Hit rate by factor kind</b></span><span id="facn"></span></summary>
   <p class="note" style="margin:8px 0 12px">A pick counts once for each factor kind and direction it cited. Small samples: read as a log, not a rate.</p>
   <div class="scroll" id="fac"></div></details>
 </section>
@@ -347,7 +347,9 @@ function showOpen() {
   const by = {}; ps.filter(p => p.day === day).forEach(p => { by[p.agent] = (by[p.agent] || 0) + 1; });
   S.day = day; S.tab = Object.keys(by).sort((a, b) => by[b] - by[a])[0]; S.autoTab = false; S.sport = 'all'; picks();
   $('#picks').scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block: 'start'});
-  const first = $('#cards .pick'); if (first) first.focus({preventScroll: true});
+  /* focus an open pick of this slate and agent; the other cards stay on the page */
+  const target = ps.find(p => p.day === day && p.agent === S.tab), card = target && document.getElementById(pid(target.id));
+  if (card) card.focus({preventScroll: true});
 }
 $('#openline').addEventListener('click', showOpen);
 $('#perfopen').addEventListener('click', showOpen);
@@ -357,7 +359,7 @@ function keepFocus(fn) {
   fn();
   if (!key) return;
   let b = document.querySelector(`[data-f="${CSS.escape(key)}"]`);
-  if (!b || b.disabled) b = document.querySelector(`[data-f="d:${CSS.escape(S.day || '')}"]`) || b;
+  if (!b || b.disabled) b = document.querySelector(`[data-f="d:${CSS.escape(S.day || '')}"]`) || document.querySelector('#older-days') || b;
   if (b && !b.disabled && b !== document.activeElement) b.focus({preventScroll: true});
 }
 const projN = k => Object.entries(D.errors).reduce((s, [key, r]) => s + (key.split(' / ').length === 3 && key.startsWith(k + ' / ') ? r.n : 0), 0);
@@ -513,13 +515,17 @@ function drawTrend(box) {
 
 /* ---------- 2. daily record ---------- */
 function drawDaily(box) {
-  const days = D.graded_days, ks = vis().filter(graded);
+  const ks = vis().filter(graded);
   legend('daily', ks, 'daily');
-  if (!days.length || !ks.length) return empty(box, chartEmptyMsg('graded'));
+  if (!D.graded_days.length || !ks.length) return empty(box, chartEmptyMsg('graded'));
   const W0 = Math.floor(box.clientWidth), F = frame(box, plotH(W0)); if (!F) return;
-  const {s, W, h} = F, n = days.length, m = ks.length;
+  const {s, W, h} = F, m = ks.length;
   const L = 54, R = W - 10, T0 = 10, B = h - 30, pw = R - L, ph = B - T0;
-  let M = 1; ks.forEach(k => D.daily[k].forEach(d => { M = Math.max(M, d.win, d.loss); }));
+  /* each slate needs room for m bars of at least 3px with 2px gaps, plus 4px of air; when the history
+     is longer than that, draw the latest slates and leave the full history to the table */
+  const fit = Math.max(1, Math.floor(pw / (5 * m + 2))), off = Math.max(0, D.graded_days.length - fit);
+  const days = D.graded_days.slice(off), n = days.length;
+  let M = 1; ks.forEach(k => D.daily[k].slice(off).forEach(d => { M = Math.max(M, d.win, d.loss); }));
   const st = M <= 5 ? 1 : M <= 10 ? 2 : Math.ceil(M / 5); M = Math.ceil(M / st) * st;
   const Y = v => T0 + (M - v) / (2 * M) * ph;
   for (let v = -M; v <= M; v += st) {
@@ -527,11 +533,12 @@ function drawDaily(box) {
     s.append(sv('text', {x: L - 8, y: Y(v) + 4, class: 'tick', 'text-anchor': 'end'}, Math.abs(v)));
   }
   const band = pw / n, bw = Math.max(3, Math.min(24, (band * .74 - (m - 1) * 2) / m)), gw = m * bw + (m - 1) * 2;
+  if (off) box.append(el('p', 'note', `Showing the latest ${n} of ${D.graded_days.length} graded slates. The table lists every slate.`));
   const X = i => L + band * (i + .5);
   xLabels(s, n, X, h - 8, i => fday(days[i]), pw);
   const hot = sv('rect', {y: T0, height: ph, class: 'hot', visibility: 'hidden', rx: 6}); s.append(hot);
   days.forEach((d, i) => ks.forEach((k, j) => {
-    const x = X(i) - gw / 2 + j * (bw + 2), r = D.daily[k][i];
+    const x = X(i) - gw / 2 + j * (bw + 2), r = D.daily[k][off + i];
     if (r.win) s.append(sv('path', {d: vbar(x, Y(0) - 1, Y(r.win), bw), fill: col(k)}));
     if (r.loss) s.append(sv('path', {d: vbar(x + .75, Y(0) + 1.75, Y(-r.loss) - .75, bw - 1.5), fill: col(k), stroke: col(k), class: 'lo'}));
   }));
@@ -539,11 +546,11 @@ function drawDaily(box) {
     s.append(sv('text', {x: 14, y, class: 'cap', 'text-anchor': 'middle', transform: `rotate(-90 14 ${y})`}, t));
   days.forEach((d, i) => {
     const hit = sv('rect', {x: L + band * i, y: T0, width: band, height: ph, class: 'hit', tabindex: 0, role: 'button',
-      'aria-label': `${fday(d)}: ` + ks.map(k => `${nm(k)} ${rec(D.daily[k][i].win, D.daily[k][i].loss)}`).join(', ') + '. Opens the slate.'});
+      'aria-label': `${fday(d)}: ` + ks.map(k => `${nm(k)} ${rec(D.daily[k][off + i].win, D.daily[k][off + i].loss)}`).join(', ') + '. Opens the slate.'});
     const on = (cx, cy) => {
       hot.setAttribute('x', L + band * i + 2); hot.setAttribute('width', Math.max(2, band - 4)); hot.setAttribute('visibility', 'visible');
       tipShow(cx, cy, t => { t.append(el('div', 'tt', fday(d, {weekday: 'short', month: 'short', day: 'numeric'})));
-        ks.forEach(k => { const r = D.daily[k][i]; tipRow(t, k, rec(r.win, r.loss), `${nm(k)}` + (r.win + r.loss ? ` · ${Math.round(rate(r.win, r.loss))}%` : ' · no graded picks')); });
+        ks.forEach(k => { const r = D.daily[k][off + i]; tipRow(t, k, rec(r.win, r.loss), `${nm(k)}` + (r.win + r.loss ? ` · ${Math.round(rate(r.win, r.loss))}%` : ' · no graded picks')); });
         t.append(el('div', 'tf', 'Click to open this slate')); });
     };
     const offf = () => { hot.setAttribute('visibility', 'hidden'); tipHide(); };
@@ -668,17 +675,19 @@ function dataTable(box, [head, rows, numFrom]) {
   t.append(th, tb); wrap.append(t); box.replaceChildren(wrap);
 }
 const DRAW = {trend: drawTrend, daily: drawDaily, market: drawMarket, scatter: drawScatter};
-const lastW = {};
+const lastW = {}, dirty = new Set();
 function drawChart(id) {
-  const box = $(`.plot[data-c="${id}"]`); if (!box || !box.clientWidth) return;
-  lastW[id] = box.clientWidth;
+  const box = $(`.plot[data-c="${id}"]`); if (!box) return;
+  /* a hidden tab has no width: remember it is stale and redraw when it is shown */
+  if (!box.clientWidth) { dirty.add(id); return; }
+  dirty.delete(id); lastW[id] = box.clientWidth;
   if (S.table[id]) { $(`[data-lg="${id}"]`).replaceChildren(); return dataTable(box, TABLES[id]()); }
   DRAW[id](box);
 }
 const drawAll = () => Object.keys(DRAW).forEach(drawChart);
 let raf = 0; const queue = new Set();
 const ro = new ResizeObserver(entries => {
-  for (const e of entries) { const id = e.target.dataset.c; if (Math.floor(e.contentRect.width) !== Math.floor(lastW[id] || 0)) queue.add(id); }
+  for (const e of entries) { const id = e.target.dataset.c; if (dirty.has(id) || Math.floor(e.contentRect.width) !== Math.floor(lastW[id] || 0)) queue.add(id); }
   if (queue.size && !raf) raf = requestAnimationFrame(() => { raf = 0; queue.forEach(drawChart); queue.clear(); });
 });
 $$('.plot').forEach(p => ro.observe(p));
@@ -688,6 +697,7 @@ $$('.chart .tv').forEach(b => b.addEventListener('click', () => {
 function perfTabs() {
   $$('#perftabs button').forEach(b => { b.setAttribute('aria-selected', b.dataset.c === S.perf); b.onclick = () => { S.perf = b.dataset.c; perfTabs(); }; });
   $$('.chart').forEach(c => c.classList.toggle('on', c.dataset.c === S.perf));
+  if (dirty.has(S.perf)) drawChart(S.perf);
 }
 /* slates where a shown agent has at least one win or loss: follows the agent filter */
 const shownSlates = () => D.graded_days.filter((d, i) => vis().some(k => { const r = (D.daily[k] || [])[i]; return r && r.win + r.loss; })).length;
@@ -698,7 +708,9 @@ function perfNote() {
 }
 /* with nothing graded for the agents shown, one short note replaces four empty charts */
 function perfMode() {
-  const any = vis().some(graded);
+  /* a push with a projection still plots on the scatter, so it counts as something to chart */
+  const gr = vis().some(graded), any = gr || scatterPts().length > 0;
+  if (any && !gr && S.perf !== 'scatter') { S.perf = 'scatter'; perfTabs(); }
   $('.charts').hidden = !any; $('#perftabs').hidden = !any; $('#perfempty').hidden = any;
   if (!any) {
     const n = openPicks().length, who = S.agent === 'all' ? 'No picks' : `No ${nm(S.agent)} picks`;
@@ -767,11 +779,23 @@ function accuracy() {
 }
 
 /* ---------- picks by day ---------- */
+/* pick counts by slate and agent, built once; the filters only read from it */
+const DAYN = {};
+D.picks.forEach(p => {
+  const day = DAYN[p.day] = DAYN[p.day] || {};
+  const a = day[p.agent] = day[p.agent] || {n: 0, win: 0, loss: 0, push: 0, void: 0, open: 0};
+  a.n++; if (p.result in a) a[p.result]++;
+});
 function daySummary(d) {
-  const ps = D.picks.filter(p => p.day === d && vis().includes(p.agent));
-  const w = ps.filter(p => p.result === 'win').length, l = ps.filter(p => p.result === 'loss').length, o = ps.filter(p => p.result === 'open').length;
-  if (!ps.length) return 'no picks';
-  return (w + l ? rec(w, l) : '') + (w + l && o ? ' · ' : '') + (o ? `${o} open` : '');
+  const c = {n: 0, win: 0, loss: 0, push: 0, void: 0, open: 0};
+  vis().forEach(k => { const a = (DAYN[d] || {})[k]; if (a) for (const f in c) c[f] += a[f]; });
+  if (!c.n) return 'no picks';
+  const parts = [];
+  if (c.win + c.loss) parts.push(rec(c.win, c.loss));     /* pushes and voids stay out of the record */
+  if (c.push) parts.push(`${c.push} push${c.push === 1 ? '' : 'es'}`);
+  if (c.void) parts.push(`${c.void} void`);
+  if (c.open) parts.push(`${c.open} open`);
+  return parts.join(' · ') || `${c.n} pick${c.n === 1 ? '' : 's'}`;
 }
 /* result dot: green past the line, red short of it, neutral for a push, a void or no scaled value */
 const resSide = p => p.result === 'push' || p.result === 'void' || !p.actual_pct ? 'eq' : p.actual_pct > 0 ? 'up' : 'dn';

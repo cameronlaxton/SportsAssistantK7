@@ -23,7 +23,7 @@ import json
 import re
 import sys
 from collections import defaultdict
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -451,20 +451,29 @@ def _result_time(e) -> datetime:
     return datetime.fromisoformat(e["slate_date"]).replace(tzinfo=ET)
 
 
+def _slate_day(e):
+    """slate_date as a calendar date (hyphenated or compact); None when it does not parse."""
+    try:
+        return date.fromisoformat(str(e["slate_date"]))
+    except (KeyError, ValueError):
+        return None
+
+
 def dashboard_data(state, runs=None) -> dict:
     """Everything the dashboard draws, as plain JSON. Every value comes from the ledger or run records."""
-    today = datetime.now(ET).date()
+    now = datetime.now(ET)                                   # one instant: window bounds and "generated" agree
+    today = now.date()
     all_agents = agents(state)
     days = sorted({e["slate_date"] for e in state.values()}, reverse=True)
     singles_all = singles(state)
     totals = {}
-    week_start = (today - timedelta(days=6)).isoformat()      # Last 7: seven calendar days ET through today
+    week_start = today - timedelta(days=6)                    # Last 7: seven calendar days ET through today
     for a in all_agents:
         es = singles(state, agent=a)
         r = defaultdict(int)
         for e in es:
             r[result(e)] += 1
-        recent = [e for e in es if week_start <= e["slate_date"] <= today.isoformat()]
+        recent = [e for e in es if (d := _slate_day(e)) is not None and week_start <= d <= today]
         rw, rl = (sum(result(e) == k for e in recent) for k in ("win", "loss"))
         errs = [abs(e["settlement"]["actual"] - e["projection"]["value"]) for e in es
                 if e.get("projection") and isinstance((e.get("settlement") or {}).get("actual"), (int, float))]
@@ -489,7 +498,7 @@ def dashboard_data(state, runs=None) -> dict:
     no_picks = {d: {a: no_picks_text(NAMES.get(a, a), d, None if runs is None else runs_on(runs, d, a))
                     for a in all_agents} for d in days}
     return dict(
-        generated=datetime.now(ET).strftime("%b %d, %Y %I:%M %p ET").replace(" 0", " "),
+        generated=now.strftime("%b %d, %Y %I:%M %p ET").replace(" 0", " "),
         agents=[dict(key=a, name=NAMES.get(a, a)) for a in all_agents], totals=totals, graded_days=graded_days,
         daily=daily, markets=[dict(agent=k[0], market=k[1], **v) for k, v in sorted(markets.items())],
         factors=factors, picks=picks, recent=graded, days=days, runs=day_runs, no_picks=no_picks,
@@ -497,7 +506,7 @@ def dashboard_data(state, runs=None) -> dict:
 
 
 TEMPLATE = Path(__file__).resolve().with_name("dashboard_template.html")
-_SLOTS = ("__DASH_META__", "__DASH_DATA__")
+_SLOTS = (("__DASH_META__", "dash-meta"), ("__DASH_DATA__", "dash-data"))
 
 
 def _embed(obj) -> str:
@@ -516,16 +525,20 @@ def build_revision() -> str:
 
 
 def _latest_et(stamps) -> str | None:
-    """Latest of some ISO timestamps, shown in ET. Stamps without a zone or that do not parse are skipped."""
+    """Latest of some ISO timestamps, shown in ET. Stamps without a zone, that do not parse or that
+    cannot be expressed in ET are skipped; the rest are compared by instant."""
     best = None
     for stamp in stamps:
         try:
             dt = datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
-        except ValueError:
+            if dt.tzinfo is None:
+                continue
+            et = dt.astimezone(ET)
+        except (ValueError, OverflowError):
             continue
-        if dt.tzinfo is not None and (best is None or dt > best):
-            best = dt
-    return best.astimezone(ET).strftime("%b %d, %Y %I:%M %p ET").replace(" 0", " ") if best else None
+        if best is None or et > best:
+            best = et
+    return best.strftime("%b %d, %Y %I:%M %p ET").replace(" 0", " ") if best else None
 
 
 def dashboard_meta(state) -> dict:
@@ -543,9 +556,12 @@ def render_dashboard(data: dict, meta: dict) -> str:
     except FileNotFoundError:
         raise FileNotFoundError(
             f"dashboard template missing: {TEMPLATE.name} must ship beside {Path(__file__).name}") from None
-    for slot in _SLOTS:
+    for slot, _ in _SLOTS:
         if page.count(slot) != 1:
             raise ValueError(f"{TEMPLATE.name} must contain {slot} exactly once")
+    for slot, block in _SLOTS:
+        if f'<script id="{block}" type="application/json">{slot}</script>' not in page:
+            raise ValueError(f"{TEMPLATE.name} must hold {slot} in its {block} JSON block")
     # Meta first: it is generated here. Data last, so ledger text is never searched for a slot.
     return page.replace("__DASH_META__", _embed(meta)).replace("__DASH_DATA__", _embed(data))
 
