@@ -18,10 +18,11 @@ the shared, sport-agnostic shared/prop_research.py.
 
 A player selector is a play-by-play name ("G.Kittle"), a name restricted to a team
 ("G.Kittle@SF") or a gsis id ("00-0033288"). --next names an upcoming game in games.csv;
-its tags are written as each player's suggested prop_research `situations`.
+its tags are written as each player's suggested prop_research `situations`. --players-file
+adds one selector a line (e.g. gsis ids from `shared/prop_lab.py selectors --sport NFL`).
 
 Play-by-play only shows players who recorded a target, carry, pass or sack. A team game
-with no event for the player is listed under `gaps`, never silently added as a zero:
+with no event for the player is listed under `gaps` (with its season), never silently added as a zero:
 confirm it with snap counts or a box score (active with zero → add a zero game; inactive
 → leave it out). Totals come from play-by-play sums and can differ slightly from official
 box scores (laterals, some penalty yardage); the evidence note says so.
@@ -294,18 +295,41 @@ def _select(players: dict, selector: str):
     return {pid: sorted(teams) for pid, teams in by_id.items()}
 
 
-def build_logs(pbp_paths, games_path, selectors, *, next_game=None, postseason=False):
+def slate(players: dict, schedule: dict, day: str):
+    """The games on one gameday and every player whose latest play-by-play game was for one of
+    their teams (no roster capture exists for NFL). Returns (games, gsis ids)."""
+    games = sorted((dict(game_id=gid, away=g["away_team"], home=g["home_team"],
+                         neutral=str(g.get("location") or "").lower() == "neutral",
+                         tip_utc=kickoff_utc(g["gameday"], g.get("gametime")).isoformat())
+                    for gid, g in schedule.items() if g["gameday"] == day),
+                   key=lambda g: (g["tip_utc"], g["away"]))
+    teams = {t for g in games for t in (g["away"], g["home"])}
+    latest = {}
+    for (pid, _, team), per_game in players.items():
+        for gid in per_game:
+            game = schedule.get(gid)
+            if game and (pid not in latest or game["gameday"] > latest[pid][0]):
+                latest[pid] = (game["gameday"], team)
+    return games, sorted(pid for pid, (_, team) in latest.items() if team in teams)
+
+
+def build_logs(pbp_paths, games_path, selectors, *, next_game=None, postseason=False, slate_day=None):
     pbp_paths = [Path(p) for p in pbp_paths]
     games_path = Path(games_path)
     schedule = load_schedule(games_path)
     players, teams, seasons = aggregate(pbp_paths, postseason=postseason)
+    slate_block = None
+    if slate_day:
+        games, ids = slate(players, schedule, slate_day)
+        slate_block = dict(date=slate_day, games=games)
+        selectors = list(dict.fromkeys([*selectors, *ids]))
     sources = [_source_record(p) for p in [*pbp_paths, games_path]]
     as_of = max(datetime.fromisoformat(s["retrieved_at"]) for s in sources).isoformat()
     ref = (f"nflverse play-by-play ({', '.join(p.name for p in pbp_paths)}) and schedule "
            f"({games_path.name})")
     note = ("Per-game sums from play-by-play (two-point tries, kneels and deleted plays excluded); "
             "can differ slightly from official box scores. Context tags from games.csv.")
-    out = {}
+    out, selected = {}, set()
     for selector in selectors:
         matches = _select(players, selector)
         warnings = []
@@ -318,6 +342,10 @@ def build_logs(pbp_paths, games_path, selectors, *, next_game=None, postseason=F
                                  warnings=[f"Selector matches several players {matches}; use NAME@TEAM or a gsis id."])
             continue
         pid = next(iter(matches))
+        if slate_day and pid in selected:
+            continue  # explicit selectors come before the slate's automatic GSIS IDs
+        selected.add(pid)
+        display_name, named_at = None, None
         rows, by_team_season = [], defaultdict(set)
         for (kid, kname, kteam), per_game in players.items():
             if kid != pid:
@@ -329,6 +357,8 @@ def build_logs(pbp_paths, games_path, selectors, *, next_game=None, postseason=F
                     continue
                 tags = game_context(game, kteam)
                 completed = kickoff_utc(game["gameday"], tags["kickoff_et"]) + timedelta(hours=4)
+                if kname and (named_at is None or completed > named_at):
+                    display_name, named_at = kname, completed
                 season = int(game["season"])
                 by_team_season[(kteam, season)].add(gid)
                 role = f"{kteam} with QB {tags['qb']}" if tags["qb"] else kteam
@@ -346,7 +376,7 @@ def build_logs(pbp_paths, games_path, selectors, *, next_game=None, postseason=F
                         or game.get("game_type") not in (("REG", "WC", "DIV", "CON", "SB") if postseason else ("REG",))
                         or _float(game.get("home_score")) is None or game["gameday"] < first or gid in played):
                     continue
-                gaps.append(dict(game_id=gid, date=game["gameday"], team=team,
+                gaps.append(dict(game_id=gid, date=game["gameday"], season=season, team=team,
                                  opponent=game_context(game, team)["opponent"], reason=GAP_REASON))
         upcoming = None
         if next_game:
@@ -359,31 +389,53 @@ def build_logs(pbp_paths, games_path, selectors, *, next_game=None, postseason=F
             else:
                 upcoming = dict(game_id=next_game, team=current_team,
                                 situations=upcoming_situations(game, current_team))
-        out[selector] = dict(ids=[pid], games=rows, gaps=sorted(gaps, key=lambda g: g["date"]),
-                             upcoming=upcoming, warnings=warnings)
+        out[selector] = dict(ids=[pid], name=display_name or selector, games=rows,
+                             gaps=sorted(gaps, key=lambda g: g["date"]), upcoming=upcoming, warnings=warnings)
     return dict(tool_version=TOOL_VERSION, generated_at=datetime.now(timezone.utc).isoformat(),
                 seasons=sorted(seasons), postseason=postseason, sources=sources, players=out,
+                **({"slate": slate_block} if slate_block else {}),
                 notes=["Games are prop_research GameLog records; set each report's current_role "
                        "and refine roles where a role change matters.",
                        "Gaps are team games with no play-by-play event for the player; never treat them "
                        "as zeros without checking snap counts or a box score."])
 
 
+def _selectors(ap, players, path):
+    """--player values, then the --players-file lines (blank lines and # comments skipped), once each."""
+    if path:
+        try:
+            lines = path.read_text(encoding="utf-8-sig").splitlines()
+        except OSError as err:
+            ap.error(f"--players-file: {err}")
+        players = [*players, *(x.strip() for x in lines if x.strip() and not x.strip().startswith("#"))]
+    if not players:
+        ap.error("give --player or --players-file")
+    return list(dict.fromkeys(players))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--pbp", nargs="+", required=True, type=Path, help="nflverse play-by-play .csv or .csv.gz files")
     ap.add_argument("--games", required=True, type=Path, help="nflverse games.csv (schedule, lines, QBs)")
-    ap.add_argument("--player", action="append", required=True,
+    ap.add_argument("--player", action="append", default=[],
                     help="Play-by-play name, NAME@TEAM, or gsis id; repeat for several players")
+    ap.add_argument("--players-file", type=Path, help="More players, one selector a line (e.g. from prop_lab.py selectors)")
+    ap.add_argument("--slate", metavar="YYYY-MM-DD",
+                    help="Every player of the teams playing that gameday, with the games (input of prop_lab.py build)")
     ap.add_argument("--next", dest="next_game", help="Upcoming game_id in games.csv for suggested situations")
     ap.add_argument("--postseason", action="store_true", help="Include playoff games")
     ap.add_argument("--output", type=Path, help="Write JSON here (default: print a summary only)")
     args = ap.parse_args(argv)
+    if not args.slate or args.players_file:   # a slate run may name no players
+        args.player = _selectors(ap, args.player, args.players_file)
     result = build_logs(args.pbp, args.games, args.player, next_game=args.next_game,
-                        postseason=args.postseason)
+                        postseason=args.postseason, slate_day=args.slate)
+    if args.slate and not result.get("slate", {}).get("games"):
+        ap.error(f"no game on {args.slate} in {args.games.name}")
     if args.output:
         if args.output.resolve() in {p.resolve() for p in [*args.pbp, args.games]}:
             ap.error("output must not overwrite an input file")
+        args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
     for selector, data in result["players"].items():
         print(f"{selector}: {len(data['games'])} games, {len(data['gaps'])} gaps, ids {data['ids']}")

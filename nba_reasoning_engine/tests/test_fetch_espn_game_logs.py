@@ -120,6 +120,68 @@ def test_provenance_ignored_once_logs_are_rewritten(tmp_path, monkeypatch):
     assert "update_nba_data.py" in gl.source_labels(season_dir, files)["source_ref"]
 
 
+def build_slate(tmp_path, monkeypatch, *args):
+    monkeypatch.setattr(gl, "DATA_ROOT", tmp_path)
+    path = tmp_path / "slate.json"
+    gl.main(["--season", "2026-27", "--slate", "2026-11-01", "--output", str(path), *args])
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("roster_id", [999, 10])  # disjoint ids, or an accidental numeric collision
+def test_espn_slate_ignores_retained_nba_roster_and_warns(tmp_path, monkeypatch, roster_id):
+    import prop_lab
+
+    raw = tmp_path / "2026-27" / "raw" / "20261101-090000"
+    raw.mkdir(parents=True)
+    (raw / "all_players.json").write_text(json.dumps([
+        dict(PERSON_ID=roster_id, DISPLAY_FIRST_LAST="Other Player", TEAM_ABBREVIATION="SAS")]))
+    run_main(tmp_path, monkeypatch)
+    doc = build_slate(tmp_path, monkeypatch)
+    assert set(doc["players"]) == {"10", "11"}
+    assert doc["roster"] is None and "players" not in doc["slate"]["ignored_roster"]
+    snap = prop_lab.build_snapshot([doc], [])
+    assert {p["team"] for p in snap["players"]} == {"NYK"}
+    assert snap["pool"]["roster"]["matched"] == 0
+    assert "ids differ" in prop_lab.render_page(snap)
+    assert all(not t["not_in_pool"] for t in snap["pool"]["teams"])
+
+
+def test_slate_uses_the_schedule_for_the_current_log_source(tmp_path, monkeypatch):
+    season = run_main(tmp_path, monkeypatch)
+    raw = season / "raw" / "20261101-090000"
+    raw.mkdir()
+    other = dict(SCHEDULE[0], game_id="888", start_date="2026-11-02T01:00Z")
+    (raw / "schedule.json").write_text(json.dumps(fx.build_schedule(to_csv(SCHED_COLS, [other]))))
+    doc = build_slate(tmp_path, monkeypatch, "--next-date", "2026-11-01")
+    game, = doc["slate"]["games"]
+    assert (game["game_id"], game["tip_utc"]) == ("1", "2026-11-02T00:30:00+00:00")
+    assert doc["players"]["10"]["upcoming"]["game_id"] == "1"
+
+    # Replacing the logs invalidates the ESPN provenance, even if both schedules stay.
+    path = season / "game_logs_2026-27.json"
+    rows = json.loads(path.read_text())
+    for r in rows:
+        if r["GAME_ID"] == "1":
+            r["GAME_ID"] = "888"
+    path.write_text(json.dumps(rows))
+    game, = build_slate(tmp_path, monkeypatch)["slate"]["games"]
+    assert (game["game_id"], game["tip_utc"]) == ("888", "2026-11-02T01:00:00+00:00")
+    (raw / "schedule.json").unlink()
+    game, = build_slate(tmp_path, monkeypatch)["slate"]["games"]
+    assert game["game_id"] == "1"
+
+
+def test_nba_slate_keeps_explicit_selectors_once_per_id(tmp_path, monkeypatch):
+    import prop_lab
+
+    run_main(tmp_path, monkeypatch)
+    names = tmp_path / "names.txt"
+    names.write_text("Bench Guy\n", encoding="utf-8")
+    doc = build_slate(tmp_path, monkeypatch, "--player", "Test Scorer", "--players-file", str(names))
+    assert list(doc["players"]) == ["Test Scorer", "Bench Guy"]
+    assert len(prop_lab.build_snapshot([doc], [])["players"]) == 2
+
+
 def test_season_naming():
     assert fx.espn_year("2026-27") == 2027 and fx.previous_season("2026-27") == "2025-26"
     assert fx.tricode("UTAH") == "UTA" and fx.tricode("BOS") == "BOS"

@@ -16,8 +16,10 @@ weekday, plus `with:<teammate>` for each --teammate (None when the teammate was 
 team that season) and any --tag-dates label (e.g. a sourced list of national-TV dates for a
 season whose schedule is not on disk).
 
-A team game with no log row for the player (DNP, inactive, injured) is listed under `gaps`,
-never added as a zero. Short-minute games (injury exits, blowouts) stay in: they settled.
+--players-file adds one name a line (e.g. both rosters from `shared/prop_lab.py selectors`).
+
+A team game with no log row for the player (DNP, inactive, injured) is listed under `gaps`
+with its season, never added as a zero. Short-minute games (injury exits, blowouts) stay in: they settled.
 """
 from __future__ import annotations
 
@@ -100,8 +102,14 @@ def load_schedules(data_root: Path) -> dict[str, dict]:
                 out[str(g["gameId"])] = dict(
                     tip_utc=tip, national_tv=None if national is None else bool(national),
                     neutral=bool(g.get("isNeutral")), home=home,
-                    away=away, source=path.as_posix())
+                    away=away, source=path.as_posix(), espn=path.parent.name == "espn")
     return out
+
+
+def _games_on(schedules, day, espn):
+    """Use one provider for the Eastern date. Keep both sets of IDs for historical box scores."""
+    games = [(gid, s) for gid, s in schedules.items() if _eastern(s["tip_utc"]).date().isoformat() == day]
+    return [(gid, s) for gid, s in games if s.get("espn", False) == espn] or games
 
 
 def espn_source(season_dir: Path, files) -> dict | None:
@@ -120,8 +128,7 @@ def espn_source(season_dir: Path, files) -> dict | None:
         return None
 
 
-def _fetched_at(season_dir: Path, files) -> str:
-    source = espn_source(season_dir, files)
+def _fetched_at(season_dir: Path, files, source) -> str:
     if source:
         try:
             return datetime.fromisoformat(source["fetched_at"]).isoformat()
@@ -140,8 +147,11 @@ def _fetched_at(season_dir: Path, files) -> str:
 
 
 def source_labels(season_dir: Path, files) -> dict:
+    return _source_labels(files, espn_source(season_dir, files))
+
+
+def _source_labels(files, source) -> dict:
     names = ", ".join(f.name for f in files)
-    source = espn_source(season_dir, files)
     if source:
         latest = max(s["latest_game_date"] for s in source["seasons"])
         return dict(source_ref=f"{source['source']} ({names}) written by fetch_espn_game_logs.py; "
@@ -151,8 +161,12 @@ def source_labels(season_dir: Path, files) -> dict:
 
 
 def find_player(rows, name: str) -> tuple[int, str]:
-    names = {(r["PLAYER_ID"], r["PLAYER_NAME"]) for r in rows}
     q = name.strip().lower()
+    latest = max((r for r in rows if str(r["PLAYER_ID"]) == q),
+                 key=lambda r: (r["GAME_DATE"], str(r["GAME_ID"])), default=None)
+    if latest is not None:
+        return latest["PLAYER_ID"], latest["PLAYER_NAME"]
+    names = {(r["PLAYER_ID"], r["PLAYER_NAME"]) for r in rows}
     exact = [n for n in names if n[1].lower() == q]
     if len(exact) == 1:
         return exact[0]
@@ -177,7 +191,7 @@ def _matchup(row):
 # --------------------------------------------------------------------------------------
 
 def build_logs(logs: dict[str, list[dict]], selectors, *, teammates=(), date_tags=None,
-               next_date=None, schedules=None, as_of=None, source_ref="nba_api game logs",
+               next_date=None, schedules=None, espn=False, deduplicate=False, as_of=None, source_ref="nba_api game logs",
                source_note="box-score line from nba_api LeagueGameLog"):
     schedules = schedules or {}
     date_tags = date_tags or {}
@@ -211,13 +225,17 @@ def build_logs(logs: dict[str, list[dict]], selectors, *, teammates=(), date_tag
         except LookupError as err:
             raise SystemExit(f"error: teammate {err}")
 
-    out = {}
+    next_games = _games_on(schedules, next_date, espn) if next_date else []
+    out, selected = {}, set()
     for selector in selectors:
         try:
             pid, pname = find_player(rows, selector)
         except LookupError as err:
             out[selector] = dict(ids=[], games=[], gaps=[], upcoming=None, warnings=[str(err)])
             continue
+        if deduplicate and pid in selected:
+            continue
+        selected.add(pid)
         warnings, games = [], []
         mine = sorted((r for r in rows if r["PLAYER_ID"] == pid), key=lambda r: (r["GAME_DATE"], str(r["GAME_ID"])))
         for r in mine:
@@ -272,12 +290,11 @@ def build_logs(logs: dict[str, list[dict]], selectors, *, teammates=(), date_tag
         for (season, team), start, end in stints:
             for day, gid in sorted(team_games[(season, team)]):
                 if day >= start and (end is None or day < end) and gid not in played:
-                    gaps.append(dict(game_id=gid, date=day, team=team, reason=GAP_REASON))
+                    gaps.append(dict(game_id=gid, date=day, season=season, team=team, reason=GAP_REASON))
         upcoming = None
         if next_date:
             team = games[-1]["context"]["team"] if games else None
-            match = [(gid, s) for gid, s in schedules.items() if team in (s["home"], s["away"])
-                     and _eastern(s["tip_utc"]).date().isoformat() == next_date]
+            match = [(gid, s) for gid, s in next_games if team in (s["home"], s["away"])]
             if not match:
                 warnings.append(f"No downloaded schedule game for {team} on {next_date}; set situations by hand.")
             else:
@@ -297,9 +314,71 @@ def build_logs(logs: dict[str, list[dict]], selectors, *, teammates=(), date_tag
     return out
 
 
+def _selectors(ap, players, path, slate_ids=()):
+    """Keep command-line and file selectors ahead of automatically added slate IDs."""
+    if path:
+        try:
+            lines = path.read_text(encoding="utf-8-sig").splitlines()
+        except OSError as err:
+            ap.error(f"--players-file: {err}")
+        players = [*players, *(x.strip() for x in lines if x.strip() and not x.strip().startswith("#"))]
+    players = [*players, *map(str, slate_ids)]
+    if not players:
+        ap.error("give --player or --players-file")
+    return list(dict.fromkeys(players))
+
+
+def load_roster(season_dir: Path) -> dict | None:
+    """The newest roster snapshot update_nba_data.py saved (raw/<stamp>/all_players.json), as
+    {source, retrieved_at, players: {id: {name, team}}}; None when there is none (ESPN-only data)."""
+    for path in sorted(season_dir.glob("raw/*/all_players.json"), reverse=True):
+        try:
+            rows = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        try:
+            fetched = json.loads((path.parent / "meta.json").read_text(encoding="utf-8")).get("fetched_at")
+        except (OSError, ValueError):
+            fetched = None
+        return dict(source=f"nba_api CommonAllPlayers (raw/{path.parent.name}/all_players.json)",
+                    retrieved_at=fetched or datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).isoformat(),
+                    players={str(r["PERSON_ID"]): dict(name=r.get("DISPLAY_FIRST_LAST"), team=r.get("TEAM_ABBREVIATION") or None)
+                             for r in rows if r.get("PERSON_ID")})
+    return None
+
+
+def slate(logs, schedules, day: str, roster=None, *, espn=False):
+    """Return the Eastern day's games, logged player IDs and compatible roster for those teams.
+    Without a compatible roster, use each player's latest logged team and return no roster."""
+    games = sorted((dict(game_id=gid, away=s["away"], home=s["home"], neutral=s["neutral"],
+                         tip_utc=s["tip_utc"].isoformat())
+                    for gid, s in _games_on(schedules, day, espn)),
+                   key=lambda g: (g["tip_utc"], g["away"]))
+    teams = {t for g in games for t in (g["away"], g["home"])}
+    latest = {}
+    for season, rows in logs.items():
+        for r in rows:
+            k = (r["GAME_DATE"], season)
+            if r["PLAYER_ID"] not in latest or k > latest[r["PLAYER_ID"]][0]:
+                latest[r["PLAYER_ID"]] = (k, r["TEAM_ABBREVIATION"])
+    # Compare the full roster before narrowing to today's teams. An NBA snapshot can
+    # survive an ESPN refresh, and unrelated players can share a numeric ID across feeds.
+    if not roster or espn or roster["players"].keys().isdisjoint(map(str, latest)):
+        ids, roster = [pid for pid, (_, team) in latest.items() if team in teams], None
+    else:
+        listed = {k: v for k, v in roster["players"].items() if v["team"] in teams}
+        ids = [pid for pid in latest if str(pid) in listed]
+        roster = dict(roster, players=listed)
+    return games, sorted(ids, key=str), roster
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--player", action="append", required=True, help="Player name (unique substring accepted); repeatable")
+    ap.add_argument("--player", action="append", default=[], help="Player name (unique substring accepted); repeatable")
+    ap.add_argument("--players-file", type=Path, help="More players, one name a line (e.g. from prop_lab.py selectors)")
+    ap.add_argument("--slate", metavar="YYYY-MM-DD|today",
+                    help="Every rostered player of the teams playing that US Eastern date, with the games and roster "
+                         "(the input of shared/prop_lab.py build for the daily slate page)")
     ap.add_argument("--teammate", action="append", default=[], help="Add a with:<teammate> tag; repeatable")
     ap.add_argument("--tag-dates", action="append", default=[], metavar="LABEL=YYYY-MM-DD,...",
                     help="Boolean tag for a sourced list of dates, e.g. national_tv_2025=2025-10-21,...")
@@ -310,16 +389,31 @@ def main(argv=None):
     season_dir = DATA_ROOT / args.season
     logs = load_logs(season_dir)
     files = sorted(season_dir.glob("game_logs_*.json"))
+    source = espn_source(season_dir, files)
+    schedules = load_schedules(DATA_ROOT)
+    slate_block = roster = None
+    ids = []
+    if args.slate:
+        day = _eastern(datetime.now(timezone.utc)).date().isoformat() if args.slate == "today" else args.slate
+        snapshot = load_roster(season_dir)
+        games, ids, roster = slate(logs, schedules, day, snapshot, espn=source is not None)
+        if not games:
+            raise SystemExit(f"error: no game on {day} in the downloaded schedules")
+        slate_block = dict(date=day, games=games)
+        if snapshot and roster is None:
+            # Preserve provenance for the page warning without passing incompatible player IDs.
+            slate_block["ignored_roster"] = {k: snapshot[k] for k in ("source", "retrieved_at")}
+    args.player = _selectors(ap, args.player, args.players_file, ids)
     date_tags = {}
     for item in args.tag_dates:
         label, sep, days = item.partition("=")
         if not sep or not label:
             ap.error(f"--tag-dates expects LABEL=DATE,DATE, got {item!r}")
         date_tags[label] = {d.strip() for d in days.split(",") if d.strip()}
-    as_of = _fetched_at(season_dir, files)
+    as_of = _fetched_at(season_dir, files, source)
     players = build_logs(logs, args.player, teammates=args.teammate, date_tags=date_tags,
-                         next_date=args.next_date, schedules=load_schedules(DATA_ROOT), as_of=as_of,
-                         **source_labels(season_dir, files))
+                         next_date=args.next_date, schedules=schedules, as_of=as_of,
+                         espn=source is not None, deduplicate=bool(args.slate), **_source_labels(files, source))
     result = dict(tool_version=TOOL_VERSION, sport="NBA", generated_at=datetime.now(timezone.utc).isoformat(),
                   seasons=sorted(logs), sources=[dict(path=f.as_posix(), retrieved_at=as_of) for f in files],
                   players=players,
@@ -328,7 +422,10 @@ def main(argv=None):
                          "Gaps are team games without a log row (did not play); props on a DNP are void, "
                          "so they are not zeros.",
                          "national_tv / tip_et are untagged for games outside the downloaded schedules."])
+    if slate_block:
+        result.update(slate=slate_block, roster=roster)
     if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
     for selector, data in players.items():
         print(f"{selector}: {len(data['games'])} games, {len(data['gaps'])} gaps")

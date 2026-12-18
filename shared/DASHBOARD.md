@@ -33,7 +33,7 @@ How it is produced, scheduled and published lives in `shared/DAILY.md` ("Readabl
 
 ## Roadmap: Now, Next, Later
 
-Status labels: **Implemented** is on `main`. **In review** is in an open pull request (PR 24) and not on
+Status labels: **Implemented** is on `main`. **In review** is in an open pull request and not on
 `main`. **Proposed** is not built. This block is the same in `shared/DASHBOARD.md` and
 `shared/PROP-LAB.md`; change both together.
 
@@ -52,21 +52,21 @@ Status labels: **Implemented** is on `main`. **In review** is in an open pull re
 
 | Item | Dashboard | Status |
 |---|---|---|
-| Automatic daily NBA slate generation, run by the existing scheduled data refresh | Prop Lab | In review (PR 24: `--slate`, built by the K7-grading run of `shared/daily.py`) |
-| One permanent, bookmarked Prop Lab page that the daily slate overwrites | Prop Lab | In review (PR 24) |
-| Simple matchup selector: both teams' full rosters, grouped by team, rotation players first | Prop Lab | In review (PR 24: slate matchup menu, player pool, team-grouped menus) |
-| Add and remove legs | Prop Lab | In review (PR 24) |
+| Automatic daily NBA slate generation, run by the existing scheduled data refresh | Prop Lab | Implemented (PR 24: `--slate`, rebuilt by the K7-grading run of `shared/daily.py`) |
+| One permanent, bookmarked Prop Lab page that the daily slate overwrites | Prop Lab | Implemented (PR 24) |
+| Simple matchup selector: both teams' full rosters, grouped by team, rotation players first | Prop Lab | Implemented (PR 24: slate matchup menu, player pool, team-grouped menus) |
+| Add and remove legs | Prop Lab | Implemented (PR 24) |
 | Resolve outstanding bugs, usability issues and data accuracy concerns | Both | Ongoing; no tracked list yet |
 | Finalize responsive layouts and visual consistency across both dashboards | Both | Proposed; both already adapt from phone to desktop width and to light and dark |
 
-The daily slate keeps two seasons of logs (decided; about 4.3 MB for the 12-game Dec 18, 2026
-slate, per PR 24).
+The daily slate keeps two seasons of logs (about 4.3 MB for the 12-game Dec 18, 2026 slate, per
+PR 24).
 
 ### Next: improve research and performance tracking
 
 | Item | Dashboard | Status |
 |---|---|---|
-| Conditional relationships and pair performance (how a leg does when another leg clears or misses) | Prop Lab | Proposed; the pair shared-game history in the Phase 1.5 pull request is its starting point |
+| Conditional relationships and pair performance (how a leg does when another leg clears or misses) | Prop Lab | Proposed; the pair shared-game history added in PR 24 is its starting point |
 | Situational filters, minutes thresholds and teammate availability | Prop Lab | Proposed |
 | Claude vs. GPT agreement and disagreement analysis | Picks | Proposed |
 | Historical performance filters and search | Picks | Proposed |
