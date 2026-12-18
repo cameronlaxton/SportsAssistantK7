@@ -4,6 +4,8 @@
     python ledger_brief.py --ledger L recap     [--date D] --out DIR   recap.md (+ misses.json)
     python ledger_brief.py --ledger L dashboard              --out DIR   dashboard.html
 
+The dashboard page is dashboard_template.html beside this file; ship the two together.
+
 Read-only: never writes the ledger. Output holds private ledger contents, so write it outside
 this public repository (a temp folder) and never commit it here.
 
@@ -15,12 +17,13 @@ No prices, edges or stake sizes are computed.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import re
 import sys
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -455,13 +458,13 @@ def dashboard_data(state, runs=None) -> dict:
     days = sorted({e["slate_date"] for e in state.values()}, reverse=True)
     singles_all = singles(state)
     totals = {}
+    week_start = (today - timedelta(days=6)).isoformat()      # Last 7: seven calendar days ET through today
     for a in all_agents:
         es = singles(state, agent=a)
         r = defaultdict(int)
         for e in es:
             r[result(e)] += 1
-        recent = [e for e in es if e["slate_date"] >= (today.toordinal() and
-                  datetime.fromordinal(today.toordinal() - 6).date().isoformat())]
+        recent = [e for e in es if week_start <= e["slate_date"] <= today.isoformat()]
         rw, rl = (sum(result(e) == k for e in recent) for k in ("win", "loss"))
         errs = [abs(e["settlement"]["actual"] - e["projection"]["value"]) for e in es
                 if e.get("projection") and isinstance((e.get("settlement") or {}).get("actual"), (int, float))]
@@ -493,361 +496,62 @@ def dashboard_data(state, runs=None) -> dict:
         errors=bl.projection_errors(state))
 
 
-DASH_CSS = """
-:root{color-scheme:light dark;--bg:light-dark(#f3f5fa,#070f26);--panel:light-dark(#ffffff,#0e1a3d);
- --ink:light-dark(#121829,#eef1f8);--t2:light-dark(#5a6275,#a3abc0);--line:light-dark(#e3e7ef,#22305a);
- --band:#0b1f4b;--acc:#e0115f;--claude:light-dark(#257de0,#338ced);--gpt:light-dark(#f47230,#e76624);--unattributed:light-dark(#7c8494,#8d95a5);
- --unattributed:light-dark(#8a8f99,#9c9c9c);--win:light-dark(#0a7d34,#2fbf63);--loss:light-dark(#d0104f,#f0507f);
- --push:light-dark(#8a8f99,#9c9c9c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
-header{background:var(--band);color:#fff;padding:28px 16px 26px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-header .wrap{padding:0}
-h1{font:700 clamp(28px,4.2vw,46px)/1.06 "Red Hat Display",system-ui,sans-serif;margin:0 0 8px;letter-spacing:-.01em}
-h2{font:700 22px/1.2 "Red Hat Display",system-ui,sans-serif;margin:34px 0 12px}
-h3{font:600 15px/1.3 "Red Hat Text",system-ui,sans-serif;margin:0 0 10px;color:var(--t2)}
-.sub{margin:0;color:#c9d3ee;font-size:14px;max-width:70ch}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:20px}
-.kpi{background:#ffffff12;border:1px solid #ffffff1f;border-radius:10px;padding:12px 14px}
-.kpi b{display:block;font:700 30px/1.05 "Red Hat Display",system-ui,sans-serif}
-.kpi span{font-size:13px;color:#c9d3ee}.kpi i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
-.chart{position:relative;height:260px}.chart.tall{height:320px}
-.chart:has(table){overflow:auto}.chart th{position:sticky;top:0;background:var(--panel)}
-.empty{display:grid;place-items:center;height:100%;color:var(--t2);font-size:14px;text-align:center;padding:0 12px}
-.note{color:var(--t2);font-size:13px;margin:8px 0 0}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
-.tabs button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);
- border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
-.tabs select{font:inherit;font-size:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:40px}
-.tabs button[aria-selected=true]{background:var(--band);border-color:var(--band);color:#fff;font-weight:600}
-button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
-th{color:var(--t2);font-weight:500;font-size:13px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-.chip{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;line-height:1.5;white-space:nowrap}
-.r-win{background:color-mix(in srgb,var(--win) 16%,transparent);color:var(--win)}
-.r-loss{background:color-mix(in srgb,var(--loss) 14%,transparent);color:var(--loss)}
-.r-open,.r-push,.r-void{background:color-mix(in srgb,var(--push) 16%,transparent);color:var(--t2)}
-.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:var(--t2);margin-right:4px}
-.tag.cond{border-color:var(--acc);color:var(--acc);font-weight:600}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
-.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px}
-.pick{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
-.pick .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
-.pick .name{font:700 16px/1.3 "Red Hat Display",system-ui,sans-serif}
-.pick .meta{font-size:13px;color:var(--t2)}
-.pick p{margin:0;font-size:14px}.pick p b{font-weight:600}
-.cond-line{font-size:13px;color:var(--acc);font-weight:600}
-.bar{position:relative;height:22px;background:var(--bg);border-radius:6px;overflow:hidden}
-.bar .mid{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--t2);opacity:.6}
-.bar .fill{position:absolute;top:5px;bottom:5px;border-radius:4px}
-.bar .act{position:absolute;top:3px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--ink);border:2px solid var(--panel)}
-.barlab{display:flex;justify-content:space-between;font-size:12px;color:var(--t2)}
-details summary{cursor:pointer;font-size:13px;color:var(--t2)}
-.runs ul{margin:8px 0 0;padding-left:18px}.runs li{margin:2px 0}.runs{font-size:13px;color:var(--t2);background:var(--panel);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin:0 0 12px}
-footer{color:var(--t2);font-size:13px;padding:30px 16px 40px;max-width:1240px;margin:0 auto}
-@media(max-width:600px){table{font-size:13px}.chart{height:230px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-"""
+TEMPLATE = Path(__file__).resolve().with_name("dashboard_template.html")
+_SLOTS = ("__DASH_META__", "__DASH_DATA__")
 
-DASH_JS = r"""
-{
-const D = JSON.parse(document.getElementById('dash-data').textContent);
-const $ = (s, r = document) => r.querySelector(s);
-const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
-const name = k => (D.agents.find(a => a.key === k) || {name: k}).name;
-const probe = document.createElement('i'); probe.style.display = 'none'; document.body.append(probe);
-const resolve = v => { probe.style.color = ''; probe.style.color = v; return getComputedStyle(probe).color; };   // light-dark() -> rgb()
-const color = k => resolve(`var(--${k}, var(--unattributed))`);
-const fade = (c, a) => c.replace(/^rgb\(([^)]+)\)$/, `rgba($1, ${a})`);
-const rate = (w, l) => (w + l) ? Math.round(100 * w / (w + l)) + '%' : '-';
-const fmtDay = d => new Date(d + 'T12:00:00').toLocaleDateString(undefined, {month: 'short', day: 'numeric'});
-const charts = [];
 
-function empty(box, msg) { box.replaceChildren(el('div', 'empty', msg)); }
-function chart(box, cfg) {
-  const c = document.createElement('canvas'); box.replaceChildren(c);
-  charts.push(new Chart(c, cfg));
-}
-function base() {
-  const ink = resolve('var(--t2)'), grid = resolve('var(--line)');
-  Chart.defaults.font.family = '"Red Hat Text", system-ui, sans-serif';
-  Chart.defaults.color = ink;
-  return {grid, ink};
-}
+def _embed(obj) -> str:
+    """JSON that can sit inside <script type="application/json">: nothing in it can close the tag."""
+    return json.dumps(obj, default=str).replace("</", "<\\/")
 
-function chartTable(id, headers, rows) {
-  const box = $(id);
-  if (!rows.length) return empty(box, 'No results to show yet.');
-  const table = el('table');
-  for (const cells of [headers, ...rows]) {
-    const tr = el('tr');
-    cells.forEach((value, i) => tr.append(el(cells === headers ? 'th' : 'td', i >= cells.length - 2 ? 'num' : null, value)));
-    table.append(tr);
-  }
-  box.replaceChildren(table);
-}
 
-function performanceTables(series, pts) {
-  const daily = [], trend = [];
-  for (let i = D.graded_days.length - 1; i >= 0; i--) {
-    for (const {key, totals} of series) {
-      const d = D.daily[key][i], [w, l] = totals[i];
-      daily.push([d.day, name(key), d.win, d.loss]);
-      if (w + l) trend.push([d.day, name(key), `${w}-${l}`, (100 * w / (w + l)).toFixed(1) + '%']);
-    }
-  }
-  chartTable('#c-trend', ['Through', 'Agent', 'W-L', 'Hit rate'], trend);
-  chartTable('#c-daily', ['Slate', 'Agent', 'Wins', 'Losses'], daily);
-  chartTable('#c-market', ['Market', 'Agent', 'W-L', 'Hit rate'],
-    D.markets.map(m => [m.market, name(m.agent), `${m.win}-${m.loss}`, rate(m.win, m.loss)]));
-  chartTable('#c-scatter', ['Slate', 'Agent', 'Pick', 'Projected', 'Actual'],
-    pts.map(p => [p.day, name(p.agent), p.pick, p.proj_pct + '%', p.actual_pct + '%']));
-}
+def build_revision() -> str:
+    """Content hash of the generator and its template, so a published page names the code that drew it.
 
-function drawCharts() {
-  charts.splice(0).forEach(c => c.destroy());
-  const keys = D.agents.map(a => a.key);
-  const series = keys.filter(k => D.daily[k].some(d => d.win + d.loss)).map(key => {
-    let w = 0, l = 0;
-    const totals = D.daily[key].map(d => { w += d.win; l += d.loss; return [w, l]; });
-    return {key, totals};
-  });
-  const pts = D.picks.filter(p => p.proj_pct != null && p.actual_pct != null && p.unit === '%');
-  if (!window.Chart) return performanceTables(series, pts);
-  const {grid} = base();
-  // 1. cumulative hit rate by agent
-  const cum = $('#c-trend');
-  if (!D.graded_days.length) empty(cum, 'No graded picks yet. The line starts after the first results are graded.');
-  else chart(cum, {type: 'line', data: {labels: D.graded_days.map(fmtDay), datasets: series.map(({key, totals}) => {
-      const rates = totals.map(([w, l]) => (w + l) ? +(100 * w / (w + l)).toFixed(1) : null);
-      return {label: name(key), data: rates, borderColor: color(key), backgroundColor: color(key), borderWidth: 2, pointRadius: 4, pointHoverRadius: 6, spanGaps: true, tension: .25, _n: totals};
-    })},
-    options: {responsive: true, maintainAspectRatio: false, interaction: {mode: 'index', intersect: false},
-      scales: {y: {min: 0, max: 100, ticks: {callback: v => v + '%'}, grid: {color: grid}}, x: {grid: {display: false}}},
-      plugins: {legend: {position: 'bottom', labels: {usePointStyle: true, boxWidth: 8, boxHeight: 8}},
-        tooltip: {callbacks: {label: c => { const n = c.dataset._n[c.dataIndex]; return `${c.dataset.label}: ${c.formattedValue}% (${n[0]}-${n[1]})`; }}}}}});
-  // 2. daily record (wins up, losses down) per agent
-  const dly = $('#c-daily');
-  if (!D.graded_days.length) empty(dly, 'Daily results appear here once games are graded.');
-  else chart(dly, {type: 'bar', data: {labels: D.graded_days.map(fmtDay), datasets: series.flatMap(({key: k}) => [
-      {label: name(k) + ' wins', data: D.daily[k].map(d => d.win), backgroundColor: color(k), stack: k, borderRadius: 4, borderSkipped: false, maxBarThickness: 44},
-      {label: name(k) + ' losses', data: D.daily[k].map(d => -d.loss), backgroundColor: fade(color(k), .35), stack: k, borderRadius: 4, borderSkipped: false, maxBarThickness: 44}])},
-    options: {responsive: true, maintainAspectRatio: false,
-      scales: {y: {ticks: {precision: 0, callback: v => Math.abs(v)}, grid: {color: grid}}, x: {grid: {display: false}}},
-      plugins: {legend: {position: 'bottom', labels: {boxWidth: 10}}, tooltip: {callbacks: {label: c => `${c.dataset.label}: ${Math.abs(c.raw)}`}}}}});
-  // 3. hit rate by market, horizontal bars with n
-  const mk = $('#c-market');
-  if (!D.markets.length) empty(mk, 'No graded picks by market yet.');
-  else {
-    const labels = [...new Set(D.markets.map(m => m.market))];
-    chart(mk, {type: 'bar', data: {labels, datasets: keys.filter(k => D.markets.some(m => m.agent === k)).map(k => ({label: name(k), backgroundColor: color(k), borderRadius: 4, maxBarThickness: 26,
-        data: labels.map(l => { const m = D.markets.find(x => x.agent === k && x.market === l); return m ? Math.round(100 * m.win / (m.win + m.loss)) : null; }),
-        _n: labels.map(l => { const m = D.markets.find(x => x.agent === k && x.market === l); return m ? [m.win, m.loss] : null; })}))},
-      options: {indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-        scales: {x: {min: 0, max: 100, ticks: {callback: v => v + '%'}, grid: {color: grid}}, y: {grid: {display: false}}},
-        plugins: {legend: {position: 'bottom', labels: {boxWidth: 10}}, tooltip: {callbacks: {label: c => { const n = c.dataset._n[c.dataIndex]; return n ? `${c.dataset.label}: ${c.raw}% (${n[0]}-${n[1]})` : ''; }}}}}});
-  }
-  // 4. projection cushion vs actual cushion
-  const sc = $('#c-scatter');
-  if (!pts.length) empty(sc, 'Needs graded picks that carried a projection. Points land here as results come in.');
-  else chart(sc, {type: 'scatter', data: {datasets: keys.filter(k => pts.some(p => p.agent === k)).map(k => ({label: name(k), backgroundColor: color(k), pointRadius: 6, pointHoverRadius: 8,
-      data: pts.filter(p => p.agent === k).map(p => ({x: p.proj_pct, y: p.actual_pct, p}))}))},
-    options: {responsive: true, maintainAspectRatio: false,
-      scales: {x: {suggestedMin: Math.min(0, ...pts.map(p => p.proj_pct)), suggestedMax: Math.max(0, ...pts.map(p => p.proj_pct)), title: {display: true, text: 'Projected cushion (% of line)'}, grid: {color: c => c.tick.value === 0 ? resolve('var(--t2)') : grid}},
-               y: {suggestedMin: Math.min(0, ...pts.map(p => p.actual_pct)), suggestedMax: Math.max(0, ...pts.map(p => p.actual_pct)), title: {display: true, text: 'Actual cushion (% of line)'}, grid: {color: c => c.tick.value === 0 ? resolve('var(--t2)') : grid}}},
-      plugins: {legend: {position: 'bottom', labels: {usePointStyle: true, boxWidth: 8, boxHeight: 8}},
-        tooltip: {callbacks: {label: c => `${c.raw.p.pick}: projected ${c.raw.x}%, actual ${c.raw.y}% (${c.raw.p.result})`}}}}});
-}
+    Line endings are normalised, so a Windows and a Linux checkout of the same commit agree."""
+    h = hashlib.sha256()
+    for path in (Path(__file__).resolve(), TEMPLATE):
+        h.update(path.read_bytes().replace(b"\r\n", b"\n"))
+    return h.hexdigest()[:12]
 
-function kpis() {
-  const box = $('#kpis');
-  D.agents.filter(a => a.key !== 'unattributed' || D.totals[a.key].picks).forEach(a => {
-    const t = D.totals[a.key];
-    const k1 = el('div', 'kpi'); const b1 = el('b', null, `${t.win}-${t.loss}${t.push ? '-' + t.push : ''}`);
-    const s1 = el('span'); const sw = el('i'); sw.style.background = color(a.key); s1.append(sw, `${a.name} graded · ${rate(t.win, t.loss)}`);
-    k1.append(b1, s1);
-    const k2 = el('div', 'kpi'); k2.append(el('b', null, `${t.last7.win}-${t.last7.loss}`), el('span', null, `${a.name} last 7 days · ${t.open} open`));
-    box.append(k1, k2);
-  });
-}
 
-function resultChip(r) { return el('span', 'chip r-' + r, r); }
+def _latest_et(stamps) -> str | None:
+    """Latest of some ISO timestamps, shown in ET. Stamps without a zone or that do not parse are skipped."""
+    best = None
+    for stamp in stamps:
+        try:
+            dt = datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if dt.tzinfo is not None and (best is None or dt > best):
+            best = dt
+    return best.astimezone(ET).strftime("%b %d, %Y %I:%M %p ET").replace(" 0", " ") if best else None
 
-function recentTable() {
-  const box = $('#recent');
-  if (!D.recent.length) { box.append(el('p', 'note', 'No graded picks yet.')); return; }
-  const t = el('table'); const head = el('tr');
-  ['Slate', 'Agent', 'Pick', 'Line', 'Proj', 'Actual', 'Result'].forEach((h, i) => head.append(el('th', i >= 3 && i <= 5 ? 'num' : null, h)));
-  t.append(head);
-  D.recent.forEach(p => {
-    const tr = el('tr');
-    const ag = el('td'); const d = el('span', 'dot'); d.style.background = color(p.agent); ag.append(d, name(p.agent));
-    const pk = el('td'); pk.append(el('div', null, p.pick), el('div', 'note', p.game));
-    const rs = el('td'); rs.append(resultChip(p.result));
-    tr.append(el('td', null, fmtDay(p.day)), ag, pk, el('td', 'num', p.line ?? ''), el('td', 'num', p.projection ?? ''), el('td', 'num', p.actual ?? ''), rs);
-    t.append(tr);
-  });
-  box.append(t);
-}
 
-function cushionBar(p) {
-  const vals = [p.proj_pct, p.actual_pct].filter(v => v != null).map(Math.abs);
-  const labels = [];
-  if (p.projection != null) labels.push(p.line == null ? `Projected margin ${p.projection}` : `proj ${p.projection} vs ${p.line}`);
-  if (p.actual != null) labels.push(p.line == null ? `Final score ${p.actual}` : `actual ${p.actual}`);
-  if (!vals.length) return el('div', 'meta', labels.join(' · '));
-  const wrap = el('div');
-  const span = Math.max(p.unit === '%' ? 20 : 5, ...vals) * 1.15;
-  const bar = el('div', 'bar'); bar.append(el('div', 'mid'));
-  if (p.proj_pct != null) {
-    const f = el('div', 'fill'); const w = 50 * Math.abs(p.proj_pct) / span;
-    f.style.width = Math.max(w, .8) + '%'; f.style.left = (p.proj_pct >= 0 ? 50 : 50 - w) + '%'; f.style.background = color(p.agent);
-    bar.append(f);
-  }
-  if (p.actual_pct != null) { const a = el('div', 'act'); a.style.left = (50 + 50 * p.actual_pct / span) + '%'; bar.append(a); }
-  const lab = el('div', 'barlab');
-  lab.append(el('span', null, 'misses line'), el('span', null, labels.join(' · ')), el('span', null, 'clears line'));
-  bar.title = `Projection ${p.proj_pct ?? '-'}${p.unit} past the line` + (p.actual_pct != null ? `; actual ${p.actual_pct}${p.unit}` : '');
-  wrap.append(bar, lab);
-  return wrap;
-}
+def dashboard_meta(state) -> dict:
+    """Build revision and data cutoff, kept apart from the build time in dashboard_data()["generated"]."""
+    return dict(revision=build_revision(),
+                logged_through=_latest_et(e.get("created_at") for e in state.values() if e.get("created_at")),
+                graded_through=_latest_et((e.get("settlement") or {}).get("graded_at") for e in state.values()
+                                          if (e.get("settlement") or {}).get("graded_at")))
 
-function pickCard(p) {
-  const c = el('article', 'pick');
-  const top = el('div', 'top'); const left = el('div');
-  left.append(el('div', 'name', p.pick), el('div', 'meta', `${p.sport} · ${p.game}${p.book ? ' · ' + p.book : ''}`));
-  top.append(left, resultChip(p.result)); c.append(top);
-  const tags = el('div'); tags.append(el('span', 'tag', p.stance));
-  if (p.status === 'conditional' || p.status === 'watchlist') tags.append(el('span', 'tag' + (p.status === 'conditional' ? ' cond' : ''), p.status));
-  c.append(tags);
-  if (p.conditions.length) c.append(el('div', 'cond-line', 'Only if: ' + p.conditions.join('; ')));
-  if (p.projection != null || p.actual != null) c.append(cushionBar(p));
-  const why = el('p'); why.append(el('b', null, 'Why '), p.reason || ''); c.append(why);
-  const ag = el('p'); ag.append(el('b', null, 'Against '), p.against || ''); c.append(ag);
-  const det = el('details'); det.append(el('summary', null, 'What would change the view, method, id'));
-  det.append(el('p', null, p.falsifier || ''), el('p', 'note', p.method ? 'Projection: ' + p.method : ''), el('p', 'note', p.id));
-  p.reviews.forEach(r => det.append(el('p', 'note', `Review ${r.at}: ${r.action}. ${r.reason || ''}`)));
-  c.append(det);
-  return c;
-}
 
-function tabs(container, items, onPick) {
-  const bar = el('div', 'tabs'); bar.setAttribute('role', 'tablist');
-  items.forEach((it, i) => { const b = el('button', null, it.label); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === 0);
-    b.addEventListener('click', () => { bar.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x === b)); onPick(it.key); }); bar.append(b); });
-  container.append(bar);
-}
-
-function slate() {
-  const box = $('#slate'); if (!D.days.length) { box.append(el('p', 'note', 'No picks logged yet.')); return; }
-  const body = el('div'); let day = D.days[0], agent = D.agents[0].key;
-  const agentsFor = d => D.agents.filter(a => a.key !== 'unattributed' || D.picks.some(p => p.day === d && p.agent === a.key));
-  const agentBar = el('div');
-  const render = () => {
-    body.replaceChildren();
-    const ps = D.picks.filter(p => p.day === day && p.agent === agent).sort((a, b) => (a.status === 'conditional') - (b.status === 'conditional') || a.game.localeCompare(b.game));
-    const run = (D.runs[day] || {})[agent];
-    if (!ps.length) { body.append(el('div', 'runs', (D.no_picks[day] || {})[agent] || 'No picks logged.')); return; }
-    if (run) {
-      const fails = run.filter(r => / failed/.test(r)).length;
-      const dt = el('details', 'runs'); const sm = el('summary', null, `${run.length} run note${run.length > 1 ? 's' : ''}` + (fails ? ` · ${fails} with failures` : ''));
-      const ul = el('ul'); run.forEach(r => ul.append(el('li', null, r))); dt.append(sm, ul); body.append(dt);
-    }
-    const grid = el('div', 'picks'); ps.forEach(p => grid.append(pickCard(p))); body.append(grid);
-  };
-  const renderAgents = () => {
-    agentBar.replaceChildren();
-    const list = agentsFor(day), count = k => D.picks.filter(p => p.day === day && p.agent === k).length;
-    if (!list.some(a => a.key === agent) || (!count(agent) && list.some(a => count(a.key)))) agent = (list.find(a => count(a.key)) || list[0]).key;
-    tabs(agentBar, list.map(a => ({key: a.key, label: `${a.name} · ${D.picks.filter(p => p.day === day && p.agent === a.key).length}`})), k => { agent = k; render(); });
-    agentBar.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-selected', list[i].key === agent));
-  };
-  const pick = d => { day = d; renderAgents(); render(); };
-  tabs(box, D.days.slice(0, 10).map(d => ({key: d, label: fmtDay(d)})), d => { if (older) older.value = ''; pick(d); });
-  let older = null;
-  if (D.days.length > 10) {                       // every older slate stays reachable
-    older = el('select'); older.id = 'older-days'; older.setAttribute('aria-label', 'Older days');
-    older.append(el('option', null, 'Older days')); older.options[0].value = '';
-    D.days.slice(10).forEach(d => { const o = el('option', null, fmtDay(d) + ', ' + d.slice(0, 4)); o.value = d; older.append(o); });
-    older.addEventListener('change', () => { if (!older.value) return;
-      box.querySelectorAll('.tabs')[0].querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', false)); pick(older.value); });
-    box.querySelector('.tabs').append(older);
-  }
-  box.append(agentBar, body); renderAgents(); render();
-}
-
-function errorTable() {
-  const box = $('#errors');
-  const rows = Object.entries(D.errors).map(([k, r]) => [k.split(' / '), r]).filter(([parts]) => parts.length === 3)
-    .sort((a, b) => a[0].join().localeCompare(b[0].join()));
-  if (!rows.length) { box.append(el('p', 'note', 'No settled picks with projections yet.')); return; }
-  const t = el('table'); const h = el('tr');
-  ['Agent', 'Stat', 'n', 'Mean error', 'MAE', 'Projection on right side'].forEach((x, i) => h.append(el('th', i >= 2 ? 'num' : null, x))); t.append(h);
-  rows.forEach(([[agent, sport, stat], r]) => { const tr = el('tr'); const ag = el('td'); const d = el('span', 'dot'); d.style.background = color(agent); ag.append(d, name(agent));
-    tr.append(ag, el('td', null, `${sport.toUpperCase()} ${stat.replace(/_/g, ' ')}`), el('td', 'num', r.n), el('td', 'num', r.mean_error),
-      el('td', 'num', r.mean_abs_error), el('td', 'num', r.projection_side_right ?? '-')); t.append(tr); });
-  box.append(t);
-}
-
-function factorTable() {
-  const box = $('#factors');
-  if (!D.factors.length) { box.append(el('p', 'note', 'No graded picks yet.')); return; }
-  const t = el('table'); const h = el('tr');
-  ['Agent', 'Factor kind', 'Direction', 'W-L', 'Hit rate'].forEach((x, i) => h.append(el('th', i >= 3 ? 'num' : null, x))); t.append(h);
-  D.factors.forEach(f => { const tr = el('tr'); const ag = el('td'); const d = el('span', 'dot'); d.style.background = color(f.agent); ag.append(d, name(f.agent));
-    tr.append(ag, el('td', null, f.kind.replace(/_/g, ' ')), el('td', null, f.points), el('td', 'num', `${f.win}-${f.loss}`), el('td', 'num', `${Math.round(100 * f.rate)}% (n=${f.win + f.loss})`)); t.append(tr); });
-  box.append(t);
-}
-
-$('#gen').textContent = D.generated;
-kpis(); recentTable(); errorTable(); slate(); factorTable(); drawCharts();
-const mq = matchMedia('(prefers-color-scheme: dark)'); mq.addEventListener?.('change', drawCharts);
-new MutationObserver(drawCharts).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
-}
-"""
+def render_dashboard(data: dict, meta: dict) -> str:
+    """Fill dashboard_template.html (beside this file) with the data. The page loads no scripts from elsewhere."""
+    try:
+        page = TEMPLATE.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        raise FileNotFoundError(
+            f"dashboard template missing: {TEMPLATE.name} must ship beside {Path(__file__).name}") from None
+    for slot in _SLOTS:
+        if page.count(slot) != 1:
+            raise ValueError(f"{TEMPLATE.name} must contain {slot} exactly once")
+    # Meta first: it is generated here. Data last, so ledger text is never searched for a slot.
+    return page.replace("__DASH_META__", _embed(meta)).replace("__DASH_DATA__", _embed(data))
 
 
 def dashboard(state, runs=None) -> str:
-    data = json.dumps(dashboard_data(state, runs), default=str).replace("</", "<\\/")
-    return f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Picks dashboard</title>
-<meta name="claude:search" content="A daily scorecard of sports picks from two agents: record and hit rate over time, results by market, projection versus actual, recent graded picks, and each day's picks with their reasoning. Like a betting tracker or prediction scorecard.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;600&display=swap">
-<style>{DASH_CSS}</style></head><body>
-<header><div class="wrap"><h1>Picks scorecard</h1>
-<p class="sub">Every pick both agents logged, graded against the line. Updated <span id="gen"></span>. Results describe the past; they are not probabilities. No prices, edges or stake sizes.</p>
-<div class="kpis" id="kpis"></div></div></header>
-<main class="wrap">
-<h2>Recent performance</h2>
-<div class="grid">
- <section class="card"><h3>Cumulative hit rate</h3><div class="chart" id="c-trend"></div></section>
- <section class="card"><h3>Daily record</h3><div class="chart" id="c-daily"></div></section>
- <section class="card"><h3>Hit rate by market</h3><div class="chart" id="c-market"></div></section>
- <section class="card"><h3>Projection vs result (props and totals)</h3><div class="chart" id="c-scatter"></div>
-  <p class="note">Positive values show how far the projection or result cleared the line, as a percentage of the line.</p></section>
-</div>
-<h2>Latest results</h2>
-<div class="card scroll" id="recent"></div>
-<h2>Projection accuracy</h2>
-<div class="card scroll" id="errors"><p class="note" style="margin:0 0 8px">Settled picks that carried a numeric projection. Error = actual minus projection; MAE = mean absolute error.</p></div>
-<h2>Picks by day</h2>
-<div id="slate"></div>
-<h2>Hit rate by factor kind</h2>
-<div class="card scroll" id="factors"><p class="note" style="margin:0 0 8px">A pick counts once for each factor kind and direction it cited. Small samples: read as a log, not a rate.</p></div>
-</main>
-<footer>Bars on each pick show how far the projection sits past the line on the side picked (props and totals as % of the line, spreads in points); the dot is the actual result once graded.</footer>
-<script id="dash-data" type="application/json">{data}</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script>{DASH_JS}</script>
-</body></html>"""
+    return render_dashboard(dashboard_data(state, runs), dashboard_meta(state))
 
 
 def main(argv=None) -> int:
