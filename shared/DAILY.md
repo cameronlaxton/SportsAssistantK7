@@ -1,6 +1,6 @@
 # Windows daily workflows
 
-The installer operates only from the clean production Documents\betting-kb main checkout.
+New installations require the clean production Documents\betting-kb main checkout.
 Keep the existing Claude NBA daily and Tuesday NFL profile jobs. Check their actual schedule
 in Claude Desktop (09:00 daily and 09:30 Tuesday Eastern). Do not duplicate them in Windows.
 Their PR branch checkouts can block production. Have the refresh publisher use an isolated
@@ -8,6 +8,23 @@ worktree for PRs and leave production on merged main with its local statistical 
 The worker refuses a different branch, tracked edits or local commits missing from origin/main.
 If a fetch left clean production behind its local origin/main, it fast-forwards (logged in sync.log).
 It cannot tell whether a Desktop task is enabled or whether its PR merged.
+
+## Repair existing Windows tasks
+
+From PowerShell run `.\shared\install_daily.ps1 -Repair` as the signed-in task owner. The script
+prints before and after settings for every K7 task and any separate GPT or Codex picks
+task. It enables wake, missed-start recovery and the network requirement in place, keeping
+actions, triggers and other settings. It also repairs enabled CLI paths under the worker
+lock, without running predictions, grading or a subscription probe. Check repair.log on failure.
+A normal install enables and verifies these settings for both registered tasks.
+
+The predictions task runs both configured agents. The five-minute trigger can wake the PC
+even when no games are due. Windows must permit wake timers and the user must stay signed in.
+Prediction ticks wait up to two minutes for DNS and HTTPS before querying schedules. An
+offline tick yields without spending a game attempt. Model calls allow ten minutes each.
+For NBA games the worker retries the official PDF with backoff, then requires the model
+to verify the report. If either step fails, new picks and revisions carry a mandatory
+availability condition. Verified markets and successful prop research are still required.
 
 ## Install after merge
 
@@ -48,7 +65,8 @@ updated production checkout:
 ~~~
 
 This separate switch keeps an existing Claude prediction configuration. The installer
-looks for `codex.exe` on PATH. Supply `-Codex` with the full executable path if it
+resolves absolute CLI paths through PATH or the local Desktop installation. If a Desktop
+update removes the configured Codex binary, a due batch saves the new path before launch. Supply `-Codex` with the full executable path if it
 is missing. Before saving the configuration, the installer checks the ChatGPT login,
 asks GPT to look up the official NBA schedule and verifies that Codex reports a
 completed web search. With neither subscription switch, `-Install` remains grading

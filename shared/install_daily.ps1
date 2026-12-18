@@ -1,6 +1,6 @@
 # Run from merged production main. Default is read-only inventory.
 [CmdletBinding()]
-param([switch]$Install, [switch]$SubscriptionConfirmed, [switch]$CodexSubscriptionConfirmed,
+param([switch]$Install, [switch]$Repair, [switch]$SubscriptionConfirmed, [switch]$CodexSubscriptionConfirmed,
       [string]$Ledger = 'C:\workspace\sportsassistant-ledger\ledger.jsonl',
       [string]$Python, [string]$Claude, [string]$Codex,
       [string]$PicksUrl)
@@ -8,13 +8,62 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $worker = Join-Path $PSScriptRoot 'daily.py'
 $private = Join-Path $env:LOCALAPPDATA 'SportsAssistantK7'
-if (!$Python) { $Python = Join-Path $root 'nba_reasoning_engine\.venv\Scripts\python.exe' }
+$config = Join-Path $private 'config.json'
+if ($Install -and $Repair) { throw 'Use -Repair or -Install separately.' }
+if (!$Python) {
+    $checkout = if ($Repair) { Join-Path $HOME 'Documents\betting-kb' } else { $root }
+    $Python = Join-Path $checkout 'nba_reasoning_engine\.venv\Scripts\python.exe'
+}
+function Test-K7Task($task) {
+    $label = $task.TaskName + ' ' + ($task.Actions.Execute -join ' ') + ' ' + ($task.Actions.Arguments -join ' ')
+    $task.TaskName -like 'K7*' -or
+        ($label -match 'gpt|codex' -and $label -match 'picks?|predictions?|betting-kb|SportsAssistantK7')
+}
+function Show-K7Settings($task, $phase) {
+    [pscustomobject]@{Task=$task.TaskPath + $task.TaskName; Phase=$phase
+        WakeToRun=$task.Settings.WakeToRun; StartWhenAvailable=$task.Settings.StartWhenAvailable
+        RunOnlyIfNetworkAvailable=$task.Settings.RunOnlyIfNetworkAvailable}
+}
+function Test-K7Settings($task) {
+    $task.Settings.WakeToRun -and $task.Settings.StartWhenAvailable -and $task.Settings.RunOnlyIfNetworkAvailable
+}
 $inventory = @(Get-ScheduledTask -ErrorAction Stop | Where-Object {
-    ($_.TaskName + ' ' + ($_.Actions.Arguments -join ' ')) -match 'betting-kb|SportsAssistant|ledger|nba|nfl|K7-|daily\.py'
+    (Test-K7Task $_) -or ($_.TaskName + ' ' + ($_.Actions.Arguments -join ' ')) -match 'betting-kb|SportsAssistant|ledger|nba|nfl|daily\.py'
 })
+if ($Repair) {
+    $targets = @($inventory | Where-Object { Test-K7Task $_ })
+    if (!$targets) { throw 'No K7 or GPT picks tasks found.' }
+    $failed = @()
+    foreach ($task in $targets) {
+        Show-K7Settings $task 'Before'
+        try {
+            if (!(Test-K7Settings $task)) {
+                $settings = $task.Settings
+                $settings.WakeToRun = $true
+                $settings.StartWhenAvailable = $true
+                $settings.RunOnlyIfNetworkAvailable = $true
+                Set-ScheduledTask -TaskName $task.TaskName -TaskPath $task.TaskPath -Settings $settings | Out-Null
+            }
+            $saved = Get-ScheduledTask -TaskName $task.TaskName -TaskPath $task.TaskPath
+            Show-K7Settings $saved 'After'
+            if (!(Test-K7Settings $saved)) { throw 'Settings did not persist.' }
+        } catch {
+            $failed += $task.TaskPath + $task.TaskName
+            Write-Warning "$($task.TaskName): $_"
+        }
+    }
+    # Resolve existing agents only, under the worker lock. No probe, grading or picks.
+    & $Python $worker repair $config
+    if ($LASTEXITCODE -ne 0) { throw "Config repair failed. See $private\repair.log" }
+    Get-Content -Raw -LiteralPath $config | ConvertFrom-Json | Select-Object claude,gpt
+    if ($failed) { throw "Task repair failed for $($failed -join ', ')" }
+    return
+}
 $inventory | ForEach-Object {
     $info = Get-ScheduledTaskInfo -InputObject $_
-    [pscustomobject]@{Name=$_.TaskName; State=$_.State; LastExit=$info.LastTaskResult
+    [pscustomobject]@{Name=$_.TaskPath + $_.TaskName; WakeToRun=$_.Settings.WakeToRun
+        StartWhenAvailable=$_.Settings.StartWhenAvailable; RunOnlyIfNetworkAvailable=$_.Settings.RunOnlyIfNetworkAvailable
+        State=$_.State; LastExit=$info.LastTaskResult
         Next=$info.NextRunTime; Program=$_.Actions.Execute; Arguments=$_.Actions.Arguments
         Directory=$_.Actions.WorkingDirectory; Account=$_.Principal.UserId}
 } | Format-List
@@ -38,23 +87,16 @@ $Python = (Resolve-Path -LiteralPath $Python).Path
 # Scheduled runs use the windowless interpreter from the same environment (no console flash).
 $Hidden = (Resolve-Path -LiteralPath (Join-Path (Split-Path $Python) 'pythonw.exe')).Path
 $Ledger = (Resolve-Path -LiteralPath $Ledger).Path
-$config = Join-Path $private 'config.json'
 # The published Picks dashboard address (Prop Lab's header link) survives a reinstall.
 if (!$PicksUrl -and (Test-Path -LiteralPath $config)) { $PicksUrl = [string](Get-Content -LiteralPath $config -Raw | ConvertFrom-Json).picks_url }
 $previous = if (($SubscriptionConfirmed -or $CodexSubscriptionConfirmed) -and (Test-Path -LiteralPath $config)) {
     Get-Content -LiteralPath $config -Raw | ConvertFrom-Json
 } else { $null }
-if ($SubscriptionConfirmed) {
-    if (!$Claude) { $Claude = (Get-Command claude.exe -CommandType Application).Source }
-    $Claude = (Resolve-Path -LiteralPath $Claude).Path
-} elseif ($previous -and $previous.claude) { $Claude = (Resolve-Path -LiteralPath $previous.claude).Path }
-else { $Claude = '' }
-if ($CodexSubscriptionConfirmed) {
-    if (!$Codex) { $Codex = (Get-Command codex.exe -CommandType Application -ErrorAction SilentlyContinue).Source }
-    if (!$Codex) { throw 'codex.exe was not found on PATH. Supply -Codex with its full path.' }
-    $Codex = (Resolve-Path -LiteralPath $Codex).Path
-} elseif ($previous -and $previous.gpt) { $Codex = (Resolve-Path -LiteralPath $previous.gpt).Path }
-else { $Codex = '' }
+# daily.py check resolves CLI names and rotated Desktop paths in the candidate before probing.
+if (!$SubscriptionConfirmed) { $Claude = [string]$previous.claude }
+elseif (!$Claude) { $Claude = if ($previous.claude) { $previous.claude } else { 'claude.exe' } }
+if (!$CodexSubscriptionConfirmed) { $Codex = [string]$previous.gpt }
+elseif (!$Codex) { $Codex = if ($previous.gpt) { $previous.gpt } else { 'codex.exe' } }
 New-Item -ItemType Directory -Path $private -Force | Out-Null
 $candidate = Join-Path $private 'candidate.json'
 @{ledger=$Ledger; claude=$Claude; gpt=$Codex; picks_url=$PicksUrl} | ConvertTo-Json | Set-Content -LiteralPath $candidate -Encoding UTF8
@@ -62,8 +104,8 @@ $candidate = Join-Path $private 'candidate.json'
 if ($LASTEXITCODE -ne 0) { throw "Preflight failed. See $private\check.log" }
 Copy-Item -LiteralPath $candidate -Destination $config -Force
 $principal = New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType Interactive -RunLevel Limited
-$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 30) -RestartCount 2 -RestartInterval (New-TimeSpan -Minutes 10)
-$predictionSettings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 90) -RestartCount 2 -RestartInterval (New-TimeSpan -Minutes 10)
+$settings = New-ScheduledTaskSettingsSet -WakeToRun -RunOnlyIfNetworkAvailable -StartWhenAvailable -MultipleInstances IgnoreNew -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 30) -RestartCount 2 -RestartInterval (New-TimeSpan -Minutes 10)
+$predictionSettings = New-ScheduledTaskSettingsSet -WakeToRun -RunOnlyIfNetworkAvailable -StartWhenAvailable -MultipleInstances IgnoreNew -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 90) -RestartCount 2 -RestartInterval (New-TimeSpan -Minutes 10)
 function Register-K7Worker([string]$job, $triggers) {
     $action = New-ScheduledTaskAction -Execute $Hidden -WorkingDirectory $root -Argument ('"{0}" {1} "{2}"' -f $worker,$job,$config)
     $name = "K7-$job"
@@ -72,7 +114,7 @@ function Register-K7Worker([string]$job, $triggers) {
     $jobSettings = if ($job -eq 'predictions') { $predictionSettings } else { $settings }
     Register-ScheduledTask -TaskName $name -Action $action -Trigger $triggers -Principal $principal -Settings $jobSettings -Description 'SportsAssistantK7 managed daily worker' -Force | Out-Null
     $saved = Get-ScheduledTask -TaskName $name -TaskPath '\'
-    if ($saved.Actions.Execute -ne $Hidden -or $saved.Actions.Arguments -ne $action.Arguments -or
+    if (!(Test-K7Settings $saved) -or $saved.Actions.Execute -ne $Hidden -or $saved.Actions.Arguments -ne $action.Arguments -or
         $saved.Actions.WorkingDirectory -ne $root -or $saved.State -eq 'Disabled' -or
         $saved.Triggers.Count -ne @($triggers).Count) { throw "Registration verification failed for $name" }
     Get-ScheduledTaskInfo -InputObject $saved
