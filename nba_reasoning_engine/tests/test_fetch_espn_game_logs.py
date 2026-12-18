@@ -74,6 +74,7 @@ def test_rows_have_the_playergamelogs_shape_and_filters():
     assert first["DD2"] == 1 and first["TD3"] == 0
     assert rows[2]["MATCHUP"] == "NYK @ SAS" and rows[2]["WL"] == "L"
     assert any("game 2" in w and "90" in w for w in warnings)   # 20 kept points vs 90 final
+    assert rows[2]["TEAM_SCORE"] == 90 and rows[0]["TEAM_SCORE"] == 100
     assert not any("game 1" in w for w in warnings)            # 25 + 75 == 100
 
 

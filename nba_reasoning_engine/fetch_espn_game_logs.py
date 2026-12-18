@@ -21,7 +21,8 @@ Differences from the nba_api logs that the analysis must respect:
   * ESPN counts the NBA Cup final as a regular-season game; nba_api's Regular Season logs omit it.
     Players under 30 seconds are dropped (ESPN rounds their minutes to 0).
   * Rows with no ESPN player id cannot be kept; games where the kept rows do not add up to the
-    final score are listed under `warnings` in espn_source.json (team_points is then short).
+    final score are listed under `warnings` in espn_source.json. Every row carries TEAM_SCORE, the
+    final, and nba_game_logs.py / settle_ledger.py use it for team points and game results.
   * The release lags the games by up to a day: check `latest_game_date` before a slate.
 
 update_nba_data.py stays the fallback on the PC and also supplies team tables and play types,
@@ -154,7 +155,7 @@ def build_rows(raw: bytes, season: str) -> tuple[list[Record], list[str]]:
             "FTM": _int(r["free_throws_made"]), "FTA": _int(r["free_throws_attempted"]),
             "OREB": _int(r["offensive_rebounds"]), "DREB": _int(r["defensive_rebounds"]), "REB": reb,
             "AST": ast, "TOV": _int(r["turnovers"]), "STL": stl, "BLK": blk, "PF": _int(r["fouls"]),
-            "PTS": pts, "PLUS_MINUS": _int(r["plus_minus"]),
+            "PTS": pts, "PLUS_MINUS": _int(r["plus_minus"]), "TEAM_SCORE": score,
             "DD2": int(tens >= 2), "TD3": int(tens >= 3),
         })
     if skipped_no_id:
@@ -162,7 +163,7 @@ def build_rows(raw: bytes, season: str) -> tuple[list[Record], list[str]]:
     short = sorted(k for k, pts in kept_points.items() if k in final_score and pts != final_score[k])
     for gid, team_id in short:
         warnings.append(f"{season}: game {gid} team {team_id}: kept player points {int(kept_points[(gid, team_id)])} "
-                        f"!= final score {final_score[(gid, team_id)]}; team_points/result_margin are off")
+                        f"!= final score {final_score[(gid, team_id)]} (a player row is missing; TEAM_SCORE is the final)")
     rows.sort(key=lambda x: (x["GAME_DATE"], x["GAME_ID"], x["TEAM_ID"], x["PLAYER_ID"]))
     return rows, warnings
 
@@ -198,6 +199,14 @@ def _write(path: Path, text: str) -> str:
     with path.open("w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def fetch_logs(season: str, fetcher=download) -> tuple[list[Record], list[str], Record]:
+    """One season's rows in memory only (nothing written), with the source's URL, bytes and sha256."""
+    url = BOX_URL.format(year=espn_year(season))
+    box = fetcher(url)
+    rows, warnings = build_rows(box, season)
+    return rows, warnings, {"url": url, "bytes": len(box), "sha256": hashlib.sha256(box).hexdigest()}
 
 
 def fetch_season(season: str, root: Path, log_dir: Path, fetcher=download) -> tuple[Record, list[str]]:

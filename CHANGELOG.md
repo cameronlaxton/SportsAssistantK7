@@ -7,6 +7,10 @@
   Writes the `game_logs_<season>.json` and schedule that `nba_game_logs.py` already reads, plus
   `espn_source.json` (URLs, bytes, sha256, latest game date). `update_nba_data.py` stays the PC path.
 - `nba_game_logs.py` labels ESPN-sourced logs as such while `espn_source.json` still matches them.
+- `shared/settle_ledger.py` (NBA): when the nba_api logs are missing or end before the newest open slate,
+  grades from ESPN box scores (downloaded in memory, nothing overwritten) if they go further; each
+  settlement's `source` says "ESPN player box scores ..." or "nba_api league game logs ...". ESPN rows
+  carry `TEAM_SCORE`, so game results and `team_points` use the final score even when a player row is missing.
 - Checked against the PC's nba_api logs: box-score stats equal for all but 10 of 8,383 shared 2026-27
   player-games (rebound/steal/turnover corrections of 1); differences listed in the PR.
 

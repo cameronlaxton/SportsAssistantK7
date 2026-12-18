@@ -1,7 +1,7 @@
 # File freshness manifest
 
-Generated at: 2026-12-18T05:30:44.351894+00:00
-Inventory ID: `cfc85486cad1933b235b2e1fdffcf9e016e36ed71362bbe4adfba3f3047513e5`
+Generated at: 2026-12-18T05:34:34.889823+00:00
+Inventory ID: `7c79d34877bdd16e6736ba33633f832e4a9fec2eb9752fe0f3a588aa5cac988c`
 
 Scope: Active KB, engine guides and code, season profiles/JSON, NBA data/schedule/changes/state and source manifests/verification notes. Excludes archives, raw captures/logs, temporary files, tests and generated inventories themselves.
 
@@ -13,7 +13,7 @@ Hashes and full metadata are in MANIFEST.json. Recheck the files actually used b
 | File | Modified (America/Indianapolis) | Season | Content as-of/review | Statistical window | Flags |
 |---|---|---|---|---|---|
 | AGENTS.md | 2026-12-18T00:25:34.523421-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
-| CHANGELOG.md | 2026-12-18T00:30:44.078853-05:00 | N/A — reference/code | 2026-12-17T12:52:46-05:00 | UNVERIFIED — not stated | — |
+| CHANGELOG.md | 2026-12-18T00:34:34.611695-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | CLAUDE.md | 2026-12-17T13:57:16.639091-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | PROJECT-SETUP.md | 2026-12-18T00:30:44.078697-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | README.md | 2026-12-18T00:30:44.078504-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
@@ -28,9 +28,9 @@ Hashes and full metadata are in MANIFEST.json. Recheck the files actually used b
 | _core_kb/11-llm-operating-guide.md | 2026-12-17T13:57:16.650532-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — reusable guidance; verify dated examples separately | — |
 | _core_kb/12-file-freshness-and-project-access.md | 2026-12-17T13:57:16.650532-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — reusable guidance; verify dated examples separately | — |
 | freshness_manifest.py | 2026-12-17T13:57:16.650532-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
-| nba_reasoning_engine/NBA-OPERATING-GUIDE.md | 2026-12-18T00:30:44.075439-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
-| nba_reasoning_engine/fetch_espn_game_logs.py | 2026-12-18T00:29:58.023680-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
-| nba_reasoning_engine/nba_game_logs.py | 2026-12-18T00:28:40.558017-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
+| nba_reasoning_engine/NBA-OPERATING-GUIDE.md | 2026-12-18T00:34:34.611966-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
+| nba_reasoning_engine/fetch_espn_game_logs.py | 2026-12-18T00:33:39.871593-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
+| nba_reasoning_engine/nba_game_logs.py | 2026-12-18T00:33:39.871911-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | nba_reasoning_engine/nba_qualitative_metrics.md | 2026-12-17T13:57:16.651056-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | nba_reasoning_engine/team_profiles/2026-27/CHANGES.md | 2026-12-17T13:57:16.661757-05:00 | 2026-27 (folder scope only; not proof of data season) | 2026-12-17T12:52:46-05:00 | Changes since the update of 2026-12-16T17:23:28-05:00 | — |
 | nba_reasoning_engine/team_profiles/2026-27/OPENING-SEASON-INDEX.md | 2026-12-17T13:57:16.661793-05:00 | 2026-27 (folder scope only; not proof of data season) | 2026-12-14T23:15:52-05:00 | UNVERIFIED — not stated | — |
@@ -282,6 +282,6 @@ Hashes and full metadata are in MANIFEST.json. Recheck the files actually used b
 | shared/ledger_io.py | 2026-12-18T00:25:34.527421-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/matchup_evidence.py | 2026-12-17T13:57:17.126997-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/prop_research.py | 2026-12-17T13:57:17.126997-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
-| shared/settle_ledger.py | 2026-12-17T13:57:17.126997-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
+| shared/settle_ledger.py | 2026-12-18T00:34:20.223066-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/sim_toolkit.py | 2026-12-17T13:57:17.126997-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/track_a_evaluator.py | 2026-12-17T13:57:17.128034-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |

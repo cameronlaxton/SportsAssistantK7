@@ -48,7 +48,8 @@ scores and the schedule from the sportsdataverse-data GitHub releases (refreshed
 Nov-Dec) and writes the same `game_logs_<season>.json` that `nba_game_logs.py` reads. Check the
 `latest game` date it prints against the slate. It uses ESPN ids, whole-minute MIN, and counts the NBA
 Cup final as a regular-season game; it does not produce team tables, play types or profiles
-(`update_nba_data.py` on the PC does). Provenance and hashes are in `data/nba/<season>/espn_source.json`.
+(`update_nba_data.py` on the PC does). Provenance and hashes are in `data/nba/<season>/espn_source.json`. `shared/settle_ledger.py` falls back
+to the same ESPN data when the nba_api logs are missing or stale, and records which source graded each entry.
 
 **Python:** `pip install -r requirements.txt` (nba_api, numpy, scipy). Keep the repository layout:
 the NBA tools call `../shared/prop_research.py`.

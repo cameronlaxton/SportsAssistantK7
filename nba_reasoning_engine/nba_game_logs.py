@@ -178,7 +178,10 @@ def build_logs(logs: dict[str, list[dict]], selectors, *, teammates=(), date_tag
     on_team = defaultdict(set)                 # player_id -> {(season, team)}
     for r in rows:
         team, gid = r["TEAM_ABBREVIATION"], str(r["GAME_ID"])
-        team_points[(gid, team)] += float(r.get("PTS") or 0)
+        if r.get("TEAM_SCORE") is not None:    # ESPN rows carry the final, even if a player row is missing
+            team_points[(gid, team)] = float(r["TEAM_SCORE"])
+        else:
+            team_points[(gid, team)] += float(r.get("PTS") or 0)
         team_games[(r["_season"], team)].add((r["GAME_DATE"][:10], gid))
         if minutes(r.get("MIN")) > 0:
             present[r["PLAYER_ID"]].add((gid, team))
