@@ -118,7 +118,7 @@ slate, per PR 24).
 | Historical performance filters and search | Picks | Proposed |
 | Structured analysis of why picks missed (reason tags and the counterargument each pick carried) | Picks | Proposed; the hit rate by factor kind is the starting point |
 | Projection accuracy and calibration improvements | Picks | Proposed |
-| NFL parity: a roster capture so `selectors` and the player pool work for NFL like NBA | Prop Lab | Proposed (carried over from the Phase 1.5 notes; NFL has no roster capture in the repo) |
+| NFL as a full part of Prop Lab: a roster capture so `selectors` and the player pool work like NBA, and a scheduled NFL slate page | Prop Lab | Proposed, deferred (Cam: it can wait; the engine and `--slate` already handle NFL logs, but NFL has no roster capture and no NFL page is scheduled) |
 
 ### Later: optional advanced capabilities
 
