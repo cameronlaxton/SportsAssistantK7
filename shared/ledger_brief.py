@@ -501,6 +501,7 @@ h3{font:600 15px/1.3 "Red Hat Text",system-ui,sans-serif;margin:0 0 10px;color:v
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .tabs button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);
  border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.tabs select{font:inherit;font-size:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:40px}
 .tabs button[aria-selected=true]{background:var(--band);border-color:var(--band);color:#fff;font-weight:600}
 button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .scroll{overflow-x:auto}
@@ -697,7 +698,7 @@ function slate() {
     body.replaceChildren();
     const ps = D.picks.filter(p => p.day === day && p.agent === agent).sort((a, b) => (a.status === 'conditional') - (b.status === 'conditional') || a.game.localeCompare(b.game));
     const run = (D.runs[day] || {})[agent];
-    if (!ps.length) { body.append(el('div', 'runs', D.no_picks[day][agent])); return; }
+    if (!ps.length) { body.append(el('div', 'runs', (D.no_picks[day] || {})[agent] || 'No picks logged.')); return; }
     if (run) {
       const fails = run.filter(r => / failed/.test(r)).length;
       const dt = el('details', 'runs'); const sm = el('summary', null, `${run.length} run note${run.length > 1 ? 's' : ''}` + (fails ? ` · ${fails} with failures` : ''));
@@ -712,8 +713,31 @@ function slate() {
     tabs(agentBar, list.map(a => ({key: a.key, label: `${a.name} · ${D.picks.filter(p => p.day === day && p.agent === a.key).length}`})), k => { agent = k; render(); });
     agentBar.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-selected', list[i].key === agent));
   };
-  tabs(box, D.days.slice(0, 14).map(d => ({key: d, label: fmtDay(d)})), d => { day = d; renderAgents(); render(); });
+  const pick = d => { day = d; renderAgents(); render(); };
+  tabs(box, D.days.slice(0, 10).map(d => ({key: d, label: fmtDay(d)})), d => { if (older) older.value = ''; pick(d); });
+  let older = null;
+  if (D.days.length > 10) {                       // every older slate stays reachable
+    older = el('select'); older.id = 'older-days'; older.setAttribute('aria-label', 'Older days');
+    older.append(el('option', null, 'Older days')); older.options[0].value = '';
+    D.days.slice(10).forEach(d => { const o = el('option', null, fmtDay(d) + ', ' + d.slice(0, 4)); o.value = d; older.append(o); });
+    older.addEventListener('change', () => { if (!older.value) return;
+      box.querySelectorAll('.tabs')[0].querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', false)); pick(older.value); });
+    box.querySelector('.tabs').append(older);
+  }
   box.append(agentBar, body); renderAgents(); render();
+}
+
+function errorTable() {
+  const box = $('#errors');
+  const rows = Object.entries(D.errors).map(([k, r]) => [k.split(' / '), r]).filter(([parts]) => parts.length === 3)
+    .sort((a, b) => a[0].join().localeCompare(b[0].join()));
+  if (!rows.length) { box.append(el('p', 'note', 'No settled picks with projections yet.')); return; }
+  const t = el('table'); const h = el('tr');
+  ['Agent', 'Stat', 'n', 'Mean error', 'MAE', 'Projection on right side'].forEach((x, i) => h.append(el('th', i >= 2 ? 'num' : null, x))); t.append(h);
+  rows.forEach(([[agent, sport, stat], r]) => { const tr = el('tr'); const ag = el('td'); const d = el('span', 'dot'); d.style.background = color(agent); ag.append(d, name(agent));
+    tr.append(ag, el('td', null, `${sport.toUpperCase()} ${stat.replace(/_/g, ' ')}`), el('td', 'num', r.n), el('td', 'num', r.mean_error),
+      el('td', 'num', r.mean_abs_error), el('td', 'num', r.projection_side_right ?? '-')); t.append(tr); });
+  box.append(t);
 }
 
 function factorTable() {
@@ -727,7 +751,7 @@ function factorTable() {
 }
 
 $('#gen').textContent = D.generated;
-kpis(); recentTable(); slate(); factorTable(); drawCharts();
+kpis(); recentTable(); errorTable(); slate(); factorTable(); drawCharts();
 const mq = matchMedia('(prefers-color-scheme: dark)'); mq.addEventListener?.('change', drawCharts);
 new MutationObserver(drawCharts).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
 }
@@ -757,6 +781,8 @@ def dashboard(state, runs=None) -> str:
 </div>
 <h2>Latest results</h2>
 <div class="card scroll" id="recent"></div>
+<h2>Projection accuracy</h2>
+<div class="card scroll" id="errors"><p class="note" style="margin:0 0 8px">Settled picks that carried a numeric projection. Error = actual minus projection; MAE = mean absolute error.</p></div>
 <h2>Picks by day</h2>
 <div id="slate"></div>
 <h2>Hit rate by factor kind</h2>

@@ -93,6 +93,7 @@ def test_dashboard_and_cli(tmp_path):
     data = _dash_data(page)
     assert DAY in data["days"] and {a["key"] for a in data["agents"]} >= {"claude", "gpt"}
     assert all(isinstance(v, list) for d in data["runs"].values() for v in d.values() if v)
+    assert "Projection accuracy" in page and "older-days" in page  # per-stat MAE table; every slate reachable
     assert "innerHTML" not in page                                 # ledger text only ever goes in via textContent
     assert (out / "brief-chart.svg").read_text(encoding="utf-8").startswith("<svg")
     assert json.loads((out / "misses.json").read_text(encoding="utf-8")) == []
