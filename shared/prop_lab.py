@@ -19,7 +19,8 @@ players' games on (sport, season, game_id) and writes two files to --out:
         --out _analysis_runtime/prop-lab/<folder>
 
 A line is N+ (at least N; never pushes), oX (over X; pushes at X) or uX (under X). 15+ equals
-o14.5; o15 pushes at exactly 15.
+o14.5 for whole-number stats (a fractional value such as 14.8 minutes misses 15+ but clears
+o14.5); o15 pushes at exactly 15.
 
 Counts describe past games. They are not forecasts or probabilities, nothing is priced, and
 individual hit rates are never multiplied together. A game a player did not play is left
@@ -32,6 +33,7 @@ import argparse
 from datetime import date, datetime, timedelta, timezone
 import json
 import math
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -737,15 +739,30 @@ def render_page(snapshot: dict) -> str:
     return page.replace(SLOT, _embed(pack_snapshot(snapshot)))
 
 
+OUTPUT_FILES = ("lab.json", "prop-lab.html")
+# Inherited variables that would point git at another repository, or stop it finding this one.
+_GIT_LOCATION_VARS = ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR", "GIT_OBJECT_DIRECTORY",
+                      "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_NAMESPACE", "GIT_CEILING_DIRECTORIES",
+                      "GIT_DISCOVERY_ACROSS_FILESYSTEM")
+
+
+def git_env() -> dict:
+    """The environment without repository-location overrides, so `git -C DIR` checks DIR's repository."""
+    return {k: v for k, v in os.environ.items() if k.upper() not in _GIT_LOCATION_VARS}
+
+
 def check_output_dir(out: Path) -> None:
-    """Refuse to write inside a Git working tree unless Git ignores the folder (labs are local)."""
+    """Refuse to write inside a Git working tree unless Git ignores every file the lab writes there."""
     out = out.resolve()
     for parent in (out, *out.parents):
         if (parent / ".git").exists():
-            probe = (out / "lab.json").relative_to(parent).as_posix()
+            # One check per file: `check-ignore -q` takes a single path, and without -q a call with
+            # several paths succeeds if any one of them is ignored.
             try:
-                ignored = subprocess.run(["git", "-C", str(parent), "check-ignore", "-q", "--no-index", probe],
-                                         capture_output=True).returncode == 0
+                ignored = all(subprocess.run(["git", "-C", str(parent), "check-ignore", "-q", "--no-index",
+                                              (out / name).relative_to(parent).as_posix()],
+                                             capture_output=True, env=git_env()).returncode == 0
+                              for name in OUTPUT_FILES)
             except OSError:
                 ignored = False
             if not ignored:

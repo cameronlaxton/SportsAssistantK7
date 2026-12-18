@@ -1,7 +1,7 @@
 # File freshness manifest
 
-Generated at: 2026-12-18T11:02:32.410572+00:00
-Inventory ID: `4f4def367351861ab06cb1e7dfcc0797ec7c3e7e2ed2d87c349189d5685db659`
+Generated at: 2026-12-18T11:05:44.104383+00:00
+Inventory ID: `813215e87b4e964b268c5059c06a8cfe2e01c270f090db061a0c9835e8943092`
 
 Scope: Active KB, engine guides and code, season profiles/JSON, NBA data/schedule/changes/state and source manifests/verification notes. Excludes archives, raw captures/logs, temporary files, tests and generated inventories themselves.
 
@@ -276,14 +276,14 @@ Hashes and full metadata are in MANIFEST.json. Recheck the files actually used b
 | nfl_prediction_engine/team_ratings_build.py | 2026-12-17T13:57:17.119128-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | nfl_prediction_engine/update_nfl_data.py | 2026-12-17T13:57:17.125452-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/DAILY.md | 2026-12-18T05:47:26.508853-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
-| shared/PROP-LAB.md | 2026-12-18T06:01:56.720884-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
+| shared/PROP-LAB.md | 2026-12-18T06:05:43.874321-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | shared/PROP-RESEARCH.md | 2026-12-18T05:47:41.168854-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | shared/bet_ledger.py | 2026-12-18T05:47:26.508853-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/daily.py | 2026-12-18T05:47:26.508853-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/ledger_brief.py | 2026-12-18T05:47:26.512853-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/ledger_io.py | 2026-12-18T05:47:26.512853-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/matchup_evidence.py | 2026-12-17T13:57:17.126997-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
-| shared/prop_lab.py | 2026-12-18T05:57:23.458160-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
+| shared/prop_lab.py | 2026-12-18T06:05:36.404892-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/prop_research.py | 2026-12-17T13:57:17.126997-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/settle_ledger.py | 2026-12-18T05:47:26.512853-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/sim_toolkit.py | 2026-12-17T13:57:17.126997-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |

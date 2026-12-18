@@ -61,8 +61,8 @@ with no games left after `--season` is left out of the lab and named in the head
 uses the next game the builder found (`--next-date` / `--next`) when every player who has one
 agrees on it and both of its teams have players in the pool.
 
-The command refuses to write inside a Git working tree unless Git ignores the folder, so labs do
-not end up in commits. It never reads or writes the picks ledger and logs nothing.
+The command refuses to write inside a Git working tree unless Git ignores both files it writes
+there, so labs do not end up in commits. It never reads or writes the picks ledger and logs nothing.
 
 ## What the page shows
 
@@ -127,7 +127,9 @@ not end up in commits. It never reads or writes the picks ledger and logs nothin
 - **Season filter.** Each builder gap carries its season, so `--season` keeps a previous season's
   absences out of the selected one. Logs from older builder versions have no gap season; then the
   season is inferred from the player's games before the filter is applied.
-- **15+ is not Over 15.** 15+ equals Over 14.5 and cannot push; Over 15 pushes at exactly 15.
+- **15+ is not Over 15.** 15+ cannot push; for whole-number stats it counts the same games as
+  Over 14.5 (a fractional value, such as 14.8 minutes, misses 15+ but clears Over 14.5). Over 15
+  pushes at exactly 15.
 - **Counts, not chances.** Every number is "k of n" over the games shown. A historical fraction is
   not a forecast, hit rates are never multiplied together, and nothing is priced.
 - **Duplicates are refused.** A player with the same game twice stops the build, as do inputs from
