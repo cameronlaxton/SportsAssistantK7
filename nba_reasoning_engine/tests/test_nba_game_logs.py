@@ -82,6 +82,16 @@ def test_dnp_is_a_gap_not_a_zero(logs):
     data = build(logs)
     assert [g["game_id"] for g in data["gaps"]] == ["G3"]
     assert "not a zero" in data["gaps"][0]["reason"]
+    assert data["gaps"][0]["season"] == "2026-27"     # stamped, so Prop Lab never has to infer it
+
+
+def test_players_file_adds_selectors_once(tmp_path):
+    ap = gl.argparse.ArgumentParser()
+    names = tmp_path / "players.txt"
+    names.write_text("# IND\nTest Scorer\n\nStar Guard\nTest Scorer\n", encoding="utf-8")
+    assert gl._selectors(ap, ["Star Guard"], names) == ["Star Guard", "Test Scorer"]
+    with pytest.raises(SystemExit):
+        gl._selectors(ap, [], None)
 
 
 def test_custom_date_tags_and_next_game(logs):
@@ -129,3 +139,53 @@ def test_feeds_the_shared_prop_lab(logs):
     assert ref["tiles"]["all"] == dict(n=2, cleared=1, one=0, two_plus=1, push=0)
     assert snap["games"]["NBA:2026-27:G1"]["date"] == "2026-11-01" and snap["games"]["NBA:2026-27:G4"]["date"] == "2026-11-07"
     assert snap["games"]["NBA:2026-27:G4"]["matchup"] == "IND at NYK" and snap["freshness"]["status"] == "current"
+
+
+def test_slate_takes_the_eastern_date_and_the_rostered_players(logs):
+    games, ids, roster = gl.slate(logs, SCHEDULE, "2026-11-08")       # G5 tips 7 PM ET on Nov 8 (00:00 UTC Nov 9)
+    assert games == [dict(game_id="G5", away="MIA", home="IND", neutral=False, tip_utc="2026-11-09T00:00:00+00:00")]
+    assert ids == [1, 2] and roster is None                          # no roster: latest team from the logs
+    snap = dict(source="fixture", retrieved_at=AS_OF, players={
+        "1": dict(name="Test Scorer", team="IND"), "2": dict(name="Star Guard", team="BOS"),
+        "77": dict(name="No Logs", team="MIA"), "9": dict(name="Opp Wing", team="BOS")})
+    _, ids, roster = gl.slate(logs, SCHEDULE, "2026-11-08", snap)
+    assert ids == [1]                                                # traded away; no log rows for 77
+    assert set(roster["players"]) == {"1", "77"} and roster["source"] == "fixture"
+    assert gl.slate(logs, SCHEDULE, "2026-11-09")[0] == []
+    espn = dict(snap, players={"4431": dict(name="Test Scorer", team="IND")})    # other id namespace
+    assert gl.slate(logs, SCHEDULE, "2026-11-08", espn)[1:] == ([1, 2], None)
+
+
+def test_load_roster_reads_the_newest_snapshot(tmp_path):
+    assert gl.load_roster(tmp_path) is None
+    for stamp, team in (("20261201-090000", "BOS"), ("20261205-090000", "IND")):
+        folder = tmp_path / "raw" / stamp
+        folder.mkdir(parents=True)
+        (folder / "all_players.json").write_text(json.dumps([
+            dict(PERSON_ID=2, DISPLAY_FIRST_LAST="Star Guard", TEAM_ABBREVIATION=team, ROSTERSTATUS=1),
+            dict(PERSON_ID=5, DISPLAY_FIRST_LAST="Free Agent", TEAM_ABBREVIATION="", ROSTERSTATUS=0)]))
+        (folder / "meta.json").write_text(json.dumps(dict(fetched_at=f"{stamp[:4]}-12-0{stamp[7]}T14:00:00+00:00")))
+    roster = gl.load_roster(tmp_path)
+    assert roster["players"] == {"2": dict(name="Star Guard", team="IND"), "5": dict(name="Free Agent", team=None)}
+    assert roster["retrieved_at"] == "2026-12-05T14:00:00+00:00" and "20261205-090000" in roster["source"]
+
+
+def test_player_ids_select_players(logs):
+    assert gl.find_player(logs["2026-27"], "2") == (2, "Star Guard")
+
+
+def test_player_id_uses_latest_name_across_seasons(logs):
+    logs["2025-26"] = [row(1, "Old Spelling", "BOS", "G0", "2025-11-03", "BOS @ IND", 11)]
+    player = gl.build_logs(logs, ["1"], as_of=AS_OF)["1"]
+    assert player["ids"] == [1] and player["name"] == "Test Scorer"
+    assert [g["game_id"] for g in player["games"]] == ["G0", "G1", "G2", "G4"]
+
+
+def test_unmatched_roster_falls_back_only_for_disjoint_id_sets(logs):
+    roster = dict(source="fixture", retrieved_at=AS_OF, players={"88": dict(name="Other", team="IND")})
+    _, ids, _ = gl.slate(logs, SCHEDULE, "2026-11-08", roster)
+    assert ids == [1, 2]
+    # A compatible roster can legitimately have no logged players on the slate.
+    roster["players"]["1"] = dict(name="Test Scorer", team="BOS")
+    _, ids, _ = gl.slate(logs, SCHEDULE, "2026-11-08", roster)
+    assert ids == []

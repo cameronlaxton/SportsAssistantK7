@@ -140,6 +140,7 @@ def test_games_without_events_become_gaps_not_zeros(sources):
     data = build(sources, ["X.Receiver"])["players"]["X.Receiver"]
     assert [g["game_id"] for g in data["gaps"]] == ["2026_03_AAA_BBB"]  # unplayed week 4 is not a gap
     assert "Confirm with snap counts" in data["gaps"][0]["reason"]
+    assert data["gaps"][0]["season"] == 2026          # stamped, so Prop Lab never has to infer it
     assert all(r["game_id"] != "2026_03_AAA_BBB" for r in data["games"])
 
 
@@ -174,6 +175,15 @@ def test_output_feeds_prop_research_with_suggested_situations(sources):
     assert report["line_comparison"][0]["windows"]["season"]["over"] == 1
 
 
+def test_players_file_adds_selectors_once(tmp_path):
+    ap = gl.argparse.ArgumentParser()
+    ids = tmp_path / "players.txt"
+    ids.write_text("# AAA\nS1\nX.Receiver\nS1\n", encoding="utf-8")
+    assert gl._selectors(ap, ["X.Receiver"], ids) == ["X.Receiver", "S1"]
+    with pytest.raises(SystemExit):
+        gl._selectors(ap, [], None)
+
+
 def test_eastern_offset_follows_us_dst():
     assert gl.eastern_offset(date(2026, 3, 7)).total_seconds() == -5 * 3600
     assert gl.eastern_offset(date(2026, 3, 8)).total_seconds() == -4 * 3600
@@ -203,3 +213,31 @@ def test_output_feeds_the_shared_prop_lab(sources):
     assert ref["tiles"]["all"] == dict(n=2, cleared=1, one=0, two_plus=1, push=0)
     assert [g["date"] for g in snap["games"].values()] == ["2026-09-13", "2026-09-21", "2026-09-24"]
     assert snap["inputs"][0]["sources"][0]["label"] == "pbp.csv.gz"
+
+
+def test_slate_adds_the_players_of_that_gamedays_teams(sources):
+    out = build(sources, [], slate_day="2026-10-04")
+    assert out["slate"] == dict(date="2026-10-04", games=[dict(
+        game_id="2026_04_DDD_BBB", away="DDD", home="BBB", neutral=True, tip_utc="2026-10-05T00:20:00+00:00")])
+    assert sorted(out["players"]) == ["Q1", "R1"]       # latest game for BBB; J.Same last played for AAA and CCC
+    assert "slate" not in build(sources, ["R1"])
+
+
+def test_slate_gsis_ids_keep_searchable_names_in_prop_lab(sources):
+    import prop_lab
+
+    doc = build(sources, [], slate_day="2026-10-04")
+    legs = [dict(player="Q.Back", stat="passing_attempts", **prop_lab.parse_line("2+")),
+            dict(player="X.Receiver", stat="receptions", **prop_lab.parse_line("1+"))]
+    snap = prop_lab.build_snapshot([doc], legs)
+    assert {p["key"]: p["name"] for p in snap["players"]} == {"NFL:Q1": "Q.Back", "NFL:R1": "X.Receiver"}
+    assert [l["player"] for l in snap["legs"]] == ["NFL:Q1", "NFL:R1"]
+
+
+def test_slate_combines_explicit_names_and_ids_by_identity(sources):
+    import prop_lab
+
+    doc = build(sources, ["X.Receiver@BBB", "J.Same"], slate_day="2026-10-04")
+    assert set(doc["players"]) == {"X.Receiver@BBB", "Q1", "J.Same"}
+    assert "several players" in doc["players"]["J.Same"]["warnings"][0]
+    assert len(prop_lab.build_snapshot([doc], [])["players"]) == 2

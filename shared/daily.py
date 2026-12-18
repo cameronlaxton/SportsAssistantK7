@@ -329,6 +329,21 @@ def research(sport, candidate, day, folder, tmp):
                                    creationflags=NO_WINDOW)
 
 
+def prop_lab(day):
+    """Rebuild the bookmarked Prop Lab page for today's NBA slate from the local NBA data the
+    morning refresh left (_analysis_runtime/prop-lab/today/prop-lab.html). Local only: it reads
+    no ledger and writes nothing tracked. A day without NBA games keeps the previous page."""
+    out = ROOT / "_analysis_runtime" / "prop-lab" / "today"
+    logs = out / "logs.json"
+    for cmd, cwd in (([NBA / "nba_game_logs.py", "--slate", str(day), "--output", logs], NBA),
+                     ([ROOT / "shared" / "prop_lab.py", "build", "--logs", logs, "--out", out], ROOT)):
+        p = subprocess.run([sys.executable, *map(str, cmd)], cwd=cwd, capture_output=True, text=True,
+                           encoding="utf8", timeout=600, creationflags=NO_WINDOW)
+        if p.returncode:
+            raise RuntimeError(f"{Path(cmd[0]).name} exited {p.returncode}: {(p.stderr or p.stdout).strip()[-400:]}")
+    audit("prop-lab", f"NBA slate {day}: {out / 'prop-lab.html'}")
+
+
 def market_key(e):
     s = e["selection"]
     return (bl.game_key(e), e["market"], s.get("player", "").casefold(), s.get("stat"),
@@ -646,6 +661,13 @@ def main():
                         audit("sync", str(err))
                     logging.exception("%s %s failed", sport, agent or "grading")
                     failed = True
+            if args.job == "grading":
+                try:  # after grading, so it never delays it; a failure leaves the old page and the job's status alone
+                    guard()
+                    prop_lab(day)
+                except Exception as err:
+                    logging.exception("Prop Lab slate page failed")
+                    audit("prop-lab", f"NBA slate {day} not built: {err}")
             return 2 if failed else 0
     except Exception:
         logging.exception("Worker stopped")

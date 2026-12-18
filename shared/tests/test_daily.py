@@ -590,3 +590,40 @@ def test_first_pass_skips_games_with_hand_logged_calls_but_final_review_runs(mon
     monkeypatch.setattr(d, "now", lambda: GAME["start"] - timedelta(minutes=40))
     d.scan("nba", AT.date(), "claude")
     assert calls == [("gpt", "initial"), ("claude", "final")]
+
+
+def test_grading_rebuilds_prop_lab_after_grades_and_ignores_its_failure(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    config = tmp_path / "config.json"
+    config.write_text(json.dumps({"ledger": str(d.ledger)}))
+    monkeypatch.setattr(sys, "argv", ["daily.py", "grading", str(config)])
+    monkeypatch.setattr(d, "exclusive", lambda *a, **kw: nullcontext())
+    monkeypatch.setattr(d, "guard", lambda: None)
+    calls = []
+    monkeypatch.setattr(d, "grade", lambda sport, day: calls.append(("grade", sport)))
+    def lab(day):
+        calls.append(("lab", day))
+        raise RuntimeError("no game on that day")
+    monkeypatch.setattr(d, "prop_lab", lab)
+    assert d.main() == 0
+    assert calls == [("grade", "nba"), ("grade", "nfl"), ("lab", AT.date())]
+    assert "not built: no game on that day" in (tmp_path / "prop-lab.log").read_text()
+
+
+def test_prop_lab_builds_slate_logs_then_page(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    monkeypatch.setattr(d, "ROOT", tmp_path)
+    runs = []
+    def run(args, **kw):
+        runs.append(args)
+        return subprocess.CompletedProcess(args, 0, "", "")
+    monkeypatch.setattr(d.subprocess, "run", run)
+    d.prop_lab(AT.date())
+    out = tmp_path / "_analysis_runtime" / "prop-lab" / "today"
+    assert runs[0][1:] == [str(d.NBA / "nba_game_logs.py"), "--slate", str(AT.date()), "--output", str(out / "logs.json")]
+    assert runs[1][1:] == [str(tmp_path / "shared" / "prop_lab.py"), "build", "--logs", str(out / "logs.json"),
+                           "--out", str(out)]
+    assert "prop-lab.html" in (tmp_path / "prop-lab.log").read_text()
+    monkeypatch.setattr(d.subprocess, "run", lambda args, **kw: subprocess.CompletedProcess(args, 1, "", "error: no game"))
+    with pytest.raises(RuntimeError, match="nba_game_logs.py exited 1: error: no game"):
+        d.prop_lab(AT.date())
