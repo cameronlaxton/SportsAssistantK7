@@ -1,7 +1,7 @@
 # File freshness manifest
 
-Generated at: 2026-12-18T10:45:52.103571+00:00
-Inventory ID: `6bcde24ba373a4190c4e1af5ef478c921a07f33032cd79d99fb5f1fd1f5c182a`
+Generated at: 2026-12-18T10:52:15.899686+00:00
+Inventory ID: `8092f8fc0f0f0ea655b81ef9b8f0c19112019fcc40dabe200a3e6142ddd93d57`
 
 Scope: Active KB, engine guides and code, season profiles/JSON, NBA data/schedule/changes/state and source manifests/verification notes. Excludes archives, raw captures/logs, temporary files, tests and generated inventories themselves.
 
@@ -280,9 +280,9 @@ Hashes and full metadata are in MANIFEST.json. Recheck the files actually used b
 | shared/ledger_brief.py | 2026-12-18T00:39:58.555270-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/ledger_io.py | 2026-12-18T00:02:03.754293-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/matchup_evidence.py | 2026-12-17T14:06:00.985966-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
-| shared/PROP-LAB.md | 2026-12-18T05:45:21.263337-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
+| shared/PROP-LAB.md | 2026-12-18T05:50:38.856956-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | shared/PROP-RESEARCH.md | 2026-12-18T05:30:15.159099-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
-| shared/prop_lab.py | 2026-12-18T05:44:55.361251-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
+| shared/prop_lab.py | 2026-12-18T05:51:07.262679-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/prop_research.py | 2026-12-17T14:06:00.985966-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/settle_ledger.py | 2026-12-18T05:35:29.280198-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/sim_toolkit.py | 2026-12-17T14:06:00.989299-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |

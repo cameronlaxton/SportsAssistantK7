@@ -210,7 +210,7 @@ footer p{margin:4px 0;max-width:92ch}
 </div></nav>
 <main class="wrap" id="main"></main>
 <footer>
- <p><b>Line types.</b> <b>15+</b> means at least 15 and cannot push; it equals <b>Over 14.5</b>. <b>Over 15</b> pushes at exactly 15. Pushes are counted separately, because how a push settles a combination depends on the book.</p>
+ <p><b>Line types.</b> <b>15+</b> means at least 15 and cannot push. For whole-number stats it counts the same games as <b>Over 14.5</b>; a fractional value, such as 14.8 minutes, misses 15+ but clears Over 14.5. <b>Over 15</b> pushes at exactly 15. Pushes are counted separately, because how a push settles a combination depends on the book.</p>
  <p><b>Shared games</b> are games where every leg's player played and every leg's stat was recorded. Changing a line never changes them. A did-not-play game is left out and listed, never counted as a zero; a player who played and recorded 0 stays in.</p>
  <p>Counts are “k of n” over the games shown. A historical fraction is not a forecast, and individual hit rates are never multiplied together.</p>
 </footer>
@@ -327,6 +327,15 @@ function compareStates(before, after, ids) {
   before: a.filter(x => x === 'cleared').length, after: b.filter(x => x === 'cleared').length};
 }
 const listGames = (ids, max = 8) => ids.slice(0, max).map(gLabel).join(', ') + (ids.length > max ? ` and ${ids.length - max} more` : '');
+// Games whose result changed against the original targets -> [tag class, tag text]. Push moves are
+// changes too, but they are not clears gained or lost.
+function changedOf(cv) {
+ const out = new Map();
+ if (!cv) return out;
+ for (const [ids, tag] of [[cv.gained, ['g', 'Gained']], [cv.lost, ['l', 'Lost']], [cv.to_push, ['o', 'Now a push']], [cv.from_push, ['o', 'Was a push']]])
+  for (const g of ids) out.set(g, tag);
+ return out;
+}
 function changeText(cv) {
  const parts = [cv.gained.length ? `Now clears ${listGames(cv.gained)}.` : '', cv.lost.length ? `No longer clears ${listGames(cv.lost)}.` : '',
   cv.to_push.length ? `Now a push: ${listGames(cv.to_push)}.` : '', cv.from_push.length ? `No longer a push (now missed): ${listGames(cv.from_push)}.` : ''].filter(Boolean);
@@ -553,7 +562,7 @@ function compareView(c) {
     h('p', {class: 'muted'}, `Original: ${S.orig.map(legLabel).join(' · ')}`),
     h('p', {class: 'muted'}, cmpv.gained.length || cmpv.lost.length ? `${cmpv.gained.length} gained${cmpv.gained.length ? ` (${listGames(cmpv.gained)})` : ''} · ${cmpv.lost.length} lost${cmpv.lost.length ? ` (${listGames(cmpv.lost)})` : ''}` : 'The same games cleared every leg.'),
     cmpv.to_push.length || cmpv.from_push.length ? h('p', {class: 'muted'}, changeText({...cmpv, gained: [], lost: []})) : null,
-    cmpv.gained.length || cmpv.lost.length ? h('button', {type: 'button', class: 'action', 'data-act': 'changes', 'data-f': 'changes'}, 'See changed games ', icon('arrow', 15)) : null);
+    changedOf(cmpv).size ? h('button', {type: 'button', class: 'action', 'data-act': 'changes', 'data-f': 'changes'}, 'See changed games ', icon('arrow', 15)) : null);
   } else {
    out.push(h('p', {class: 'muted', style: 'margin-top:8px'}, `Original: ${S.orig.map(legLabel).join(' · ')}`),
     h('p', {class: 'muted'}, `A player or stat changed, so the shared games changed (${oc.win.length} then, ${n} now). Games are not compared one by one.`));
@@ -589,7 +598,7 @@ function logView(c) {
  const n = c.win.length;
  if (!n) { $('#main').replaceChildren(h('div', {class: 'sectop'}, h('h2', null, 'Game log')), h('div', {class: 'empty'}, 'No shared games in this snapshot.'), exclusions(c)); return; }
  const oc = compute(S.orig), sameWin = oc.win.join() === c.win.join();
- const cv = sameWin ? compareStates(S.orig, S.legs, c.win) : {gained: [], lost: []}, changed = new Set([...cv.gained, ...cv.lost]);
+ const cv = sameWin ? compareStates(S.orig, S.legs, c.win) : null, changed = changedOf(cv);
  if (!changed.size) S.logChanged = false;
  const first = GAMES[c.win[0]].date;
  const ex = [...c.sm.excluded.map(x => ({g: x.g, t: `Excluded: ${pname(x.player)} ${REASON[x.reason] || x.reason}`})),
@@ -599,10 +608,10 @@ function logView(c) {
  const body = rows.map(r => {
   const lab = h('td', {class: 'gm'}, h('b', null, gLabel(r.g)), h('small', null, GAMES[r.g].matchup));
   if (r.t) return h('tr', {class: 'excl'}, lab, h('td', {class: 'why', colspan: S.legs.length + 1}, r.t));
-  const e = c.ev[r.g], ch = changed.has(r.g), gained = cv.gained.includes(r.g);
+  const e = c.ev[r.g], tag = changed.get(r.g);
   const res = e.result === 'cleared' ? h('span', {class: 'chip r-win'}, 'Cleared') : e.result === 'push' ? h('span', {class: 'chip r-push'}, 'Push on a leg') : h('span', {class: 'chip r-loss'}, 'Missed');
-  return h('tr', {class: ch ? 'chg' : null}, lab, S.legs.map((l, i) => h('td', {class: 'lc', 'data-l': legLabel(l)}, h('span', {class: `val v-${e.outcomes[i]}`}, `${fmt(e.values[i])} ${sym[e.outcomes[i]]}`))),
-   h('td', {class: 'res'}, res, e.missed.length === 1 && S.legs.length > 1 ? h('span', {class: 'tg o'}, `only ${legName(e.missed[0])}`) : null, ch ? h('span', {class: `tg ${gained ? 'g' : 'l'}`}, gained ? 'Gained' : 'Lost') : null));
+  return h('tr', {class: tag ? 'chg' : null}, lab, S.legs.map((l, i) => h('td', {class: 'lc', 'data-l': legLabel(l)}, h('span', {class: `val v-${e.outcomes[i]}`}, `${fmt(e.values[i])} ${sym[e.outcomes[i]]}`))),
+   h('td', {class: 'res'}, res, e.missed.length === 1 && S.legs.length > 1 ? h('span', {class: 'tg o'}, `only ${legName(e.missed[0])}`) : null, tag ? h('span', {class: `tg ${tag[0]}`}, tag[1]) : null));
  });
  $('#main').replaceChildren(
   h('div', {class: 'sectop'}, h('div', null, h('h2', null, 'Game log'), h('p', {class: 'muted'}, S.logChanged ? `${plural(changed.size, 'game')} that changed against the original targets, out of ${n}` : scopeLine(c))),

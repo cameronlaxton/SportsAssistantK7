@@ -243,6 +243,13 @@ def test_outcome_rules():
     assert pl.outcome(None, dict(type="over", value=5)) is None
 
 
+def test_n_plus_equals_the_half_point_over_only_for_whole_numbers():
+    for v in (14, 15, 16):
+        assert pl.outcome(v, pl.parse_line("15+")) == pl.outcome(v, pl.parse_line("o14.5"))
+    assert pl.outcome(14.8, pl.parse_line("15+")) == "miss"        # e.g. 14.8 minutes
+    assert pl.outcome(14.8, pl.parse_line("o14.5")) == "hit"
+
+
 def test_a_missing_stat_leaves_the_shared_sample_and_is_listed():
     rows = dict(ROWS, **{"Guard B": (9000002, [(12, 5, 3), (9, 5, 4), (14, None, 2), (11, 5, 3), (16, 4, 5), (10, 6, 4)])})
     snap = snapshot(nba_doc(rows))
@@ -517,12 +524,33 @@ def test_cli_reports_bad_input_without_writing(tmp_path, capsys):
 
 
 @pytest.mark.skipif(shutil.which("git") is None, reason="git not installed")
+def git_repo(path, ignore):
+    path.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["git", "init", "-q", str(path)], check=True, env=pl.git_env())
+    (path / ".gitignore").write_text(ignore, encoding="utf-8")
+    return path
+
+
 def test_output_inside_a_working_tree_must_be_ignored(tmp_path):
-    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
-    (tmp_path / ".gitignore").write_text("_analysis_runtime/\n", encoding="utf-8")
+    repo = git_repo(tmp_path / "repo", "_analysis_runtime/\n")
     with pytest.raises(pl.SnapshotError, match="refusing to write"):
-        pl.check_output_dir(tmp_path / "shared" / "labs")
-    pl.check_output_dir(tmp_path / "_analysis_runtime" / "prop-lab" / "x")
+        pl.check_output_dir(repo / "shared" / "labs")
+    pl.check_output_dir(repo / "_analysis_runtime" / "prop-lab" / "x")
+
+
+def test_output_guard_needs_both_files_ignored(tmp_path):
+    repo = git_repo(tmp_path / "repo", "*.json\n")          # lab.json ignored, prop-lab.html not
+    with pytest.raises(pl.SnapshotError, match="refusing to write"):
+        pl.check_output_dir(repo / "labs")
+
+
+def test_output_guard_ignores_inherited_git_location(tmp_path, monkeypatch):
+    repo = git_repo(tmp_path / "repo", "_analysis_runtime/\n")
+    other = git_repo(tmp_path / "other", "labs/\n")          # another repository that ignores labs/
+    monkeypatch.setenv("GIT_DIR", str(other / ".git"))
+    monkeypatch.setenv("GIT_WORK_TREE", str(other))
+    with pytest.raises(pl.SnapshotError, match="refusing to write"):
+        pl.check_output_dir(repo / "labs")
 
 
 def test_prop_lab_never_touches_the_ledger():

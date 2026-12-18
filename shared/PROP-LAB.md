@@ -35,8 +35,8 @@ enough) or the player id. STAT is any stat the builder wrote (`points`, `pra`, `
 `--logs` for several builder runs of one sport, and `--season` to keep only some seasons. A player
 with no games left after `--season` is left out of the lab and named in the header.
 
-The command refuses to write inside a Git working tree unless Git ignores the folder, so labs do
-not end up in commits. It never reads or writes the picks ledger and logs nothing.
+The command refuses to write inside a Git working tree unless Git ignores both files it writes
+there, so labs do not end up in commits. It never reads or writes the picks ledger and logs nothing.
 
 ## What the page shows
 
@@ -64,7 +64,9 @@ not end up in commits. It never reads or writes the picks ledger and logs nothin
   them; changing a player or stat can, and the page says so.
 - **Did not play is excluded and listed, never a zero.** NFL gaps are unconfirmed (the player may
   have been active without an event) and say so. A played game with a 0 stays in and misses.
-- **15+ is not Over 15.** 15+ equals Over 14.5 and cannot push; Over 15 pushes at exactly 15.
+- **15+ is not Over 15.** 15+ cannot push; for whole-number stats it counts the same games as
+  Over 14.5 (a fractional value, such as 14.8 minutes, misses 15+ but clears Over 14.5). Over 15
+  pushes at exactly 15.
 - **Counts, not chances.** Every number is "k of n" over the games shown. A historical fraction is
   not a forecast, hit rates are never multiplied together, and nothing is priced.
 - **Duplicates are refused.** A player with the same game twice stops the build, as do inputs from
