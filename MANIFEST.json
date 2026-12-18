@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T23:03:11.174174+00:00",
-  "inventory_id": "8020e612b34dcff37a1529800f8caf0afa705a9492baaab8e60a7728e8c62fae",
+  "generated_at": "2026-12-18T03:47:59.449068+00:00",
+  "inventory_id": "a5ac9beb6343c078f77b9c3a5631e2889e350785877e4486c074c5ae54b2a8e1",
   "timezone": "America/Indianapolis",
   "scope": "Active KB, engine guides and code, season profiles/JSON, NBA data/schedule/changes/state and source manifests/verification notes. Excludes archives, raw captures/logs, temporary files, tests and generated inventories themselves.",
   "files": [
@@ -3516,10 +3516,10 @@
     },
     {
       "path": "shared/ledger_brief.py",
-      "modified_at": "2026-12-17T18:02:50.913689-05:00",
-      "mtime_ns": 1797548570913688845,
-      "size_bytes": 30919,
-      "sha256": "fb1e6a26f627cd97c8da77ab7a552be4fb35a8f33be2bc9fb73f5d26865a2c6a",
+      "modified_at": "2026-12-17T22:47:51.508527-05:00",
+      "mtime_ns": 1797565671508527111,
+      "size_bytes": 47017,
+      "sha256": "50f0678e26a81682b361636fc9bc2ae08a98bc593f9d614902162116cedb44b0",
       "season": "N/A — reference/code",
       "content_as_of": "UNVERIFIED — not stated",
       "statistical_window": "N/A — code; runtime inputs determine window",
