@@ -6,7 +6,10 @@ Run after the data refresh. It needs no hand-made logs:
     python shared/settle_ledger.py --sport nba --through 2026-12-16 --dry-run
 
 * NBA: reads the league game logs `nba_reasoning_engine/update_nba_data.py` wrote (raw data lives
-  only where that updater runs, i.e. Cam's PC), builds player logs with `nba_game_logs.py` for
+  only where that updater runs, i.e. Cam's PC); if they are missing or end before the newest open
+  slate, uses ESPN box scores from `fetch_espn_game_logs.py` (in memory) when they go further. Each
+  settlement's `source` names which one ("nba_api league game logs ..." or "ESPN player box
+  scores ..."). Builds player logs with `nba_game_logs.py` for
   every open prop, and takes final scores for game bets from the same logs.
 * NFL: reads the newest nflverse captures under `nfl_prediction_engine/team_profiles/*/sources/`
   (`update_nfl_data.py`), builds player logs with `nfl_game_logs.py` (props should carry
@@ -53,21 +56,59 @@ def open_singles(state: dict, sport: str, through: str) -> list[dict]:
 
 # ------------------------------------------------------------------ NBA
 
-def nba_inputs(entries: list[dict]):
-    """Return (logs dict, {game_key: (away, home)}, source text, notes)."""
+def _latest_day(logs: dict) -> str:
+    return max((r["GAME_DATE"][:10] for rows in logs.values() for r in rows), default="")
+
+
+def nba_inputs(entries: list[dict], fetcher=None):
+    """Return (logs dict, {game_key: (away, home)}, source text, notes).
+
+    Uses the repo's nba_api logs. When a needed season is missing, or ends before the newest open
+    slate in that season and the ESPN box scores (fetch_espn_game_logs.py, downloaded in memory,
+    nothing overwritten) go further, those are used instead, and the source text says so."""
     sys.path.insert(0, str(NBA_ENGINE))
     import nba_game_logs as ngl  # noqa: E402
-    seasons = sorted({ngl.season_now(datetime.fromisoformat(e["slate_date"]).date()) for e in entries})
-    logs, files = {}, []
+    import fetch_espn_game_logs as espn  # noqa: E402
+    need_by_season: dict[str, str] = {}
+    for e in entries:
+        s = ngl.season_now(datetime.fromisoformat(e["slate_date"]).date())
+        need_by_season[s] = max(need_by_season.get(s, ""), e["slate_date"])
+    seasons = sorted(need_by_season)
+    logs, disk_sources = {}, {}
     for season in seasons:
         season_dir = ngl.DATA_ROOT / season
         try:
-            logs.update(ngl.load_logs(season_dir))
+            loaded = ngl.load_logs(season_dir)
         except SystemExit:          # the loader exits when the season was never downloaded
             continue
-        files += sorted(season_dir.glob("game_logs_*.json"))
+        logs.update(loaded)
+        files = sorted(season_dir.glob("game_logs_*.json"))
+        label = ngl.source_labels(season_dir, files)["source_ref"]
+        is_espn = ngl.espn_source(season_dir, files) is not None
+        for loaded_season in loaded:
+            disk_sources[loaded_season] = (label, is_espn)
+    notes, espn_boxes = [], {}
+    for season in seasons:
+        need = need_by_season[season]
+        have = _latest_day({season: logs[season]}) if logs.get(season) else ""
+        if have >= need:
+            continue
+        try:
+            rows, warnings, box = espn.fetch_logs(season, fetcher or espn.download)
+            notes += warnings
+            latest = _latest_day({season: rows})
+            if latest > have:
+                _, disk_is_espn = disk_sources.get(season, (None, False))
+                what = "local ESPN logs" if disk_is_espn else "nba_api logs"
+                notes.append(f"{what} {'missing' if not have else 'end ' + have}; slate needs {need}: "
+                             f"graded from ESPN box scores (latest game {latest})")
+                logs[season] = rows
+                espn_boxes[season] = f"{box['url'].rsplit('/', 1)[-1]} sha256 {box['sha256'][:12]}"
+        except (SystemExit, OSError) as err:   # download() exits on an HTTP error
+            notes.append(f"ESPN fallback unavailable: {err}")
     if not logs:
-        return None, {}, None, [f"no NBA game logs for {seasons} under {ngl.DATA_ROOT}; run update_nba_data.py first"]
+        return None, {}, None, notes + [f"no NBA game logs for {seasons} under {ngl.DATA_ROOT}; "
+                                        "run update_nba_data.py (PC) or fetch_espn_game_logs.py first"]
     players = sorted({e["selection"]["player"] for e in entries if e["market"] == "player_prop"})
     built = ngl.build_logs(logs, players) if players else {}
     games = {}
@@ -76,12 +117,18 @@ def nba_inputs(entries: list[dict]):
             games.setdefault(str(r["GAME_ID"]), []).append(r)
     scores = {}
     for gid, rows in games.items():
-        pts, home, away = {}, None, None
+        final_pts, sum_pts, home, away = {}, {}, None, None
         for r in rows:
             team = r["TEAM_ABBREVIATION"]
-            if not bl._finite(r.get("PTS")):
-                break
-            pts[team] = pts.get(team, 0) + r["PTS"]
+            team_score = r.get("TEAM_SCORE")
+            if team_score is not None:
+                if not bl._finite(team_score):
+                    break
+                final_pts[team] = team_score
+            else:
+                if not bl._finite(r.get("PTS")):
+                    break
+                sum_pts[team] = sum_pts.get(team, 0) + r["PTS"]
             if " vs. " in r.get("MATCHUP", ""):
                 home = team
             elif " @ " in r.get("MATCHUP", ""):
@@ -89,9 +136,16 @@ def nba_inputs(entries: list[dict]):
         else:
             if home and away:
                 day = rows[0]["GAME_DATE"][:10]
+                pts = {t: final_pts[t] if t in final_pts else sum_pts[t] for t in (away, home)}
                 scores[f"{day}:{away}@{home}"] = (pts[away], pts[home])
-    notes = [w for p in built.values() for w in p.get("warnings", [])]
-    source = f"nba_api league game logs ({', '.join(f.name for f in files)}) via update_nba_data.py"
+    notes += [w for p in built.values() for w in p.get("warnings", [])]
+    # files on disk are labelled by who wrote them (update_nba_data.py or fetch_espn_game_logs.py)
+    disk_parts = list(dict.fromkeys(
+        disk_sources[s][0] for s in seasons if s not in espn_boxes and s in disk_sources))
+    parts = disk_parts + (
+        [f"ESPN player box scores via sportsdataverse-data releases ({', '.join(espn_boxes.values())})"]
+        if espn_boxes else [])
+    source = "; ".join(parts)
     return dict(generated_at=datetime.now(timezone.utc).isoformat(), players=built), scores, source, notes
 
 

@@ -19,5 +19,6 @@ teammates) and where those numbers sit against the current line, followed by gam
 - NBA workflows: [`nba_reasoning_engine/NBA-OPERATING-GUIDE.md`](nba_reasoning_engine/NBA-OPERATING-GUIDE.md).
 
 NBA raw data is not committed; run `python update_nba_data.py` in `nba_reasoning_engine/` (free
-`nba_api`) to fetch it. Historical hit counts describe the past; nothing here is a guarantee or
+`nba_api`) to fetch it. Where nba_api is blocked (cloud sandboxes), `python fetch_espn_game_logs.py` loads game
+logs and the schedule from the sportsdataverse-data GitHub releases instead. Historical hit counts describe the past; nothing here is a guarantee or
 financial advice.
