@@ -57,17 +57,24 @@ credentials. The installer does not buy credits or configure a paid fallback.
 
 ## Schedule and semantics
 
-- K7-grading at 10:15, 11:47 and 14:47 Eastern (after the 9:00 NBA refresh has returned production to main) (off the 5-minute prediction ticks; it waits up to 25 minutes for a running prediction to release the lock). Both tasks run pythonw.exe from the same environment, so no console window appears; every git, claude, codex and Python child is started with CREATE_NO_WINDOW so none of them opens one either. All open singles through yesterday,
-  both agents. NBA requires today's post-09:00 state and logs. The worker compares local
-  results to completed ESPN games. NFL uses fresh nflverse schedule/scores and only downloads
-  season play-by-play for pending props. Requires END GAME for those props. No profile rebuild.
-  Disagreements stay open. One sport can succeed if the other fails.
+- K7-grading runs daily at 10:17, 10:47, 11:47 and 14:47 Eastern. The first run follows
+  the 09:00 NBA refresh. Grading waits up to 25 minutes for a running prediction to release
+  the worker lock. It covers open singles through yesterday for both agents. NBA requires
+  today's post-09:00 state and logs. If the release is pending, NBA logs "waiting for data"
+  and retries at the next grading tick, while NFL grading can proceed. The worker compares
+  local results to completed ESPN games. NFL uses fresh nflverse schedule and scores. It
+  downloads season play-by-play only for pending props and requires END GAME for those props.
+  Disagreements stay open.
+- Both tasks use pythonw.exe and launch their child processes without a console window.
 - K7-predictions checks the ESPN schedule every five minutes, batching due games per sport.
   NBA initial at the earlier of 16:30 or three hours before tip, final at 45 minutes.
   NFL initial four hours before kickoff, final at 90 minutes. Three attempts per stage.
   No model call for empty windows. A missed initial window becomes a final review.
   The worker rechecks the live schedule under lock and rejects changed windows or games
   within five minutes of start. Schedule and source outages can cause missed calls.
+- A prediction tick that finds the worker lock held exits successfully and tries again
+  five minutes later. A grading run that waits 25 minutes for the lock exits with an error.
+  The worker logs and skips model candidates with a missing or non-numeric line or volume.
 - The locked worker runs one batch at a time across both sports and agents, starting
   with the window that closes first. It rechecks the schedule before counting a retry.
   Long runs can still delay the next scan or miss a window.
