@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 — NBA daily data refresh
+
+- `update_nba_data.py --season 2026-27` fetched 2026-12-18T10:34:18-05:00; all 30 team data files
+  and manifests regenerated. CHANGES.md flagged no team for identity review (only games-played
+  increments for ATL, DAL, DEN, IND, PHI, POR), so no identity was revised.
+
 ## 2026-12-18 — Dashboard roadmap (docs only)
 
 - New `shared/DASHBOARD.md` (what the Picks dashboard shows) and a roadmap section in
