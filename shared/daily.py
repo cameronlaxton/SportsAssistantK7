@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 
 import bet_ledger as bl
 import settle_ledger as settle
-from ledger_io import NO_WINDOW, exclusive, git, replace_bytes, transaction
+from ledger_io import NO_WINDOW, Busy, exclusive, git, replace_bytes, transaction
 from matchup_evidence import matchup_evidence
 
 ET = ZoneInfo("America/New_York")
@@ -28,6 +28,10 @@ NBA = settle.NBA_ENGINE
 NFL = settle.NFL_ENGINE
 GAMES = "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv"
 PBP = "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_{}.csv.gz"
+
+
+class NotReady(ValueError):
+    """Input data that a later refresh will supply; not a fault of the worker."""
 
 
 def now():
@@ -102,7 +106,7 @@ def nba_ready(day):
     if (not stamp.tzinfo or stamp.astimezone(ET).date() != day or stamp > now()
             or stamp.astimezone(ET).hour < 9 or stats_season not in (season, prior)
             or not raw.is_file() or not raw.stat().st_size):
-        raise ValueError("Stale NBA release or missing logs")
+        raise NotReady("Stale NBA release or missing logs")
     audit("refresh", f"NBA {season} stats {stats_season} {stamp}")
 
 
@@ -306,7 +310,22 @@ def ask(prompt, agent="claude", *, require_search=False):
     return json.loads(result.strip().removeprefix("```json").removesuffix("```"))
 
 
+def candidate_number(candidate, key):
+    """A model-supplied number as a float. A null, missing or non-numeric one (no market for the
+    player, no usable volume) raises ValueError so the candidate is skipped, not the whole run."""
+    value = candidate.get(key)
+    if not isinstance(value, bool) and isinstance(value, (int, float, str)):
+        try:
+            number = float(value)
+        except ValueError:
+            number = None
+        if number is not None and number == number and abs(number) != float("inf"):
+            return number
+    raise ValueError(f"Candidate {candidate.get('player')} lacks a numeric {key}")
+
+
 def research(sport, candidate, day, folder, tmp):
+    line, volume = candidate_number(candidate, "line"), candidate_number(candidate, "volume")
     name = candidate["player"]
     logs = tmp / "logs.json"
     if sport == "nba":
@@ -322,9 +341,9 @@ def research(sport, candidate, day, folder, tmp):
     subprocess.run([sys.executable, *cmd, "--player", name, "--output", logs], check=True, timeout=120,
                    creationflags=NO_WINDOW)
     cmd = [sys.executable, ROOT / "shared/prop_research.py", "--logs", logs,
-           "--player", name, "--stat", candidate["stat"], "--line", str(float(candidate["line"])),
+           "--player", name, "--stat", candidate["stat"], "--line", str(line),
            "--suggested", "--volume-stat", candidate["volume_stat"], "--volume",
-           str(float(candidate["volume"])), "--volume-why", candidate["volume_why"]]
+           str(volume), "--volume-why", candidate["volume_why"]]
     return subprocess.check_output(cmd, text=True, encoding="utf8", timeout=45,
                                    creationflags=NO_WINDOW)
 
@@ -466,8 +485,9 @@ Do not issue recommendations yet."""
         for c in evidence["candidates"]:
             try:
                 results.append((c, research(sport, c, day, folder, Path(tmp))))
-            except (subprocess.SubprocessError, ValueError) as err:
-                audit("predictions", f"Skipping unsupported candidate {err}")
+            except (subprocess.SubprocessError, ValueError, KeyError, TypeError) as err:
+                audit("predictions", f"Skipping unsupported candidate {c.get('player') if isinstance(c, dict) else c}: "
+                                     f"{type(err).__name__} {err}")
     board = ask(prompt.split("First collect verified markets")[0] + """
 Use the following data. No prop recommendations without matching successful research.
 Return JSON only with entries (new singles), reviews (one per prior id for final),
@@ -485,8 +505,8 @@ Omit unavailable fields. No missing lines except moneyline. No fabricated number
     for entry in board["entries"] + [r["replacement"] for r in board["reviews"] if r["action"] == "revise"]:
         if entry["market"] == "player_prop":
             s = entry["selection"]
-            if not any(c["player"] == (s.get("log_key") or s["player"]) and c["stat"] == s["stat"]
-                       and float(c["line"]) == s["line"] for c, _ in results):
+            if not any(c["player"] == (s.get("log_key") or s.get("player")) and c["stat"] == s.get("stat")
+                       and candidate_number(c, "line") == s.get("line") for c, _ in results):
                 raise ValueError("Prop lacks matching research")
     guard()
     publish(board, games, sport, stage, day, agent)
@@ -658,6 +678,10 @@ def main():
                             else:
                                 scan(sport, day, agent, stage)  # no-op once the agent is paused
                 except Exception as err:
+                    if agent is None and isinstance(err, NotReady):
+                        # Grading before the morning data refresh finished: the next tick retries.
+                        audit("grading", f"{sport} waiting for data: {err}")
+                        continue
                     if isinstance(err, bl.SyncError):
                         audit("sync", str(err))
                     logging.exception("%s %s failed", sport, agent or "grading")
@@ -670,6 +694,16 @@ def main():
                     logging.exception("Prop Lab slate page failed")
                     audit("prop-lab", f"NBA slate {day} not built: {err}")
             return 2 if failed else 0
+    except Busy as err:
+        if err.path.name == "worker.lock":
+            # Another run (usually grading) holds the worker. A 5-minute prediction tick
+            # just yields to the next one, so this is not a failure. A grading run that
+            # outwaits the lock is a failure its next scheduled tick retries.
+            if args.job == "predictions":
+                logging.info("Worker busy; this tick yields: %s", err)
+                return 0
+        logging.exception("Worker stopped")
+        return 2
     except Exception:
         logging.exception("Worker stopped")
         return 2

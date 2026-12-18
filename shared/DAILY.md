@@ -57,8 +57,8 @@ credentials. The installer does not buy credits or configure a paid fallback.
 
 ## Schedule and semantics
 
-- K7-grading at 09:47, 11:47 and 14:47 Eastern (off the 5-minute prediction ticks; it waits up to 25 minutes for a running prediction to release the lock). Both tasks run pythonw.exe from the same environment, so no console window appears; every git, claude, codex and Python child is started with CREATE_NO_WINDOW so none of them opens one either. All open singles through yesterday,
-  both agents. NBA requires today's post-09:00 state and logs. The worker compares local
+- K7-grading at 10:17, 10:47, 11:47 and 14:47 Eastern (the NBA refresh starts at 09:00 and has taken up to 45 minutes, so the first tick waits for it; off the 5-minute prediction ticks; it waits up to 25 minutes for a running prediction to release the lock). Both tasks run pythonw.exe from the same environment, so no console window appears; every git, claude, codex and Python child is started with CREATE_NO_WINDOW so none of them opens one either. All open singles through yesterday,
+  both agents. NBA requires today's post-09:00 state and logs; until the refresh has written them the NBA part logs "waiting for data" in grading.log and exits cleanly, and the next tick retries (one sport can succeed while the other waits). The worker compares local
   results to completed ESPN games. NFL uses fresh nflverse schedule/scores and only downloads
   season play-by-play for pending props. Requires END GAME for those props. No profile rebuild.
   Disagreements stay open. One sport can succeed if the other fails.
@@ -68,6 +68,7 @@ credentials. The installer does not buy credits or configure a paid fallback.
   No model call for empty windows. A missed initial window becomes a final review.
   The worker rechecks the live schedule under lock and rejects changed windows or games
   within five minutes of start. Schedule and source outages can cause missed calls.
+- A prediction tick that finds the worker lock held (grading, or a long model call) exits 0 and tries again five minutes later; only a grading run that outwaits the lock for 25 minutes fails, and its next tick retries. A model candidate with a null or non-numeric line or volume is skipped and logged, not a failed run.
 - The locked worker runs one batch at a time across both sports and agents, starting
   with the window that closes first. It rechecks the schedule before counting a retry.
   Long runs can still delay the next scan or miss a window.

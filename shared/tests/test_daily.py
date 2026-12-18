@@ -633,3 +633,70 @@ def test_prop_lab_builds_slate_logs_then_page(monkeypatch, tmp_path):
     monkeypatch.setattr(d.subprocess, "run", lambda args, **kw: subprocess.CompletedProcess(args, 1, "", "error: no game"))
     with pytest.raises(RuntimeError, match="nba_game_logs.py exited 1: error: no game"):
         d.prop_lab(AT.date())
+
+
+@pytest.mark.parametrize("bad", [None, "", "n/a", True, float("nan"), [1]])
+def test_candidate_without_numeric_line_or_volume_is_skipped_not_fatal(bad):
+    good = dict(player="A", stat="pts", line=20.5, volume="31", volume_stat="min", volume_why="role")
+    assert (d.candidate_number(good, "line"), d.candidate_number(good, "volume")) == (20.5, 31.0)
+    for key in ("line", "volume"):
+        with pytest.raises(ValueError, match=f"numeric {key}"):
+            d.candidate_number(dict(good, **{key: bad}), key)
+    with pytest.raises(ValueError, match="numeric line"):
+        d.candidate_number({k: v for k, v in good.items() if k != "line"}, "line")
+
+
+def test_analyze_skips_candidate_with_null_line(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    monkeypatch.setattr(d, "NBA", tmp_path)
+    monkeypatch.setattr(d, "nba_ready", lambda day: None)
+    monkeypatch.setattr(d, "matchup_evidence", lambda *a: "")
+    monkeypatch.setattr(d, "guard", lambda: None)
+    monkeypatch.setattr(d, "ROOT", tmp_path)
+    for g in ("_core_kb/11-llm-operating-guide.md", "shared/PROP-RESEARCH.md",
+              "nba_reasoning_engine/NBA-OPERATING-GUIDE.md"):
+        (tmp_path / g).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / g).write_text("guide")
+    good = dict(player="Fictional Player", stat="pts", line=20.5, volume=30, volume_stat="min", volume_why="role")
+    evidence = dict(availability=["fixture"], markets=["fixture"],
+                    candidates=[dict(good, player="No Line", line=None), dict(good, player="No Volume", volume=None), good])
+    answers = iter([evidence, dict(entries=[], reviews=[], summary="fixture")])
+    monkeypatch.setattr(d, "ask", lambda *a, **k: next(answers))
+    researched = []
+    def run_tools(cmd, *a, **k):
+        researched.append(cmd[cmd.index("--player") + 1])
+        return "ok"
+    monkeypatch.setattr(d.subprocess, "run", run_tools)
+    monkeypatch.setattr(d.subprocess, "check_output", run_tools)
+    monkeypatch.setattr(d, "publish", lambda *a, **k: None)
+    d.analyze("nba", {KEY: GAME}, "initial", AT.date())
+    assert researched == ["Fictional Player"] * 2  # game logs, then prop_research; nulls never reach a tool
+
+
+def test_busy_prediction_tick_yields_quietly_but_busy_grading_fails(monkeypatch, tmp_path, caplog):
+    prediction_worker(monkeypatch, tmp_path, claude="claude.exe")
+    def busy(path, timeout=120):
+        raise d.Busy(path)
+    monkeypatch.setattr(d, "exclusive", busy)
+    with caplog.at_level("INFO"):
+        assert d.main() == 0
+    assert not [r for r in caplog.records if r.levelname == "ERROR"]
+    config = tmp_path / "config.json"
+    monkeypatch.setattr(sys, "argv", ["daily.py", "grading", str(config)])
+    assert d.main() == 2
+
+
+def test_grading_waits_quietly_for_the_nba_refresh(monkeypatch, tmp_path):
+    prediction_worker(monkeypatch, tmp_path, claude="claude.exe")
+    monkeypatch.setattr(sys, "argv", ["daily.py", "grading", str(tmp_path / "config.json")])
+    graded = []
+    def grade(sport, day):
+        graded.append(sport)
+        if sport == "nba":
+            raise d.NotReady("Stale NBA release or missing logs")
+    monkeypatch.setattr(d, "grade", grade)
+    monkeypatch.setattr(d, "prop_lab", lambda day: None)
+    assert d.main() == 0 and graded == ["nba", "nfl"]
+    assert "nba waiting for data" in (tmp_path / "grading.log").read_text()
+    monkeypatch.setattr(d, "grade", lambda sport, day: (_ for _ in ()).throw(RuntimeError("real fault")))
+    assert d.main() == 2

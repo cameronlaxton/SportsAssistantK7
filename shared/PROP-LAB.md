@@ -24,8 +24,8 @@ One bookmarked page holds the day's whole NBA slate:
 file:///C:/Users/camer/Documents/betting-kb/_analysis_runtime/prop-lab/today/prop-lab.html
 ```
 
-The grading run of `shared/daily.py` (the K7-grading task, 9:47 AM ET, after the 9:00 AM NBA
-refresh; again at 11:47 AM and 2:47 PM ET) rebuilds it from the production clone's local data once
+The grading run of `shared/daily.py` (the K7-grading task, 10:17 AM ET, after the 9:00 AM NBA
+refresh; again at 10:47 AM, 11:47 AM and 2:47 PM ET) rebuilds it from the production clone's local data once
 grading is done:
 
 ```

@@ -77,7 +77,7 @@ function Register-K7Worker([string]$job, $triggers) {
         $saved.Triggers.Count -ne @($triggers).Count) { throw "Registration verification failed for $name" }
     Get-ScheduledTaskInfo -InputObject $saved
 }
-$grades = @('9:47 AM','11:47 AM','2:47 PM' | ForEach-Object { New-ScheduledTaskTrigger -Daily -At $_ })
+$grades = @('10:17 AM','10:47 AM','11:47 AM','2:47 PM' | ForEach-Object { New-ScheduledTaskTrigger -Daily -At $_ })
 Register-K7Worker 'grading' $grades
 if ($Claude -or $Codex) {
     $scan = New-ScheduledTaskTrigger -Daily -At '12:00 AM'
