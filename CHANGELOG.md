@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-18 — Picks dashboard redesign
+
+- `shared/dashboard_template.html` rewritten as four pages (Overview, Picks by day, Ledger, Forecasts)
+  with shared filters; see `shared/DASHBOARD.md`. Picks by day shows each pick's reasoning verbatim,
+  its Factors and sources, and pre-pick player history; the Ledger carries no lines, prices, ROI or EV.
+- `shared/ledger_brief.py`: new `dashboard_data()` shape (`bets`, `agents`, `issues`, `first_day`);
+  `--history SPORT=PATH` for pre-pick game logs; `--attribute ID=AGENT` for one build. Only Claude and
+  GPT are drawn; an entry with no author is reported as a data issue. Local file paths in a grade
+  source are not shown. Unused helpers of the old page removed.
+- `shared/bet_ledger.py attribute`: credits an entry logged without an author, as an `annotate`
+  event that existing readers already fold; refuses to change an author already set.
+- Roadmap (`DASHBOARD.md`, `PROP-LAB.md`): Prop Lab paused at Phase 1.5; conditional pair relationships
+  specified as the first item when it resumes; each Next item names its question and a revisit
+  milestone; simulation scores skipped for now.
+
 ## 2026-12-18 — NBA daily data refresh
 
 - `update_nba_data.py --season 2026-27` fetched 2026-12-18T10:34:18-05:00; all 30 team data files

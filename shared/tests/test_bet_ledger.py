@@ -400,3 +400,22 @@ def test_agent_picks_need_projection_and_conditional_status():
     ml = bl.validate_single(dict(game_bet("moneyline", "team", None, "AAA"), agent="claude",
                                  projection=dict(value=3.5, method="fictional picked-team margin")))
     assert ml["projection"]["value"] == 3.5
+
+
+def test_attribute_fills_a_missing_author_and_keeps_the_grade(tmp_path):
+    run(tmp_path, "add", write_board(tmp_path, [prop()]))                 # logged without an agent
+    eid = next(iter(state(tmp_path)))
+    assert run(tmp_path, "settle", "--stat", f"{eid}=25", "--source", "fictional box score") == 0
+    before = state(tmp_path)[eid]
+    assert run(tmp_path, "attribute", "--entry", eid, "--agent", "claude", "--reason", "fictional request") == 0
+    after = state(tmp_path)[eid]
+    assert after["agent"] == "claude" and after["attribution"]["reason"] == "fictional request"
+    assert after["settlement"] == before["settlement"] and after["reason"] == before["reason"]
+    assert eid in state(tmp_path)                                         # the id is unchanged
+    ev = bl.read_events(tmp_path / "l.jsonl")[-1]
+    assert ev["event"] == "annotate" and ev["annotation"]["agent"] == "claude"   # older readers fold it too
+    n = len(bl.read_events(tmp_path / "l.jsonl"))
+    assert run(tmp_path, "attribute", "--entry", eid, "--agent", "claude", "--reason", "again") == 0
+    assert len(bl.read_events(tmp_path / "l.jsonl")) == n                 # already credited: nothing written
+    assert run(tmp_path, "attribute", "--entry", eid, "--agent", "gpt", "--reason", "x") == 2
+    assert run(tmp_path, "attribute", "--entry", "nope", "--agent", "gpt", "--reason", "x") == 2

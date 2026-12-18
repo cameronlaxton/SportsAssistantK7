@@ -139,6 +139,12 @@ its charts as inline SVG and loads no scripts from elsewhere; only the fonts are
 system fonts as the fallback. The page embeds every pick with its reasoning, so whoever can open
 the published page can read all of it. Decide who that should be before changing where it goes.
 
+Pre-pick player history on Picks by day needs the game logs: build them with `nba_game_logs.py` /
+`nfl_game_logs.py` for the ledger's prop players and pass `--history nba=LOGS.json --history
+nfl=LOGS.json`. Without it the page still renders and says the history is unavailable. Only games
+that finished before each pick's `created_at` are shown. `--attribute ID=AGENT` credits an entry
+with no author for that build only; the lasting fix is `bet_ledger.py attribute`.
+
 ## Run records
 
 Every picks run leaves a line in `runs.jsonl` beside the private ledger (committed with it), so the

@@ -1,987 +1,887 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Picks dashboard</title>
-<meta name="claude:search" content="A daily scorecard of sports picks from two agents: records and hit rates, cumulative hit rate and daily wins and losses, results by market, projection versus actual, projection error by stat, and each day's picks with their reasoning. A dark sports analytics dashboard, like a betting tracker or prediction scorecard.">
+<meta name="claude:search" content="A sports picks ledger from two agents, Claude and GPT: overall record and win rate, daily wins and losses, recent form, hit rate by market, each slate's picks with their full pregame reasoning and pre-pick player history, a clean ledger of every bet, and forecast versus actual by stat.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;
- --bg:light-dark(#eef1f5,#0b1018);--panel:light-dark(#ffffff,#121926);--panel2:light-dark(#f3f5f8,#19212f);
- --line:light-dark(#e1e5eb,#232d3d);--grid:light-dark(#edf0f4,#1d2635);--axis:light-dark(#b8c0cc,#3e4a5d);
- --ink:light-dark(#0d1320,#e8edf5);--t2:light-dark(#525d70,#9ba7ba);--t3:light-dark(#687387,#7f8ba0);
- --band:#070b12;--band-line:#1b2433;
- --a-claude:light-dark(#257de0,#338ced);--a-gpt:light-dark(#f47230,#e76624);
- --a-unattributed:light-dark(#8a93a3,#7d889b);--a-other:light-dark(#8a93a3,#7d889b);
- --win:light-dark(#08783a,#45d07c);--loss:light-dark(#c71d44,#ff6f88);--warn:light-dark(#8f5f00,#f2c14e);
- --focus:light-dark(#1f6fd1,#6cb6ff);--sel:light-dark(#0d1320,#e8edf5);--sel-ink:light-dark(#ffffff,#0b1018);
- --ff:"Red Hat Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--fd:"Red Hat Display","Red Hat Text",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root{color-scheme:light dark}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--ff);overflow-x:clip;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1312px;margin:0 auto;padding-inline:clamp(16px,3vw,32px)}
-button,select{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-.scroll{overflow-x:auto}
-
-/* Header band: dark in both themes */
-header.top{color-scheme:dark;background:var(--band);color:var(--ink);border-bottom:1px solid var(--band-line);padding:28px 0 24px}
-.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 32px}
-h1{font:800 clamp(32px,4vw,46px)/1.05 var(--fd);letter-spacing:-.015em;margin:0 0 8px}
-.sub{margin:0;color:var(--t2);font-size:15px;max-width:62ch}
-.stamp{font-size:14px;color:var(--t2);display:grid;gap:2px}
-.stamp b{color:var(--ink);font-weight:600}
-[hidden]{display:none!important}
-.openlink{all:unset;justify-self:start;cursor:pointer;color:var(--ink);font-size:14px;font-weight:600;text-decoration:underline;text-decoration-color:var(--t3);text-underline-offset:3px;border-radius:4px}
-.openlink:hover{text-decoration-color:currentColor}
-.openlink:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-.openlink:disabled{cursor:default;text-decoration:none;color:var(--t2);font-weight:400}
-.perfempty{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
-.perfempty p{margin:0;color:var(--t2);font-size:15px;max-width:70ch}
-.perfempty .more{margin-top:0}
-#recent .empty,#acc .empty,#fac .empty{min-height:88px}
-footer .build{color:var(--t3);font-size:13px;font-variant-numeric:tabular-nums}
-.kpis{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.tile{all:unset;box-sizing:border-box;container-type:inline-size;flex:1 1 170px;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px 12px;display:grid;gap:10px;align-content:start;transition:opacity .15s,border-color .15s}
-.tile.all{flex-basis:100%}
-@media(min-width:900px){.tile.all{flex-basis:170px}}
-@media(max-width:899px){
- .tile.all{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:20px;align-items:center}
- .tile.all>:not(.ts){grid-column:1}
- .tile.all .ts{grid-column:2;grid-row:1/span 3;border-top:0;padding-top:0;border-left:1px solid var(--line);padding-left:18px}}
-@media(max-width:520px){
- .tile.all{grid-template-columns:minmax(0,1fr)}
- .tile.all .ts{grid-column:1;grid-row:auto;border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:10px}}
-@container (max-width:210px){.spark{display:none}.rt span{font-size:13px}}
-@container (max-width:190px){.tm{flex-direction:column;align-items:flex-start;gap:6px}.tm .rt{text-align:left;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}}
-.tile:hover{border-color:var(--axis)}
-.tile:not(.all)[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.tile:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-.tile.dim{opacity:.5}
-.th{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--t2);min-height:32px}
-.th .spark{margin-left:auto}
-.key{display:inline-block;width:10px;height:10px;border-radius:3px;flex:none}
-.th>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tm{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.big{font:700 clamp(30px,3vw,36px)/1 var(--fd);letter-spacing:-.01em;white-space:nowrap}
-.rt{text-align:right;display:grid}
-.rt b{font:700 20px/1.1 var(--fd)}.rt span{font-size:13px;color:var(--t2)}
-.meter{position:relative;height:6px;border-radius:99px;background:var(--panel2)}
-.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
-.meter u{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--t3);border-radius:1px}
-.ts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;border-top:1px solid var(--line);padding-top:10px}
-.ts dt{font-size:13px;color:var(--t2);white-space:nowrap}.ts dd{margin:0;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ts dd small{display:block;font-size:13px;font-weight:400;color:var(--t2)}
-
-/* Sticky bar */
-nav.bar{background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line);z-index:20}
-@media(min-width:700px) and (min-height:560px){nav.bar{position:sticky;top:0;backdrop-filter:blur(10px)}}
-.barin{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding-block:8px}
-.links{display:flex;gap:2px;white-space:nowrap}
-.links a{flex:none;color:var(--t2);text-decoration:none;font-size:14px;font-weight:500;padding:9px 10px;border-radius:8px}
-.links a:hover{color:var(--ink);background:var(--panel2)}
-.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:3px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
-.seg button{background:transparent;border:0;border-radius:9px;padding:6px 12px;min-height:36px;cursor:pointer;color:var(--t2);font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px}
-.seg button:hover{color:var(--ink)}
-.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--sel);color:var(--sel-ink);font-weight:600}
-.seg button .n{font-size:13px;opacity:.75;font-variant-numeric:tabular-nums}
-
-/* Sections */
-section{margin-top:36px}
-.sh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:14px}
-h2{font:700 24px/1.2 var(--fd);margin:0;letter-spacing:-.005em}
-.note{color:var(--t2);font-size:14px;margin:0}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 1px 2px light-dark(rgb(16 24 40/.05),transparent),0 6px 16px light-dark(rgb(16 24 40/.035),transparent)}
-.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
-.ch h3{font:700 17px/1.3 var(--fd);margin:0}
-.ch p{margin:2px 0 0;font-size:13px;color:var(--t2)}
-.tv{flex:none;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--t2);font-size:13px;font-weight:500;padding:4px 10px;min-height:34px;cursor:pointer}
-.tv:hover{color:var(--ink);border-color:var(--axis)}
-.tv[aria-pressed=true]{background:var(--sel);color:var(--sel-ink);border-color:var(--sel)}
-.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.tabsm{display:none;margin-bottom:12px}
-@media(max-width:899px){.charts{grid-template-columns:minmax(0,1fr)}.tabsm{display:inline-flex}.charts .chart:not(.on){display:none}}
-.plot{position:relative;min-height:240px}
-.empty{display:grid;place-items:center;min-height:240px;color:var(--t2);font-size:14px;text-align:center;padding:16px;background:var(--panel2);border-radius:10px;text-wrap:balance}
-.lg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13px;color:var(--t2)}
-.lg span{display:inline-flex;align-items:center;gap:7px}
-.lg i{display:inline-block;width:16px;height:3px;border-radius:2px}.lg i.sq{width:10px;height:10px;border-radius:3px}
-.lg i.fd{background:transparent!important;border:1.5px solid currentColor;position:relative}
-.lg i.fd::after{content:"";position:absolute;inset:0;background:currentColor;opacity:.22}
-.lg i.ring{width:10px;height:10px;border-radius:50%}
-.lg i.dash{height:0;border-top:2px dashed var(--t3);border-radius:0}
-
-/* SVG charts */
-.viz{display:block;overflow:visible;font:13px var(--ff);font-variant-numeric:tabular-nums;touch-action:pan-y}
-.viz .grid{stroke:var(--grid);stroke-width:1}
-.viz .base{stroke:var(--axis);stroke-width:1}
-.viz .ref{stroke:var(--t3);stroke-width:1.5;stroke-dasharray:6 4;fill:none}
-.viz .tick{fill:var(--t2);font-size:13px}
-.viz .cap{fill:var(--t3);font-size:13px}
-.viz .ln{fill:none;stroke-width:2.25;stroke-linejoin:round;stroke-linecap:round}
-.viz .dot{stroke:var(--panel);stroke-width:2}
-.viz .cross{stroke:var(--t3);stroke-width:1}
-.viz .lo{fill-opacity:.22;stroke-width:1.5}
-.viz .endv{fill:var(--ink);font:700 15px var(--fd)}
-.viz .ends{fill:var(--t2);font-size:13px}
-.viz .bv{fill:var(--ink);font-weight:600}.viz .bn{fill:var(--t2)}
-.viz .hit{fill:transparent;cursor:pointer;outline:none}
-.viz .hot{opacity:.12;fill:var(--ink)}
-.viz:focus-visible,.viz .hit:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:6px}
-.tip{position:fixed;z-index:60;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 10px 30px light-dark(rgb(16 24 40/.16),rgb(0 0 0/.5));font-size:13px;max-width:min(320px,calc(100vw - 24px));display:grid;gap:6px}
-.tip[hidden]{display:none}
-.tip .tt{font-weight:600;color:var(--t2)}
-.tip .tr{display:grid;grid-template-columns:16px auto minmax(0,1fr);gap:8px;align-items:baseline}
-.tip .tr i{height:3px;width:16px;border-radius:2px;align-self:center}
-.tip .tr b{font:700 15px var(--fd)}.tip .tr span{color:var(--t2)}
-.tip .tf{color:var(--t3)}
-
-/* Tables */
-table{border-collapse:collapse;width:100%;font-size:14px}
-th{font-size:13px;color:var(--t2);font-weight:500;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
-tr:last-child td{border-bottom:0}
-.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-tr.go{cursor:pointer}tr.go:hover td{background:var(--panel2)}
-td .sm{display:block;font-size:13px;color:var(--t2)}
-td.nw{white-space:nowrap}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
-.chip{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border-radius:99px;padding:2px 10px;line-height:1.5;white-space:nowrap}
-.chip::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:currentColor}
-.r-win{color:var(--win);background:color-mix(in srgb,var(--win) 14%,transparent)}
-.r-loss{color:var(--loss);background:color-mix(in srgb,var(--loss) 13%,transparent)}
-.r-open,.r-push,.r-void{color:var(--t2);background:var(--panel2)}
-.more{margin-top:10px;background:transparent;border:1px solid var(--line);border-radius:9px;padding:6px 14px;min-height:38px;cursor:pointer;color:var(--t2);font-size:14px;font-weight:500}
-.more:hover{color:var(--ink);border-color:var(--axis)}
-.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
-@media(max-width:1099px){.two{grid-template-columns:minmax(0,1fr)}}
-.mini{display:inline-flex;align-items:center;gap:8px}
-.mini .meter{flex:none;width:72px}
-tr.grp td{padding:14px 10px 6px;font-size:14px;color:var(--t2);border-bottom:1px solid var(--line)}
-tr.grp:first-child td{padding-top:4px}
-tr.grp b{color:var(--ink);font-weight:700}
-.acct td:first-child{padding-left:26px}.acct tr.grp td{padding-left:10px}
-@media(max-width:600px){.acct td:first-child{padding-left:7.5em}.stack tr.grp{display:block}.stack tr.grp td{padding-inline-start:0}.stack tr.grp td::before{content:none}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack tr:last-child{border-bottom:0}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--t2);font-size:13px}.stack td:empty{display:none}}
-
-/* Picks by day: a compact day strip above one table, reasoning opens under its row */
-.dayrow{display:flex;align-items:center;gap:8px;margin-bottom:12px}
-.days{display:flex;gap:2px;overflow-x:auto;scroll-snap-type:x proximity;padding:3px;flex:1;scrollbar-width:none;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
-.days::-webkit-scrollbar{display:none}
-.days button{flex:none;scroll-snap-align:start;background:transparent;border:0;border-radius:9px;padding:5px 12px;min-height:36px;cursor:pointer;display:inline-flex;align-items:baseline;gap:8px;color:var(--t2);font-size:14px;white-space:nowrap}
-.days button b{font-weight:600;color:var(--ink)}.days button span{font-size:13px;font-variant-numeric:tabular-nums}
-.days button:hover{background:var(--panel)}
-.days button[aria-pressed=true]{background:var(--sel);color:var(--sel-ink)}
-.days button[aria-pressed=true] b{color:inherit}.days button[aria-pressed=true] span{opacity:.8}
-.nav2{flex:none;width:36px;height:36px;background:var(--panel);border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:18px;color:var(--t2)}
-.nav2:disabled{opacity:.35;cursor:default}
-.older{flex:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 10px;min-height:36px;font-size:14px;cursor:pointer}
-.ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:12px}
-.dsum{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;font-size:14px;color:var(--t2);margin:0 0 12px}
-.dsum b{color:var(--ink)}
-details.runs{font-size:14px;color:var(--t2);background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:8px 14px;margin:0 0 12px}
-details.runs ul{margin:6px 0 4px;padding-left:20px}details.runs li{margin:3px 0}
-summary{cursor:pointer;color:var(--t2);font-size:14px;min-height:32px;display:flex;align-items:center;gap:8px;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s;flex:none;margin-right:2px}
-details[open]>summary::before{transform:rotate(45deg)}
-summary .bad{color:var(--loss);font-weight:600}
-.nopicks{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--t2);font-size:15px}
-.ptab{font-size:14px}
-.ptab th{padding:6px 10px}.ptab th.bar{width:150px}
-.ptab td{vertical-align:middle;padding:9px 10px;border-bottom:1px solid var(--line)}
-.ptab tr.grp td{padding:16px 10px 5px;border-bottom:1px solid var(--line);font-size:13px;color:var(--t2)}
-.ptab tr.grp b{color:var(--ink);font-size:14px;margin-right:8px}
-.ptab tr.p{cursor:pointer;scroll-margin:96px}
-.ptab tr.p:hover td,.ptab tr.p.open td{background:var(--panel2)}
-.ptab tr.p.flash td{background:color-mix(in srgb,var(--focus) 18%,transparent)}
-.ptab tr.p:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
-.ptab td.tw{width:34px;padding-inline-end:0}
-.tw button{all:unset;cursor:pointer;display:grid;place-items:center;width:28px;height:28px;border-radius:7px;color:var(--t2)}
-.tw button:focus-visible{outline:2px solid var(--focus)}
-.tw button::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
-.tw button[aria-expanded=true]::before{transform:rotate(45deg)}
-.pk b{font-weight:600;font-size:15px;margin-right:8px}
-.pk .sm{display:block;font-size:13px;color:var(--t2);margin-top:1px}
-.pk .tag{margin-left:2px;display:inline-block}
-.mf{display:none}
-.tag{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:0 7px;color:var(--t2);line-height:1.6;white-space:nowrap}
-.tag.cond,.tag.watchlist{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
-.cush{display:flex;align-items:center;gap:8px}
-.cush .track{flex:1;min-width:64px}
-.cush em{font-style:normal;font-size:13px;color:var(--t2);min-width:3.6em;text-align:right;font-variant-numeric:tabular-nums}
-.track{position:relative;height:16px;background:var(--panel2);border-radius:5px}
-tr.p:hover .track,tr.p.open .track{background:var(--panel)}
-.track .mid{position:absolute;left:50%;top:2px;bottom:2px;width:2px;margin-left:-1px;background:var(--t3);border-radius:1px}
-.track .fill{position:absolute;top:5px;bottom:5px;border-radius:3px}
-.track .act{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid var(--panel)}
-.act.up{background:var(--win)}.act.dn{background:var(--loss)}.act.eq{background:var(--t3)}
-.ptab tr.pd td{padding:4px 10px 16px 44px;background:var(--panel2);border-bottom:1px solid var(--line)}
-.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 32px;font-size:14px;line-height:1.5}
-.why h5{margin:0 0 2px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--t2)}
-.why p{margin:0}
-.pk .only{display:block;margin-top:5px;font-size:13px;line-height:1.4;background:color-mix(in srgb,var(--warn) 9%,transparent);border:1px solid color-mix(in srgb,var(--warn) 28%,transparent);border-radius:8px;padding:4px 8px;max-width:70ch}
-.pk .only b{color:var(--warn);margin-right:6px;font-weight:600;font-size:13px}
-.why dl{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;font-size:13px;margin:0;color:var(--t2)}
-.why dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
-.muted{color:var(--t2);font-size:14px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.dsum .tv{min-height:32px}
-@media(max-width:700px){
- .ptab thead{display:none}
- .ptab tr.p{display:grid;grid-template-columns:34px minmax(0,1fr) auto;grid-template-areas:"tw pk rs" ". ft ft" ". br br";gap:3px 8px;padding:10px 0;border-bottom:1px solid var(--line)}
- .ptab tr.p td{display:block;border:0;padding:0;background:transparent!important}
- .ptab tr.p td.tw{grid-area:tw;padding:0;width:auto}.ptab tr.p td.pk{grid-area:pk}.ptab tr.p td.rs{grid-area:rs;align-self:start}
- .ptab tr.p td.nm,.ptab tr.p td.none{display:none}.ptab tr.p td.br{grid-area:br}
- .mf{display:block;grid-area:ft;font-size:13px;color:var(--t2);margin-top:2px}.mf b{font-weight:600;color:var(--ink);margin:0}
- .ptab tr.grp,.ptab tr.pd{display:block}
- .ptab tr.grp td,.ptab tr.pd td{display:block;padding-inline:0}
- .ptab tr.pd td{padding:2px 12px 14px 12px}
+body{margin:0;background:light-dark(#f5f5ef,#151a17)}
+button:not(:disabled),select:not(:disabled),summary{cursor:pointer}
+#picks{
+  --canvas:light-dark(#f5f5ef,#151a17);--paper:light-dark(#fffefa,#1d2520);
+  --wells:light-dark(#eeefe7,#242e27);--line:light-dark(#dce1d7,#344036);
+  --ink:light-dark(#1c261f,#edf3e9);--muted:light-dark(#566457,#b0bfb0);
+  --forest:#13271f;--accent:#d5f190;--yes:light-dark(#327452,#8ac695);
+  --no:light-dark(#a44e35,#eda28a);--yes-bg:light-dark(#e6f2e9,#2a4434);
+  --no-bg:light-dark(#f8eae3,#49302a);--gold:light-dark(#785b1f,#e3c783);
+  --gold-bg:light-dark(#f6eed6,#413821);--focus:light-dark(#276d4a,#c4ec8e);
+  --display:Manrope,'Segoe UI',sans-serif;
+  min-height:100vh;background:var(--canvas);color:var(--ink);
+  font:14px/1.45 'DM Sans','Segoe UI',sans-serif;text-align:left;
 }
-footer{color:var(--t2);font-size:14px;margin-top:44px;padding:24px 0 48px;border-top:1px solid var(--line)}
-footer p{margin:0 0 8px;max-width:90ch}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media(max-width:600px){header.top{padding-top:22px}.stamp{text-align:left}.ts dd{font-size:14px}}
+#picks *,#picks *::before,#picks *::after{box-sizing:border-box}
+[hidden]{display:none!important}
+h1,h2,h3,p,dl,dd{margin:0}
+button,select{font:inherit}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.shell{max-width:1150px;margin-inline:auto;padding-inline:clamp(12px,3vw,30px)}
+.mast{background:var(--forest);color:#f3f8ee;--focus:var(--accent)}
+.identity{display:flex;align-items:center;gap:10px;min-height:59px;flex-wrap:wrap}
+.brand{font:800 16px var(--display);letter-spacing:-.035em}
+.mark{width:27px;height:27px;border:1px solid #5c715f;border-radius:7px;display:grid;place-items:center;color:var(--accent);font:800 16px var(--display)}
+.sample{color:#c8d9c7;font:600 11px/1.35 var(--display);padding:4px 7px;border:1px solid #466052;border-radius:5px;margin-left:3px}
+.stamp{margin-left:auto;color:#b8ccb9;font-size:12px;font-weight:600}
+.navigation{display:flex;gap:24px;border-top:1px solid #33483c;overflow-x:auto;scrollbar-width:none}
+.navigation button{border:0;background:transparent;padding:12px 1px;color:#b8ccb9;font-weight:650;position:relative;min-height:43px;white-space:nowrap}
+.navigation button[aria-current="page"]{color:#f1ffe5}
+.navigation button[aria-current="page"]::after{content:"";height:3px;position:absolute;bottom:0;inset-inline:0;background:var(--accent)}
+.workspace{padding-block:24px 28px}
+.page-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:15px 22px;margin-bottom:20px}
+h1{font:800 clamp(31px,5vw,52px)/1.04 var(--display);letter-spacing:-.065em}
+.period{margin-top:6px;color:var(--muted);font-size:13px;font-weight:550}
+.filters,.ledger-controls{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+select,.control{border:1px solid var(--line);border-radius:7px;min-height:37px;background:var(--paper);color:var(--ink);padding:6px 10px;font-weight:650;font-size:13px}
+.control:hover:not(:disabled),select:hover{border-color:var(--muted)}
+.control:disabled{opacity:.45}
+.issues{background:var(--gold-bg);color:var(--gold);border-radius:9px;padding:10px 13px;margin-bottom:15px;font-weight:600;font-size:13px;overflow-wrap:anywhere}
+.metrics{display:grid;grid-template-columns:1.45fr repeat(3,1fr);border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--paper);margin-bottom:6px}
+.metric{padding:13px 15px;min-width:0;border-left:1px solid var(--line)}
+.metric:first-child{border-left:0}
+.metric.primary{background:var(--yes-bg)}
+.metric dt{font-size:12px;font-weight:700;color:var(--muted)}
+.metric dd{font:800 clamp(24px,3.8vw,37px)/1.13 var(--display);letter-spacing:-.06em;font-variant-numeric:tabular-nums;margin-top:4px}
+.metric small{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.counts{color:var(--muted);font-size:12px;margin:0 2px 15px}
+.split{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(190px,1fr);gap:14px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:11px;min-width:0}
+.panel-in{padding:15px}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:5px 12px}
+h2{font:800 17px/1.25 var(--display);letter-spacing:-.025em}
+.note{color:var(--muted);font-size:12px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.key{width:8px;height:8px;border-radius:2px;background:var(--yes)}
+.key.loss{background:var(--no)}
+.chart{--plot-height:214px;position:relative;margin:9px 0 0;padding-left:24px;min-height:calc(var(--plot-height) + 24px)}
+.guide{position:absolute;left:24px;right:0;top:calc(var(--plot-height)*var(--plot-fraction));height:1px;background:var(--line);pointer-events:none}
+.guide.zero{background:var(--muted);opacity:.65}
+.guide span{position:absolute;right:calc(100% + 6px);top:-8px;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.days{display:grid;grid-template-columns:repeat(var(--days),minmax(0,1fr));height:var(--plot-height);position:relative;z-index:1}
+.day{position:relative;min-width:0;border:0;border-radius:5px 5px 0 0;background:transparent;padding:0;color:var(--muted);cursor:inherit}
+.day:hover:not(:disabled),.day[aria-pressed="true"]{background:color-mix(in srgb,var(--yes) 11%,transparent)}
+.day:focus-visible{outline-offset:0}
+.day small{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);font-size:10px;white-space:nowrap}
+.day[aria-pressed="true"] small{font-weight:800;color:var(--ink)}
+.bar-win,.bar-loss{position:absolute;left:50%;transform:translateX(-50%);height:var(--height);width:66%;max-width:34px}
+.bar-win{bottom:50%;background:var(--yes);border-radius:3px 3px 0 0}
+.bar-loss{top:50%;background:var(--no);border-radius:0 0 3px 3px}
+.bar-empty{display:block;position:absolute;left:50%;top:50%;width:4px;height:4px;transform:translate(-50%,-50%);border-radius:50%;background:var(--muted)}
+.day-detail{border-top:1px solid var(--line);margin-top:6px;padding-top:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.day-detail strong{display:block;font-weight:800}
+.day-detail .control{background:var(--wells)}
+.breakdown{display:grid;gap:14px;margin-top:14px}
+.agent-entry + .agent-entry{border-top:1px solid var(--line);padding-top:13px}
+.entry-title,.entry-meta{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.entry-title{font-weight:750}
+.entry-title strong{font:800 20px var(--display);letter-spacing:-.04em}
+.entry-meta{color:var(--muted);font-size:12px}
+.meter{display:flex;height:6px;gap:2px;background:var(--wells);border-radius:5px;overflow:hidden;margin:7px 0 5px}
+.meter i:first-child{background:var(--yes)}.meter i:nth-child(2){background:var(--no)}
+.recent-form{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}
+.recent-form table{font-size:12px;margin-top:6px}
+.recent-form th,.recent-form td{padding:5px 4px;text-align:right;white-space:nowrap}
+.recent-form th{background:none;letter-spacing:0}
+.recent-form :is(th,td):first-child{padding-left:0;text-align:left}
+.recent-form :is(th,td):last-child{padding-right:0}
+.recent-form small{display:block;font-size:10px}
+.recent-form p.note{margin-top:6px}
+.markets{margin-top:14px}
+.market-row{display:grid;grid-template-columns:minmax(86px,1fr) minmax(65px,1.8fr) 44px minmax(57px,.8fr);align-items:center;gap:7px 13px;padding-block:8px}
+.market-row + .market-row{border-top:1px solid var(--line)}
+.market-row:first-child{margin-top:5px}
+.market-row b,.market-row .note{text-align:right;font-variant-numeric:tabular-nums}
+.market-row .meter{margin:0}
+.market-row .meter i{border-radius:5px}
+.table-head,.pagination{display:flex;justify-content:space-between;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:12px 14px}
+.pagination{border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;background:var(--wells);font-size:11px;letter-spacing:.035em;color:var(--muted)}
+th,td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:middle}
+td small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+td:first-child,th:first-child{white-space:nowrap}
+.ledger-table td:last-child,.ledger-table th:last-child{text-align:right}
+.ledger-table tr:hover td{background:color-mix(in srgb,var(--wells) 55%,var(--paper))}
+.ledger-table b{font-weight:750}
+.mobile{display:none}
+.status{display:inline-flex;align-items:center;border-radius:6px;background:var(--wells);color:var(--muted);font-size:12px;padding:3px 7px;font-weight:750;white-space:nowrap}
+.status.win{color:var(--yes);background:var(--yes-bg)}.status.loss{color:var(--no);background:var(--no-bg)}
+.status.pending{color:var(--gold);background:var(--gold-bg)}
+.date-chip{color:var(--yes);background:var(--yes-bg)}
+.empty{padding:21px;color:var(--muted);text-align:center}
+.forecast{border-top:1px solid var(--line)}
+.forecast .plot-cell{width:48%;padding-inline:18px}
+.forecast .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.axis{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;position:relative;min-height:16px}
+.axis span{position:absolute;transform:translateX(-50%)}
+.range-track{height:19px;position:relative;background:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px 25%)}
+.connector,.estimate,.actual{position:absolute;top:50%;transform:translate(-50%,-50%)}
+.connector{height:2px;background:var(--muted);transform:translateY(-50%)}
+.estimate,.actual{width:10px;height:10px;border-radius:50%;display:inline-block}
+.estimate{background:var(--paper);border:2px solid var(--ink);z-index:1}
+.actual{background:var(--yes);z-index:2}
+.range-track .estimate{width:13px;height:13px}
+.legend :is(.estimate,.actual){position:static;transform:none}
+.forecast-foot{padding:11px 14px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:9px 14px;flex-wrap:wrap}
+.forecast td:first-child{white-space:normal}
+.metrics.forecast-metrics{grid-template-columns:repeat(3,1fr);margin-bottom:15px}
+.slate-head{padding:13px 15px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 15px;margin-bottom:11px}
+.slate-head .note{margin-top:3px}
+.pick-list{display:grid;gap:8px}
+.pick-card summary{list-style:none;display:grid;grid-template-columns:15px minmax(0,1fr) minmax(46px,auto) minmax(62px,auto);gap:10px;align-items:center;padding:11px 14px;min-height:54px;border-radius:10px;cursor:inherit}
+.pick-card summary::-webkit-details-marker{display:none}
+.pick-card summary:hover{background:var(--wells)}
+.pick-card[open] summary{background:var(--wells);border-radius:10px 10px 0 0}
+.pick-card summary strong{display:block;font:800 15px var(--display);letter-spacing:-.02em}
+.pick-card summary .status{justify-self:end}
+.pick-card summary .note{display:block}
+.only{display:block;margin-top:5px;font-size:12px;line-height:1.4;color:var(--gold);background:var(--gold-bg);border-radius:6px;padding:4px 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.only b{margin-right:5px}
+.tag{display:inline-block;font-size:11px;font-weight:700;color:var(--gold);margin-left:6px;vertical-align:1px}
+.arrow{width:7px;height:7px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin-left:2px}
+.pick-card[open] .arrow{transform:rotate(45deg) translate(-2px,-2px)}
+.pick-body{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.pick-body.no-evidence{grid-template-columns:minmax(0,1fr)}
+.pick-evidence,.pick-notes{padding:13px 14px;min-width:0}
+.pick-evidence{border-right:1px solid var(--line)}
+.pick-body.no-evidence .pick-evidence{border-right:0;border-bottom:1px solid var(--line)}
+.pick-notes{display:grid;align-content:start;gap:10px;color:var(--muted)}
+.pick-notes h3{color:var(--ink);font-size:13px;font-weight:800;margin-bottom:2px}
+.pick-notes p{font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.pick-values{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:11px;color:var(--muted);font-size:12px}
+.pick-values > div{display:flex;align-items:baseline;gap:5px}
+.pick-values dd{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+.pick-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:7px}
+.pick-stats div{background:var(--wells);border-radius:6px;padding:6px;min-width:0}
+.pick-stats dt{font-size:11px;font-weight:700;color:var(--muted)}
+.pick-stats dd{font:800 19px/1.15 var(--display);letter-spacing:-.03em;margin-top:2px}
+.pick-stats small{font-size:10px;color:var(--muted)}
+.form-plot{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:9px;text-align:center}
+.form-game{min-width:0;font-size:11px;color:var(--muted)}
+.form-track{height:48px;display:flex;align-items:end;justify-content:center;border-bottom:1px solid var(--line);position:relative}
+.form-bar{background:var(--yes);width:58%;max-width:36px;border-radius:3px 3px 0 0}
+.form-line{position:absolute;left:0;right:0;border-top:1.5px dashed var(--muted);pointer-events:none}
+.form-game b{display:block;color:var(--ink);font-variant-numeric:tabular-nums}
+.form-game > span:not(.form-track){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.unavailable{margin-top:9px;background:var(--wells);border-radius:7px;padding:9px 10px;color:var(--muted);font-size:12px}
+.unavailable b{color:var(--ink)}
+.source{margin-top:9px;color:var(--muted);font-size:11px;line-height:1.45;overflow-wrap:anywhere}
+.legs{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.legs li{display:flex;justify-content:space-between;gap:8px;align-items:center;background:var(--wells);border-radius:7px;padding:7px 9px}
+.legs small{display:block;color:var(--muted);font-size:11px}
+.factors ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:5px;font-size:12.5px;line-height:1.45}
+.factor-list li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;align-items:start;color:var(--ink)}
+.factor-list small,.source-list small{display:block;color:var(--muted);font-size:11px}
+.dir{font-size:11px;font-weight:750;border-radius:5px;padding:1px 6px;text-align:center;background:var(--wells);color:var(--muted)}
+.dir.toward{color:var(--yes);background:var(--yes-bg)}.dir.against{color:var(--no);background:var(--no-bg)}
+.source-list li{color:var(--ink);overflow-wrap:anywhere;padding-left:9px;border-left:2px solid var(--line)}
+.factors p{font-size:12.5px}
+.record{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:12px;border-top:1px solid var(--line);padding-top:9px}
+.record dt{font-weight:700}
+.record dd{color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.pick-link{padding:0;text-align:left;border:0;background:none;color:var(--ink);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.pick-link:hover{text-decoration-color:currentColor}
+footer{border-top:1px solid var(--line);padding-block:16px 30px;color:var(--muted);font-size:12px;display:grid;gap:5px}
+@media(max-width:720px){.split{grid-template-columns:minmax(0,1fr)}.chart{--plot-height:160px}.breakdown{grid-template-columns:repeat(2,minmax(0,1fr))}.agent-entry + .agent-entry{border:0;padding:0}}
+@media(max-width:550px){.ledger-table .matchup{display:none}.ledger-table .mobile{display:block}.day.long small{display:none}th,td{padding-inline:8px}.forecast .plot-cell{width:31%;padding-inline:9px}}
+@media(max-width:590px){.pick-body{grid-template-columns:minmax(0,1fr)}.pick-evidence{border-right:0;border-bottom:1px solid var(--line)}.market-row{grid-template-columns:minmax(66px,1.1fr) minmax(31px,.8fr) 34px minmax(51px,.7fr);gap:5px;font-size:12px}.market-row .note{font-size:10px}}
+@media(max-width:420px){.filters{display:grid;grid-template-columns:1.1fr 1fr 1.05fr;width:100%;gap:5px}.filters select{min-width:0;width:100%;padding-inline:5px;font-size:12px}.ledger-table :is(.date,.agent){display:none}.ledger-table .mobile-extra{display:inline}.metrics .metric{padding:9px 8px}.metric dd{font-size:23px}.metric small{font-size:10px}.panel-in{padding:12px}.forecast .plot-cell{width:27%}.axis span:nth-child(even){display:none}.navigation{gap:12px}.navigation button{font-size:12px}.pick-card summary{gap:6px;padding-inline:9px}.pick-card summary strong{font-size:13px}.stamp{margin-left:0;width:100%;padding-bottom:8px}}
+@media(min-width:421px){.mobile-extra{display:none}}
+@media(pointer:coarse){select,.control{min-height:43px}}
 </style></head><body>
-<header class="top"><div class="wrap">
- <div class="hd">
-  <div><h1>Picks scorecard</h1>
-   <p class="sub">Every pick both agents logged, graded against the line. Results describe the past; they are not probabilities. Odds appear only as logged with a pick; the page computes no edges, EV or stake sizes.</p></div>
-  <div class="stamp"><span>Updated <b id="gen"></b></span><span id="cutoff"></span><button type="button" class="openlink" id="openline" data-f="openline"></button></div>
- </div>
- <div class="kpis" id="kpis" aria-label="Records by agent"></div>
-</div></header>
-<nav class="bar" aria-label="Sections and agent filter"><div class="wrap barin">
- <div class="links scroll"><a href="#perf">Performance</a><a href="#results">Results</a><a href="#accuracy">Accuracy</a><a href="#picks">Picks by day</a><a href="#factors">Factors</a></div>
- <div class="seg" id="agentf" role="group" aria-label="Show agent"></div>
-</div></nav>
-<main class="wrap">
-<section id="perf" aria-labelledby="h-perf">
- <div class="sh"><h2 id="h-perf">Performance</h2><p class="note" id="perfnote"></p></div>
- <div class="seg tabsm" id="perftabs" role="tablist" aria-label="Chart">
-  <button type="button" role="tab" data-c="trend">Hit rate</button><button type="button" role="tab" data-c="daily">Daily</button><button type="button" role="tab" data-c="market">Markets</button><button type="button" role="tab" data-c="scatter">Projection</button>
- </div>
- <div class="card perfempty" id="perfempty" hidden><p id="perfemptymsg"></p><button type="button" class="more" id="perfopen" data-f="perfopen">View open picks</button></div>
- <div class="charts">
-  <article class="card chart" data-c="trend"><div class="ch"><div><h3>Cumulative hit rate</h3><p>Wins divided by wins plus losses, through each graded slate. Click a day to open its picks.</p></div><button class="tv" type="button" aria-pressed="false">Table</button></div><div class="plot" data-c="trend"></div><div class="lg" data-lg="trend"></div></article>
-  <article class="card chart" data-c="daily"><div class="ch"><div><h3>Daily record</h3><p>Wins above zero, losses below, per agent and slate.</p></div><button class="tv" type="button" aria-pressed="false">Table</button></div><div class="plot" data-c="daily"></div><div class="lg" data-lg="daily"></div></article>
-  <article class="card chart" data-c="market"><div class="ch"><div><h3>Hit rate by market</h3><p>Graded picks only; the record beside each bar is the sample.</p></div><button class="tv" type="button" aria-pressed="false">Table</button></div><div class="plot" data-c="market"></div><div class="lg" data-lg="market"></div></article>
-  <article class="card chart" data-c="scatter"><div class="ch"><div><h3>Projection vs result</h3><p>Props and totals. How far the projection and the result cleared the line on the side picked, as % of the line.</p></div><button class="tv" type="button" aria-pressed="false">Table</button></div><div class="plot" data-c="scatter"></div><div class="lg" data-lg="scatter"></div></article>
- </div>
-</section>
-<div class="two">
- <section id="results" aria-labelledby="h-res">
-  <div class="sh"><h2 id="h-res">Latest results</h2><p class="note" id="resnote"></p></div>
-  <div class="card"><div class="scroll" id="recent"></div></div>
- </section>
- <section id="accuracy" aria-labelledby="h-acc">
-  <div class="sh"><h2 id="h-acc">Projection accuracy</h2></div>
-  <div class="card"><div id="acc"></div>
-   <p class="note" style="margin-top:12px">Settled picks that carried a numeric projection. MAE is the mean of |actual − projection| in the stat's own units; bias is the mean of actual − projection, so positive means projections ran low. Right side counts projections on the same side of the line as the result.</p></div>
- </section>
+<div id="picks">
+  <header class="mast"><div class="shell">
+    <div class="identity"><span class="mark" aria-hidden="true">↗</span><span class="brand">Picks dashboard</span><span class="stamp" id="p-stamp"></span></div>
+    <nav class="navigation" aria-label="Dashboard pages">
+      <button type="button" data-page="overview" aria-current="page" aria-controls="p-overview">Overview</button>
+      <button type="button" data-page="notes" aria-controls="p-notes">Picks by day</button>
+      <button type="button" data-page="ledger" aria-controls="p-ledger">Ledger</button>
+      <button type="button" data-page="forecasts" aria-controls="p-forecasts">Forecasts</button>
+    </nav>
+  </div></header>
+  <main class="shell workspace">
+    <div class="page-head">
+      <div><h1 id="p-title">Performance</h1><p class="period" id="p-period"></p></div>
+      <div class="filters" aria-label="Dashboard filters">
+        <select id="p-window" aria-label="Date range"><option value="14">Last 14 days</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="all">All dates</option></select>
+        <select id="p-sport" aria-label="Sport"><option value="all">All sports</option><option>NBA</option><option>NFL</option></select>
+        <select id="p-agent" aria-label="Agent"><option value="all">Both agents</option></select>
+      </div>
+    </div>
+    <p class="issues" id="p-issues" role="status" hidden></p>
+    <section id="p-overview" aria-label="Performance overview" data-panel="overview">
+      <dl id="p-metrics" class="metrics" aria-label="Overall record"></dl>
+      <p class="counts" id="p-counts"></p>
+      <div class="split">
+        <section class="panel panel-in" aria-labelledby="p-chart-title">
+          <div class="panel-head"><h2 id="p-chart-title">Daily results</h2><div class="legend"><span><i class="key"></i>Won ↑</span><span><i class="key loss"></i>Lost ↓</span></div></div>
+          <div class="chart" id="p-chart" aria-label="Select a slate"></div>
+          <div class="day-detail"><div id="p-day-summary" aria-live="polite"></div><div class="ledger-controls"><button type="button" class="control" id="p-open-notes">Review picks →</button><button type="button" class="control" id="p-open-day">Open in Ledger</button></div></div>
+        </section>
+        <section class="panel panel-in" aria-labelledby="p-agent-title">
+          <div class="panel-head"><h2 id="p-agent-title">By agent</h2><span class="note">Win rate</span></div>
+          <div class="breakdown" id="p-breakdown"></div>
+          <div class="recent-form"><h2>Recent form</h2><table aria-label="Recent won–lost record by agent" id="p-recent-form"></table><p class="note" id="p-recent-note" hidden></p></div>
+        </section>
+      </div>
+      <section class="panel panel-in markets" aria-labelledby="p-market-title">
+        <div class="panel-head"><h2 id="p-market-title">Hit rate by market</h2><span class="note">Won ÷ decided</span></div>
+        <div id="p-markets"></div>
+      </section>
+    </section>
+    <section id="p-notes" aria-label="Picks and reasoning by slate" data-panel="notes" hidden>
+      <div class="panel slate-head">
+        <div id="p-slate-summary" aria-live="polite"></div>
+        <div class="ledger-controls"><select id="p-notes-date" aria-label="Slate date"></select><button class="control" type="button" id="p-notes-ledger">Open in Ledger</button></div>
+      </div>
+      <div id="p-pick-list" class="pick-list"></div>
+    </section>
+    <section id="p-ledger" class="panel" aria-label="Bet ledger" data-panel="ledger" hidden>
+      <div class="table-head"><strong id="p-ledger-count" aria-live="polite"></strong><div class="ledger-controls">
+        <button class="control date-chip" id="p-clear-day" type="button" hidden></button>
+        <select id="p-result" aria-label="Result"><option value="all">All results</option><option value="win">Won</option><option value="loss">Lost</option><option value="pending">Pending</option><option value="push">Push</option><option value="void">Void</option></select>
+      </div></div>
+      <table class="ledger-table" id="ledger" aria-label="Bet records"><thead><tr><th class="date" scope="col">Slate date</th><th scope="col">Bet</th><th class="matchup" scope="col">Matchup</th><th class="agent" scope="col">Agent</th><th scope="col">Result</th></tr></thead><tbody id="p-ledger-rows"></tbody></table>
+      <div class="pagination"><span class="note" id="p-page-count"></span><div class="ledger-controls"><button type="button" class="control" id="p-prev">Previous</button><button type="button" class="control" id="p-next">Next</button></div></div>
+    </section>
+    <section id="p-forecasts" aria-label="Forecast accuracy by stat" data-panel="forecasts" hidden>
+      <dl id="p-errors" class="metrics forecast-metrics" aria-label="Forecast accuracy summary"></dl>
+      <div class="panel">
+        <div class="table-head"><div><h2>Forecast vs. actual</h2><div class="legend"><span><i class="estimate"></i>Forecast</span><span><i class="actual"></i>Actual</span></div></div><select id="p-stat" aria-label="Forecast stat"></select></div>
+        <table class="forecast" aria-label="Forecasts and actuals on a shared scale"><thead><tr><th scope="col">Pick</th><th class="plot-cell" scope="col" aria-label="Shared stat scale"><div class="axis" id="p-axis" aria-hidden="true"></div></th><th class="num" scope="col">Forecast</th><th class="num" scope="col">Actual</th></tr></thead><tbody id="p-forecast-rows"></tbody></table>
+        <div class="forecast-foot"><p class="note">Bias is actual minus forecast. Average miss is in the stat’s own units. Only bets with a numeric forecast and a numeric actual count; actual zeros stay in.</p><button class="control" type="button" id="p-more-forecasts" aria-controls="p-forecast-rows" hidden></button></div>
+      </div>
+    </section>
+    <footer id="p-foot"></footer>
+  </main>
 </div>
-<section id="picks" aria-labelledby="h-picks">
- <div class="sh"><h2 id="h-picks">Picks by day</h2><p class="note">Bars show how far the projection sits past the line on the side picked; the dot is the result once graded.</p></div>
- <div id="slate"></div>
-</section>
-<section id="factors" aria-labelledby="h-fac">
- <details class="card" id="facbox"><summary><span><b id="h-fac" style="color:var(--ink);font:700 20px var(--fd)">Hit rate by factor kind</b></span><span id="facn"></span></summary>
-  <p class="note" style="margin:8px 0 12px">A pick counts once for each factor kind and direction it cited. Small samples: read as a log, not a rate.</p>
-  <div class="scroll" id="fac"></div></details>
-</section>
-<footer>
- <p>Cushion is how far a number sits from the line on the side picked: positive clears the line in the pick's favour. Props and totals are shown as % of the line, spreads in points. Moneylines carry no line, so they have no cushion.</p>
- <p>Hit rate is wins divided by wins plus losses; pushes, voids and open picks are left out. Every number on this page comes from the picks ledger. Small samples are shown with their counts and should be read as a log, not a rate.</p>
- <p>Last 7 counts slates dated in the seven calendar days (ET) ending on the day this page was generated. “Updated” is when the page was generated; “data through” is the latest pick logged and the latest grade in the ledger.</p>
- <p class="build" id="build"></p>
-</footer>
-</main>
-<div class="tip" id="tip" role="tooltip" hidden></div>
 <script id="dash-meta" type="application/json">__DASH_META__</script>
 <script id="dash-data" type="application/json">__DASH_DATA__</script>
 <script>
+"use strict";
 {
-const D = JSON.parse(document.getElementById('dash-data').textContent);
-const M = JSON.parse(document.getElementById('dash-meta').textContent);
-const $ = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = String(text); return x; };
-const NS = 'http://www.w3.org/2000/svg';
-const sv = (tag, at, text) => { const x = document.createElementNS(NS, tag); if (at) for (const k in at) x.setAttribute(k, at[k]); if (text != null) x.textContent = String(text); return x; };
-const KNOWN = new Set(['claude', 'gpt', 'unattributed']);
-const col = k => KNOWN.has(k) ? `var(--a-${k})` : 'var(--a-other)';
-const nm = k => (D.agents.find(a => a.key === k) || {name: k}).name;
-const ZERO = {win: 0, loss: 0, push: 0, void: 0, open: 0, picks: 0, last7: {win: 0, loss: 0}, mae: null, mae_n: 0};
-const T = k => D.totals[k] || ZERO;
-const rate = (w, l) => (w + l) ? 100 * w / (w + l) : null;
-const pctTxt = (w, l) => (w + l) ? Math.round(100 * w / (w + l)) + '%' : '–';
-const rec = (w, l, p) => `${w}–${l}` + (p ? `–${p}` : '');
-const fday = (d, o) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', o || {month: 'short', day: 'numeric'});
-const signed = (v, u = '') => v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + u;
-const show = v => v == null ? '–' : String(v);
-/* a projection is an estimate: one decimal on screen; the export keeps what was logged */
-const proj1 = v => typeof v === 'number' ? String(Math.round(v * 10) / 10) : show(v);
-const cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
-const STAT = {ra: 'rebounds + assists', pra: 'points + rebounds + assists', pr: 'points + rebounds', pa: 'points + assists', threes: '3-pointers made'};
-const statName = s => STAT[s] || String(s).replace(/_/g, ' ');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const AG = D.agents.map(a => a.key).filter(k => KNOWN.has(k) && k !== 'unattributed' || T(k).picks);
-const S = {agent: 'all', day: D.days[0] || null, tab: null, autoTab: true, sport: 'all', perf: 'trend', table: {}, allRecent: false};
-const vis = () => S.agent === 'all' ? AG : [S.agent];
-const graded = k => (D.daily[k] || []).some(d => d.win + d.loss);
-const pid = id => 'pick-' + String(id).replace(/[^\w-]/g, '_');
-
-/* ---------- tooltip ---------- */
-const tip = $('#tip');
-function tipShow(x, y, build) {
-  tip.replaceChildren(); build(tip); tip.hidden = false;
-  const r = tip.getBoundingClientRect(), vw = innerWidth, vh = innerHeight;
-  let left = x + 16, top = y - r.height - 12;
-  if (left + r.width > vw - 8) left = x - r.width - 16;
-  if (left < 8) left = Math.max(8, Math.min(vw - r.width - 8, x - r.width / 2));
-  if (top < 8) top = Math.min(vh - r.height - 8, y + 18);
-  tip.style.left = left + 'px'; tip.style.top = top + 'px';
-}
-const tipHide = () => { tip.hidden = true; };
-function tipRow(t, k, value, text) {
-  const r = el('div', 'tr'); const i = el('i'); i.style.background = col(k);
-  r.append(i, el('b', null, value), el('span', null, text)); t.append(r);
-}
-addEventListener('scroll', tipHide, {passive: true});
-
-/* ---------- header ---------- */
-const year = (D.generated || '').match(/\d{4}/);
-const short = s => s ? (year ? s.replace(`, ${year[0]}`, '') : s) : null;
-function header() {
-  $('#gen').textContent = D.generated || '';
-  const lp = short(M.logged_through), lg = short(M.graded_through);
-  $('#cutoff').textContent = lp ? `Data through: last pick ${lp}` + (lg ? ` · last grade ${lg}` : ' · no grades yet') : '';
-  $('#build').textContent = M.revision ? `Build ${M.revision} · generated ${D.generated || ''}` : '';
-}
-/* open picks stay one click away, even when nothing is graded yet */
-const openPicks = () => D.picks.filter(p => p.result === 'open' && vis().includes(p.agent));
-function openLine() {
-  const n = openPicks().length, b = $('#openline');
-  const who = S.agent === 'all' ? '' : ` ${nm(S.agent)}`;
-  b.textContent = n ? `${n}${who} open pick${n === 1 ? '' : 's'} awaiting grades ›` : `No${who} open picks`;
-  b.disabled = !n;
-}
-function showOpen() {
-  const ps = openPicks(); if (!ps.length) return;
-  const day = D.days.find(d => ps.some(p => p.day === d));
-  const by = {}; ps.filter(p => p.day === day).forEach(p => { by[p.agent] = (by[p.agent] || 0) + 1; });
-  S.day = day; S.tab = Object.keys(by).sort((a, b) => by[b] - by[a])[0]; S.autoTab = false; S.sport = 'all'; picks();
-  $('#picks').scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block: 'start'});
-  /* focus an open pick of this slate and agent; the other cards stay on the page */
-  const target = ps.find(p => p.day === day && p.agent === S.tab), card = target && document.getElementById(pid(target.id));
-  if (card) card.focus({preventScroll: true});
-}
-$('#openline').addEventListener('click', showOpen);
-$('#perfopen').addEventListener('click', showOpen);
-/* re-rendering replaces buttons: put focus back on the matching one */
-function keepFocus(fn) {
-  const a = document.activeElement, key = a && a.dataset ? a.dataset.f : null;
-  fn();
-  if (!key) return;
-  let b = document.querySelector(`[data-f="${CSS.escape(key)}"]`);
-  if (!b || b.disabled) b = document.querySelector(`[data-f="d:${CSS.escape(S.day || '')}"]`) || document.querySelector('#older-days') || b;
-  if (b && !b.disabled && b !== document.activeElement) b.focus({preventScroll: true});
-}
-const projN = k => Object.entries(D.errors).reduce((s, [key, r]) => s + (key.split(' / ').length === 3 && key.startsWith(k + ' / ') ? r.n : 0), 0);
-function spark(k) {
-  const ds = D.daily[k] || []; let w = 0, l = 0; const pts = [];
-  ds.forEach((d, i) => { w += d.win; l += d.loss; if (w + l) pts.push([i, 100 * w / (w + l)]); });
-  if (pts.length < 2) return null;
-  const W = 92, H = 30, n = Math.max(1, ds.length - 1), X = i => 3 + i / n * (W - 6), Y = v => H - 3 - v / 100 * (H - 6);
-  const s = sv('svg', {viewBox: `0 0 ${W} ${H}`, width: W, height: H, class: 'spark', 'aria-hidden': 'true'});
-  s.append(sv('line', {x1: 0, x2: W, y1: Y(50), y2: Y(50), stroke: 'var(--t3)', 'stroke-width': 1, 'stroke-dasharray': '3 3'}));
-  s.append(sv('path', {d: pts.map(([i, v], j) => `${j ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(''), fill: 'none', stroke: col(k), 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}));
-  const [li, lv] = pts[pts.length - 1];
-  s.append(sv('circle', {cx: X(li), cy: Y(lv), r: 3, fill: col(k)}));
-  return s;
-}
-function tile(k, label, t) {
-  const b = el('button', 'tile'); b.type = 'button'; b.dataset.f = 't:' + k;
-  b.setAttribute('aria-pressed', S.agent === k);
-  if (S.agent !== 'all' && k !== S.agent) b.classList.add('dim');
-  b.addEventListener('click', () => setAgent(k === 'all' || S.agent === k ? 'all' : k));
-  const g = t.win + t.loss;
-  b.setAttribute('aria-label', `${label}: ${rec(t.win, t.loss, t.push)}, ${g ? Math.round(rate(t.win, t.loss)) + '% hit rate' : 'no graded picks'}, ${t.open} open. ${k === 'all' ? 'Show all agents' : 'Filter to ' + label}`);
-  const head = el('div', 'th');
-  if (k !== 'all') { const i = el('i', 'key'); i.style.background = col(k); head.append(i); }
-  head.append(el('span', null, label));
-  const sp = k !== 'all' && spark(k); if (sp) head.append(sp);
-  const main = el('div', 'tm');
-  const r = el('div', 'rt'); r.append(el('b', null, pctTxt(t.win, t.loss)), el('span', null, g ? `hit rate · n=${g}` : 'none graded yet'));
-  main.append(el('div', 'big', rec(t.win, t.loss, t.push)), r);
-  const m = el('div', 'meter'); const f = el('i'); f.style.width = (g ? rate(t.win, t.loss) : 0) + '%'; f.style.background = k === 'all' ? 'var(--ink)' : col(k); m.append(f, el('u'));
-  const dl = el('dl', 'ts');
-  const add = (a, v, sub) => { const d = el('div'), dd = el('dd', null, v); if (sub) dd.append(el('small', null, sub)); d.append(el('dt', null, a), dd); dl.append(d); };
-  const l7 = t.last7.win + t.last7.loss;
-  add('Last 7', rec(t.last7.win, t.last7.loss), l7 ? pctTxt(t.last7.win, t.last7.loss) : '–'); add('Open', t.open, `of ${t.picks}`);
-  if (k === 'all') add('Slates', D.graded_days.length, 'graded'); else add('Proj.', t.proj, 'graded');
-  dl.title = 'Last 7 = record on slates dated in the seven calendar days (ET) ending on the day the page was generated. Open = picks not yet graded, of all logged. ' + (k === 'all' ? 'Slates = slate days with at least one win or loss.' : 'Proj. = settled picks that carried a numeric projection; error by stat, in its own units, is under Projection accuracy.');
-  if (k === 'all') b.classList.add('all');
-  b.append(head, main, m, dl);
-  return b;
-}
-function kpis() {
-  const box = $('#kpis'); box.replaceChildren();
-  const sum = AG.reduce((s, k) => { const t = T(k); s.win += t.win; s.loss += t.loss; s.push += t.push; s.open += t.open; s.picks += t.picks; s.last7.win += t.last7.win; s.last7.loss += t.last7.loss; return s; },
-    {win: 0, loss: 0, push: 0, open: 0, picks: 0, last7: {win: 0, loss: 0}});
-  box.append(tile('all', 'All agents', sum));
-  AG.forEach(k => box.append(tile(k, nm(k), {...T(k), proj: projN(k)})));
-}
-function agentFilter() {
-  const box = $('#agentf'); box.replaceChildren();
-  ['all', ...AG].forEach(k => {
-    const b = el('button'); b.type = 'button'; b.dataset.f = 'a:' + k; b.setAttribute('aria-pressed', S.agent === k);
-    if (k !== 'all') { const i = el('i', 'key'); i.style.background = col(k); b.append(i); }
-    b.append(k === 'all' ? 'All agents' : nm(k));
-    b.addEventListener('click', () => setAgent(k)); box.append(b);
-  });
-}
-function setAgent(k) { S.agent = k; if (k !== 'all') S.tab = k; keepFocus(renderAll); }
-
-/* ---------- chart helpers ---------- */
-function frame(box, h) {
-  const W = Math.floor(box.clientWidth); if (W < 60) return null;
-  const s = sv('svg', {width: W, height: h, viewBox: `0 0 ${W} ${h}`, class: 'viz'});
-  box.replaceChildren(s); return {s, W, h};
-}
-const plotH = W => Math.round(Math.max(250, Math.min(330, W * .56)));
-function empty(box, msg) { box.replaceChildren(el('div', 'empty', msg)); }
-function niceStep(x) { const e = 10 ** Math.floor(Math.log10(x)); const f = x / e; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * e; }
-function nice(lo, hi, n = 5) { const st = niceStep((hi - lo) / n || 1); return {lo: Math.floor(lo / st) * st, hi: Math.ceil(hi / st) * st, st}; }
-function vbar(x, y0, y1, w) {
-  const h = Math.abs(y1 - y0), r = Math.min(4, w / 2, h), up = y1 < y0, e = up ? y1 + r : y1 - r;
-  return `M${x},${y0}V${e}Q${x},${y1} ${x + r},${y1}H${x + w - r}Q${x + w},${y1} ${x + w},${e}V${y0}Z`;
-}
-function hbar(x0, x1, y, h) { const r = Math.min(4, h / 2, x1 - x0); return `M${x0},${y}H${x1 - r}Q${x1},${y} ${x1},${y + r}V${y + h - r}Q${x1},${y + h} ${x1 - r},${y + h}H${x0}Z`; }
-function xLabels(s, n, X, y, label, pw) {
-  const step = Math.max(1, Math.ceil(n / Math.max(1, Math.floor(pw / 64))));
-  for (let i = n - 1; i >= 0; i -= step) s.append(sv('text', {x: X(i), y, class: 'tick', 'text-anchor': 'middle'}, label(i)));
-}
-function legend(id, items, kind) {
-  const box = $(`[data-lg="${id}"]`); box.replaceChildren();
-  if (items.length < 2 && kind !== 'daily' && kind !== 'dot') return;
-  items.forEach(k => {
-    if (kind === 'daily') { for (const [t, fd] of [['wins', ''], ['losses', ' fd']]) { const s = el('span'); const i = el('i', 'sq' + fd); i.style.background = col(k); i.style.color = col(k); s.append(i, `${nm(k)} ${t}`); box.append(s); } return; }
-    const s = el('span'); const i = el('i', kind === 'line' ? '' : kind === 'dot' ? 'ring' : 'sq'); i.style.background = col(k); s.append(i, nm(k)); box.append(s);
-  });
-}
-function chartEmptyMsg(what) {
-  const ks = vis(), open = ks.reduce((s, k) => s + T(k).open, 0);
-  const who = S.agent === 'all' ? 'No picks' : `No ${nm(S.agent)} picks`;
-  return `${who} ${what} yet.` + (open ? ` ${open} open pick${open === 1 ? '' : 's'} will appear here once graded.` : '');
-}
-
-/* ---------- 1. cumulative hit rate ---------- */
-function trendSeries() {
-  return vis().filter(graded).map(k => { let w = 0, l = 0; return {k, pts: D.daily[k].map(d => { w += d.win; l += d.loss; return {w, l, r: rate(w, l), dw: d.win, dl: d.loss}; })}; });
-}
-function drawTrend(box) {
-  const days = D.graded_days, ser = trendSeries();
-  legend('trend', ser.map(x => x.k), 'line');
-  if (!days.length || !ser.length) return empty(box, chartEmptyMsg('graded'));
-  const W0 = Math.floor(box.clientWidth), F = frame(box, plotH(W0)); if (!F) return;
-  const {s, W, h} = F, n = days.length, roomy = W >= 340;
-  const L = 46, R = W - (n === 1 ? 16 : roomy ? 112 : 74), T0 = 12, B = h - 30, pw = R - L, ph = B - T0;
-  const X = i => n === 1 ? L + pw / 2 : L + i * pw / (n - 1), Y = v => T0 + (1 - v / 100) * ph;
-  for (const v of [0, 25, 50, 75, 100]) {
-    s.append(sv('line', {x1: L, x2: R, y1: Y(v), y2: Y(v), class: v === 50 ? 'ref' : v === 0 ? 'base' : 'grid'}));
-    s.append(sv('text', {x: L - 8, y: Y(v) + 4, class: 'tick', 'text-anchor': 'end'}, v + '%'));
-  }
-  xLabels(s, n, X, h - 8, i => fday(days[i]), pw);
-  for (const {k, pts} of ser) {
-    let d = ''; pts.forEach((p, i) => { if (p.r != null) d += (d ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(p.r).toFixed(1); });
-    s.append(sv('path', {d, class: 'ln', stroke: col(k)}));
-    if (n <= 45) pts.forEach((p, i) => { if (p.r != null) s.append(sv('circle', {cx: X(i), cy: Y(p.r), r: 4, class: 'dot', fill: col(k)})); });
-  }
-  const ends = ser.map(({k, pts}) => { const p = pts[n - 1]; return {k, p, y: Y(p.r)}; }).sort((a, b) => a.y - b.y);
-  const gap = roomy ? 32 : 18, ex = n === 1 ? X(0) + 12 : R + 10;
-  for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + gap);
-  const over = ends.length ? ends[ends.length - 1].y - (B - (roomy ? 14 : 4)) : 0;
-  if (over > 0) ends.forEach(e => { e.y -= over; });
-  ends.forEach(e => {
-    s.append(sv('text', {x: ex, y: e.y + 5, class: 'endv'}, Math.round(e.p.r) + '%'));
-    if (roomy) s.append(sv('text', {x: ex, y: e.y + 21, class: 'ends'}, `${nm(e.k)} ${rec(e.p.w, e.p.l)}`));
-  });
-  if (n === 1 && pw >= 380) s.append(sv('text', {x: L + pw / 2, y: B - 12, class: 'cap', 'text-anchor': 'middle'}, 'One graded slate so far; the line starts with the next.'));
-  const cross = sv('line', {y1: T0, y2: B, class: 'cross', visibility: 'hidden'}); const hl = sv('g');
-  const hit = sv('rect', {x: L - 12, y: T0, width: pw + 24, height: ph, class: 'hit'});
-  s.append(cross, hl, hit);
-  s.setAttribute('tabindex', '0'); s.setAttribute('role', 'img');
-  s.setAttribute('aria-label', `Cumulative hit rate by agent across ${n} graded slate${n === 1 ? '' : 's'}. ` + ends.map(e => `${nm(e.k)} ${Math.round(e.p.r)}%, ${rec(e.p.w, e.p.l)}`).join('; ') + '. Arrow keys read each day; Enter opens it.');
-  let cur = -1;
-  const at = (i, cx, cy) => {
-    cur = i; cross.setAttribute('x1', X(i)); cross.setAttribute('x2', X(i)); cross.setAttribute('visibility', 'visible');
-    hl.replaceChildren(); ser.forEach(({k, pts}) => { if (pts[i].r != null) hl.append(sv('circle', {cx: X(i), cy: Y(pts[i].r), r: 6, class: 'dot', fill: col(k)})); });
-    tipShow(cx, cy, t => {
-      t.append(el('div', 'tt', 'Through ' + fday(days[i], {weekday: 'short', month: 'short', day: 'numeric'})));
-      ser.forEach(({k, pts}) => { const p = pts[i]; tipRow(t, k, p.r == null ? '–' : Math.round(p.r) + '%', `${nm(k)} · ${rec(p.w, p.l)} · that day ${rec(p.dw, p.dl)}`); });
-      t.append(el('div', 'tf', 'Click to open this slate'));
-    });
+  const D = JSON.parse(document.getElementById('dash-data').textContent);
+  const M = JSON.parse(document.getElementById('dash-meta').textContent);
+  const root = document.getElementById('picks');
+  const find = selector => root.querySelector(selector);
+  const get = name => find(`#p-${name}`);
+  const all = selector => [...root.querySelectorAll(selector)];
+  const make = (tag, className, text) => {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text != null) element.textContent = String(text);
+    return element;
   };
-  const off = () => { cur = -1; cross.setAttribute('visibility', 'hidden'); hl.replaceChildren(); tipHide(); };
-  const idx = ev => { const r = s.getBoundingClientRect(); return n === 1 ? 0 : Math.max(0, Math.min(n - 1, Math.round((ev.clientX - r.left - L) / (pw / (n - 1))))); };
-  hit.addEventListener('pointermove', ev => at(idx(ev), ev.clientX, ev.clientY));
-  hit.addEventListener('pointerleave', off);
-  hit.addEventListener('click', ev => openDay(days[idx(ev)]));
-  s.addEventListener('blur', off);
-  s.addEventListener('keydown', ev => {
-    const m = {ArrowLeft: -1, ArrowRight: 1, Home: -1e9, End: 1e9}[ev.key];
-    if (ev.key === 'Enter' && cur >= 0) { ev.preventDefault(); return openDay(days[cur]); }
-    if (m == null) return; ev.preventDefault();
-    const i = Math.max(0, Math.min(n - 1, (cur < 0 ? n - 1 : cur + (Math.abs(m) > 1 ? 0 : m)) + (Math.abs(m) > 1 ? m : 0)));
-    const r = s.getBoundingClientRect(); at(i, r.left + X(i), r.top + T0 + 30);
-  });
-}
+  const resultNames = {win:'Won',loss:'Lost',pending:'Pending',push:'Push',void:'Void'};
+  const agentName = key => (D.agents.find(a => a.key === key) || {name:key}).name;
+  const BETS = (D.bets || []).map(b => ({...b, agentName:agentName(b.agent)}));
+  const labels = new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+  const fullDate = new Intl.DateTimeFormat('en-US',{weekday:'long',month:'short',day:'numeric',timeZone:'UTC'});
+  const ranges = new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+  const etStamp = new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/New_York'});
+  const onDate = (day, formatter = labels) => formatter.format(new Date(day));
+  const inET = stamp => { const d = new Date(stamp); return isNaN(d) ? String(stamp) : `${etStamp.format(d)} ET`; };
+  const addDays = (day, n) => new Date(Date.parse(day) + n * 86400000).toISOString().slice(0,10);
+  const lastDay = BETS.reduce((m, b) => b.day > m ? b.day : m, D.today || '');
+  const NOT_RECORDED = 'Not recorded.';
 
-/* ---------- 2. daily record ---------- */
-function drawDaily(box) {
-  const ks = vis().filter(graded);
-  legend('daily', ks, 'daily');
-  if (!D.graded_days.length || !ks.length) return empty(box, chartEmptyMsg('graded'));
-  const W0 = Math.floor(box.clientWidth), F = frame(box, plotH(W0)); if (!F) return;
-  const {s, W, h} = F, m = ks.length;
-  const L = 54, R = W - 10, T0 = 10, B = h - 30, pw = R - L, ph = B - T0;
-  /* each slate needs room for m bars of at least 3px with 2px gaps, plus 4px of air; when the history
-     is longer than that, draw the latest slates and leave the full history to the table */
-  const fit = Math.max(1, Math.floor(pw / (5 * m + 2))), off = Math.max(0, D.graded_days.length - fit);
-  const days = D.graded_days.slice(off), n = days.length;
-  let M = 1; ks.forEach(k => D.daily[k].slice(off).forEach(d => { M = Math.max(M, d.win, d.loss); }));
-  const st = M <= 5 ? 1 : M <= 10 ? 2 : Math.ceil(M / 5); M = Math.ceil(M / st) * st;
-  const Y = v => T0 + (M - v) / (2 * M) * ph;
-  for (let v = -M; v <= M; v += st) {
-    s.append(sv('line', {x1: L, x2: R, y1: Y(v), y2: Y(v), class: v === 0 ? 'base' : 'grid'}));
-    s.append(sv('text', {x: L - 8, y: Y(v) + 4, class: 'tick', 'text-anchor': 'end'}, Math.abs(v)));
+  const agentSelect = get('agent');
+  D.agents.forEach(a => agentSelect.append(new Option(a.name, a.key)));
+
+  const state = {page:'overview',window:'14',sport:'all',agent:'all',result:'all',slate:null,notesDay:null,notesPick:null,ledgerDay:null,ledgerPage:0,stat:null,allForecasts:false};
+  const pageNames = {overview:'Performance',notes:'Picks by day',ledger:'Ledger',forecasts:'Forecast accuracy'};
+
+  const count = rows => {
+    const counts = {win:0,loss:0,pending:0,push:0,void:0};
+    for (const row of rows) counts[row.result]++;
+    return counts;
+  };
+  const decided = c => c.win + c.loss;
+  const rate = c => decided(c) ? `${Math.round(100*c.win/decided(c))}%` : '—';
+  const plural = (n,s,p = `${s}s`) => `${n} ${n === 1 ? s : p}`;
+  /* calendar days in the selected window, ending today (ET) or on the latest slate; never before the first bet */
+  function windowDates(clip = true) {
+    if (!D.first_day) return [];
+    const end = lastDay;
+    let start = state.window === 'all' ? D.first_day : addDays(end, 1 - Number(state.window));
+    if (clip && start < D.first_day) start = D.first_day;
+    const out = [];
+    for (let d = start; d <= end; d = addDays(d, 1)) out.push(d);
+    return out;
   }
-  const band = pw / n, bw = Math.max(3, Math.min(24, (band * .74 - (m - 1) * 2) / m)), gw = m * bw + (m - 1) * 2;
-  if (off) box.append(el('p', 'note', `Showing the latest ${n} of ${D.graded_days.length} graded slates. The table lists every slate.`));
-  const X = i => L + band * (i + .5);
-  xLabels(s, n, X, h - 8, i => fday(days[i]), pw);
-  const hot = sv('rect', {y: T0, height: ph, class: 'hot', visibility: 'hidden', rx: 6}); s.append(hot);
-  days.forEach((d, i) => ks.forEach((k, j) => {
-    const x = X(i) - gw / 2 + j * (bw + 2), r = D.daily[k][off + i];
-    if (r.win) s.append(sv('path', {d: vbar(x, Y(0) - 1, Y(r.win), bw), fill: col(k)}));
-    if (r.loss) s.append(sv('path', {d: vbar(x + .75, Y(0) + 1.75, Y(-r.loss) - .75, bw - 1.5), fill: col(k), stroke: col(k), class: 'lo'}));
+  const currentDates = () => windowDates(true);
+  const visibleBets = () => {
+    const dates = currentDates();
+    return BETS.filter(b => dates.length && b.day >= dates[0] && b.day <= dates.at(-1) &&
+      (state.sport === 'all' || b.sports.includes(state.sport)) && (state.agent === 'all' || b.agent === state.agent));
+  };
+  const metrics = (target, values) => target.replaceChildren(...values.map(([label,value,sub],i) => {
+    const item = make('div',i === 0 ? 'metric primary' : 'metric');
+    item.append(make('dt',null,label),make('dd',null,value));
+    if (sub) item.append(make('small',null,sub));
+    return item;
   }));
-  for (const [t, y] of [['Wins', (T0 + Y(0)) / 2], ['Losses', (Y(0) + B) / 2]])
-    s.append(sv('text', {x: 14, y, class: 'cap', 'text-anchor': 'middle', transform: `rotate(-90 14 ${y})`}, t));
-  days.forEach((d, i) => {
-    const hit = sv('rect', {x: L + band * i, y: T0, width: band, height: ph, class: 'hit', tabindex: 0, role: 'button',
-      'aria-label': `${fday(d)}: ` + ks.map(k => `${nm(k)} ${rec(D.daily[k][off + i].win, D.daily[k][off + i].loss)}`).join(', ') + '. Opens the slate.'});
-    const on = (cx, cy) => {
-      hot.setAttribute('x', L + band * i + 2); hot.setAttribute('width', Math.max(2, band - 4)); hot.setAttribute('visibility', 'visible');
-      tipShow(cx, cy, t => { t.append(el('div', 'tt', fday(d, {weekday: 'short', month: 'short', day: 'numeric'})));
-        ks.forEach(k => { const r = D.daily[k][off + i]; tipRow(t, k, rec(r.win, r.loss), `${nm(k)}` + (r.win + r.loss ? ` · ${Math.round(rate(r.win, r.loss))}%` : ' · no graded picks')); });
-        t.append(el('div', 'tf', 'Click to open this slate')); });
-    };
-    const offf = () => { hot.setAttribute('visibility', 'hidden'); tipHide(); };
-    hit.addEventListener('pointermove', ev => on(ev.clientX, ev.clientY));
-    hit.addEventListener('pointerleave', offf);
-    hit.addEventListener('focus', () => { const r = hit.getBoundingClientRect(); on(r.left + r.width / 2, r.top + 30); });
-    hit.addEventListener('blur', offf);
-    hit.addEventListener('click', () => openDay(d));
-    hit.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openDay(d); } });
-    s.append(hit);
-  });
-}
+  const shownAgents = () => D.agents.map(a => a.key).filter(k => state.agent === 'all' || k === state.agent);
+  const kinds = rows => {
+    const s = rows.filter(r => r.kind === 'single').length, p = rows.length - s;
+    return `${plural(s,'single')} and ${plural(p,'parlay')}`;
+  };
 
-/* ---------- 3. hit rate by market ---------- */
-function drawMarket(box) {
-  const ks = vis(), rows = D.markets.filter(m => ks.includes(m.agent) && m.win + m.loss);
-  legend('market', ks.filter(k => rows.some(m => m.agent === k)), 'bar');
-  if (!rows.length) return empty(box, chartEmptyMsg('graded by market'));
-  const tot = lab => rows.filter(m => m.market === lab).reduce((a, m) => a + m.win + m.loss, 0);
-  const labels = [...new Set(rows.map(m => m.market))].sort((a, b) => tot(b) - tot(a) || a.localeCompare(b));
-  const groups = labels.map(lab => ({lab, bars: ks.map(k => rows.find(m => m.market === lab && m.agent === k)).filter(Boolean)}));
-  const bh = 18, gp = 4, gg = 20;
-  const need = groups.reduce((a, g) => a + g.bars.length * (bh + gp) - gp, 0) + gg * (groups.length - 1);
-  const W0 = Math.floor(box.clientWidth), F = frame(box, Math.max(plotH(W0), need + 52)); if (!F) return;
-  const {s, W, h} = F;
-  const lw = Math.min(W * .3, Math.max(72, Math.max(...labels.map(t => t.length)) * 7.4));
-  const L = lw + 14, R = W - (W < 420 ? 82 : 96), T0 = 8, B = h - 30, pw = R - L;
-  const X = v => L + v / 100 * pw;
-  for (const v of [0, 25, 50, 75, 100]) {
-    s.append(sv('line', {x1: X(v), x2: X(v), y1: T0, y2: B, class: v === 50 ? 'ref' : v === 0 ? 'base' : 'grid'}));
-    s.append(sv('text', {x: X(v), y: h - 8, class: 'tick', 'text-anchor': 'middle'}, v + '%'));
-  }
-  let y = T0 + Math.max(0, (B - T0 - need) / 2);
-  groups.forEach(g => {
-    const gh = g.bars.length * (bh + gp) - gp;
-    const lab = g.lab.length * 7.4 > lw ? g.lab.slice(0, Math.floor(lw / 7.4) - 1) + '…' : g.lab;
-    const tx = sv('text', {x: L - 12, y: y + gh / 2 + 4, class: 'tick', 'text-anchor': 'end'}, lab); tx.append(sv('title', null, g.lab)); s.append(tx);
-    g.bars.forEach(m => {
-      const v = rate(m.win, m.loss);
-      if (v > 0) s.append(sv('path', {d: hbar(X(0), X(v), y, bh), fill: col(m.agent)}));
-      const t = sv('text', {x: X(v) + 8, y: y + bh / 2 + 5});
-      t.append(sv('tspan', {class: 'bv'}, Math.round(v) + '%'), sv('tspan', {class: 'bn', dx: 6}, rec(m.win, m.loss)));
-      s.append(t);
-      const hit = sv('rect', {x: L - lw - 10, y: y - 2, width: W - (L - lw - 10), height: bh + 4, class: 'hit', tabindex: 0,
-        'aria-label': `${g.lab}, ${nm(m.agent)}: ${Math.round(v)}% (${rec(m.win, m.loss)})`});
-      const on = (cx, cy) => tipShow(cx, cy, tt => { tt.append(el('div', 'tt', g.lab)); tipRow(tt, m.agent, Math.round(v) + '%', `${nm(m.agent)} · ${rec(m.win, m.loss)} · n=${m.win + m.loss}`); });
-      hit.addEventListener('pointermove', ev => on(ev.clientX, ev.clientY));
-      hit.addEventListener('pointerleave', tipHide);
-      hit.addEventListener('focus', () => { const r = hit.getBoundingClientRect(); on(r.left + r.width / 2, r.top); });
-      hit.addEventListener('blur', tipHide);
-      s.append(hit);
-      y += bh + gp;
+  function renderSummary(rows) {
+    const c = count(rows);
+    const extra = [c.push && plural(c.push,'push','pushes'), c.void && `${c.void} void`].filter(Boolean).join(' · ');
+    metrics(get('metrics'),[['Win rate',rate(c),`${decided(c)} decided`],['Won',c.win],['Lost',c.loss],['Pending',c.pending,extra || null]]);
+    get('counts').textContent = `Counts ${kinds(rows)} in view. Win rate is won ÷ (won + lost); pushes, voids and pending bets are left out.`;
+    get('breakdown').replaceChildren(...shownAgents().map(agent => {
+      const c = count(rows.filter(p => p.agent === agent));
+      const row = make('div','agent-entry');
+      const head = make('div','entry-title',agentName(agent));
+      head.append(make('strong',null,rate(c)));
+      const meter = make('div','meter');
+      meter.setAttribute('aria-hidden','true');
+      [c.win,c.loss].forEach(n => {
+        if (!n) return;
+        const fill = make('i');
+        fill.style.width = `${n/decided(c)*100}%`;
+        if (!c.win) fill.style.background = 'var(--no)';
+        meter.append(fill);
+      });
+      const info = make('div','entry-meta',`${c.win} won · ${c.loss} lost`);
+      info.append(make('span',null,`n=${decided(c)}`));
+      row.append(head,meter,info);
+      return row;
+    }));
+    /* last seven calendar days and the seven before, by slate date, within the sport and agent filters */
+    const end = lastDay, full = windowDates(false);
+    const periods = [{label:'Last 7 days',start:addDays(end,-6),end}];
+    const prior = {label:'Prior 7 days',start:addDays(end,-13),end:addDays(end,-7)};
+    const priorInView = full.length >= 14;
+    const covered = D.first_day && D.first_day <= prior.end;
+    if (priorInView && covered) periods.push(prior);
+    const note = get('recent-note');
+    note.hidden = !(priorInView && !covered);
+    note.textContent = D.first_day ? `Prior 7 days (${onDate(prior.start)}–${onDate(prior.end)}): the ledger starts ${onDate(D.first_day)}.` : '';
+    const pool = BETS.filter(b => (state.sport === 'all' || b.sports.includes(state.sport)));
+    const head = make('thead');
+    const header = make('tr');
+    ['Agent',...periods.map(p => p.label)].forEach(label => {
+      const th = make('th',null,label);
+      th.scope = 'col';
+      header.append(th);
     });
-    y += gg - gp;
-  });
-}
-
-/* ---------- 4. projection vs result ---------- */
-const scatterPts = () => D.picks.filter(p => p.unit === '%' && p.proj_pct != null && p.actual_pct != null && vis().includes(p.agent));
-function drawScatter(box) {
-  const pts = scatterPts();
-  legend('scatter', vis().filter(k => pts.some(p => p.agent === k)), 'dot');
-  if (!pts.length) return empty(box, chartEmptyMsg('with a projection and a result'));
-  const W0 = Math.floor(box.clientWidth), F = frame(box, plotH(W0) + 20); if (!F) return;
-  const {s, W, h} = F;
-  const L = 52, R = W - 14, T0 = 10, B = h - 48, pw = R - L, ph = B - T0;
-  const pad = (lo, hi) => { const d = (hi - lo) || 10; return [lo - d * .08, hi + d * .08]; };
-  const xs = pts.map(p => p.proj_pct), ys = pts.map(p => p.actual_pct);
-  const nx = nice(...pad(Math.min(0, ...xs), Math.max(0, ...xs)), W < 420 ? 4 : 6), ny = nice(...pad(Math.min(0, ...ys), Math.max(0, ...ys)), 6);
-  const X = v => L + (v - nx.lo) / (nx.hi - nx.lo) * pw, Y = v => B - (v - ny.lo) / (ny.hi - ny.lo) * ph;
-  for (let v = nx.lo; v <= nx.hi + 1e-9; v += nx.st) {
-    s.append(sv('line', {x1: X(v), x2: X(v), y1: T0, y2: B, class: Math.abs(v) < 1e-9 ? 'base' : 'grid'}));
-    s.append(sv('text', {x: X(v), y: B + 18, class: 'tick', 'text-anchor': 'middle'}, Math.round(v) + '%'));
-  }
-  for (let v = ny.lo; v <= ny.hi + 1e-9; v += ny.st) {
-    s.append(sv('line', {x1: L, x2: R, y1: Y(v), y2: Y(v), class: Math.abs(v) < 1e-9 ? 'base' : 'grid'}));
-    s.append(sv('text', {x: L - 8, y: Y(v) + 4, class: 'tick', 'text-anchor': 'end'}, Math.round(v) + '%'));
-  }
-  const d0 = Math.max(nx.lo, ny.lo), d1 = Math.min(nx.hi, ny.hi);
-  if (d1 > d0) {
-    s.append(sv('line', {x1: X(d0), y1: Y(d0), x2: X(d1), y2: Y(d1), class: 'ref'}));
-    const ls = el('span'); ls.append(el('i', 'dash'), 'Result equals projection'); $('[data-lg="scatter"]').append(ls);
-  }
-  s.append(sv('text', {x: R - 4, y: Y(ny.hi) + 16, class: 'cap', 'text-anchor': 'end'}, 'Result cleared the line'));
-  s.append(sv('text', {x: R - 4, y: Y(ny.lo) - 8, class: 'cap', 'text-anchor': 'end'}, 'Result missed the line'));
-  s.append(sv('text', {x: L + pw / 2, y: h - 6, class: 'cap', 'text-anchor': 'middle'}, 'Projected cushion, % of line'));
-  const yt = sv('text', {x: 14, y: T0 + ph / 2, class: 'cap', 'text-anchor': 'middle', transform: `rotate(-90 14 ${T0 + ph / 2})`}, 'Actual cushion'); s.append(yt);
-  const dots = sv('g'), hits = sv('g'); s.append(dots, hits);
-  pts.forEach(p => {
-    const cx = X(p.proj_pct), cy = Y(p.actual_pct);
-    const c = sv('circle', {cx, cy, r: 5.5, class: 'dot', fill: col(p.agent)}); dots.append(c);
-    const hit = sv('circle', {cx, cy, r: 13, class: 'hit', tabindex: 0, role: 'button',
-      'aria-label': `${p.pick}, ${nm(p.agent)}: projected ${signed(p.proj_pct, '%')}, actual ${signed(p.actual_pct, '%')}, ${p.result}. Opens the pick.`});
-    const on = (x, y) => { c.setAttribute('r', 8); dots.append(c);
-      tipShow(x, y, t => { t.append(el('div', 'tt', `${fday(p.day)} · ${p.game}`));
-        const r = el('div', 'tr'); const i = el('i'); i.style.background = col(p.agent); r.append(i, el('b', null, cap(p.result)), el('span', null, `${nm(p.agent)} · ${p.pick}`)); t.append(r);
-        t.append(el('div', null, `Projected ${signed(p.proj_pct, '%')} · actual ${signed(p.actual_pct, '%')} vs line ${show(p.line)}`)); t.append(el('div', 'tf', 'Click to open the pick')); }); };
-    const offf = () => { c.setAttribute('r', 5.5); tipHide(); };
-    hit.addEventListener('pointermove', ev => on(ev.clientX, ev.clientY));
-    hit.addEventListener('pointerleave', offf);
-    hit.addEventListener('focus', () => { const r = hit.getBoundingClientRect(); on(r.left + r.width / 2, r.top); });
-    hit.addEventListener('blur', offf);
-    hit.addEventListener('click', () => jumpTo(p.id));
-    hit.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); jumpTo(p.id); } });
-    hits.append(hit);
-  });
-}
-
-/* ---------- table views (same numbers, no hover needed) ---------- */
-const TABLES = {
-  trend: () => { const rows = []; trendSeries().forEach(({k, pts}) => pts.forEach((p, i) => { if (p.r != null) rows.push([fday(D.graded_days[i]), nm(k), rec(p.w, p.l), p.r.toFixed(1) + '%']); })); return [['Through', 'Agent', 'W–L', 'Hit rate'], rows, 2]; },
-  daily: () => { const rows = []; D.graded_days.forEach((d, i) => vis().filter(graded).forEach(k => rows.push([fday(d), nm(k), D.daily[k][i].win, D.daily[k][i].loss]))); return [['Slate', 'Agent', 'Wins', 'Losses'], rows.reverse(), 2]; },
-  market: () => [['Market', 'Agent', 'W–L', 'Hit rate'], D.markets.filter(m => vis().includes(m.agent)).map(m => [m.market, nm(m.agent), rec(m.win, m.loss), pctTxt(m.win, m.loss)]), 2],
-  scatter: () => [['Slate', 'Agent', 'Pick', 'Projected', 'Actual', 'Result'], scatterPts().map(p => [fday(p.day), nm(p.agent), p.pick, signed(p.proj_pct, '%'), signed(p.actual_pct, '%'), cap(p.result)]), 3],
-};
-function dataTable(box, [head, rows, numFrom]) {
-  if (!rows.length) return empty(box, 'No rows to show yet.');
-  const wrap = el('div', 'scroll'), t = el('table', 'stack'), th = el('thead'), tr = el('tr');
-  head.forEach((h, i) => tr.append(el('th', i >= numFrom ? 'num' : null, h))); th.append(tr);
-  const tb = el('tbody');
-  rows.forEach(r => { const row = el('tr'); r.forEach((v, i) => { const td = el('td', i >= numFrom ? 'num' : null, v); td.dataset.l = head[i]; row.append(td); }); tb.append(row); });
-  t.append(th, tb); wrap.append(t); box.replaceChildren(wrap);
-}
-const DRAW = {trend: drawTrend, daily: drawDaily, market: drawMarket, scatter: drawScatter};
-const lastW = {}, dirty = new Set();
-function drawChart(id) {
-  const box = $(`.plot[data-c="${id}"]`); if (!box) return;
-  /* a hidden tab has no width: remember it is stale and redraw when it is shown */
-  if (!box.clientWidth) { dirty.add(id); return; }
-  dirty.delete(id); lastW[id] = box.clientWidth;
-  if (S.table[id]) { $(`[data-lg="${id}"]`).replaceChildren(); return dataTable(box, TABLES[id]()); }
-  DRAW[id](box);
-}
-const drawAll = () => Object.keys(DRAW).forEach(drawChart);
-let raf = 0; const queue = new Set();
-const ro = new ResizeObserver(entries => {
-  for (const e of entries) { const id = e.target.dataset.c; if (dirty.has(id) || Math.floor(e.contentRect.width) !== Math.floor(lastW[id] || 0)) queue.add(id); }
-  if (queue.size && !raf) raf = requestAnimationFrame(() => { raf = 0; queue.forEach(drawChart); queue.clear(); });
-});
-$$('.plot').forEach(p => ro.observe(p));
-$$('.chart .tv').forEach(b => b.addEventListener('click', () => {
-  const id = b.closest('.chart').dataset.c; S.table[id] = !S.table[id]; b.setAttribute('aria-pressed', S.table[id]); b.textContent = S.table[id] ? 'Chart' : 'Table'; drawChart(id);
-}));
-function perfTabs() {
-  $$('#perftabs button').forEach(b => { b.setAttribute('aria-selected', b.dataset.c === S.perf); b.onclick = () => { S.perf = b.dataset.c; perfTabs(); }; });
-  $$('.chart').forEach(c => c.classList.toggle('on', c.dataset.c === S.perf));
-  if (dirty.has(S.perf)) drawChart(S.perf);
-}
-/* slates where a shown agent has at least one win or loss: follows the agent filter */
-const shownSlates = () => D.graded_days.filter((d, i) => vis().some(k => { const r = (D.daily[k] || [])[i]; return r && r.win + r.loss; })).length;
-function perfNote() {
-  const parts = vis().map(k => { const t = T(k), g = t.win + t.loss; return `${nm(k)} ${g} graded${t.open ? `, ${t.open} open` : ''}`; });
-  const n = shownSlates();
-  $('#perfnote').textContent = parts.join(' · ') + (n ? ` · ${n} graded slate${n === 1 ? '' : 's'}` : '');
-}
-/* with nothing graded for the agents shown, one short note replaces four empty charts */
-function perfMode() {
-  /* a push with a projection still plots on the scatter, so it counts as something to chart */
-  const gr = vis().some(graded), any = gr || scatterPts().length > 0;
-  if (any && !gr && S.perf !== 'scatter') { S.perf = 'scatter'; perfTabs(); }
-  $('.charts').hidden = !any; $('#perftabs').hidden = !any; $('#perfempty').hidden = any;
-  if (!any) {
-    const n = openPicks().length, who = S.agent === 'all' ? 'No picks' : `No ${nm(S.agent)} picks`;
-    $('#perfemptymsg').textContent = `${who} graded yet, so there is nothing to chart.` + (n ? ` ${n} open pick${n === 1 ? '' : 's'} will appear here once graded.` : '');
-    $('#perfopen').hidden = !n;
-  }
-}
-
-/* ---------- latest results ---------- */
-function chip(r) { return el('span', 'chip r-' + (['win', 'loss', 'open', 'push', 'void'].includes(r) ? r : 'open'), cap(r)); }
-function agentCell(k) { const td = el('td', 'nw'); const d = el('span', 'dot'); d.style.background = col(k); td.append(d, nm(k)); return td; }
-function results() {
-  /* D.recent is the latest 25 graded overall, limited before any agent filter */
-  const box = $('#recent'), rows = D.recent.filter(p => vis().includes(p.agent)), total = D.recent.length, mine = S.agent !== 'all';
-  const ta = T(S.agent), settled = ta.win + ta.loss + ta.push + ta.void;
-  $('#resnote').textContent = !mine ? (rows.length ? `Latest ${rows.length} graded pick${rows.length === 1 ? '' : 's'}` : '')
-    : settled ? `Matches in the latest ${total} graded overall: ${rows.length}` : '';
-  if (!rows.length) {
-    if (!mine) return empty(box, 'No graded picks yet.');
-    return empty(box, settled ? `No ${nm(S.agent)} picks among the latest ${total} graded overall. ${nm(S.agent)} has ${settled} settled pick${settled === 1 ? '' : 's'} from earlier; open their days under Picks by day.`
-      : `No graded ${nm(S.agent)} picks yet.`);
-  }
-  const head = ['Date', 'Agent', 'Pick', 'Line', 'Proj', 'Actual', 'Result'];
-  const t = el('table', 'stack'), th = el('thead'), hr = el('tr');
-  head.forEach((h, i) => hr.append(el('th', i >= 3 && i <= 5 ? 'num' : null, h))); th.append(hr);
-  const tb = el('tbody'), lim = S.allRecent ? rows.length : 8;
-  rows.slice(0, lim).forEach(p => {
-    const tr = el('tr', 'go'); tr.tabIndex = 0; tr.setAttribute('aria-label', `${p.pick}, ${p.result}. Opens the pick.`);
-    const pk = el('td'); pk.append(el('span', null, p.pick), el('span', 'sm', `${p.sport} · ${p.game}`));
-    const rs = el('td'); rs.append(chip(p.result));
-    const cells = [el('td', 'nw', fday(p.day)), agentCell(p.agent), pk, el('td', 'num', show(p.line)), el('td', 'num', proj1(p.projection)), el('td', 'num', show(p.actual)), rs];
-    cells.forEach((c, i) => { c.dataset.l = head[i]; tr.append(c); });
-    tr.addEventListener('click', () => jumpTo(p.id));
-    tr.addEventListener('keydown', ev => { if (ev.key === 'Enter') jumpTo(p.id); });
-    tb.append(tr);
-  });
-  t.append(th, tb); box.replaceChildren(t);
-  if (rows.length > 8) { const b = el('button', 'more', S.allRecent ? 'Show fewer' : `Show all ${rows.length}`); b.type = 'button'; b.dataset.f = 'more'; b.addEventListener('click', () => { S.allRecent = !S.allRecent; keepFocus(results); }); box.append(b); }
-}
-
-/* ---------- projection accuracy ---------- */
-function meter(v, color) { const m = el('div', 'meter'); const f = el('i'); f.style.width = Math.max(0, Math.min(100, v)) + '%'; f.style.background = color; m.append(f, el('u')); return m; }
-function accuracy() {
-  const box = $('#acc'); box.replaceChildren();
-  const all = Object.entries(D.errors).map(([k, r]) => [k.split(' / '), r]).filter(([p]) => p.length === 3);
-  const ks = vis().filter(k => all.some(([p]) => p[0] === k));
-  if (!ks.length) { box.append(el('div', 'empty', S.agent === 'all' ? 'No settled picks with projections yet.' : `No settled ${nm(S.agent)} picks with projections yet.`)); return; }
-  const head = ['Stat', 'n', 'MAE', 'Bias', 'Right side'];
-  const wrap = el('div', 'scroll'), t = el('table', 'stack acct'), th = el('thead'), hr = el('tr');
-  head.forEach((h, i) => hr.append(el('th', i >= 1 ? 'num' : null, h))); th.append(hr);
-  const tb = el('tbody');
-  ks.forEach(k => {
-    const n = projN(k), g = el('tr', 'grp'), gc = el('td'); gc.colSpan = 5;
-    const d = el('span', 'dot'); d.style.background = col(k);
-    gc.append(d, el('b', null, nm(k)), el('span', null, ` · ${n} graded projection${n === 1 ? '' : 's'}`)); g.append(gc); tb.append(g);
-    all.filter(([p]) => p[0] === k).sort((a, b) => b[1].n - a[1].n || a[0][2].localeCompare(b[0][2])).forEach(([[, sport, stat], r]) => {
-      const tr = el('tr');
-      const side = el('td', 'num'); const sr = r.projection_side_right;
-      if (sr) { const [a, b] = sr.split('/').map(Number); const mm = el('span', 'mini'); mm.append(meter(b ? 100 * a / b : 0, col(k)), el('span', null, sr)); side.append(mm); } else side.textContent = '–';
-      const st = el('td'); st.append(`${String(sport).toUpperCase()} ${statName(stat)}`); st.title = nm(k);
-      const cells = [st, el('td', 'num', r.n), el('td', 'num', r.mean_abs_error), el('td', 'num', signed(r.mean_error)), side];
-      cells.forEach((c, i) => { c.dataset.l = head[i]; tr.append(c); }); tb.append(tr);
+    head.append(header);
+    const body = make('tbody');
+    shownAgents().forEach(agent => {
+      const row = make('tr');
+      row.append(make('td',null,agentName(agent)));
+      periods.forEach(period => {
+        const c = count(pool.filter(p => p.agent === agent && p.day >= period.start && p.day <= period.end));
+        const cell = make('td',null,decided(c) ? `${c.win}–${c.loss}` : '—');
+        cell.append(make('small','note',`n=${decided(c)}`));
+        row.append(cell);
+      });
+      body.append(row);
     });
-  });
-  t.append(th, tb); wrap.append(t); box.append(wrap);
-}
-
-/* ---------- picks by day ---------- */
-/* pick counts by slate and agent, built once; the filters only read from it */
-const DAYN = {};
-D.picks.forEach(p => {
-  const day = DAYN[p.day] = DAYN[p.day] || {};
-  const a = day[p.agent] = day[p.agent] || {n: 0, win: 0, loss: 0, push: 0, void: 0, open: 0};
-  a.n++; if (p.result in a) a[p.result]++;
-});
-function daySummary(d) {
-  const c = {n: 0, win: 0, loss: 0, push: 0, void: 0, open: 0};
-  vis().forEach(k => { const a = (DAYN[d] || {})[k]; if (a) for (const f in c) c[f] += a[f]; });
-  if (!c.n) return 'no picks';
-  const parts = [];
-  if (c.win + c.loss) parts.push(rec(c.win, c.loss));     /* pushes and voids stay out of the record */
-  if (c.push) parts.push(`${c.push} push${c.push === 1 ? '' : 'es'}`);
-  if (c.void) parts.push(`${c.void} void`);
-  if (c.open) parts.push(`${c.open} open`);
-  return parts.join(' · ') || `${c.n} pick${c.n === 1 ? '' : 's'}`;
-}
-/* result dot: green past the line, red short of it, neutral for a push, a void or no scaled value */
-const resSide = p => p.result === 'push' || p.result === 'void' || !p.actual_pct ? 'eq' : p.actual_pct > 0 ? 'up' : 'dn';
-/* the cushion bar: projection fill, result dot; the number beside it is the projection past the line */
-function cushionBar(p) {
-  const vals = [p.proj_pct, p.actual_pct].filter(v => v != null), u = p.unit === '%' ? '%' : ' pts';
-  if (!vals.length) return el('span', 'muted', '–');
-  const span = Math.max(p.unit === '%' ? 20 : 5, ...vals.map(Math.abs)) * 1.15, pos = v => 50 + 50 * v / span;
-  const wrap = el('div', 'cush'), tr = el('div', 'track'); tr.append(el('i', 'mid'));
-  if (p.proj_pct != null) { const f = el('i', 'fill'), a = Math.min(50, pos(p.proj_pct)), b = Math.max(50, pos(p.proj_pct)); f.style.left = a + '%'; f.style.width = Math.max(b - a, .8) + '%'; f.style.background = col(p.agent); tr.append(f); }
-  if (p.actual_pct != null) { const a = el('i', 'act ' + resSide(p)); a.style.left = Math.max(2, Math.min(98, pos(p.actual_pct))) + '%'; tr.append(a); }
-  tr.setAttribute('role', 'img');
-  tr.setAttribute('aria-label', `Projection ${signed(p.proj_pct, u)} past the line` + (p.actual_pct != null ? `; result ${signed(p.actual_pct, u)}` : ''));
-  wrap.append(tr, el('em', null, p.proj_pct != null ? signed(p.proj_pct, u === '%' ? '%' : '') : ''));
-  return wrap;
-}
-/* rows are open by default; the ones the reader shut are remembered across re-renders */
-const shutRows = new Set();
-function setRow(tr, on) {
-  const d = tr.nextElementSibling, b = tr.querySelector('.tw button'), id = tr.dataset.id;
-  tr.classList.toggle('open', on); d.hidden = !on; b.setAttribute('aria-expanded', on);
-  on ? shutRows.delete(id) : shutRows.add(id);
-}
-function pickRows(p) {
-  const tr = el('tr', 'p'); tr.id = pid(p.id); tr.dataset.id = p.id; tr.tabIndex = -1;
-  const open = !shutRows.has(p.id);
-  const tw = el('td', 'tw'), tb = el('button'); tb.type = 'button'; tb.setAttribute('aria-expanded', open); tb.setAttribute('aria-controls', pid(p.id) + '-d'); tb.setAttribute('aria-label', `Reasoning for ${p.pick}`); tw.append(tb);
-  const pk = el('td', 'pk'); pk.append(el('b', null, p.pick));
-  if (p.stance) pk.append(el('span', 'tag', p.stance));
-  if (p.status === 'conditional') pk.append(el('span', 'tag cond', 'conditional')); else if (p.status === 'watchlist') pk.append(el('span', 'tag watchlist', 'watchlist'));
-  pk.append(el('span', 'sm', [p.sport, p.market].filter(Boolean).join(' · ')));
-  if (p.conditions && p.conditions.length) { const o = el('span', 'only'); o.append(el('b', null, 'Only if'), p.conditions.join('; ')); pk.append(o); }   // stays beside the pick when the reasoning is folded
-  const mf = el('span', 'mf'); mf.append(...[['Line', p.line], ['Proj', p.projection], ['Actual', p.actual]].filter(([, v]) => v != null).flatMap(([l, v], i) => [i ? ' · ' : '', `${l} `, el('b', null, v)]));
-  if (mf.childNodes.length) pk.append(mf);
-  const rs = el('td', 'rs'); rs.append(chip(p.result));
-  const br = el('td', 'br'); br.append(cushionBar(p)); if (p.proj_pct == null && p.actual_pct == null) br.classList.add('none');
-  const nums = [show(p.line), proj1(p.projection), show(p.actual)].map(v => el('td', 'num nm', v));
-  tr.append(tw, pk, ...nums, ...[br], rs);
-  const dr = el('tr', 'pd'); dr.id = pid(p.id) + '-d'; dr.hidden = !open; tr.classList.toggle('open', open);
-  const dt = el('td'); dt.colSpan = 7; const w = el('div', 'why');
-  const blk = (h, t) => { const d = el('div'); d.append(el('h5', null, h), el('p', null, t)); w.append(d); };
-  blk('Why', p.reason || '–'); blk('Against', p.against || '–'); blk('What would change the view', p.falsifier || 'No falsifier logged.');
-  const dl = el('dl'); const add = (a, b) => { if (b) dl.append(el('dt', null, a), el('dd', null, b)); };
-  add('Book', p.book); add('Projection', p.method); add('Pick id', p.id);
-  (p.reviews || []).forEach(r => add('Review ' + r.at, `${r.action}${r.reason ? ': ' + r.reason : ''}`));
-  if (dl.childNodes.length) w.append(dl);
-  dt.append(w); dr.append(dt);
-  const flip = () => setRow(tr, !tr.classList.contains('open'));
-  tb.addEventListener('click', ev => { ev.stopPropagation(); flip(); });
-  tr.addEventListener('click', ev => { if (!ev.target.closest('a,button,select')) flip(); });
-  tr.addEventListener('keydown', ev => { if (ev.target === tr && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); flip(); } });
-  return [tr, dr];
-}
-function picks() {
-  const box = $('#slate'); box.replaceChildren();
-  if (!D.days.length) return box.append(el('div', 'nopicks', 'No picks logged yet.'));
-  if (!D.days.includes(S.day)) S.day = D.days[0];
-  const i0 = D.days.indexOf(S.day);
-  // day row
-  const row = el('div', 'dayrow');
-  const prev = el('button', 'nav2', '‹'); prev.type = 'button'; prev.dataset.f = 'prev'; prev.setAttribute('aria-label', 'Earlier day'); prev.disabled = i0 >= D.days.length - 1; prev.addEventListener('click', () => openDay(D.days[i0 + 1], false));
-  const next = el('button', 'nav2', '›'); next.type = 'button'; next.dataset.f = 'next'; next.setAttribute('aria-label', 'Later day'); next.disabled = i0 <= 0; next.addEventListener('click', () => openDay(D.days[i0 - 1], false));
-  const days = el('div', 'days'); days.setAttribute('role', 'group'); days.setAttribute('aria-label', 'Slate date');
-  D.days.slice(0, 10).forEach(d => { const b = el('button'); b.type = 'button'; b.dataset.f = 'd:' + d; b.setAttribute('aria-pressed', d === S.day); b.append(el('b', null, fday(d)), el('span', null, daySummary(d))); b.addEventListener('click', () => openDay(d, false)); days.append(b); });
-  row.append(prev, days);
-  if (D.days.length > 10) {
-    const sel = el('select', 'older'); sel.id = 'older-days'; sel.dataset.f = 'older'; sel.setAttribute('aria-label', 'Older days');
-    const o0 = el('option', null, 'Older days'); o0.value = ''; sel.append(o0);
-    D.days.slice(10).forEach(d => { const o = el('option', null, `${fday(d, {month: 'short', day: 'numeric', year: 'numeric'})} · ${daySummary(d)}`); o.value = d; o.selected = d === S.day; sel.append(o); });
-    sel.addEventListener('change', () => { if (sel.value) openDay(sel.value, false); });
-    row.append(sel);
+    get('recent-form').replaceChildren(head,body);
+    const order = m => m === 'Parlays' ? 'zz' : (m.endsWith(' props') ? '0' : '1') + m;
+    const markets = [...new Set(rows.map(r => r.market))].sort((a,b) => order(a).localeCompare(order(b)));
+    const marketRows = markets.map(label => {
+      const c = count(rows.filter(r => r.market === label));
+      const row = make('div','market-row');
+      const meter = make('div','meter');
+      meter.setAttribute('aria-hidden','true');
+      const fill = make('i');
+      fill.style.width = decided(c) ? `${c.win/decided(c)*100}%` : '0';
+      meter.append(fill);
+      const sample = `${c.win}–${c.loss} · n=${decided(c)}` + (c.pending ? ` · ${c.pending} pending` : '');
+      row.append(make('strong',null,label),meter,make('b',null,rate(c)),make('span','note',sample));
+      return row;
+    });
+    get('markets').replaceChildren(...(marketRows.length ? marketRows : [make('p','empty','No bets match these filters.')]));
   }
-  row.append(next); box.append(row);
-  requestAnimationFrame(() => { const on = days.querySelector('[aria-pressed=true]'); if (on) days.scrollLeft = Math.max(0, on.offsetLeft - days.offsetLeft - 40); });
-  // agent tabs + sport filter
-  const dayPicks = D.picks.filter(p => p.day === S.day);
-  const list = vis().filter(k => KNOWN.has(k) && k !== 'unattributed' || dayPicks.some(p => p.agent === k));
-  const cnt = k => dayPicks.filter(p => p.agent === k).length;
-  if (!list.includes(S.tab) || (S.autoTab && !cnt(S.tab) && list.some(k => cnt(k)))) S.tab = (list.find(k => cnt(k)) || list[0]);
-  const ctl = el('div', 'ctl');
-  const tabs = el('div', 'seg'); tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Agent');
-  list.forEach(k => { const b = el('button'); b.type = 'button'; b.dataset.f = 'tab:' + k; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', k === S.tab); const i = el('i', 'key'); i.style.background = col(k); b.append(i, nm(k), el('span', 'n', cnt(k))); b.addEventListener('click', () => { S.tab = k; S.autoTab = false; S.sport = 'all'; keepFocus(picks); }); tabs.append(b); });
-  ctl.append(tabs);
-  const mine = dayPicks.filter(p => p.agent === S.tab);
-  const sports = [...new Set(mine.map(p => p.sport))].sort();
-  if (!sports.includes(S.sport)) S.sport = 'all';
-  if (sports.length > 1) {
-    const sp = el('div', 'seg'); sp.setAttribute('role', 'group'); sp.setAttribute('aria-label', 'Sport');
-    ['all', ...sports].forEach(s => { const b = el('button'); b.type = 'button'; b.dataset.f = 'sp:' + s; b.setAttribute('aria-pressed', s === S.sport); b.append(s === 'all' ? 'All sports' : s, el('span', 'n', s === 'all' ? mine.length : mine.filter(p => p.sport === s).length)); b.addEventListener('click', () => { S.sport = s; keepFocus(picks); }); sp.append(b); });
-    ctl.append(sp);
+
+  function chartDetail(series) {
+    const day = series.find(d => d.day === state.slate);
+    const summary = get('day-summary');
+    const open = get('open-day');
+    get('open-notes').disabled = !day;
+    if (!day) {
+      summary.replaceChildren(make('strong',null,'No picks in this view'));
+      open.disabled = true;
+      return;
+    }
+    const extra = ['pending','push','void'].filter(k => day[k]).map(k => k === 'pending' ? `${day[k]} pending` : k === 'push' ? plural(day[k],'push','pushes') : `${day[k]} void`);
+    const detail = [`${day.win} won`,`${day.loss} lost`,...extra];
+    summary.replaceChildren(make('strong',null,onDate(day.day,fullDate)),make('span','note',detail.join(' · ')));
+    open.disabled = false;
   }
-  box.append(ctl);
-  const ps = mine.filter(p => S.sport === 'all' || p.sport === S.sport)
-    .sort((a, b) => String(a.game).localeCompare(String(b.game)) || (a.status === 'conditional') - (b.status === 'conditional'));
-  const run = (D.runs[S.day] || {})[S.tab];
-  if (run && run.length) {
-    const fails = run.filter(r => /\bfailed\b/i.test(r)).length;
-    const dt = el('details', 'runs'); const sm = el('summary'); sm.append(`${run.length} run note${run.length > 1 ? 's' : ''}`);
-    if (fails) sm.append(el('span', 'bad', `${fails} with failures`));
-    const ul = el('ul'); run.forEach(r => ul.append(el('li', null, r))); dt.append(sm, ul); box.append(dt);
+
+  function renderChart(rows) {
+    const chart = get('chart');
+    const series = currentDates().map(day => {
+      const bets = rows.filter(p => p.day === day);
+      return {day,...count(bets),total:bets.length};
+    });
+    if (!series.some(d => d.day === state.slate && d.total)) {
+      state.slate = (series.findLast(d => decided(d)) ?? series.findLast(d => d.total))?.day ?? null;
+    }
+    const limit = Math.max(2,Math.ceil(Math.max(0,...series.flatMap(d => [d.win,d.loss])) / 2) * 2);
+    const guides = [limit,limit/2,0,-limit/2,-limit].map((v,i) => {
+      const guide = make('div',v ? 'guide' : 'guide zero');
+      guide.style.setProperty('--plot-fraction',String(i/4));
+      guide.setAttribute('aria-hidden','true');
+      guide.append(make('span',null,String(Math.abs(v))));
+      return guide;
+    });
+    const days = make('div','days');
+    days.style.setProperty('--days',Math.max(1,series.length));
+    series.forEach((d,i) => {
+      const showMobile = series.length <= 7 || i === 0 || i === series.length - 1 || (i+1)%3===0;
+      const button = make('button',`day${showMobile ? '' : ' long'}`);
+      button.type = 'button';
+      button.disabled = !d.total;
+      button.dataset.slate = d.day;
+      button.setAttribute('aria-label',`${onDate(d.day)}, ${d.win} won, ${d.loss} lost, ${d.total ? plural(d.total,'bet') : 'no bets'}`);
+      button.setAttribute('aria-pressed',String(d.day === state.slate));
+      ['win','loss'].forEach(k => {
+        if (!d[k]) return;
+        const bar = make('i',`bar-${k}`);
+        bar.style.setProperty('--height',`${d[k]*50/limit}%`);
+        button.append(bar);
+      });
+      if (!decided(d) && d.total) button.append(make('i','bar-empty'));
+      button.append(make('small',null,Number(d.day.slice(-2))));
+      button.addEventListener('click',() => {
+        state.slate = d.day;
+        days.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed',String(b === button)));
+        chartDetail(series);
+      });
+      days.append(button);
+    });
+    chart.replaceChildren(...guides,days);
+    chartDetail(series);
   }
-  if (!ps.length) { box.append(el('div', 'nopicks', (D.no_picks[S.day] || {})[S.tab] || 'No picks logged.')); return; }
-  const n = r => ps.filter(p => p.result === r).length, w = n('win'), l = n('loss'), pu = n('push'), vd = n('void'), o = n('open'), cnd = ps.filter(p => p.status === 'conditional').length;
-  const sum = el('p', 'muted'); sum.append(el('b', null, `${fday(S.day, {weekday: 'long', month: 'long', day: 'numeric'})}`), ` · ${nm(S.tab)}: ${ps.length} pick${ps.length === 1 ? '' : 's'}` + (w + l ? `, ${rec(w, l)} graded` : '') + (pu ? `, ${pu} push${pu === 1 ? '' : 'es'}` : '') + (vd ? `, ${vd} void` : '') + (o ? `, ${o} open` : '') + (cnd ? `, ${cnd} conditional` : ''));
-  const allOpen = ps.every(p => !shutRows.has(p.id)), all = el('button', 'tv', allOpen ? 'Hide all reasoning' : 'Show all reasoning'); all.type = 'button'; all.dataset.f = 'expand';
-  all.addEventListener('click', () => { ps.forEach(p => allOpen ? shutRows.add(p.id) : shutRows.delete(p.id)); keepFocus(picks); });
-  const head = el('div', 'dsum'); head.append(sum, all); sum.style.margin = '0'; box.append(head);
-  const t = el('table', 'ptab'); t.id = 'cards';
-  const hr = el('tr'); [['', 'tw'], ['Pick', ''], ['Line', 'num'], ['Proj', 'num'], ['Actual', 'num'], ['Past the line', 'bar'], ['Result', '']].forEach(([h, c]) => { const th = el('th', c); if (h) th.textContent = h; else { th.append(el('span', 'sr', 'Reasoning')); } hr.append(th); });
-  const th = el('thead'); th.append(hr); t.append(th);
-  const tb = el('tbody'); let g = null;
-  ps.forEach(p => {
-    if (p.game !== g) { g = p.game; const n = ps.filter(x => x.game === g).length, gr = el('tr', 'grp'), gd = el('td'); gd.colSpan = 7; gd.append(el('b', null, g || 'No game'), `${n} pick${n === 1 ? '' : 's'}`); gr.append(gd); tb.append(gr); }
-    tb.append(...pickRows(p));
+
+  function emptyRow(message, columns) {
+    const tr = make('tr');
+    const td = make('td','empty',message);
+    td.colSpan = columns;
+    tr.append(td);
+    return tr;
+  }
+
+  const num1 = v => typeof v === 'number' ? String(Math.round(v*10)/10) : v;
+  const valueRow = pairs => {
+    const dl = make('dl','pick-values');
+    pairs.forEach(([label,value]) => {
+      const pair = make('div');
+      pair.append(make('dt',null,label),make('dd',null,value));
+      dl.append(pair);
+    });
+    return dl;
+  };
+  const actualText = pick => pick.result === 'pending' ? '—' : pick.actual_text ?? (pick.result === 'void' ? 'Void' : 'Not recorded');
+
+  function pickEvidence(pick) {
+    const evidence = make('section','pick-evidence');
+    evidence.append(valueRow([['Line',pick.line ?? '—'],['Forecast',pick.forecast == null ? 'Not recorded' : num1(pick.forecast)],['Actual',actualText(pick)]]));
+    const h = pick.history;
+    evidence.append(make('h2',null,`Recent ${String(pick.stat).toLowerCase()}`));
+    if (!h) {
+      const box = make('p','unavailable');
+      box.append(make('b',null,'Recent history unavailable. '),pick.history_missing || 'No game data before this pick.');
+      evidence.append(box);
+      return evidence;
+    }
+    const games = h.games;
+    const before = games.slice(-5);
+    const venueLabel = h.venue === 'home' ? 'Home' : 'Road';
+    const season = games.filter(g => g.season === h.season);
+    const groups = [['Last 5',before],['Last 10',games.slice(-10)],[`${venueLabel} games`,season.filter(g => g.venue === h.venue)]];
+    const stats = make('dl','pick-stats');
+    groups.forEach(([label,rows],i) => {
+      const value = rows.length ? (rows.reduce((sum,g) => sum + g.value,0)/rows.length).toFixed(1) : '—';
+      const stat = make('div');
+      stat.append(make('dt',null,label),make('dd',null,value),make('small',null,`Avg · n=${rows.length}${i === 2 ? ` · ${h.season}` : ''}`));
+      stats.append(stat);
+    });
+    const plot = make('div','form-plot');
+    plot.setAttribute('aria-label',`Latest ${before.length} games before the pick`);
+    const line = typeof pick.line === 'number' ? pick.line : null;
+    const max = Math.max(1,line ?? 0,...before.map(g => g.value));
+    before.forEach(game => {
+      const cell = make('div','form-game');
+      const track = make('span','form-track');
+      const bar = make('i','form-bar');
+      bar.style.height = `${game.value/max*100}%`;
+      track.setAttribute('aria-hidden','true');
+      track.append(bar);
+      if (line != null) { const l = make('i','form-line'); l.style.bottom = `${line/max*100}%`; track.append(l); }
+      cell.append(track,make('b',null,game.value),make('span',null,game.day ? onDate(game.day) : 'Date n/a'),make('span',null,`${game.venue === 'away' ? '@' : game.venue === 'home' ? 'vs' : ''} ${game.opp || ''}`.trim()));
+      plot.append(cell);
+    });
+    const src = make('p','source');
+    src.textContent = `Games ${h.player} (${h.team}) finished before the pick was logged at ${inET(h.cutoff)}.` +
+      (line != null ? ' Dashed line: the pick’s line.' : '') +
+      (h.missing_stat ? ` ${plural(h.missing_stat,'game')} without this stat left out.` : '') +
+      ` Source: ${h.source || 'game logs'}${h.retrieved ? `, retrieved ${inET(h.retrieved)}` : ''}.`;
+    evidence.append(stats,plot,src);
+    return evidence;
+  }
+
+  function gameEvidence(pick) {
+    const evidence = make('section','pick-evidence');
+    if (pick.kind === 'parlay') {
+      const list = make('ul','legs');
+      (pick.legs || []).forEach(leg => {
+        const li = make('li');
+        const text = make('div');
+        text.append(make('b',null,leg.name),make('small',null,`${leg.pick} · ${leg.game}`));
+        li.append(text,make('span',`status ${leg.result}`,resultNames[leg.result] || leg.result));
+        list.append(li);
+      });
+      evidence.append(list);
+    } else {
+      const pairs = [];
+      if (pick.line != null) pairs.push(['Line',pick.line]);
+      pairs.push(['Forecast',pick.forecast == null ? 'Not recorded' : num1(pick.forecast)]);
+      pairs.push([pick.result === 'pending' ? 'Final' : 'Final score',actualText(pick)]);
+      const row = valueRow(pairs);
+      row.style.marginBottom = '0';
+      evidence.append(row);
+    }
+    return evidence;
+  }
+
+  /* the structured factors and evidence the pick was logged with, exactly as recorded */
+  function factorsAndSources(pick) {
+    const box = make('div','factors');
+    box.append(make('h3',null,'Factors and sources'));
+    const factors = pick.factors || [];
+    if (factors.length) {
+      const list = make('ul','factor-list');
+      const order = {toward:0,against:1,neutral:2};
+      [...factors].sort((a,b) => (order[a.points] ?? 3) - (order[b.points] ?? 3)).forEach(f => {
+        const li = make('li');
+        const tag = make('span',`dir ${f.points || ''}`,f.points ? f.points[0].toUpperCase() + f.points.slice(1) : '—');
+        const text = make('span',null,f.factor || NOT_RECORDED);
+        const meta = [f.kind && f.kind.replace(/_/g,' '),f.weight,f.n != null ? `n=${f.n}` : null].filter(Boolean).join(' · ');
+        text.append(make('small',null,meta));
+        li.append(tag,text);
+        list.append(li);
+      });
+      box.append(list);
+    } else box.append(make('p',null,'No structured factors recorded.'));
+    const sources = (pick.sources || []).filter(x => x.ref);
+    if (sources.length || pick.data_note) {
+      const list = make('ul','source-list');
+      sources.forEach(x => {
+        const li = make('li',null,x.ref);
+        if (x.as_of) li.append(make('small',null,`as of ${inET(x.as_of)}`));
+        list.append(li);
+      });
+      if (pick.data_note) list.append(make('li',null,`Data note: ${pick.data_note}`));
+      box.append(list);
+    } else box.append(make('p',null,'No sources recorded.'));
+    return box;
+  }
+
+  function pickRationale(pick) {
+    const notes = make('section','pick-notes');
+    [['Why',pick.reason],['What could go against it',pick.against],['What would change the pick',pick.falsifier]].forEach(([label,text]) => {
+      if (pick.kind === 'parlay' && label === 'What would change the pick' && !text) return;
+      const item = make('div');
+      item.append(make('h3',null,label),make('p',null,text || NOT_RECORDED));
+      notes.append(item);
+    });
+    notes.append(factorsAndSources(pick));
+    const record = make('dl','record');
+    const add = (label,value) => { if (value) record.append(make('dt',null,label),make('dd',null,value)); };
+    add('Correlation',pick.correlation);
+    add('Projection',pick.method);
+    add('Stance',pick.stance);
+    add('Logged',pick.logged && inET(pick.logged));
+    (pick.reviews || []).forEach(r => add(`Review ${inET(r.at)}`,`${r.action || ''}${r.reason ? `: ${r.reason}` : ''}`));
+    add('Voided',pick.voided);
+    add('Graded from',pick.result_source);
+    if (record.childNodes.length) notes.append(record);
+    return notes;
+  }
+
+  function pickCard(pick, expanded) {
+    const card = make('details','panel pick-card');
+    card.dataset.pick = pick.id;
+    card.open = expanded;
+    const summary = make('summary');
+    const arrow = make('span','arrow');
+    arrow.setAttribute('aria-hidden','true');
+    const label = make('div');
+    const title = make('strong',null,pick.name);
+    if (pick.status === 'conditional' || pick.status === 'watchlist') title.append(make('span','tag',pick.status === 'conditional' ? 'Conditional' : 'Watchlist'));
+    label.append(title,make('span','note',`${pick.pick} · ${pick.sports.join('/')} · ${pick.game}`));
+    if (pick.conditions && pick.conditions.length) {
+      const only = make('span','only');
+      const text = pick.conditions.join('\n');
+      if (!/^\s*only if\b/i.test(text)) only.append(make('b',null,'Only if'));
+      only.append(text);
+      label.append(only);
+    }
+    summary.append(arrow,label,make('span','note',pick.agentName),make('span',`status ${pick.result}`,resultNames[pick.result]));
+    card.addEventListener('toggle',() => {
+      if (card.open) state.notesPick = pick.id;
+      else if (state.notesPick === pick.id) state.notesPick = '';
+    });
+    const body = make('div',pick.prop ? 'pick-body' : 'pick-body no-evidence');
+    body.append(pick.prop ? pickEvidence(pick) : gameEvidence(pick),pickRationale(pick));
+    card.append(summary,body);
+    return card;
+  }
+
+  function renderNotes(rows) {
+    const available = currentDates().filter(day => rows.some(p => p.day === day)).reverse();
+    if (!available.includes(state.notesDay)) {
+      state.notesDay = available.find(day => rows.some(p => p.day === day && ['win','loss'].includes(p.result))) ?? available[0] ?? null;
+      state.notesPick = null;
+    }
+    const select = get('notes-date');
+    select.replaceChildren(...available.map(day => new Option(onDate(day),day)));
+    select.disabled = !available.length;
+    select.value = state.notesDay ?? '';
+    get('notes-ledger').disabled = !state.notesDay;
+    const shown = rows.filter(p => p.day === state.notesDay)
+      .sort((a,b) => a.game.localeCompare(b.game) || a.agentName.localeCompare(b.agentName));
+    const c = count(shown);
+    const head = get('slate-summary');
+    head.replaceChildren(make('h2',null,state.notesDay ? onDate(state.notesDay,fullDate) : 'No slates match these filters'));
+    if (shown.length) {
+      const counts = [plural(shown.length,'bet'),...Object.entries(c).filter(([,n]) => n).map(([k,n]) => `${n} ${resultNames[k].toLowerCase()}`)];
+      head.append(make('p','note',counts.join(' · ')));
+    }
+    const first = state.notesPick === '' ? null
+      : shown.find(p => p.id === state.notesPick) ?? shown.find(p => p.prop && p.history && Number.isFinite(p.actual)) ?? shown[0];
+    get('pick-list').replaceChildren(...shown.map(p => pickCard(p,p === first)));
+  }
+
+  function renderLedger(rows) {
+    const shown = rows.filter(p => (!state.ledgerDay || p.day === state.ledgerDay) &&
+      (state.result === 'all' || p.result === state.result))
+      .sort((a,b) => b.day.localeCompare(a.day) || a.game.localeCompare(b.game) || a.agentName.localeCompare(b.agentName));
+    const size = 10;
+    const pages = Math.max(1,Math.ceil(shown.length/size));
+    state.ledgerPage = Math.min(state.ledgerPage,pages-1);
+    const offset = state.ledgerPage*size;
+    const total = shown.length;
+    get('ledger-count').textContent = plural(total,'bet');
+    const clear = get('clear-day');
+    clear.hidden = !state.ledgerDay;
+    clear.textContent = state.ledgerDay ? `${onDate(state.ledgerDay)} ×` : '';
+    clear.setAttribute('aria-label','Clear slate date');
+    get('prev').disabled = !state.ledgerPage;
+    get('next').disabled = state.ledgerPage >= pages - 1;
+    get('page-count').textContent = total ? `${offset+1}–${Math.min(total,offset+size)} of ${total}` : '0 results';
+    const items = shown.slice(offset,offset+size).map(p => {
+      const tr = make('tr');
+      const bet = make('td');
+      const mobile = make('small','mobile',`${p.sports.join('/')} · ${p.game}`);
+      mobile.append(make('span','mobile-extra',` · ${p.agentName} · ${onDate(p.day)}`));
+      bet.append(make('b',null,p.name),make('small',null,p.pick),mobile);
+      const game = make('td','matchup',p.game);
+      game.append(make('small',null,p.sports.join('/')));
+      const status = make('td');
+      status.append(make('span',`status ${p.result}`,resultNames[p.result]));
+      tr.append(make('td','date',onDate(p.day)),bet,game,make('td','agent',p.agentName),status);
+      return tr;
+    });
+    get('ledger-rows').replaceChildren(...(total ? items : [emptyRow('No bets match these filters.',5)]));
+  }
+
+  /* stat options follow the sport filter; the default is the stat with the most forecast/actual pairs */
+  const pairs = BETS.filter(b => b.fkey && Number.isFinite(b.forecast));
+  function statOptions() {
+    const n = new Map();
+    pairs.filter(b => state.sport === 'all' || b.fkey.startsWith(`${state.sport}|`))
+      .forEach(b => n.set(b.fkey,(n.get(b.fkey) || 0) + (Number.isFinite(b.actual) ? 1 : 0)));
+    return [...n].sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0])).map(([key]) => key);
+  }
+  /* four equal intervals on a round step that cover every forecast and actual (negative margins included) */
+  function scale(values) {
+    let low = Math.min(...values), high = Math.max(...values);
+    if (high === low) { low = Math.max(low >= 0 ? 0 : -Infinity, low - 1); high += 1; }
+    for (let e = -2; e <= 6; e++) for (const f of [1,2,2.5,5]) {
+      const step = f * 10 ** e, start = Math.floor(low/step)*step;
+      if (start + 4*step >= high) return {start,end:start + 4*step};
+    }
+    return {start:low,end:high};
+  }
+  function renderForecasts(rows) {
+    const statControl = get('stat');
+    const stats = statOptions();
+    if (!stats.includes(state.stat)) state.stat = stats[0] ?? null;
+    statControl.replaceChildren(...stats.map(key => new Option(key.replace('|',' · '),key)));
+    statControl.disabled = !stats.length;
+    statControl.value = state.stat ?? '';
+    const data = rows.filter(p => p.fkey === state.stat && Number.isFinite(p.actual) && Number.isFinite(p.forecast))
+      .sort((a,b) => b.day.localeCompare(a.day) || a.name.localeCompare(b.name));
+    const errors = data.map(p => p.actual - p.forecast);
+    const mean = values => values.reduce((a,b) => a+b,0)/values.length;
+    const fixed = number => Number(number.toFixed(1)).toFixed(1);
+    const bias = data.length ? Number(mean(errors).toFixed(1)) : 0;
+    const units = state.stat ? state.stat.split('|')[1].toLowerCase() : 'its units';
+    metrics(get('errors'),[
+      ['Average miss',data.length ? fixed(mean(errors.map(Math.abs))) : '—',`MAE · ${units}`],
+      ['Average bias',data.length ? `${bias > 0 ? '+' : ''}${fixed(bias)}` : '—',!data.length ? 'Actual minus forecast' : bias > 0 ? 'Forecasts ran low' : bias < 0 ? 'Forecasts ran high' : 'Actual minus forecast'],
+      ['Sample',data.length,'Forecasts with actuals'],
+    ]);
+    const body = get('forecast-rows');
+    const axis = get('axis');
+    const more = get('more-forecasts');
+    axis.replaceChildren();
+    const limit = 8;
+    more.hidden = data.length <= limit;
+    more.textContent = state.allForecasts ? `Show latest ${limit}` : `Show all ${data.length} forecasts`;
+    more.setAttribute('aria-expanded',String(state.allForecasts));
+    if (!data.length) {
+      body.replaceChildren(emptyRow('No recorded forecasts with actuals for these filters.',4));
+      return;
+    }
+    const {start,end} = scale(data.flatMap(p => [p.actual,p.forecast]));
+    const x = value => `${100*(value-start)/(end-start)}%`;
+    for (let i=0;i<=4;i++) {
+      const tick = make('span',null,Number((start+i*(end-start)/4).toFixed(2)));
+      tick.style.left = `${i*25}%`;
+      axis.append(tick);
+    }
+    const items = (state.allForecasts ? data : data.slice(0,limit)).map(p => {
+      const tr = make('tr');
+      const player = make('td');
+      const link = make('button','pick-link',p.name);
+      link.type = 'button';
+      link.setAttribute('aria-label',`Review ${p.name}, ${p.pick}, ${onDate(p.day)}, ${p.agentName}`);
+      link.addEventListener('click',() => openNotes(p.day,p.id));
+      player.append(link);
+      player.append(make('small',null,`${onDate(p.day)} · ${p.agentName} · ${p.pick.split(' · ')[0]}`));
+      const plot = make('td','plot-cell');
+      plot.setAttribute('aria-hidden','true');
+      const track = make('div','range-track');
+      const connector = make('i','connector');
+      connector.style.left = x(Math.min(p.forecast,p.actual));
+      connector.style.width = `${100*Math.abs(p.forecast-p.actual)/(end-start)}%`;
+      const estimate = make('i','estimate');
+      const actual = make('i','actual');
+      estimate.style.left = x(p.forecast);
+      actual.style.left = x(p.actual);
+      track.append(connector,estimate,actual);
+      plot.append(track);
+      tr.append(player,plot,make('td','num',fixed(p.forecast)),make('td','num',p.actual));
+      return tr;
+    });
+    body.replaceChildren(...items);
+  }
+
+  function renderChrome() {
+    get('stamp').textContent = D.generated ? `Updated ${D.generated}` : '';
+    const issues = D.issues || [];
+    const box = get('issues');
+    box.hidden = !issues.length;
+    box.textContent = issues.length ? `Data issue: ${plural(issues.length,'bet has','bets have')} no Claude or GPT author and ${issues.length === 1 ? 'is' : 'are'} left out of this page: ${issues.map(i => i.id).join(', ')}.` : '';
+    const foot = get('foot');
+    const lines = [];
+    if (M.logged_through) lines.push(`Data through: last pick ${M.logged_through}${M.graded_through ? ` · last grade ${M.graded_through}` : ' · no grades yet'}.`);
+    if ((M.attributed || []).length) lines.push(`Author set to ${[...new Set(M.attributed.map(a => agentName(a.agent)))].join(' and ')} for ${plural(M.attributed.length,'bet')} that had none recorded, in this build only; the ledger file is unchanged.`);
+    lines.push('Slate dates are ET. Every number comes from the picks ledger or the game logs named beside it. Results describe the past; they are not probabilities.');
+    if (M.revision) lines.push(`Build ${M.revision} · generated ${D.generated || ''}`);
+    foot.replaceChildren(...lines.map(t => make('p',null,t)));
+  }
+
+  function render() {
+    const active = currentDates();
+    get('period').textContent = active.length ? (active.length > 1 ? ranges.formatRange(new Date(active[0]),new Date(active.at(-1))) : ranges.format(new Date(active[0]))) : 'No bets logged yet';
+    get('title').textContent = pageNames[state.page];
+    all('[data-panel]').forEach(panel => { panel.hidden = panel.dataset.panel !== state.page; });
+    all('[data-page]').forEach(button => {
+      if (button.dataset.page === state.page) button.setAttribute('aria-current','page');
+      else button.removeAttribute('aria-current');
+    });
+    const rows = visibleBets();
+    if (state.page === 'overview') { renderSummary(rows); renderChart(rows); }
+    if (state.page === 'notes') renderNotes(rows);
+    if (state.page === 'ledger') renderLedger(rows);
+    if (state.page === 'forecasts') renderForecasts(rows);
+  }
+
+  all('[data-page]').forEach(button => button.addEventListener('click',() => {
+    state.page = button.dataset.page;
+    render();
+  }));
+  ['window','sport','agent','result','stat'].forEach(key => get(key).addEventListener('change',event => {
+    state[key] = event.target.value;
+    if (!currentDates().includes(state.ledgerDay)) state.ledgerDay = null;
+    state.ledgerPage = 0;
+    state.allForecasts = false;
+    render();
+  }));
+  function openLedger(day) {
+    state.page = 'ledger';
+    state.ledgerDay = day;
+    state.result = get('result').value = 'all';
+    state.ledgerPage = 0;
+    render();
+    find('[data-page="ledger"]').focus();
+  }
+  function openNotes(day,pickId = null) {
+    state.page = 'notes';
+    state.notesDay = day;
+    state.notesPick = pickId;
+    render();
+    const card = pickId && find(`[data-pick="${CSS.escape(pickId)}"]`);
+    if (card) {
+      card.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+      card.querySelector('summary').focus({preventScroll:true});
+    } else find('[data-page="notes"]').focus();
+  }
+  get('open-day').addEventListener('click',() => openLedger(state.slate));
+  get('open-notes').addEventListener('click',() => openNotes(state.slate));
+  get('notes-ledger').addEventListener('click',() => openLedger(state.notesDay));
+  get('notes-date').addEventListener('change',event => {
+    state.notesDay = event.target.value;
+    state.notesPick = null;
+    renderNotes(visibleBets());
   });
-  t.append(tb); const sc = el('div', 'scroll'); sc.append(t); box.append(sc);
-}
-function openDay(d, scroll = true) {
-  if (!d) return; S.day = d; S.autoTab = S.agent === 'all'; keepFocus(picks);
-  if (!scroll) return;
-  /* opened from a chart: move focus to the chosen day so the keyboard lands where the eyes do */
-  const chip = $(`[data-f="d:${CSS.escape(d)}"]`) || $('#older-days'); if (chip) chip.focus({preventScroll: true});
-  $('#picks').scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block: 'start'});
-}
-function jumpTo(id) {
-  const p = D.picks.find(x => x.id === id); if (!p) return;
-  tipHide();
-  if (!vis().includes(p.agent)) { S.agent = 'all'; renderAll(); }
-  S.day = p.day; S.tab = p.agent; S.sport = 'all'; shutRows.delete(p.id); picks();
-  const c = document.getElementById(pid(id)); if (!c) return;
-  c.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block: 'center'}); c.focus({preventScroll: true});
-  c.classList.add('flash'); setTimeout(() => c.classList.remove('flash'), 1800);
-}
-
-/* ---------- factor performance ---------- */
-function factors() {
-  const box = $('#fac'); box.replaceChildren();
-  const rows = D.factors.filter(f => vis().includes(f.agent));
-  $('#facn').textContent = rows.length ? `· ${rows.length} row${rows.length === 1 ? '' : 's'}` : '· none yet';
-  if (!rows.length) return box.append(el('div', 'empty', 'No graded picks with factors yet.'));
-  const head = ['Agent', 'Factor kind', 'Direction', 'W–L', 'Hit rate'];
-  const t = el('table', 'stack'), th = el('thead'), hr = el('tr');
-  head.forEach((h, i) => hr.append(el('th', i >= 3 ? 'num' : null, h))); th.append(hr);
-  const tb = el('tbody');
-  rows.forEach(f => {
-    const tr = el('tr'), n = f.win + f.loss;
-    const hrc = el('td', 'num'); const mm = el('span', 'mini'); mm.append(meter(100 * f.rate, col(f.agent)), el('span', null, `${Math.round(100 * f.rate)}% (n=${n})`)); hrc.append(mm);
-    const cells = [agentCell(f.agent), el('td', null, statName(f.kind)), el('td', null, f.points), el('td', 'num', rec(f.win, f.loss)), hrc];
-    cells.forEach((c, i) => { c.dataset.l = head[i]; tr.append(c); }); tb.append(tr);
+  get('clear-day').addEventListener('click',() => {
+    state.ledgerDay = null;
+    state.ledgerPage = 0;
+    render();
+    get('result').focus();
   });
-  t.append(th, tb); box.append(t);
-}
+  [['prev',-1],['next',1]].forEach(([key,step]) => get(key).addEventListener('click',() => {
+    state.ledgerPage += step;
+    renderLedger(visibleBets());
+    if (get(key).disabled) get(key === 'next' ? 'prev' : 'next').focus();
+  }));
+  get('more-forecasts').addEventListener('click',() => {
+    state.allForecasts = !state.allForecasts;
+    renderForecasts(visibleBets());
+  });
 
-/* ---------- export: every pick, not only the day shown ---------- */
-addEventListener('claude:export', e => e.detail.setRows('#cards', D.picks.map(p => ({
-  Date: p.day, Agent: nm(p.agent), Pick: p.pick, Game: p.game, Market: p.market, Line: show(p.line), Projection: show(p.projection),
-  Actual: show(p.actual), Result: p.result, Stance: p.stance || '', Status: p.status || '', Conditions: (p.conditions || []).join('; '),
-  Why: p.reason || '', Against: p.against || '', 'What would change the view': p.falsifier || '', Method: p.method || '', Id: p.id}))));
+  /* export: every bet with its full reasoning; no lines, prices, ROI or EV */
+  addEventListener('claude:export',e => e.detail.setRows('#ledger',BETS.map(b => ({
+    Date:b.day, Agent:b.agentName, Bet:b.name, Pick:b.pick, Matchup:b.game, Sport:b.sports.join('/'), Result:resultNames[b.result],
+    Forecast:b.forecast ?? '', Actual:b.actual_text ?? '', Status:b.status || '', Conditions:(b.conditions || []).join('\n'),
+    Why:b.reason || '', 'What could go against it':b.against || '', 'What would change the pick':b.falsifier || '', Id:b.id}))));
 
-function renderAll() { agentFilter(); kpis(); openLine(); perfNote(); perfMode(); drawAll(); results(); accuracy(); picks(); factors(); }
-header(); perfTabs(); renderAll();
+  renderChrome();
+  render();
 }
 </script>
 </body></html>
