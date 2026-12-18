@@ -268,6 +268,7 @@ def test_picks_by_day_is_one_table_open_by_default():
     page = lb.TEMPLATE.read_text(encoding="utf-8")
     assert "class=\"ptab\"" not in page and "el('table', 'ptab')" in page and "t.id = 'cards'" in page   # export target kept
     assert "shutRows" in page and "openRows" not in page                  # rows start open; the reader shuts them
+    assert "pk.append(o)" in page and "w.append(o)" not in page            # "Only if" stays beside a folded pick
     assert "proj1(p.projection)" in page                                   # projections shown to one decimal
 
 

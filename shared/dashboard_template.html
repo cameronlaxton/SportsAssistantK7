@@ -220,8 +220,8 @@ tr.p:hover .track,tr.p.open .track{background:var(--panel)}
 .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 32px;font-size:14px;line-height:1.5}
 .why h5{margin:0 0 2px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--t2)}
 .why p{margin:0}
-.why .only{grid-column:1/-1;font-size:14px;line-height:1.45;background:color-mix(in srgb,var(--warn) 9%,transparent);border:1px solid color-mix(in srgb,var(--warn) 28%,transparent);border-radius:10px;padding:8px 10px}
-.why .only b{color:var(--warn);margin-right:6px}
+.pk .only{display:block;margin-top:5px;font-size:13px;line-height:1.4;background:color-mix(in srgb,var(--warn) 9%,transparent);border:1px solid color-mix(in srgb,var(--warn) 28%,transparent);border-radius:8px;padding:4px 8px;max-width:70ch}
+.pk .only b{color:var(--warn);margin-right:6px;font-weight:600;font-size:13px}
 .why dl{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;font-size:13px;margin:0;color:var(--t2)}
 .why dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
 .muted{color:var(--t2);font-size:14px}
@@ -852,6 +852,7 @@ function pickRows(p) {
   if (p.stance) pk.append(el('span', 'tag', p.stance));
   if (p.status === 'conditional') pk.append(el('span', 'tag cond', 'conditional')); else if (p.status === 'watchlist') pk.append(el('span', 'tag watchlist', 'watchlist'));
   pk.append(el('span', 'sm', [p.sport, p.market].filter(Boolean).join(' · ')));
+  if (p.conditions && p.conditions.length) { const o = el('span', 'only'); o.append(el('b', null, 'Only if'), p.conditions.join('; ')); pk.append(o); }   // stays beside the pick when the reasoning is folded
   const mf = el('span', 'mf'); mf.append(...[['Line', p.line], ['Proj', p.projection], ['Actual', p.actual]].filter(([, v]) => v != null).flatMap(([l, v], i) => [i ? ' · ' : '', `${l} `, el('b', null, v)]));
   if (mf.childNodes.length) pk.append(mf);
   const rs = el('td', 'rs'); rs.append(chip(p.result));
@@ -860,7 +861,6 @@ function pickRows(p) {
   tr.append(tw, pk, ...nums, ...[br], rs);
   const dr = el('tr', 'pd'); dr.id = pid(p.id) + '-d'; dr.hidden = !open; tr.classList.toggle('open', open);
   const dt = el('td'); dt.colSpan = 7; const w = el('div', 'why');
-  if (p.conditions && p.conditions.length) { const o = el('div', 'only'); o.append(el('b', null, 'Only if'), p.conditions.join('; ')); w.append(o); }
   const blk = (h, t) => { const d = el('div'); d.append(el('h5', null, h), el('p', null, t)); w.append(d); };
   blk('Why', p.reason || '–'); blk('Against', p.against || '–'); blk('What would change the view', p.falsifier || 'No falsifier logged.');
   const dl = el('dl'); const add = (a, b) => { if (b) dl.append(el('dt', null, a), el('dd', null, b)); };
