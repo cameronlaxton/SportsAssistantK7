@@ -164,20 +164,20 @@ tr.grp b{color:var(--ink);font-weight:700}
 @media(max-width:600px){.acct td:first-child{padding-left:7.5em}.stack tr.grp{display:block}.stack tr.grp td{padding-inline-start:0}.stack tr.grp td::before{content:none}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack tr:last-child{border-bottom:0}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--t2);font-size:13px}.stack td:empty{display:none}}
 
-/* Picks by day */
-.dayrow{display:flex;align-items:stretch;gap:8px;margin-bottom:12px}
-.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px;flex:1;scrollbar-width:none}
+/* Picks by day: a compact day strip above one table, reasoning opens under its row */
+.dayrow{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.days{display:flex;gap:2px;overflow-x:auto;scroll-snap-type:x proximity;padding:3px;flex:1;scrollbar-width:none;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
 .days::-webkit-scrollbar{display:none}
-.days button{flex:none;scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:7px 14px;min-height:52px;min-width:86px;cursor:pointer;display:grid;text-align:left;line-height:1.3}
-.days button b{font-weight:600;font-size:15px}.days button span{font-size:13px;color:var(--t2);font-variant-numeric:tabular-nums}
-.days button:hover{border-color:var(--axis)}
-.days button[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:var(--sel-ink)}
-.days button[aria-pressed=true] span{color:inherit;opacity:.75}
-.nav2{flex:none;width:44px;background:var(--panel);border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:20px;color:var(--t2)}
+.days button{flex:none;scroll-snap-align:start;background:transparent;border:0;border-radius:9px;padding:5px 12px;min-height:36px;cursor:pointer;display:inline-flex;align-items:baseline;gap:8px;color:var(--t2);font-size:14px;white-space:nowrap}
+.days button b{font-weight:600;color:var(--ink)}.days button span{font-size:13px;font-variant-numeric:tabular-nums}
+.days button:hover{background:var(--panel)}
+.days button[aria-pressed=true]{background:var(--sel);color:var(--sel-ink)}
+.days button[aria-pressed=true] b{color:inherit}.days button[aria-pressed=true] span{opacity:.8}
+.nav2{flex:none;width:36px;height:36px;background:var(--panel);border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:18px;color:var(--t2)}
 .nav2:disabled{opacity:.35;cursor:default}
-.older{flex:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 12px;min-height:52px;font-size:16px;cursor:pointer}
+.older{flex:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 10px;min-height:36px;font-size:14px;cursor:pointer}
 .ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:12px}
-.dsum{font-size:14px;color:var(--t2);margin:0 0 12px}
+.dsum{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;font-size:14px;color:var(--t2);margin:0 0 12px}
 .dsum b{color:var(--ink)}
 details.runs{font-size:14px;color:var(--t2);background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:8px 14px;margin:0 0 12px}
 details.runs ul{margin:6px 0 4px;padding-left:20px}details.runs li{margin:3px 0}
@@ -187,38 +187,61 @@ summary::before{content:"";width:7px;height:7px;border-right:2px solid currentCo
 details[open]>summary::before{transform:rotate(45deg)}
 summary .bad{color:var(--loss);font-weight:600}
 .nopicks{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--t2);font-size:15px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
-.pick{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 12px;display:flex;flex-direction:column;gap:10px;scroll-margin:96px;transition:box-shadow .3s}
-.pick.flash{box-shadow:0 0 0 2px var(--focus)}
-.pt{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.pick h4{font:700 17px/1.3 var(--fd);margin:0}
-.pm{font-size:13px;color:var(--t2);margin-top:3px}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:0 8px;color:var(--t2);line-height:1.7}
+.ptab{font-size:14px}
+.ptab th{padding:6px 10px}.ptab th.bar{width:150px}
+.ptab td{vertical-align:middle;padding:9px 10px;border-bottom:1px solid var(--line)}
+.ptab tr.grp td{padding:16px 10px 5px;border-bottom:1px solid var(--line);font-size:13px;color:var(--t2)}
+.ptab tr.grp b{color:var(--ink);font-size:14px;margin-right:8px}
+.ptab tr.p{cursor:pointer;scroll-margin:96px}
+.ptab tr.p:hover td,.ptab tr.p.open td{background:var(--panel2)}
+.ptab tr.p.flash td{background:color-mix(in srgb,var(--focus) 18%,transparent)}
+.ptab tr.p:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.ptab td.tw{width:34px;padding-inline-end:0}
+.tw button{all:unset;cursor:pointer;display:grid;place-items:center;width:28px;height:28px;border-radius:7px;color:var(--t2)}
+.tw button:focus-visible{outline:2px solid var(--focus)}
+.tw button::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.tw button[aria-expanded=true]::before{transform:rotate(45deg)}
+.pk b{font-weight:600;font-size:15px;margin-right:8px}
+.pk .sm{display:block;font-size:13px;color:var(--t2);margin-top:1px}
+.pk .tag{margin-left:2px;display:inline-block}
+.mf{display:none}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:0 7px;color:var(--t2);line-height:1.6;white-space:nowrap}
 .tag.cond,.tag.watchlist{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
-.only{font-size:14px;line-height:1.45;background:color-mix(in srgb,var(--warn) 9%,transparent);border:1px solid color-mix(in srgb,var(--warn) 28%,transparent);border-radius:10px;padding:8px 10px}
-.only b{color:var(--warn);margin-right:6px}
-.track{position:relative;height:24px;background:var(--panel2);border-radius:8px}
-.track .mid{position:absolute;left:50%;top:3px;bottom:3px;width:2px;margin-left:-1px;background:var(--t3);border-radius:1px}
-.track .fill{position:absolute;top:7px;bottom:7px;border-radius:4px}
-.track .act{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid var(--panel)}
+.cush{display:flex;align-items:center;gap:8px}
+.cush .track{flex:1;min-width:64px}
+.cush em{font-style:normal;font-size:13px;color:var(--t2);min-width:3.6em;text-align:right;font-variant-numeric:tabular-nums}
+.track{position:relative;height:16px;background:var(--panel2);border-radius:5px}
+tr.p:hover .track,tr.p.open .track{background:var(--panel)}
+.track .mid{position:absolute;left:50%;top:2px;bottom:2px;width:2px;margin-left:-1px;background:var(--t3);border-radius:1px}
+.track .fill{position:absolute;top:5px;bottom:5px;border-radius:3px}
+.track .act{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid var(--panel)}
 .act.up{background:var(--win)}.act.dn{background:var(--loss)}.act.eq{background:var(--t3)}
-.cbl{display:flex;justify-content:space-between;font-size:13px;color:var(--t3);margin-top:3px}
-.cbf{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;font-variant-numeric:tabular-nums}
-.cbf span{display:inline-flex;align-items:center;gap:6px}
-.cbf .sw{width:12px;height:6px;border-radius:2px}.cbf .sd{width:10px;height:10px;border-radius:50%}
-.cbf em{font-style:normal;color:var(--t2)}
+.ptab tr.pd td{padding:4px 10px 16px 44px;background:var(--panel2);border-bottom:1px solid var(--line)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 32px;font-size:14px;line-height:1.5}
+.why h5{margin:0 0 2px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--t2)}
+.why p{margin:0}
+.pk .only{display:block;margin-top:5px;font-size:13px;line-height:1.4;background:color-mix(in srgb,var(--warn) 9%,transparent);border:1px solid color-mix(in srgb,var(--warn) 28%,transparent);border-radius:8px;padding:4px 8px;max-width:70ch}
+.pk .only b{color:var(--warn);margin-right:6px;font-weight:600;font-size:13px}
+.why dl{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;font-size:13px;margin:0;color:var(--t2)}
+.why dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
 .muted{color:var(--t2);font-size:14px}
-.pick p{margin:0;font-size:15px;line-height:1.5}
-.pick p b{font-weight:700;margin-right:6px}
-.pick details{border-top:1px solid var(--line);padding-top:4px;margin-top:2px}
-.pick details p{font-size:14px;margin:4px 0 8px}
-.pick dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:13px;margin:0 0 6px;color:var(--t2)}
-.pick dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.dsum .tv{min-height:32px}
+@media(max-width:700px){
+ .ptab thead{display:none}
+ .ptab tr.p{display:grid;grid-template-columns:34px minmax(0,1fr) auto;grid-template-areas:"tw pk rs" ". ft ft" ". br br";gap:3px 8px;padding:10px 0;border-bottom:1px solid var(--line)}
+ .ptab tr.p td{display:block;border:0;padding:0;background:transparent!important}
+ .ptab tr.p td.tw{grid-area:tw;padding:0;width:auto}.ptab tr.p td.pk{grid-area:pk}.ptab tr.p td.rs{grid-area:rs;align-self:start}
+ .ptab tr.p td.nm,.ptab tr.p td.none{display:none}.ptab tr.p td.br{grid-area:br}
+ .mf{display:block;grid-area:ft;font-size:13px;color:var(--t2);margin-top:2px}.mf b{font-weight:600;color:var(--ink);margin:0}
+ .ptab tr.grp,.ptab tr.pd{display:block}
+ .ptab tr.grp td,.ptab tr.pd td{display:block;padding-inline:0}
+ .ptab tr.pd td{padding:2px 12px 14px 12px}
+}
 footer{color:var(--t2);font-size:14px;margin-top:44px;padding:24px 0 48px;border-top:1px solid var(--line)}
 footer p{margin:0 0 8px;max-width:90ch}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media(max-width:600px){header.top{padding-top:22px}.stamp{text-align:left}.ts dd{font-size:14px}.pick{padding:14px}}
+@media(max-width:600px){header.top{padding-top:22px}.stamp{text-align:left}.ts dd{font-size:14px}}
 </style></head><body>
 <header class="top"><div class="wrap">
  <div class="hd">
@@ -296,6 +319,8 @@ const rec = (w, l, p) => `${w}–${l}` + (p ? `–${p}` : '');
 const fday = (d, o) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', o || {month: 'short', day: 'numeric'});
 const signed = (v, u = '') => v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + u;
 const show = v => v == null ? '–' : String(v);
+/* a projection is an estimate: one decimal on screen; the export keeps what was logged */
+const proj1 = v => typeof v === 'number' ? String(Math.round(v * 10) / 10) : show(v);
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
 const STAT = {ra: 'rebounds + assists', pra: 'points + rebounds + assists', pr: 'points + rebounds', pa: 'points + assists', threes: '3-pointers made'};
 const statName = s => STAT[s] || String(s).replace(/_/g, ' ');
@@ -721,7 +746,7 @@ function perfMode() {
 
 /* ---------- latest results ---------- */
 function chip(r) { return el('span', 'chip r-' + (['win', 'loss', 'open', 'push', 'void'].includes(r) ? r : 'open'), cap(r)); }
-function agentCell(k) { const td = el('td'); const d = el('span', 'dot'); d.style.background = col(k); td.append(d, nm(k)); return td; }
+function agentCell(k) { const td = el('td', 'nw'); const d = el('span', 'dot'); d.style.background = col(k); td.append(d, nm(k)); return td; }
 function results() {
   /* D.recent is the latest 25 graded overall, limited before any agent filter */
   const box = $('#recent'), rows = D.recent.filter(p => vis().includes(p.agent)), total = D.recent.length, mine = S.agent !== 'all';
@@ -741,7 +766,7 @@ function results() {
     const tr = el('tr', 'go'); tr.tabIndex = 0; tr.setAttribute('aria-label', `${p.pick}, ${p.result}. Opens the pick.`);
     const pk = el('td'); pk.append(el('span', null, p.pick), el('span', 'sm', `${p.sport} · ${p.game}`));
     const rs = el('td'); rs.append(chip(p.result));
-    const cells = [el('td', 'nw', fday(p.day)), agentCell(p.agent), pk, el('td', 'num', show(p.line)), el('td', 'num', show(p.projection)), el('td', 'num', show(p.actual)), rs];
+    const cells = [el('td', 'nw', fday(p.day)), agentCell(p.agent), pk, el('td', 'num', show(p.line)), el('td', 'num', proj1(p.projection)), el('td', 'num', show(p.actual)), rs];
     cells.forEach((c, i) => { c.dataset.l = head[i]; tr.append(c); });
     tr.addEventListener('click', () => jumpTo(p.id));
     tr.addEventListener('keydown', ev => { if (ev.key === 'Enter') jumpTo(p.id); });
@@ -799,46 +824,55 @@ function daySummary(d) {
 }
 /* result dot: green past the line, red short of it, neutral for a push, a void or no scaled value */
 const resSide = p => p.result === 'push' || p.result === 'void' || !p.actual_pct ? 'eq' : p.actual_pct > 0 ? 'up' : 'dn';
+/* the cushion bar: projection fill, result dot; the number beside it is the projection past the line */
 function cushionBar(p) {
-  const wrap = el('div');
   const vals = [p.proj_pct, p.actual_pct].filter(v => v != null), u = p.unit === '%' ? '%' : ' pts';
-  const facts = el('div', 'cbf');
-  const fact = (cls, color, label, value, extra) => { const s = el('span'); const i = el('i', cls); i.style.background = color; s.append(i, `${label} ${value}`); if (extra) s.append(el('em', null, extra)); facts.append(s); };
-  if (vals.length) {
-    const span = Math.max(p.unit === '%' ? 20 : 5, ...vals.map(Math.abs)) * 1.15, pos = v => 50 + 50 * v / span;
-    const tr = el('div', 'track'); tr.append(el('i', 'mid'));
-    if (p.proj_pct != null) { const f = el('i', 'fill'), a = Math.min(50, pos(p.proj_pct)), b = Math.max(50, pos(p.proj_pct)); f.style.left = a + '%'; f.style.width = Math.max(b - a, .8) + '%'; f.style.background = col(p.agent); tr.append(f); }
-    if (p.actual_pct != null) { const a = el('i', 'act ' + resSide(p)); a.style.left = Math.max(2, Math.min(98, pos(p.actual_pct))) + '%'; tr.append(a); }
-    tr.setAttribute('role', 'img');
-    tr.setAttribute('aria-label', `Projection ${signed(p.proj_pct, u)} past the line` + (p.actual_pct != null ? `; result ${signed(p.actual_pct, u)}` : ''));
-    const lab = el('div', 'cbl'); lab.append(el('span', null, 'Misses'), el('span', null, p.line == null ? 'Line' : `Line ${p.line}`), el('span', null, 'Clears'));
-    wrap.append(tr, lab);
-  }
-  if (p.projection != null) fact('sw', col(p.agent), 'Proj', p.projection, p.proj_pct != null ? ` (${signed(p.proj_pct, u)})` : '');
-  if (p.actual != null) fact('sd', {up: 'var(--win)', dn: 'var(--loss)', eq: 'var(--t3)'}[resSide(p)], 'Actual', p.actual, p.actual_pct != null ? ` (${signed(p.actual_pct, u)})` : '');
-  if (facts.childNodes.length) wrap.append(facts);
-  else wrap.append(el('div', 'muted', p.line == null ? 'No line to measure against (moneyline).' : 'No numeric projection logged.'));
+  if (!vals.length) return el('span', 'muted', '–');
+  const span = Math.max(p.unit === '%' ? 20 : 5, ...vals.map(Math.abs)) * 1.15, pos = v => 50 + 50 * v / span;
+  const wrap = el('div', 'cush'), tr = el('div', 'track'); tr.append(el('i', 'mid'));
+  if (p.proj_pct != null) { const f = el('i', 'fill'), a = Math.min(50, pos(p.proj_pct)), b = Math.max(50, pos(p.proj_pct)); f.style.left = a + '%'; f.style.width = Math.max(b - a, .8) + '%'; f.style.background = col(p.agent); tr.append(f); }
+  if (p.actual_pct != null) { const a = el('i', 'act ' + resSide(p)); a.style.left = Math.max(2, Math.min(98, pos(p.actual_pct))) + '%'; tr.append(a); }
+  tr.setAttribute('role', 'img');
+  tr.setAttribute('aria-label', `Projection ${signed(p.proj_pct, u)} past the line` + (p.actual_pct != null ? `; result ${signed(p.actual_pct, u)}` : ''));
+  wrap.append(tr, el('em', null, p.proj_pct != null ? signed(p.proj_pct, u === '%' ? '%' : '') : ''));
   return wrap;
 }
-function card(p) {
-  const c = el('article', 'pick'); c.id = pid(p.id); c.tabIndex = -1;
-  const top = el('div', 'pt'), left = el('div');
-  left.append(el('h4', null, p.pick), el('div', 'pm', [p.sport, p.market, p.game, p.book].filter(Boolean).join(' · ')));
-  top.append(left, chip(p.result)); c.append(top);
-  const tags = el('div', 'tags'); if (p.stance) tags.append(el('span', 'tag', p.stance));
-  if (p.status === 'conditional') tags.append(el('span', 'tag cond', 'conditional')); else if (p.status === 'watchlist') tags.append(el('span', 'tag watchlist', 'watchlist'));
-  if (tags.childNodes.length) c.append(tags);
-  if (p.conditions && p.conditions.length) { const o = el('div', 'only'); o.append(el('b', null, 'Only if'), p.conditions.join('; ')); c.append(o); }
-  c.append(cushionBar(p));
-  const why = el('p'); why.append(el('b', null, 'Why'), p.reason || '–'); c.append(why);
-  const ag = el('p'); ag.append(el('b', null, 'Against'), p.against || '–'); c.append(ag);
-  const det = el('details'); det.append(el('summary', null, 'What would change the view, method and id'));
-  det.append(el('p', null, p.falsifier || 'No falsifier logged.'));
+/* rows are open by default; the ones the reader shut are remembered across re-renders */
+const shutRows = new Set();
+function setRow(tr, on) {
+  const d = tr.nextElementSibling, b = tr.querySelector('.tw button'), id = tr.dataset.id;
+  tr.classList.toggle('open', on); d.hidden = !on; b.setAttribute('aria-expanded', on);
+  on ? shutRows.delete(id) : shutRows.add(id);
+}
+function pickRows(p) {
+  const tr = el('tr', 'p'); tr.id = pid(p.id); tr.dataset.id = p.id; tr.tabIndex = -1;
+  const open = !shutRows.has(p.id);
+  const tw = el('td', 'tw'), tb = el('button'); tb.type = 'button'; tb.setAttribute('aria-expanded', open); tb.setAttribute('aria-controls', pid(p.id) + '-d'); tb.setAttribute('aria-label', `Reasoning for ${p.pick}`); tw.append(tb);
+  const pk = el('td', 'pk'); pk.append(el('b', null, p.pick));
+  if (p.stance) pk.append(el('span', 'tag', p.stance));
+  if (p.status === 'conditional') pk.append(el('span', 'tag cond', 'conditional')); else if (p.status === 'watchlist') pk.append(el('span', 'tag watchlist', 'watchlist'));
+  pk.append(el('span', 'sm', [p.sport, p.market].filter(Boolean).join(' · ')));
+  if (p.conditions && p.conditions.length) { const o = el('span', 'only'); o.append(el('b', null, 'Only if'), p.conditions.join('; ')); pk.append(o); }   // stays beside the pick when the reasoning is folded
+  const mf = el('span', 'mf'); mf.append(...[['Line', p.line], ['Proj', p.projection], ['Actual', p.actual]].filter(([, v]) => v != null).flatMap(([l, v], i) => [i ? ' · ' : '', `${l} `, el('b', null, v)]));
+  if (mf.childNodes.length) pk.append(mf);
+  const rs = el('td', 'rs'); rs.append(chip(p.result));
+  const br = el('td', 'br'); br.append(cushionBar(p)); if (p.proj_pct == null && p.actual_pct == null) br.classList.add('none');
+  const nums = [show(p.line), proj1(p.projection), show(p.actual)].map(v => el('td', 'num nm', v));
+  tr.append(tw, pk, ...nums, ...[br], rs);
+  const dr = el('tr', 'pd'); dr.id = pid(p.id) + '-d'; dr.hidden = !open; tr.classList.toggle('open', open);
+  const dt = el('td'); dt.colSpan = 7; const w = el('div', 'why');
+  const blk = (h, t) => { const d = el('div'); d.append(el('h5', null, h), el('p', null, t)); w.append(d); };
+  blk('Why', p.reason || '–'); blk('Against', p.against || '–'); blk('What would change the view', p.falsifier || 'No falsifier logged.');
   const dl = el('dl'); const add = (a, b) => { if (b) dl.append(el('dt', null, a), el('dd', null, b)); };
-  add('Projection', p.method); add('Pick id', p.id);
+  add('Book', p.book); add('Projection', p.method); add('Pick id', p.id);
   (p.reviews || []).forEach(r => add('Review ' + r.at, `${r.action}${r.reason ? ': ' + r.reason : ''}`));
-  det.append(dl); c.append(det);
-  return c;
+  if (dl.childNodes.length) w.append(dl);
+  dt.append(w); dr.append(dt);
+  const flip = () => setRow(tr, !tr.classList.contains('open'));
+  tb.addEventListener('click', ev => { ev.stopPropagation(); flip(); });
+  tr.addEventListener('click', ev => { if (!ev.target.closest('a,button,select')) flip(); });
+  tr.addEventListener('keydown', ev => { if (ev.target === tr && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); flip(); } });
+  return [tr, dr];
 }
 function picks() {
   const box = $('#slate'); box.replaceChildren();
@@ -880,7 +914,7 @@ function picks() {
   }
   box.append(ctl);
   const ps = mine.filter(p => S.sport === 'all' || p.sport === S.sport)
-    .sort((a, b) => (a.status === 'conditional') - (b.status === 'conditional') || String(a.game).localeCompare(String(b.game)));
+    .sort((a, b) => String(a.game).localeCompare(String(b.game)) || (a.status === 'conditional') - (b.status === 'conditional'));
   const run = (D.runs[S.day] || {})[S.tab];
   if (run && run.length) {
     const fails = run.filter(r => /\bfailed\b/i.test(r)).length;
@@ -890,9 +924,19 @@ function picks() {
   }
   if (!ps.length) { box.append(el('div', 'nopicks', (D.no_picks[S.day] || {})[S.tab] || 'No picks logged.')); return; }
   const n = r => ps.filter(p => p.result === r).length, w = n('win'), l = n('loss'), pu = n('push'), vd = n('void'), o = n('open'), cnd = ps.filter(p => p.status === 'conditional').length;
-  const sum = el('p', 'dsum'); sum.append(el('b', null, `${fday(S.day, {weekday: 'long', month: 'long', day: 'numeric'})}`), ` · ${nm(S.tab)}: ${ps.length} pick${ps.length === 1 ? '' : 's'}` + (w + l ? `, ${rec(w, l)} graded` : '') + (pu ? `, ${pu} push${pu === 1 ? '' : 'es'}` : '') + (vd ? `, ${vd} void` : '') + (o ? `, ${o} open` : '') + (cnd ? `, ${cnd} conditional` : ''));
-  box.append(sum);
-  const grid = el('div', 'cards'); grid.id = 'cards'; ps.forEach(p => grid.append(card(p))); box.append(grid);
+  const sum = el('p', 'muted'); sum.append(el('b', null, `${fday(S.day, {weekday: 'long', month: 'long', day: 'numeric'})}`), ` · ${nm(S.tab)}: ${ps.length} pick${ps.length === 1 ? '' : 's'}` + (w + l ? `, ${rec(w, l)} graded` : '') + (pu ? `, ${pu} push${pu === 1 ? '' : 'es'}` : '') + (vd ? `, ${vd} void` : '') + (o ? `, ${o} open` : '') + (cnd ? `, ${cnd} conditional` : ''));
+  const allOpen = ps.every(p => !shutRows.has(p.id)), all = el('button', 'tv', allOpen ? 'Hide all reasoning' : 'Show all reasoning'); all.type = 'button'; all.dataset.f = 'expand';
+  all.addEventListener('click', () => { ps.forEach(p => allOpen ? shutRows.add(p.id) : shutRows.delete(p.id)); keepFocus(picks); });
+  const head = el('div', 'dsum'); head.append(sum, all); sum.style.margin = '0'; box.append(head);
+  const t = el('table', 'ptab'); t.id = 'cards';
+  const hr = el('tr'); [['', 'tw'], ['Pick', ''], ['Line', 'num'], ['Proj', 'num'], ['Actual', 'num'], ['Past the line', 'bar'], ['Result', '']].forEach(([h, c]) => { const th = el('th', c); if (h) th.textContent = h; else { th.append(el('span', 'sr', 'Reasoning')); } hr.append(th); });
+  const th = el('thead'); th.append(hr); t.append(th);
+  const tb = el('tbody'); let g = null;
+  ps.forEach(p => {
+    if (p.game !== g) { g = p.game; const n = ps.filter(x => x.game === g).length, gr = el('tr', 'grp'), gd = el('td'); gd.colSpan = 7; gd.append(el('b', null, g || 'No game'), `${n} pick${n === 1 ? '' : 's'}`); gr.append(gd); tb.append(gr); }
+    tb.append(...pickRows(p));
+  });
+  t.append(tb); const sc = el('div', 'scroll'); sc.append(t); box.append(sc);
 }
 function openDay(d, scroll = true) {
   if (!d) return; S.day = d; S.autoTab = S.agent === 'all'; keepFocus(picks);
@@ -905,7 +949,7 @@ function jumpTo(id) {
   const p = D.picks.find(x => x.id === id); if (!p) return;
   tipHide();
   if (!vis().includes(p.agent)) { S.agent = 'all'; renderAll(); }
-  S.day = p.day; S.tab = p.agent; S.sport = 'all'; picks();
+  S.day = p.day; S.tab = p.agent; S.sport = 'all'; shutRows.delete(p.id); picks();
   const c = document.getElementById(pid(id)); if (!c) return;
   c.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block: 'center'}); c.focus({preventScroll: true});
   c.classList.add('flash'); setTimeout(() => c.classList.remove('flash'), 1800);

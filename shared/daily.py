@@ -336,7 +336,8 @@ def prop_lab(day):
     out = ROOT / "_analysis_runtime" / "prop-lab" / "today"
     logs = out / "logs.json"
     for cmd, cwd in (([NBA / "nba_game_logs.py", "--slate", str(day), "--output", logs], NBA),
-                     ([ROOT / "shared" / "prop_lab.py", "build", "--logs", logs, "--out", out], ROOT)):
+                     ([ROOT / "shared" / "prop_lab.py", "build", "--logs", logs, "--out", out,
+                      *(["--picks-url", config["picks_url"]] if config.get("picks_url") else [])], ROOT)):
         p = subprocess.run([sys.executable, *map(str, cmd)], cwd=cwd, capture_output=True, text=True,
                            encoding="utf8", timeout=600, creationflags=NO_WINDOW)
         if p.returncode:

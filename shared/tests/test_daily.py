@@ -613,6 +613,7 @@ def test_grading_rebuilds_prop_lab_after_grades_and_ignores_its_failure(monkeypa
 def test_prop_lab_builds_slate_logs_then_page(monkeypatch, tmp_path):
     fake(monkeypatch, tmp_path)
     monkeypatch.setattr(d, "ROOT", tmp_path)
+    monkeypatch.setattr(d, "config", {}, raising=False)
     runs = []
     def run(args, **kw):
         runs.append(args)
@@ -624,6 +625,11 @@ def test_prop_lab_builds_slate_logs_then_page(monkeypatch, tmp_path):
     assert runs[1][1:] == [str(tmp_path / "shared" / "prop_lab.py"), "build", "--logs", str(out / "logs.json"),
                            "--out", str(out)]
     assert "prop-lab.html" in (tmp_path / "prop-lab.log").read_text()
+    # an optional worker-config key links the page header to the published Picks dashboard
+    monkeypatch.setattr(d, "config", {"picks_url": "https://example.invalid/picks"}, raising=False)
+    runs.clear()
+    d.prop_lab(AT.date())
+    assert runs[1][-2:] == ["--picks-url", "https://example.invalid/picks"]
     monkeypatch.setattr(d.subprocess, "run", lambda args, **kw: subprocess.CompletedProcess(args, 1, "", "error: no game"))
     with pytest.raises(RuntimeError, match="nba_game_logs.py exited 1: error: no game"):
         d.prop_lab(AT.date())

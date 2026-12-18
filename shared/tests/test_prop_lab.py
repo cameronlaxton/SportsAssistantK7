@@ -515,6 +515,31 @@ def test_cli_writes_snapshot_and_page_without_local_paths(tmp_path, capsys):
     assert "cleared all 1" in capsys.readouterr().out
 
 
+def test_picks_link_is_https_only_and_optional(tmp_path):
+    logs = tmp_path / "logs.json"
+    logs.write_text(json.dumps(nba_doc()), encoding="utf-8")
+    args = ["build", "--logs", str(logs), "--leg", "Forward A:points:15+"]
+    plain = tmp_path / "plain"
+    assert pl.main([*args, "--out", str(plain)]) == 0
+    assert json.loads((plain / "lab.json").read_text(encoding="utf-8"))["picks_url"] is None
+    linked = tmp_path / "linked"
+    url = "https://example.invalid/artifact/picks"
+    assert pl.main([*args, "--picks-url", url, "--out", str(linked)]) == 0
+    assert embedded((linked / "prop-lab.html").read_text(encoding="utf-8"))["picks_url"] == url
+    for bad in ("javascript:alert(1)", "file:///C:/Users/x/picks.html", "http://example.invalid/p", "https://u:p@example.invalid/p"):
+        out = tmp_path / "bad"
+        assert pl.main([*args, "--picks-url", bad, "--out", str(out)]) == 2
+        assert not out.exists()
+
+
+def test_builder_view_never_hands_replace_children_a_null():
+    """replaceChildren(null) prints the text "null" on the page; the builder filters its optional parts."""
+    text = pl.TEMPLATE.read_text(encoding="utf-8")
+    start = text.index("function builderView(c)")
+    body = text[start:text.index("\n}\n", start)]
+    assert "replaceChildren(...[" in body and ".filter(Boolean))" in body
+
+
 def test_cli_reports_bad_input_without_writing(tmp_path, capsys):
     logs = tmp_path / "logs.json"
     logs.write_text(json.dumps(nba_doc()), encoding="utf-8")

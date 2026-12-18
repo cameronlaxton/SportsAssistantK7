@@ -20,9 +20,12 @@ How it is produced, scheduled and published lives in `shared/DAILY.md` ("Readabl
 - **Performance:** cumulative hit rate, daily record, hit rate by market, and projection vs result.
 - **Latest results:** the newest graded picks.
 - **Projection accuracy:** numeric projections against actuals, by stat.
-- **Picks by day:** every pick with its line, side, projection, reasoning, counterargument and what
-  would change the view (stance, conditional and watchlist tags shown). The daily chart shows only
-  the latest slates that fit; the table keeps the full history.
+- **Picks by day:** a compact day strip above one table, grouped by game: pick (stance, conditional
+  and watchlist tags), line, projection, actual, a small bar for the projection past the line with
+  the result dot, and the result. Each row opens by default to its reasoning, counterargument and
+  what would change the view; a row's chevron and "Hide all reasoning" fold them, and a link from a
+  chart or the open-picks line opens the row it lands on. Projections show one decimal on screen.
+  The daily chart shows only the latest slates that fit; the table keeps the full history.
 - **Factors:** hit rate by the factor kind and direction each pick cited, with sample sizes (a log, not a rate).
 - **Charts** are inline SVG with no scripts loaded from elsewhere; only the fonts are fetched, with
   system fonts as the fallback. Layout adapts from phone to desktop width, in light and dark.
@@ -57,7 +60,7 @@ Status labels: **Implemented** is on `main`. **In review** is in an open pull re
 | Simple matchup selector: both teams' full rosters, grouped by team, rotation players first | Prop Lab | Implemented (PR 24: slate matchup menu, player pool, team-grouped menus) |
 | Add and remove legs | Prop Lab | Implemented (PR 24) |
 | Resolve outstanding bugs, usability issues and data accuracy concerns | Both | Ongoing; no tracked list yet |
-| Finalize responsive layouts and visual consistency across both dashboards | Both | Proposed; both already adapt from phone to desktop width and to light and dark |
+| Finalize responsive layouts and visual consistency across both dashboards | Both | In review (Picks by day as a table, Prop Lab header tidy and link to the Picks page); both already adapt from phone to desktop width and to light and dark |
 
 The daily slate keeps two seasons of logs (about 4.3 MB for the 12-game Dec 18, 2026 slate, per
 PR 24).

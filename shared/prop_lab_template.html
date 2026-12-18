@@ -37,10 +37,19 @@ h1{font:800 clamp(28px,4vw,38px)/1 var(--fd);letter-spacing:-.015em;margin:0}
 .chip::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:currentColor}
 .c-ok{color:#45d07c;background:rgb(69 208 124/.14)}.c-stale{color:#f2c14e;background:rgb(242 193 78/.14)}.c-na{color:#ff6f88;background:rgb(255 111 136/.14)}
 .c-sport{color:#b8c2d3;background:rgb(184 194 211/.12)}
+.hlink{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--bline);background:var(--bpanel);color:#e8edf5;font-size:14px;font-weight:600;text-decoration:none}
+.hlink:hover{border-color:#3e4a5d}
+.hlink:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .iconbtn{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--bline);background:var(--bpanel);color:#e8edf5;cursor:pointer}
 .sub{margin:0;color:#b8c2d3;font-size:15px;max-width:72ch}
 .dataline{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;color:#b8c2d3}
 .dataline b{color:#e8edf5;font-weight:600}
+.dd{flex-basis:100%}
+.dd summary{cursor:pointer;color:#b8c2d3;font-size:14px;min-height:28px;display:inline-flex;align-items:center;gap:8px;list-style:none}
+.dd summary::-webkit-details-marker{display:none}
+.dd summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.dd[open] summary::before{transform:rotate(45deg)}
+.dd div{display:flex;flex-wrap:wrap;gap:2px 16px;margin:2px 0 4px}
 .status{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px;color:#b8c2d3}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px}
 .kpi{background:var(--bpanel);border:1px solid var(--bline);border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -216,7 +225,7 @@ footer p{margin:4px 0;max-width:92ch}
    <div class="logo" id="logo" aria-hidden="true"></div>
    <div><h1>Prop Lab</h1><div class="team" id="teamline"></div><div class="mupick" id="mupick" hidden></div></div>
   </div>
-  <div class="tools"><span class="chip c-sport" id="sport"></span>
+  <div class="tools"><a class="hlink" id="picks-link" hidden>Picks dashboard<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><span class="chip c-sport" id="sport"></span>
    <button type="button" class="iconbtn" id="themeb" data-f="theme" aria-label="Switch theme"></button></div>
  </div>
  <p class="sub">Historical counts against lines you choose. They describe past games; they are not forecasts or probabilities, and nothing here is logged as a pick.</p>
@@ -464,11 +473,14 @@ function headerView() {
  document.title = `Prop Lab · ${MATCHUPS.length ? game : $('#teamline').textContent}`;
  $('#sport').textContent = SNAP.sport || '';
  $('#logo').replaceChildren(icon('ball', 24));
- const items = [['Source', SNAP.source_label], [seasons.length > 1 ? 'Seasons' : 'Season', seasons.join(', ')],
-  ['Completed games through', dayText(f.completed_through)], [f.inputs > 1 ? 'Oldest input retrieved' : 'Retrieved', etText(f.retrieved_at)], ['Built', etText(SNAP.built_at) + ago(SNAP.built_at)],
+ if (/^https:\/\//.test(SNAP.picks_url || '')) { const a = $('#picks-link'); a.href = SNAP.picks_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.hidden = false; }
+ const lead = [[seasons.length > 1 ? 'Seasons' : 'Season', seasons.join(', ')], ['Games through', dayText(f.completed_through)],
+  [f.inputs > 1 ? 'Oldest input retrieved' : 'Retrieved', etText(f.retrieved_at)]];
+ const more = [['Source', SNAP.source_label], ['Built', etText(SNAP.built_at) + ago(SNAP.built_at)],
   ['Player pool', (() => { const ts = POOL.teams.filter(t => TEAMS().includes(t.team)); return `${plural(ts.reduce((a, t) => a + t.players, 0), 'player')}${ts.length ? ' · ' + ts.map(t => `${t.team || 'no team'} ${t.players}`).join(', ') : ''}`; })()],
   ...(POOL.roster ? [['Rosters', `${POOL.roster.source}, ${etText(POOL.roster.retrieved_at)}`]] : [])];
- $('#dataline').replaceChildren(...items.map(([k, v]) => h('span', null, `${k} `, h('b', null, v))));
+ const fact = ([k, v]) => h('span', null, `${k} `, h('b', null, v));
+ $('#dataline').replaceChildren(...lead.map(fact), h('details', {class: 'dd'}, h('summary', null, 'Data details'), h('div', null, more.map(fact))));
  let chip, msg;
  const etToday = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/New_York'}).format(new Date());
  if (CHECK) { chip = h('span', {class: 'chip c-na'}, 'Unavailable'); msg = CHECK; }
@@ -484,7 +496,7 @@ function headerView() {
   if (f.age_hours != null && f.age_hours > f.threshold_hours) parts.push(`${many ? 'The oldest game-log input was' : 'Game logs were'} retrieved ${f.age_hours >= 48 ? Math.round(f.age_hours / 24) + ' days' : f.age_hours + ' hours'} before this lab was built; the ${SNAP.sport} limit is ${lim}. Recent games may be missing.`);
   msg = parts.join(' ') || 'The input age could not be confirmed.';
  } else { chip = h('span', {class: 'chip c-ok'}, 'Current'); msg = ''; }
- const filt = `${seasons.length > 1 ? 'Seasons' : 'Season'} ${seasons.join(', ')} · no role filter` + (SNAP.filters && SNAP.filters.left_out ? ` · ${plural(SNAP.filters.left_out, 'game')} outside the season filter` : '')
+ const filt = 'no role filter' + (SNAP.filters && SNAP.filters.left_out ? ` · ${plural(SNAP.filters.left_out, 'game')} outside the season filter` : '')
   + (SNAP.filters && (SNAP.filters.players_left_out || []).length ? ` · left out, no games in this filter: ${SNAP.filters.players_left_out.join(', ')}` : '');
  const few = (xs, n = 6) => xs.slice(0, n).join(', ') + (xs.length > n ? ` and ${xs.length - n} more` : '');
  const absent = POOL.teams.filter(t => TEAMS().includes(t.team) && (t.not_in_pool || []).length).map(t => `${t.team}: ${few(t.not_in_pool)}`);
@@ -615,7 +627,7 @@ function legCard(c, l, i) {
   notes.length ? h('p', {class: 'legnote'}, notes.join(' ')) : null);
 }
 function builderView(c) {
- $('#main').replaceChildren(
+ $('#main').replaceChildren(...[
   h('div', {class: 'sectop'}, h('div', null, h('h2', null, 'Legs'), h('p', {class: 'muted'}, scopeLine(c))),
    h('div', {class: 'legtools'},
     h('label', {class: 'find'}, icon('search', 15), h('span', {class: 'sr'}, 'Search players'), h('input', {type: 'search', id: 'find', 'data-f': 'find', placeholder: 'Search players', value: S.q, autocomplete: 'off', 'aria-describedby': 'poolcount'})),
@@ -627,7 +639,7 @@ function builderView(c) {
   historyView(),
   h('div', {class: 'inspect', id: 'inspect', 'aria-live': 'polite'}),
   h('div', {class: 'two'}, h('section', {class: 'card', 'aria-labelledby': 'alt-h', id: 'altcard'}, altView(c)), h('section', {class: 'card', 'aria-labelledby': 'cmp-h', id: 'cmpcard'}, compareView(c))),
-  exclusions(c));
+  exclusions(c)].filter(Boolean));   // replaceChildren turns a null into the text "null"
  insView(c);
 }
 /* Why a shared sample is thin or empty, pair by pair: games both played, as teammates or opponents. */
