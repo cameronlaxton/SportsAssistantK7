@@ -252,15 +252,19 @@ def test_codex_rejects_api_environment(monkeypatch):
         d.codex_auth("unused")
 
 
-def test_worker_continues_after_agent_failure(monkeypatch, tmp_path):
+def prediction_worker(monkeypatch, tmp_path, **agents):
     fake(monkeypatch, tmp_path)
-    monkeypatch.setattr(d, "scoreboard", lambda sport, day: {
-        KEY: GAME if sport == "nba" else dict(GAME, start=AT + timedelta(hours=4))})
     config = tmp_path / "config.json"
-    config.write_text(json.dumps({"ledger": str(d.ledger), "claude": "claude.exe", "gpt": "codex.exe"}))
+    config.write_text(json.dumps({"ledger": str(d.ledger), **agents}))
     monkeypatch.setattr(sys, "argv", ["daily.py", "predictions", str(config)])
     monkeypatch.setattr(d, "exclusive", lambda *a, **kw: nullcontext())
     monkeypatch.setattr(d, "guard", lambda: None)
+
+
+def test_worker_continues_after_agent_failure(monkeypatch, tmp_path):
+    prediction_worker(monkeypatch, tmp_path, claude="claude.exe", gpt="codex.exe")
+    monkeypatch.setattr(d, "scoreboard", lambda sport, day: {
+        KEY: GAME if sport == "nba" else dict(GAME, start=AT + timedelta(hours=4))})
     calls = []
     def analyze(sport, games, stage, day, agent):
         calls.append((sport, agent))
@@ -273,11 +277,7 @@ def test_worker_continues_after_agent_failure(monkeypatch, tmp_path):
 
 
 def test_worker_prioritizes_earliest_deadline_for_each_agent(monkeypatch, tmp_path):
-    fake(monkeypatch, tmp_path)
-    config = tmp_path / "config.json"
-    config.write_text(json.dumps({"ledger": str(d.ledger), "claude": "claude.exe", "gpt": "codex.exe"}))
-    monkeypatch.setattr(sys, "argv", ["daily.py", "predictions", str(config)])
-    monkeypatch.setattr(d, "guard", lambda: None)
+    prediction_worker(monkeypatch, tmp_path, claude="claude.exe", gpt="codex.exe")
     # NFL initial closes in 10 minutes, NBA final in 20, and NBA initial in 135.
     early = dict(GAME, start=AT + timedelta(minutes=25))
     nfl = dict(GAME, start=AT + timedelta(minutes=100))
@@ -295,6 +295,44 @@ def test_worker_prioritizes_earliest_deadline_for_each_agent(monkeypatch, tmp_pa
     assert calls == [("nfl", "gpt", "initial"), ("nba", "claude", "final"),
                      ("nba", "claude", "initial"), ("nba", "gpt", "initial")]
     assert "earlyfinal" not in d.retry_state("nba", AT.date(), "gpt")[1]
+
+
+def test_logged_game_does_not_move_initial_batch_ahead_of_final(monkeypatch, tmp_path):
+    prediction_worker(monkeypatch, tmp_path, claude="claude.exe")
+    assert run(tmp_path, "add", write_board(tmp_path, [prop(agent="claude")])) == 0
+    # The logged NBA game closes in 5 minutes, NFL final in 10, remaining NBA in 135.
+    early = dict(GAME, start=AT + timedelta(minutes=50))
+    nfl = dict(GAME, start=AT + timedelta(minutes=15))
+    monkeypatch.setattr(d, "scoreboard", lambda sport, day: (
+        {KEY: early, "late": GAME} if sport == "nba" else {"football": nfl}))
+    calls = []
+    def analyze(sport, games, stage, day, agent):
+        calls.append((sport, stage, list(games)))
+        monkeypatch.setattr(d, "now", lambda: AT + timedelta(minutes=11))
+    monkeypatch.setattr(d, "analyze", analyze)
+    assert d.main() == 0
+    assert calls == [("nfl", "final", ["football"]), ("nba", "initial", ["late"])]
+    assert d.retry_state("nba", AT.date(), "claude")[1][KEY + "initial"]["skipped"] == "already logged"
+
+
+def test_initial_rechecks_ledger_after_scheduling(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    assert list(d.prediction_windows("nba", {KEY: GAME}, AT.date(), "gpt"))
+    assert run(tmp_path, "add", write_board(tmp_path, [prop(agent="gpt")])) == 0
+    monkeypatch.setattr(d, "analyze", lambda *args: pytest.fail("duplicate first pass"))
+    d.scan("nba", AT.date(), "gpt", "initial")
+    assert not list(d.prediction_windows("nba", {KEY: GAME}, AT.date(), "gpt"))
+
+
+@pytest.mark.parametrize("bad_pause", ["{", "{}", '{"until":"invalid"}'])
+def test_bad_pause_file_is_isolated_to_one_agent(monkeypatch, tmp_path, caplog, bad_pause):
+    prediction_worker(monkeypatch, tmp_path, claude="claude.exe", gpt="codex.exe")
+    d.pause_path("gpt").write_text(bad_pause)
+    calls = []
+    monkeypatch.setattr(d, "analyze", lambda sport, games, stage, day, agent: calls.append((sport, agent)))
+    assert d.main() == 2
+    assert calls == [("nfl", "claude"), ("nba", "claude")]
+    assert "gpt scheduling failed" in caplog.text
 
 
 def test_gpt_entries_keep_watchlist_and_conditional(monkeypatch, tmp_path):
@@ -459,3 +497,96 @@ def test_git_passes_no_window(monkeypatch, tmp_path):
     monkeypatch.setattr(ledger_io.subprocess, "run", run)
     assert ledger_io.git(tmp_path, "status") == "ok"
     assert seen["creationflags"] == ledger_io.NO_WINDOW
+
+
+def test_usage_limit_waits_for_reset_without_spending_a_try(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    calls = []
+    def analyze(sport, games, stage, day, agent):
+        calls.append(agent)
+        d.limit_check('API Error: 429 {"type":"error","error":{"type":"usage_limit_reached",'
+                      '"message":"You\'ve hit your 5-hour limit · resets 6pm · out of usage credits"}}')
+    monkeypatch.setattr(d, "analyze", analyze)
+    d.scan("nba", AT.date())
+    _, done = d.retry_state("nba", AT.date(), "claude")
+    assert done[KEY + "initial"]["tries"] == 0
+    assert d.paused("claude") == AT.replace(hour=18, minute=1)
+    assert d.paused("gpt") is None
+    d.scan("nba", AT.date())  # still paused: no model call
+    assert calls == ["claude"]
+    run_record, = bl.read_runs(tmp_path / "l.jsonl")
+    assert run_record["status"] == "failed" and "UsageLimit: retry after 18:01" in run_record["summary"]
+    monkeypatch.setattr(d, "now", lambda: AT.replace(hour=18, minute=2))
+    monkeypatch.setattr(d, "analyze", lambda *args: calls.append("again"))
+    d.scan("nba", AT.date())
+    assert calls == ["claude", "again"]
+
+
+@pytest.mark.parametrize("text, minutes", [
+    ("You've hit your limit · resets 4:30pm", 30),  # next 4:30 PM is a day away: past the six-hour cap
+    ("You've hit your limit · resets 7pm", 151),
+    ("rate_limit_error", 30),
+    ("Codex usage limit reached. Try again later.", 30),
+    ("API Error: 429", 30),
+    ("HTTP 429", 30),
+    ("unexpected status 429 Too Many Requests", 30),
+])
+def test_limit_check_reset_times(monkeypatch, tmp_path, text, minutes):
+    fake(monkeypatch, tmp_path)
+    with pytest.raises(d.UsageLimit) as err:
+        d.limit_check(text)
+    assert err.value.until == AT + timedelta(minutes=minutes)
+
+
+def test_ordinary_failure_is_not_a_usage_limit(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    d.limit_check("Invalid JSON in model output")
+    d.limit_check("Invalid request at character 429")
+    d.limit_check("")
+
+
+@pytest.mark.parametrize("stdout,stderr", [
+    ('{"type":"result","is_error":true,"api_error":"usage_limit_reached","result":"resets 6pm"}', ""),
+    ('{"type":"thread.started"}\n{"type":"turn.failed","error":{"message":"HTTP 429 resets 6pm"}}', ""),
+    ('{"type":"item.completed"}', "ERROR: Usage limit reached, resets 6pm"),
+    ('{"error":{"status_code":429,"message":"resets 6pm"}}', ""),
+])
+def test_cli_limit_preserves_reset_time(monkeypatch, tmp_path, stdout, stderr):
+    fake(monkeypatch, tmp_path)
+    with pytest.raises(d.UsageLimit) as err:
+        d.raise_cli_error(subprocess.CompletedProcess([], 1, stdout, stderr))
+    assert err.value.until == AT.replace(hour=18, minute=1)
+
+
+@pytest.mark.parametrize("agent,stdout,stderr", [
+    ("claude", '{"is_error":true,"result":"Invalid request","duration_ms":429}', ""),
+    ("claude", '{"is_error":true,"result":"Invalid request","metadata":"rate_limit_error"}', ""),
+    ("gpt", "", "took 429 ms\nERROR: Invalid request"),
+    ("gpt", "", "trying after HTTP 429\nERROR: Invalid request"),
+])
+def test_nonzero_exit_with_unrelated_metadata_counts_as_a_try(monkeypatch, tmp_path, agent, stdout, stderr):
+    fake(monkeypatch, tmp_path)
+    monkeypatch.setattr(d, "config", {agent: "fixture.exe"}, raising=False)
+    monkeypatch.setattr(d, "auth", lambda exe: None)
+    monkeypatch.setattr(d, "codex_auth", lambda exe: None)
+    monkeypatch.setattr(d.subprocess, "run", lambda *a, **kw: subprocess.CompletedProcess([], 1, stdout, stderr))
+    monkeypatch.setattr(d, "analyze", lambda *args: d.ask("fixture", agent))
+    with pytest.raises(RuntimeError, match="Invalid request"):
+        d.scan("nba", AT.date(), agent)
+    assert d.paused(agent) is None
+    assert d.retry_state("nba", AT.date(), agent)[1][KEY + "initial"]["tries"] == 1
+
+
+def test_first_pass_skips_games_with_hand_logged_calls_but_final_review_runs(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    call = prop(odds=None, projection=dict(value=23, method="fixture"), sources=["fixture"])
+    d.publish(dict(entries=[call], reviews=[]), {KEY: GAME}, "nba", "initial", AT.date(), "claude")
+    calls = []
+    monkeypatch.setattr(d, "analyze", lambda sport, games, stage, day, agent: calls.append((agent, stage)))
+    d.scan("nba", AT.date(), "claude")
+    d.scan("nba", AT.date(), "gpt")  # the other agent's first pass is unaffected
+    _, done = d.retry_state("nba", AT.date(), "claude")
+    assert done[KEY + "initial"]["skipped"] == "already logged"
+    monkeypatch.setattr(d, "now", lambda: GAME["start"] - timedelta(minutes=40))
+    d.scan("nba", AT.date(), "claude")
+    assert calls == [("gpt", "initial"), ("claude", "final")]

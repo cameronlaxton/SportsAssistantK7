@@ -2,6 +2,7 @@
 import argparse
 import csv
 from contextlib import redirect_stdout, redirect_stderr
+from functools import cache
 import gzip
 import json
 import logging
@@ -158,6 +159,95 @@ def grade(sport, day):
     audit("grading", f"{sport} {len(entries)} eligible, {len(remaining)} still open")
 
 
+class UsageLimit(RuntimeError):
+    """The subscription's usage limit is spent; wait for the reset instead of spending a try."""
+    def __init__(self, message, until):
+        super().__init__(message)
+        self.until = until
+
+
+LIMIT_TEXT = re.compile(
+    r"\b(?:usage|rate)[_ -]limit|hit your .{0,40}limit|out of (?:usage )?credits|"
+    r"\b(?:http(?:/[\d.]+)?(?: error)?|api error|status(?:[_ ]code)?)\s*[:=]?\s*429\b|"
+    r"\b429\s+too many requests\b", re.I)
+RESET_TEXT = re.compile(r"resets?(?: at)? (\d{1,2})(?::(\d{2}))?\s*([ap])\.?m", re.I)
+
+
+def limit_check(text):
+    """Raise UsageLimit for a failed model call whose message is a usage or rate limit.
+
+    The CLI states the reset in the PC's local time ("resets 6pm"); the PC runs on
+    Eastern time, which now() uses. Without a readable reset within six hours, look
+    again in 30 minutes."""
+    if not text or not LIMIT_TEXT.search(text):
+        return
+    at = now()
+    until = at + timedelta(minutes=30)
+    m = RESET_TEXT.search(text)
+    if m:
+        reset = at.replace(hour=int(m[1]) % 12 + (12 if m[3].lower() == "p" else 0),
+                           minute=int(m[2] or 0), second=0, microsecond=0)
+        if reset <= at:
+            reset += timedelta(days=1)
+        if reset - at <= timedelta(hours=6):
+            until = reset + timedelta(minutes=1)
+    raise UsageLimit(text.strip()[-300:], until)
+
+
+def cli_error(stdout, stderr):
+    """Read Claude's result or the last Codex error, excluding timing and progress data."""
+    for stream in (stdout, stderr):
+        if not stream.lstrip().startswith("{"):
+            continue
+        try:
+            events = [json.loads(stream)]
+        except json.JSONDecodeError:
+            # Codex --json emits one event per line.
+            events = []
+            for line in stream.splitlines():
+                try:
+                    events.append(json.loads(line))
+                except json.JSONDecodeError:
+                    continue
+        for event in reversed(events):
+            if not isinstance(event, dict):
+                continue
+            error = event.get("error") or event
+            if isinstance(error, str):
+                return error
+            if not isinstance(error, dict):
+                continue
+            message = error.get("result") or error.get("message")
+            code = error.get("api_error") or error.get("code")
+            if error is not event:
+                code = code or error.get("type")
+            if str(error.get("status_code") or error.get("status")) == "429":
+                code = "HTTP 429"
+            if message or code:
+                return " ".join(str(s) for s in (code, message) if s)
+    # Plain Codex stderr can include the prompt and progress before the last error.
+    lines = (stderr.strip() or stdout.strip()).splitlines()
+    return next((line for line in reversed(lines) if line.startswith("ERROR:")), lines[-1] if lines else "")
+
+
+def raise_cli_error(p):
+    message = cli_error(p.stdout, p.stderr)
+    limit_check(message)
+    raise RuntimeError(message[-500:])
+
+
+def pause_path(agent):
+    return runtime / f"usage-pause-{agent}.json"
+
+
+def paused(agent):
+    path = pause_path(agent)
+    if not path.exists():
+        return None
+    until = datetime.fromisoformat(json.loads(path.read_text())["until"])
+    return until if now() < until else None
+
+
 def auth(exe):
     if any(v and k.startswith(("ANTHROPIC_", "CLAUDE_CODE_USE_", "CLAUDE_CODE_OAUTH_TOKEN"))
            for k, v in os.environ.items()):
@@ -195,7 +285,7 @@ def ask(prompt, agent="claude", *, require_search=False):
             p = subprocess.run([*args, "-"], input=prompt, text=True, encoding="utf8",
                                capture_output=True, timeout=420, cwd=runtime, creationflags=NO_WINDOW)
             if p.returncode:
-                raise RuntimeError((p.stderr or p.stdout)[-500:])
+                raise_cli_error(p)
             if require_search:
                 events = (json.loads(line) for line in p.stdout.splitlines() if line.strip())
                 if not any(e.get("type") == "item.completed" and e.get("item", {}).get("type") == "web_search"
@@ -209,11 +299,9 @@ def ask(prompt, agent="claude", *, require_search=False):
                             "--tools", tools, "--allowedTools", tools, "--strict-mcp-config",
                             "--output-format", "json"], input=prompt, text=True, encoding="utf8",
                            capture_output=True, timeout=420, cwd=runtime, creationflags=NO_WINDOW)
-        if p.returncode:
-            raise RuntimeError((p.stderr or p.stdout)[-500:])
-        answer = json.loads(p.stdout)
-        if answer.get("is_error"):
-            raise RuntimeError(answer["result"][:500])
+        answer = {} if p.returncode else json.loads(p.stdout)
+        if p.returncode or answer.get("is_error"):
+            raise_cli_error(p)
         result = answer["result"]
     return json.loads(result.strip().removeprefix("```json").removesuffix("```"))
 
@@ -394,17 +482,33 @@ def retry_state(sport, day, agent):
     return path, json.loads(path.read_text()) if path.exists() else {}
 
 
-def due_games(games, sport, stage, done, at):
-    return {k: g for k, g in games.items() if phase(g, at, sport) == stage
-            and done.get(k + stage, {}).get("start") != str(g["start"])
-            and done.get(k + stage, {}).get("tries", 0) < 3}
+def logged_games():
+    """Index singles by agent and sport so only the owner's first pass is skipped."""
+    with transaction(ledger):
+        state = bl.fold(bl.read_events(ledger))
+    return {(e.get("agent"), e["sport"], bl.game_key(e)) for e in state.values() if e["kind"] == "single"}
 
 
-def prediction_windows(sport, games, day, agent):
-    _, done = retry_state(sport, day, agent)
+def due_games(games, sport, stage, agent, path, done, read_logged):
     at = now()
+    due = {k: g for k, g in games.items() if phase(g, at, sport) == stage
+           and done.get(k + stage, {}).get("start") != str(g["start"])
+           and done.get(k + stage, {}).get("tries", 0) < 3}
+    if due and stage == "initial":
+        logged = read_logged()
+        skipped = sorted(k for k in due if (agent, sport, k) in logged)
+        for k in skipped:
+            done[k + stage] = dict(start=str(due.pop(k)["start"]), tries=0, skipped="already logged")
+            audit("predictions", f"{agent} {sport} initial skipped {k}: calls already logged")
+        if skipped:
+            replace_bytes(path, json.dumps(done).encode())
+    return due
+
+
+def prediction_windows(sport, games, day, agent, read_logged=logged_games):
+    path, done = retry_state(sport, day, agent)
     for stage in ("final", "initial"):
-        due = due_games(games, sport, stage, done, at)
+        due = due_games(games, sport, stage, agent, path, done, read_logged)
         if due:
             start = min(g["start"] for g in due.values())
             deadline = final_open(start, sport) if stage == "initial" else start - timedelta(minutes=5)
@@ -413,10 +517,12 @@ def prediction_windows(sport, games, day, agent):
 
 def scan(sport, day, agent="claude", only_stage=None):
     # Another batch may have taken minutes. Recheck before charging a retry.
+    if paused(agent):
+        return
     games = scoreboard(sport, day)
     path, done = retry_state(sport, day, agent)
     for stage in ((only_stage,) if only_stage else ("final", "initial")):
-        due = due_games(games, sport, stage, done, now())
+        due = due_games(games, sport, stage, agent, path, done, logged_games)
         if not due:
             continue
         for k in due:
@@ -424,6 +530,15 @@ def scan(sport, day, agent="claude", only_stage=None):
         replace_bytes(path, json.dumps(done).encode())
         try:
             analyze(sport, due, stage, day, agent)
+        except UsageLimit as err:
+            for k in due:
+                done[k + stage]["tries"] -= 1
+            replace_bytes(path, json.dumps(done).encode())
+            replace_bytes(pause_path(agent), json.dumps({"until": err.until.isoformat()}).encode())
+            audit("predictions", f"{agent} usage limit; waiting until {err.until:%H:%M} {sport} {stage} {sorted(due)}")
+            record_failure(sport, stage, due, UsageLimit(f"retry after {err.until:%H:%M} ET: {err}", err.until),
+                           agent)
+            return
         except Exception as err:
             if any(done[k + stage]["tries"] >= 3 for k in due):
                 audit("predictions", f"{agent} retry limit reached {sport} {stage} {sorted(due)}")
@@ -498,6 +613,8 @@ def main():
                 raise ValueError("Predictions disabled")
             failed = False
             jobs = []
+            # Share one lazy ledger sync for planning. scan() rechecks before execution.
+            planned_singles = cache(logged_games)
             for sport in ("nba", "nfl"):
                 if args.job == "grading":
                     jobs.append((day, sport, None, None))
@@ -509,10 +626,9 @@ def main():
                     failed = True
                     continue
                 for agent in ("claude", "gpt"):
-                    if not config.get(agent):
-                        continue
                     try:
-                        jobs.extend(prediction_windows(sport, games, day, agent))
+                        if config.get(agent) and not paused(agent):
+                            jobs.extend(prediction_windows(sport, games, day, agent, planned_singles))
                     except Exception:
                         logging.exception("%s %s scheduling failed", sport, agent)
                         failed = True
@@ -524,7 +640,7 @@ def main():
                             if agent is None:
                                 grade(sport, day)
                             else:
-                                scan(sport, day, agent, stage)
+                                scan(sport, day, agent, stage)  # no-op once the agent is paused
                 except Exception as err:
                     if isinstance(err, bl.SyncError):
                         audit("sync", str(err))
