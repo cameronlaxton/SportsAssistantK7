@@ -17,6 +17,14 @@ class SyncError(RuntimeError):
     pass
 
 
+class Busy(SyncError):
+    """Another process holds the lock past the wait. Carries the lock path."""
+
+    def __init__(self, path):
+        super().__init__(f"Ledger busy: {path}")
+        self.path = path
+
+
 @contextmanager
 def exclusive(path, timeout=120):
     """A persistent lock file, with an OS lock released even after process death."""
@@ -36,7 +44,7 @@ def exclusive(path, timeout=120):
                 if exc.errno not in (errno.EACCES, errno.EAGAIN, errno.EDEADLK):
                     raise
                 if time.monotonic() >= deadline:
-                    raise SyncError(f"Ledger busy: {path}") from exc
+                    raise Busy(path) from exc
                 time.sleep(0.1)
         yield
 
