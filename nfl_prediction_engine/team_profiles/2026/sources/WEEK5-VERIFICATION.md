@@ -1,5 +1,7 @@
 # Week 5 profile refresh — October 6, 2026
 
+Historical scripts are preserved in the [profile scripts archive](../../../../_archive/historical-research-2026/nfl/profile-scripts/); these notes describe the dated release, not an active refresh procedure.
+
 All 32 active profiles now cover completed 2026 regular-season Weeks 1–4, with Week 4 results and Week 5 fixtures. Carolina and Kansas City have Week 5 byes; their profiles explicitly show Week 6 as the next played game. No betting projections were generated.
 
 The previous profiles and index are preserved in [the Week 4 archive](../archive/week-4/). Its hash manifest protects the saved copies. The October 3 enrichment archive and earlier weekly archives are untouched. The canonical active directory remains `team-profiles/2026/`; the old flat `teams/` directory was not changed.
@@ -21,7 +23,7 @@ The previous profiles and index are preserved in [the Week 4 archive](../archive
 | Postgame injury news | NFL injury tray and linked articles checked | Dated injuries/long-term absences added; no pending injury is converted to a Week 5 OUT designation |
 | Pressure, stuff, YBC, motion and coverage | Historical context | Sharp tables remain September 29 / Weeks 1–3; four-game values UNVERIFIED |
 
-Raw captures, original URLs, UTC retrieval times, byte counts and SHA-256 hashes are in [week5-source-manifest.json](week5-source-manifest.json). Evidence: [week5-refresh-evidence.json](week5-refresh-evidence.json). Operational audit: [audit_week5_profiles.py](audit_week5_profiles.py), with result saved to [week5-audit-result.json](week5-audit-result.json).
+Raw captures, original URLs, UTC retrieval times, byte counts and SHA-256 hashes are in [week5-source-manifest.json](week5-source-manifest.json). Evidence: [week5-refresh-evidence.json](week5-refresh-evidence.json). Operational audit: [audit_week5_profiles.py](../../../../_archive/historical-research-2026/nfl/profile-scripts/audit_week5_profiles.py), with result saved to [week5-audit-result.json](week5-audit-result.json).
 
 ## Definitions and separation of providers
 

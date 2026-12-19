@@ -78,9 +78,9 @@ Data and tools
 - A tool built for one sport needs a counterpart for the other, or it goes in shared/.
 
 Git and the public repo
-- Work on a claude/ branch and open a PR. Never push to main and never merge; I merge.
+- Work in the agent-specific development worktree on a claude/ or codex/ branch and open a PR. Never push to main and never merge; I merge.
 - The repo is public. Never commit copies of third-party web pages, screenshots, PDFs or paywalled data. .gitignore covers html/png/jpg/web-*.txt under team_profiles/*/sources/; check any new capture type. Commit extracted facts with source URL, date and hash. Never commit secrets.
-- Do not commit slate analyses or picks unless I ask; give them to me in the thread.
+- Never commit slate analyses or picks to the public repo. Log every call in the same turn via shared/bet_ledger.py add to the shared private ledger (BET_LEDGER); managed writes commit and push automatically. Give the picks and logged entry IDs in the thread.
 - Keep attribution and effective dates. Never hand-edit generated files (nba team_profiles/<season>/data/*.md, MANIFEST.md/json).
 
 Before opening a PR

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-19 — Research and ledger guidance cleanup
+
+- Align the scheduled board schema with ledger validation: agent singles need a numeric projection
+  and method, explicit factor weights and sample sizes when applicable, and the full set of factor kinds.
+- Correct stale setup and dashboard guidance; maintain the dashboard roadmap in one place.
+- Separate dated NFL profile scripts and matchup scripts and the retired NBA research session from
+  active tools. Keep current capture and ratings tooling, the dated evidence and regression coverage.
+- Keep the standalone simulation toolkit for sandbox use; preserve the root freshness inventory's
+  active guidance/code hashes. No changes to statistical releases or historical ledger records.
+
 ## 2026-12-19 — NBA daily data refresh
 
 - `update_nba_data.py --season 2026-27` fetched 2026-12-19T10:49:45-05:00; all 30 team data files,

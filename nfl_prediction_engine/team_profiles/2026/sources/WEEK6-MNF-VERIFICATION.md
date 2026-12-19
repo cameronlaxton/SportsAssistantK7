@@ -1,5 +1,7 @@
 # Week 6 Monday-night profile refresh — October 19, 2026 (WAS @ SF)
 
+Historical scripts are preserved in the [profile scripts archive](../../../../_archive/historical-research-2026/nfl/profile-scripts/); these notes describe the dated release, not an active refresh procedure.
+
 Scoped refresh of the two teams playing Monday night: San Francisco 49ers and Washington Commanders. The other 30 profiles remain on the October 7 Week 5 release. Both profiles now cover completed 2026 regular-season **Weeks 1–5**; Week 6 is their next game. No projections or picks are written into the profiles.
 
 The previous active copies are preserved in [archive/week-5](../archive/week-5/) with a hash manifest; each was checked against `active-release.json` before copying. `active-release.json` keeps the Week 5 release for the other teams, replaces the four SF/WAS hashes, and adds a `supplements` entry naming this generator, its evidence hash and its source-manifest hash.

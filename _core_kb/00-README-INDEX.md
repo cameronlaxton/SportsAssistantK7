@@ -37,8 +37,11 @@ for scope, regeneration and cross-platform session rules.
 | `nba_reasoning_engine/` | NBA only: the operating guide (`NBA-OPERATING-GUIDE.md`), the data update (`update_nba_data.py`), `nba_game_logs.py` (game logs with situational tags, same format as the NFL builder), NBA qualitative metrics, and team profiles in `team_profiles/<season>/` |
 | `_archive/` | Superseded material kept for reference, including the model-value (EV) era guidance in `model-value-2026-12-14/` |
 
-There is no engine to run, no database to maintain, and no pipeline to keep alive. The knowledge
-lives in these files; the computation happens ad hoc in the assistant's sandbox.
+The knowledge lives in these files. Research can run on demand using the local game-log
+builders and shared tools; the Windows deployment also has scheduled data refresh, prediction
+and grading workers, a git-synced private suggestion ledger, and generated Picks and Prop Lab
+dashboards (see [dashboard guide](../shared/DASHBOARD.md) and [Prop Lab](../shared/PROP-LAB.md)).
+The scheduled workers and dashboards are not required to read the reusable guidance.
 
 ---
 
