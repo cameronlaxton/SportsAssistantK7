@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-19 — NBA daily data refresh
+
+- `update_nba_data.py --season 2026-27` fetched 2026-12-19T10:49:45-05:00; all 30 team data files,
+  the schedule and manifests regenerated. CHANGES.md flagged no team for identity review (games-played
+  increments for 24 teams; listed rank moves for BKN, HOU, MEM and ORL did not trigger a review), so no
+  identity was revised.
+
 ## 2026-12-18 — Picks dashboard redesign
 
 - `shared/dashboard_template.html` rewritten as four pages (Overview, Picks by day, Ledger, Forecasts)
