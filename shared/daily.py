@@ -34,6 +34,7 @@ GAMES = "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.cs
 PBP = "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_{}.csv.gz"
 
 MODEL_TIMEOUT = 600
+RETRY_GAP = timedelta(minutes=15)  # a failed batch waits before the next try, so one outage cannot burn all three
 NBA_CONDITION = "Official NBA injury report unverified. Confirm player availability and projected roles before tip."
 
 class NotReady(ValueError):
@@ -138,7 +139,8 @@ def phase(game, at, sport):
     if not game["scheduled"] or at.date() != start.date() or at >= start - timedelta(minutes=5):
         return None
     if sport == "nba":
-        initial = min(start.replace(hour=16, minute=30), start - timedelta(hours=3))
+        # Five hours ahead leaves room for spaced retries before the 45-minute final review.
+        initial = min(start.replace(hour=16, minute=30), start - timedelta(hours=5))
     else:
         initial = start - timedelta(hours=4)
     return "final" if at >= final_open(start, sport) else "initial" if at >= initial else None
@@ -359,13 +361,22 @@ def repair_paths(path, agents):
 
 
 def first_object(text):
-    decoder = json.JSONDecoder()
+    """Largest complete JSON object in text: skips prose, code fences and trailing extra objects.
+
+    A model that adds a stray "{}" before the real answer must not win by coming first."""
+    decoder, best, pos = json.JSONDecoder(), None, 0
     for start in re.finditer(r"\{", text):
+        if start.start() < pos:
+            continue  # inside an object already read
         try:
-            return decoder.raw_decode(text, start.start())[0]
+            obj, pos = decoder.raw_decode(text, start.start())
         except json.JSONDecodeError:
             continue
-    raise ValueError("Model returned no complete JSON object")
+        if best is None or pos - start.start() > best[1]:
+            best = (obj, pos - start.start())
+    if best is None:
+        raise ValueError("Model returned no complete JSON object")
+    return best[0]
 
 
 def ask(prompt, agent="claude", *, require_search=False):
@@ -567,7 +578,9 @@ def analyze(sport, games, stage, day, agent="claude"):
     injury_rule = "Return a retry string for missing reports, final NFL inactives or current markets."
     if sport == "nba":
         target = (f"Read the official NBA injury report at {report} and check for newer reports." if report else
-                  "Host retries failed. Skip the NBA PDF and proceed with conditional analysis.")
+                  "Host retries failed. Skip the NBA PDF. Use public injury pages (the nba.com index, ESPN injuries, "
+                  "team beat reports) for availability, cite each URL with its time, set report_verified false "
+                  "and proceed with conditional analysis.")
         injury_rule = f"""{target}
 Set report_verified to true only if you read the current official report and
 verified availability for these games. A reachable link alone is not verification.
@@ -667,11 +680,20 @@ def logged_games():
     return {(e.get("agent"), e["sport"], bl.game_key(e)) for e in state.values() if e["kind"] == "single"}
 
 
+def cooling(state, at):
+    """True while a failed try is younger than RETRY_GAP. Entries without a stamp never wait."""
+    try:
+        return bool(state.get("tries")) and at - datetime.fromisoformat(state["last"]) < RETRY_GAP
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
 def due_games(games, sport, stage, agent, path, done, read_logged):
     at = now()
     due = {k: g for k, g in games.items() if phase(g, at, sport) == stage
            and done.get(k + stage, {}).get("start") != str(g["start"])
-           and done.get(k + stage, {}).get("tries", 0) < 3}
+           and done.get(k + stage, {}).get("tries", 0) < 3
+           and not cooling(done.get(k + stage, {}), at)}
     if due and stage == "initial":
         logged = read_logged()
         skipped = sorted(k for k in due if (agent, sport, k) in logged)
@@ -705,6 +727,7 @@ def scan(sport, day, agent="claude", only_stage=None):
             continue
         for k in due:
             done.setdefault(k + stage, {"tries": 0})["tries"] += 1
+            done[k + stage]["last"] = now().isoformat()
         replace_bytes(path, json.dumps(done).encode())
         try:
             analyze(sport, due, stage, day, agent)
@@ -718,6 +741,10 @@ def scan(sport, day, agent="claude", only_stage=None):
                            agent)
             return
         except Exception as err:
+            # The cooldown runs from the failure, not the start: a long attempt must not use it up.
+            for k in due:
+                done[k + stage]["last"] = now().isoformat()
+            replace_bytes(path, json.dumps(done).encode())
             if any(done[k + stage]["tries"] >= 3 for k in due):
                 audit("predictions", f"{agent} retry limit reached {sport} {stage} {sorted(due)}")
             record_failure(sport, stage, due, err, agent)
