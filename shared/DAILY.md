@@ -23,7 +23,8 @@ even when no games are due. Windows must permit wake timers and the user must st
 Prediction ticks wait up to two minutes for DNS and HTTPS before querying schedules. An
 offline tick yields without spending a game attempt. Model calls allow ten minutes each.
 For NBA games the worker retries the official PDF with backoff, then requires the model
-to verify the report. If either step fails, new picks and revisions carry a mandatory
+to verify the report. If either step fails, the model is told to use public injury pages (nba.com index, ESPN,
+team beat reports) with URL and time, and new picks and revisions carry a mandatory
 availability condition. Verified markets and successful prop research are still required.
 
 ## Install after merge
@@ -85,8 +86,9 @@ credentials. The installer does not buy credits or configure a paid fallback.
   Disagreements stay open.
 - Both tasks use pythonw.exe and launch their child processes without a console window.
 - K7-predictions checks the ESPN schedule every five minutes, batching due games per sport.
-  NBA initial at the earlier of 16:30 or three hours before tip, final at 45 minutes.
-  NFL initial four hours before kickoff, final at 90 minutes. Three attempts per stage.
+  NBA initial at the earlier of 16:30 or five hours before tip, final at 45 minutes.
+  NFL initial four hours before kickoff, final at 90 minutes. Three attempts per stage, with
+  at least 15 minutes between a failed try and the next, so one injury-page outage cannot use all three.
   No model call for empty windows. A missed initial window becomes a final review.
   The worker rechecks the live schedule under lock and rejects changed windows or games
   within five minutes of start. Schedule and source outages can cause missed calls.

@@ -23,7 +23,8 @@ GAME = dict(scheduled=True, start=AT.replace(hour=19, minute=30))
     ("nba", 19, 150, "initial"), ("nba", 13, 180, "initial"),
     ("nba", 19, 45, "final"), ("nfl", 9, 240, "initial"),
     ("nfl", 9, 90, "final"), ("nfl", 20, 0, None),
-    ("nba", 16, -10, None), ("nba", 19, 200, None)])
+    ("nba", 16, -10, None), ("nba", 19, 301, None), ("nba", 19, 300, "initial"),
+    ("nba", 22, 331, None), ("nba", 22, 330, "initial")])
 def test_windows(sport, hour, lead, expected):
     start = AT.replace(hour=hour, minute=0)
     assert d.phase(dict(GAME, start=start), start-timedelta(minutes=lead), sport) == expected
@@ -756,6 +757,29 @@ def test_claude_first_object_and_timeout(monkeypatch):
     assert d.ask("fixture") == obj
     with pytest.raises(ValueError, match="no complete JSON"):
         d.first_object('{"incomplete":')
+
+
+def test_first_object_prefers_the_answer_over_stray_objects():
+    answer = {"entries": [{"reason": "x"}], "reviews": [], "summary": "ok"}
+    text = '{}\nNote {"a":1}\n```json\n' + json.dumps(answer) + '\n```\n{"extra":1}'
+    assert d.first_object(text) == answer
+
+
+def test_failed_try_waits_before_the_next(monkeypatch, tmp_path):
+    prediction_worker(monkeypatch, tmp_path)
+    start = AT.replace(hour=19, minute=0)
+    games = {KEY: dict(GAME, start=start)}
+    at = start - timedelta(hours=4)
+    monkeypatch.setattr(d, "now", lambda: at)
+    path, done = d.retry_state("nba", at.date(), "claude")
+    quiet = lambda: set()
+    assert d.due_games(games, "nba", "initial", "claude", path, done, quiet)
+    done[KEY + "initial"] = {"tries": 1, "last": at.isoformat()}
+    assert not d.due_games(games, "nba", "initial", "claude", path, done, quiet)
+    monkeypatch.setattr(d, "now", lambda: at + d.RETRY_GAP)
+    assert d.due_games(games, "nba", "initial", "claude", path, done, quiet)
+    done[KEY + "initial"] = {"tries": 1}  # state written before this change never waits
+    assert d.due_games(games, "nba", "initial", "claude", path, done, quiet)
 
 
 @pytest.mark.parametrize("online", [True, False])
