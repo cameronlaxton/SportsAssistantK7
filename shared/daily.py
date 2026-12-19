@@ -643,9 +643,14 @@ selection {player,stat,log_key for NFL props,team for spread/moneyline/team_tota
 side team for spread/moneyline else over/under,line numeric except moneyline},
 price {book,odds American integer,seen_at ISO offset} or null, sources (URLs),
 projection {value,method} (stat or total; picked team's margin for spread/moneyline), stance strong/solid/lean/watch, reason with sample sizes,
-counterargument, falsifier, conditions if needed, factors [{factor,kind,points}]
-including both toward and against, kind recent_form, matchup, role_usage or game_script.
-Omit unavailable fields. No missing lines except moneyline. No fabricated numbers.
+counterargument, falsifier, conditions if needed, factors [{factor,kind,points,weight,n}].
+Use at least one factor toward and one against. Allowed kinds: """ + ", ".join(bl.FACTOR_KINDS) + """.
+Allowed points: """ + ", ".join(bl.FACTOR_POINTS) + """. Explicitly choose each weight from: """ + ", ".join(bl.FACTOR_WEIGHTS) + """.
+Include n (a nonnegative integer) for factors based on a counted sample; omit n when no sample applies.
+Projection value and method and evidence sources are mandatory for every single, including replacements
+and watchlist entries. Skip unsupported calls rather than inventing a projection or evidence.
+Omit only optional unavailable fields. Price may be null. No missing lines except moneyline.
+No fabricated numbers.
 """ + json.dumps([evidence, results]), agent)
     if conditional:
         for review in board["reviews"]:

@@ -12,9 +12,10 @@ fold of its events, so nothing is overwritten and every change keeps its time an
     annotate  structured factors / projection added to an entry before its result
 
 Every entry is graded on whether its side hit, priced or not (watchlist entries included): hit
-rate is the primary measure. Each entry carries structured `factors` (kind, toward/against the
-pick, weight, sample size) and optionally a numeric `projection`, so the report can break results
-down by the reasoning used, not only by market.
+rate is the primary measure. Each single carries structured `factors` (kind, toward/against
+the pick, weight, sample size when known) and a numeric `projection` with its method when an
+agent is set (optional for unattributed singles). Parlays use already-logged singles as legs.
+The report can break results down by the reasoning used, not only by market.
 
 Commands (sport-agnostic; run from anywhere; --ledger PATH goes before the command):
 
@@ -29,7 +30,7 @@ Commands (sport-agnostic; run from anywhere; --ledger PATH goes before the comma
     python bet_ledger.py list [--open]
 
 Default ledger path: $BET_LEDGER, else ledger_data/ledger.jsonl at the repository root
-(git-ignored: picks are not committed unless the user asks).
+(git-ignored: picks never go in the public repository). Managed private ledger writes commit and push.
 
 Grading rules:
   * Props: over/under at the line against the actual stat; equal is a push. A game the player

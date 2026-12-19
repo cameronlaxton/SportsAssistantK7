@@ -225,7 +225,9 @@ Keep a chronological research record, including analyst recommendations, model p
 declined candidates. Evaluate calibration, price movement, settlement and ROI at actual prices
 on later outcomes before claiming that a revised policy preserves or improves accuracy.
 
-## Profile refresh pipeline
+## Historical profile refresh pipeline (Week 5)
+
+The dated scripts are in the [historical profile scripts archive](../_archive/historical-research-2026/nfl/profile-scripts/). They document the release, not the current routine refresh.
 
 Captures are immutable and resolved through `week5-source-manifest.json` with byte and hash
 checks (`capture_lib.py`); a failed re-fetch keeps the previous capture only as an explicit

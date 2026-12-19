@@ -9,9 +9,10 @@ An LLM with a code sandbox can paste this file in and call these functions direc
 reimplement any single piece from the formulas in KBA 05. Nothing here needs a database,
 an API key, or network access. You supply the inputs; it returns distributions.
 
-These are calculation helpers. None of them decides that a wager is eligible: an
-actionable Track A verdict comes only from `track_a_evaluator.evaluate()`, which runs
-on top of this file or the `sports_sim` package. Keep both copies in parity
+These are calculation helpers. For explicitly requested price math, a model-qualified
+Track A verdict comes only from `track_a_evaluator.evaluate()`, which runs on this file
+or the `sports_sim` package. Performance-vs-line research and independent analyst
+recommendations are not gated by that verdict. Keep both copies in parity
 (nfl_prediction_engine/tests/test_sim_toolkit.py checks them against each other). Lives in
 shared/ because the research and price tools for both sports import it.
 """

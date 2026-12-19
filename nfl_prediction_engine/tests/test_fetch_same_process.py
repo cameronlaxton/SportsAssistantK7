@@ -6,7 +6,9 @@ import sys
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "team_profiles/2026/sources"))
+engine = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(engine / "team_profiles/2026/sources"))
+sys.path.insert(0, str(engine.parent / "_archive/historical-research-2026/nfl/profile-scripts"))
 import capture_lib  # noqa: E402
 import fetch_profile_sources_oct3 as oct3  # noqa: E402
 from fetch_week5_sources import select_sources  # noqa: E402
