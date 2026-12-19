@@ -1,5 +1,7 @@
 # October 3, 2026 profile verification
 
+Historical scripts are preserved in the [profile scripts archive](../../../../_archive/historical-research-2026/nfl/profile-scripts/); these notes describe the dated release, not an active refresh procedure.
+
 All 32 active profiles retain the same completed regular-season Weeks 1–3 statistical window. Current coaching, depth-chart and injury information was checked October 3. Pittsburgh–Cleveland already played Week 4 on October 1; their profiles explicitly label that fixture as historical and give the current records separately. Do not include those Week 4 plays in the three-game league ranks.
 
 ## Completed
@@ -15,7 +17,7 @@ All 32 active profiles retain the same completed regular-season Weeks 1–3 stat
 | Offensive line and QB depth | All 32 teams checked; 159/160 first-listed OL slots populated | New England RG first slot blank; Houston image visually transcribed |
 | Injury report | All 32 teams | NFL practice and game-status table captured October 3 |
 
-Machine-readable calculations and play IDs: [oct3-refresh-evidence.json](oct3-refresh-evidence.json). The [refresh audit](audit_oct3_refresh.py) checks current profile values against independent aggregates from saved source records. Existing EPA/rank and structure checks remain in [audit_week3_profiles.py](audit_week3_profiles.py).
+Machine-readable calculations and play IDs: [oct3-refresh-evidence.json](oct3-refresh-evidence.json). The [refresh audit](../../../../_archive/historical-research-2026/nfl/profile-scripts/audit_oct3_refresh.py) checks current profile values against independent aggregates from saved source records. Existing EPA/rank and structure checks remain in [audit_week3_profiles.py](../../../../_archive/historical-research-2026/nfl/profile-scripts/audit_week3_profiles.py).
 
 ## Source captures and reproducibility
 

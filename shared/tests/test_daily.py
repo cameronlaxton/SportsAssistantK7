@@ -667,7 +667,11 @@ def test_analyze_skips_incomplete_and_malformed_candidates(monkeypatch, tmp_path
                     candidates=[None, dict(good, player="No Line", line=None),
                                 dict(good, player="No Volume", volume=None), good])
     answers = iter([evidence, dict(entries=[], reviews=[], summary="fixture")])
-    monkeypatch.setattr(d, "ask", lambda *a, **k: next(answers))
+    prompts = []
+    def ask(prompt, *args, **kwargs):
+        prompts.append(prompt)
+        return next(answers)
+    monkeypatch.setattr(d, "ask", ask)
     researched = []
     def run_tools(cmd, *a, **k):
         researched.append(cmd[cmd.index("--player") + 1])
@@ -677,6 +681,12 @@ def test_analyze_skips_incomplete_and_malformed_candidates(monkeypatch, tmp_path
     monkeypatch.setattr(d, "publish", lambda *a, **k: None)
     d.analyze("nba", {KEY: GAME}, "initial", AT.date())
     assert researched == ["Fictional Player"] * 2  # game logs, then prop_research; invalid candidates never reach a tool
+    board_prompt = prompts[-1]
+    for values in (bl.FACTOR_KINDS, bl.FACTOR_POINTS, bl.FACTOR_WEIGHTS):
+        assert ", ".join(values) in board_prompt
+    assert "factors [{factor,kind,points,weight,n}]" in board_prompt
+    assert "Projection value and method and evidence sources are mandatory" in board_prompt
+    assert "Omit only optional unavailable fields" in board_prompt
 
 
 def test_busy_prediction_tick_yields_quietly_but_busy_grading_fails(monkeypatch, tmp_path, caplog):

@@ -184,7 +184,7 @@ up, not to size stakes. One tool covers both sports, props, game bets and parlay
 
 ```powershell
 python shared/bet_ledger.py add <slate>.json            # entries: line, side, price if seen, stance, reason, counterargument, falsifier
-# Every agent pick also needs a projection {value, method}: the stat or total for props and totals,
+# Every agent single also needs a projection {value, method}: the stat or total for props and totals,
 # the picked team's margin for spreads and moneylines. A pick with conditions is logged as
 # status "conditional" (set automatically when status is omitted; any other status is rejected).
 python shared/bet_ledger.py close --entry <id> --line 24.5 --odds -115 --other-odds -105 --book DK --seen-at <ISO time> --source "<where>"
@@ -217,9 +217,15 @@ python shared/bet_ledger.py report --markdown ledger_report.md
   against it, each with `factor` (short label with the numbers), `kind` (recent_form,
   season_form, situational_split, matchup, role_usage, minutes_volume, injury_availability,
   game_script, pace, rest_schedule, weather, scheme, line_movement, other), `points`
-  (toward / against / neutral, relative to the side picked), `weight` (primary / secondary /
-  minor) and `n` (sample size). At least one factor must point toward the pick and one against.
-  Add `projection` (`value`, `method`) when prop_research produced one. The report breaks
+  (toward / against / neutral, relative to the side picked). Explicitly choose `weight`
+  (primary / secondary / minor); the ledger defaults omitted weight to secondary for compatibility.
+  Include `n` (sample size) whenever the factor relies on a counted sample; omit it for
+  qualitative factors without a defined sample. At least one factor must point toward the pick
+  and one against.
+  Every agent single requires a finite numeric `projection.value` and a `projection.method`.
+  Use the prop_research projection where available, otherwise give an evidence-backed estimate
+  with its method; if that cannot be supported, skip the call rather than fabricate a number.
+  Unattributed singles may omit projection; parlays derive from already-logged singles. The report breaks
   results down by factor kind, direction and weight and shows projection error, so context and
   interpretation can be calibrated, not only hit rate. `annotate` adds them to an entry before
   its result, never after.
