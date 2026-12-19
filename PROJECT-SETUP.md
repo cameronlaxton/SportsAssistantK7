@@ -111,7 +111,7 @@ Please:
    - an NBA daily data refresh at 10:00 UTC (after the night's games);
    - an NFL weekly refresh on Tuesday at 14:00 UTC (after Monday night).
    Each should open a PR for me to review and skip profile rewrites when nothing material changed.
-5. After setup I'll ask for analysis in plain language, like "analyze tonight's Pacers game", "best 5 NBA props today" or "is Kittle over 4.5 receptions at -120 worth it this week?". Answer those in a thread using the tools, and don't commit picks unless I ask.
+5. After setup I'll ask for analysis in plain language, like "analyze tonight's Pacers game", "best 5 NBA props today" or "is Kittle over 4.5 receptions at -120 worth it this week?". Answer those in a thread using the tools. Never commit picks to the public repo; log every call in the same turn to the shared private ledger (BET_LEDGER) via shared/bet_ledger.py add, without waiting for me to ask, and list the logged entry IDs beside each pick in the thread.
 
 Keep it to one or two threads at a time while we set this up, and check with me before starting each one.
 ```

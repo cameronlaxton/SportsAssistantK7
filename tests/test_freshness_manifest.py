@@ -32,6 +32,14 @@ class FreshnessTests(unittest.TestCase):
         self.assertEqual(row["flags"], [])
         self.assertEqual(row["content_as_of"], "2026-10-06T15:14:44-04:00")
 
+    def test_changelog_fetch_time_is_not_a_document_cutoff(self):
+        path = self.put("CHANGELOG.md", "# Changelog\n\n## 2026-12-19 - NBA daily data refresh\n\n"
+                        "- `update_nba_data.py --season 2026-27` fetched 2026-12-19T10:49:45-05:00; all files regenerated.\n")
+        row = fm.inspect_file(path, self.root)
+        self.assertEqual(row["content_as_of"], fm.UNKNOWN)
+        prose = self.put("index.md", "# Index\n\nBuilt from the NBA API data fetched 2026-12-14T23:15:52-05:00.\n")
+        self.assertEqual(fm.inspect_file(prose, self.root)["content_as_of"], "2026-12-14T23:15:52-05:00")
+
     def test_identity_results_line_labels_by_season(self):
         form = ("## Regular-season form through 2026-12-13\n\n"
                 "**2026-27 regular season, 24 games (15-9).** Last 10 games: 7-3.\n")
