@@ -782,6 +782,24 @@ def test_failed_try_waits_before_the_next(monkeypatch, tmp_path):
     assert d.due_games(games, "nba", "initial", "claude", path, done, quiet)
 
 
+def test_cooldown_starts_when_a_slow_attempt_fails(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    clock = [AT]
+    monkeypatch.setattr(d, "now", lambda: clock[0])
+    def slow_failure(*args):
+        clock[0] += timedelta(minutes=20)  # longer than RETRY_GAP
+        raise ValueError("model timed out")
+    monkeypatch.setattr(d, "analyze", slow_failure)
+    with pytest.raises(ValueError):
+        d.scan("nba", AT.date())
+    path, done = d.retry_state("nba", AT.date(), "claude")
+    assert datetime.fromisoformat(done[KEY + "initial"]["last"]) == AT + timedelta(minutes=20)
+    games = {KEY: GAME}
+    assert not d.due_games(games, "nba", "initial", "claude", path, done, lambda: set())
+    clock[0] += d.RETRY_GAP
+    assert d.due_games(games, "nba", "initial", "claude", path, done, lambda: set())
+
+
 @pytest.mark.parametrize("online", [True, False])
 def test_wake_network_deadline(monkeypatch, online):
     elapsed, probes = [], []

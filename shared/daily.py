@@ -741,6 +741,10 @@ def scan(sport, day, agent="claude", only_stage=None):
                            agent)
             return
         except Exception as err:
+            # The cooldown runs from the failure, not the start: a long attempt must not use it up.
+            for k in due:
+                done[k + stage]["last"] = now().isoformat()
+            replace_bytes(path, json.dumps(done).encode())
             if any(done[k + stage]["tries"] >= 3 for k in due):
                 audit("predictions", f"{agent} retry limit reached {sport} {stage} {sorted(due)}")
             record_failure(sport, stage, due, err, agent)
