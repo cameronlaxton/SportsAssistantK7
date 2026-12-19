@@ -81,7 +81,7 @@ def inspect_file(path: Path, base: Path) -> dict:
     else:
         header = "\n".join(text.splitlines()[:16])
         row["season"] = match(r"(?:data|Identity)\s*\((\d{4}-\d{2})\)", header) or match(r"Sample Window:\s*(\d{4})", header) or UNKNOWN
-        row["content_as_of"] = match(r"fetched\s+([0-9T:+-]+)", header) or match(r"Snapshot:\*\*\s*(.*?)(?:\. Sample Window:|$)", header) or UNKNOWN
+        row["content_as_of"] = match(r"^(?![ \t]*[-*+] )[^\n]*?\bfetched\s+(\d[0-9T:+-]*)", header) or match(r"Snapshot:\*\*\s*(.*?)(?:\. Sample Window:|$)", header) or UNKNOWN
         row["statistical_window"] = match(r"\*\*Stats window:\*\*\s*(.+)", header) or match(r"stats window\s+(.+?)(?:\. Last reviewed|$)", header) or match(r"Sample Window:\s*(.+?)(?:\s*\(Record:|$)", header) or UNKNOWN
         review = match(r"Last reviewed\s+([0-9-]+)", header)
         if review:
