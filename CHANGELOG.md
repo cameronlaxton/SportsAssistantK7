@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-20 — NBA daily data refresh
+
+- `update_nba_data.py --season 2026-27` fetched 2026-12-20T10:43:45-05:00; all 30 team data files,
+  the schedule and manifests regenerated. CHANGES.md flagged no team for identity review (games-played
+  increments for 8 teams; ORL forced-TOV% rank move 16 -> 22 and TOR roster swap, Tyreke Key added and
+  Kevin McCullar Jr. removed, did not trigger a review), so no identity was revised.
+
 ## 2026-12-19 — Research and ledger guidance cleanup
 
 - Align the scheduled board schema with ledger validation: agent singles need a numeric projection
