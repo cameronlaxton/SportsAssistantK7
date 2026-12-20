@@ -34,6 +34,7 @@ GAMES = "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.cs
 PBP = "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_{}.csv.gz"
 
 MODEL_TIMEOUT = 600
+GRADING_PRIORITY_TIMEOUT = 2  # let a transient prediction probe release the request lock
 GRADING_LOCK_TIMEOUT = 1500
 RETRY_GAP = timedelta(minutes=15)  # a failed batch waits before the next try, so one outage cannot burn all three
 NBA_CONDITION = "Official NBA injury report unverified. Confirm player availability and projected roles before tip."
@@ -827,7 +828,10 @@ def grading_requested():
 @contextmanager
 def worker_access(job):
     # Hold the request while waiting AND grading; predictions can yield between batches.
-    priority = exclusive(runtime / "grading-request.lock", timeout=0) if job == "grading" else nullcontext()
+    if job == "grading":
+        audit("grading", f"Waiting for grading priority lock (up to {GRADING_PRIORITY_TIMEOUT} seconds)")
+    priority = (exclusive(runtime / "grading-request.lock", timeout=GRADING_PRIORITY_TIMEOUT)
+                if job == "grading" else nullcontext())
     with priority:
         if job == "grading":
             audit("grading", f"Waiting for worker lock (up to {GRADING_LOCK_TIMEOUT} seconds)")
