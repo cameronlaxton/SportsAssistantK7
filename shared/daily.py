@@ -1,7 +1,7 @@
 """Eastern-time Windows worker. Only the installer supplies production paths."""
 import argparse
 import csv
-from contextlib import redirect_stdout, redirect_stderr
+from contextlib import contextmanager, nullcontext, redirect_stdout, redirect_stderr
 from functools import cache
 import gzip
 import json
@@ -34,6 +34,8 @@ GAMES = "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.cs
 PBP = "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_{}.csv.gz"
 
 MODEL_TIMEOUT = 600
+GRADING_PRIORITY_TIMEOUT = 2  # let a transient prediction probe release the request lock
+GRADING_LOCK_TIMEOUT = 1500
 RETRY_GAP = timedelta(minutes=15)  # a failed batch waits before the next try, so one outage cannot burn all three
 NBA_CONDITION = "Official NBA injury report unverified. Confirm player availability and projected roles before tip."
 
@@ -173,12 +175,27 @@ def captures(years, day, force=False):
         path = folder / name
         if not force and path.exists():
             continue
-        data = fetch(url)
+        cached = False
+        try:
+            data = fetch(url)
+        except (OSError, HTTPException) as err:
+            # Retry fresh downloads first; after an outage only the existing capture in
+            # this day's runtime folder is eligible. The grader still requires matching
+            # ESPN final scores and END GAME in play-by-play before settling any prop.
+            if not force or not path.is_file():
+                raise
+            data = path.read_bytes()
+            cached = True
+            audit("refresh", f"NFL {url} refresh failed: {err}; checking same-day cached {name}")
         header = (gzip.decompress(data) if name.endswith(".gz") else data).split(b"\n", 1)[0]
         if b"game_id" not in header:
             raise ValueError(f"Invalid NFL feed {name}")
-        replace_bytes(path, data)
-        audit("refresh", f"NFL {url} {len(data)} bytes")
+        if cached:
+            audit("refresh", f"NFL using same-day cached {name} ({len(data)} bytes); final-score/completeness checks still required")
+            audit("grading", f"NFL using same-day cached {name} after refresh failure")
+        else:
+            replace_bytes(path, data)
+            audit("refresh", f"NFL {url} {len(data)} bytes")
     return folder
 
 
@@ -212,7 +229,13 @@ def grade(sport, day):
         bl.update_report(ledger)
         remaining = settle.open_singles(bl.fold(bl.read_events(ledger)), sport, through)
     audit("sync", f"{sport} grading synchronized")
-    audit("grading", f"{sport} {len(entries)} eligible, {len(remaining)} still open")
+    pending_ids = {e["id"] for e in remaining}
+    breakdown = ", ".join(
+        f"{agent or 'unattributed'}: {sum(e.get('agent') == agent and e['id'] not in pending_ids for e in entries)} settled, "
+        f"{sum(e.get('agent') == agent for e in remaining)} open"
+        for agent in (*bl.AGENTS, None))
+    audit("grading", f"{sport} {len(entries)} eligible, {len(entries) - len(remaining)} settled, "
+          f"{len(remaining)} still open ({breakdown})")
 
 
 class UsageLimit(RuntimeError):
@@ -793,19 +816,58 @@ def guard():
         raise ValueError("Wrong ledger remote")
 
 
-def main():
-    global ledger, config, runtime
+def grading_requested():
+    """A live OS lock, not a marker file that can become stale after a crash."""
+    try:
+        with exclusive(runtime / "grading-request.lock", timeout=0):
+            return False
+    except Busy:
+        return True
+
+
+@contextmanager
+def worker_access(job):
+    # Hold the request while waiting AND grading; predictions can yield between batches.
+    if job == "grading":
+        audit("grading", f"Waiting for grading priority lock (up to {GRADING_PRIORITY_TIMEOUT} seconds)")
+    priority = (exclusive(runtime / "grading-request.lock", timeout=GRADING_PRIORITY_TIMEOUT)
+                if job == "grading" else nullcontext())
+    with priority:
+        if job == "grading":
+            audit("grading", f"Waiting for worker lock (up to {GRADING_LOCK_TIMEOUT} seconds)")
+        with exclusive(runtime / "worker.lock", timeout=GRADING_LOCK_TIMEOUT if job == "grading" else 1):
+            if job == "grading":
+                audit("grading", "Worker lock acquired")
+            yield
+
+
+def main(argv=None):
+    global runtime
     parser = argparse.ArgumentParser()
     parser.add_argument("job", choices=("grading", "predictions", "check", "repair"))
     parser.add_argument("config", type=Path)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     runtime = args.config.resolve().parent
     logging.basicConfig(filename=runtime / (args.job + ".log"), level=logging.INFO,
                         format="%(asctime)s %(message)s")
+    if args.job == "grading":
+        audit("grading", f"Grading started (pid={os.getpid()})")
+    result = 2
     try:
-        # A prediction tick can hold the lock for a model call; grading waits for it
-        # (its task limit is 30 minutes), while a 5-minute tick just yields to the next one.
-        with exclusive(runtime / "worker.lock", timeout=1500 if args.job == "grading" else 1):
+        result = run_job(args)
+        return result
+    finally:
+        if args.job == "grading":
+            audit("grading", f"Grading finished (pid={os.getpid()}, exit={result}); see sport totals for unresolved picks")
+
+
+def run_job(args):
+    global ledger, config
+    try:
+        if args.job == "predictions" and grading_requested():
+            audit("predictions", "Grading requested; prediction tick yields")
+            return 0
+        with worker_access(args.job):
             config = json.loads(args.config.read_text(encoding="utf-8-sig"))
             if args.job == "repair":
                 repair_paths(args.config, ("claude", "gpt"))
@@ -858,6 +920,9 @@ def main():
                         logging.exception("%s %s scheduling failed", sport, agent)
                         failed = True
             for _, sport, agent, stage in sorted(jobs, key=lambda job: job[0]):
+                if args.job == "predictions" and grading_requested():
+                    audit("predictions", "Grading requested; yielding before next prediction batch")
+                    break
                 try:
                     guard()
                     with (runtime / (args.job + ".log")).open("a", encoding="utf8") as log:
@@ -891,6 +956,8 @@ def main():
         if args.job == "predictions" and err.path == runtime / "worker.lock":
             logging.info("Worker busy; this tick yields: %s", err)
             return 0
+        if args.job == "grading":
+            audit("grading", f"Grading blocked by lock: {err}; next scheduled run retries")
         logging.exception("Worker stopped")
         return 2
     except Exception:

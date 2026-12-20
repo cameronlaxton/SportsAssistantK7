@@ -4,7 +4,7 @@ import gzip
 import json
 import subprocess
 import sys
-from contextlib import nullcontext
+from contextlib import contextmanager, nullcontext
 from datetime import datetime, timedelta
 from io import BytesIO
 from pathlib import Path
@@ -399,7 +399,7 @@ def test_grading_looks_up_game_date_and_nfl_capture_season(monkeypatch, tmp_path
     monkeypatch.setattr(d.bl, "read_events", lambda ledger: [])
     monkeypatch.setattr(d.bl, "fold", lambda events: {})
     game = {"date": "2025-12-31", "away": "AAA", "home": "BBB"}
-    entry = dict(game=game, slate_date="2026-08-01", market="player_prop")
+    entry = dict(id="fixture", game=game, slate_date="2026-08-01", market="player_prop")
     monkeypatch.setattr(d.settle, "open_singles", lambda *args: [entry])
     seen = []
     monkeypatch.setattr(d, "scoreboard", lambda sport, day: (
@@ -412,6 +412,25 @@ def test_grading_looks_up_game_date_and_nfl_capture_season(monkeypatch, tmp_path
     monkeypatch.setattr(d, "audit", lambda *args: None)
     d.grade("nfl", datetime(2026, 8, 2).date())
     assert seen == [datetime(2025, 12, 31).date(), {2025}]
+
+
+def test_grading_reports_separate_agent_counts(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    monkeypatch.setattr(d, "nba_ready", lambda day: None)
+    monkeypatch.setattr(d, "transaction", lambda ledger: nullcontext())
+    monkeypatch.setattr(d.bl, "read_events", lambda ledger: [])
+    monkeypatch.setattr(d.bl, "fold", lambda events: {})
+    game = dict(date="2026-01-09", away="AAA", home="BBB")
+    claude, gpt = [dict(id=agent, agent=agent, game=game, market="spread") for agent in d.bl.AGENTS]
+    monkeypatch.setattr(d, "scoreboard", lambda *args: {d.bl.game_key(claude): {"score": (21, 14)}})
+    open_lists = iter([[claude, gpt], [gpt]])
+    monkeypatch.setattr(d.settle, "open_singles", lambda *args: next(open_lists))
+    monkeypatch.setattr(d.settle, "grade", lambda *args, **kwargs: 0)
+    monkeypatch.setattr(d.bl, "update_report", lambda ledger: None)
+    d.grade("nba", AT.date())
+    log = (tmp_path / "grading.log").read_text()
+    assert "2 eligible, 1 settled, 1 still open" in log
+    assert "claude: 1 settled, 0 open" in log and "gpt: 0 settled, 1 open" in log
 
 
 def test_final_reviews_every_prior_id_with_same_market_key(monkeypatch, tmp_path):
@@ -435,6 +454,27 @@ def test_nfl_result_feed(monkeypatch, tmp_path):
     folder = d.captures({2025}, AT.date())
     assert d.finished_pbp(folder, [2025]) == {KEY}
     assert d.settle.nfl_inputs([], folder)[1][KEY] == (23, 10)
+
+
+@pytest.mark.parametrize("completed", [True, False])
+def test_grading_reuses_valid_same_day_nfl_cache_on_download_failure(monkeypatch, tmp_path, completed):
+    fake(monkeypatch, tmp_path)
+    games = b"game_id,gameday,away_team,home_team,away_score,home_score\n1,2026-01-10,AAA,BBB,23,10\n"
+    pbp = gzip.compress(b"game_id,game_date,away_team,home_team,desc\n1,2026-01-10,AAA,BBB," +
+                        (b"END GAME" if completed else b"IN PROGRESS") + b"\n")
+    monkeypatch.setattr(d, "fetch", lambda url: games if url == d.GAMES else pbp)
+    folder = d.captures({2025}, AT.date())
+    old_mtime = (folder / "2025.csv.gz").stat().st_mtime_ns
+    monkeypatch.setattr(d, "fetch", lambda url: (_ for _ in ()).throw(ConnectionResetError("fixture outage")))
+    assert d.captures({2025}, AT.date(), force=True) == folder
+    assert d.finished_pbp(folder, [2025]) == ({KEY} if completed else set())
+    assert (folder / "2025.csv.gz").stat().st_mtime_ns == old_mtime
+    assert "using same-day cached 2025.csv.gz" in (tmp_path / "grading.log").read_text()
+    with pytest.raises(ConnectionResetError):
+        d.captures({2025}, AT.date() + timedelta(days=1), force=True)
+    (folder / "games.csv").write_bytes(b"invalid")
+    with pytest.raises(ValueError, match="Invalid NFL feed"):
+        d.captures({2025}, AT.date(), force=True)
 
 
 def _repo(path, *args):
@@ -702,6 +742,71 @@ def test_busy_prediction_tick_yields_quietly_but_busy_grading_fails(monkeypatch,
     assert d.main() == 2
 
 
+def test_grading_priority_lock_is_live_and_released(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    assert not d.grading_requested()
+    with d.worker_access("grading"):
+        assert d.grading_requested()
+    assert not d.grading_requested()  # persistent filename alone never blocks predictions
+
+
+def test_grader_waits_for_transient_prediction_probe(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    from contextlib import ExitStack
+    with ExitStack() as probe:
+        probe.enter_context(d.exclusive(tmp_path / "grading-request.lock", timeout=0))
+        sleeps = []
+        def release_probe(seconds):
+            sleeps.append(seconds)
+            probe.close()
+        monkeypatch.setattr(d.time, "sleep", release_probe)
+        with d.worker_access("grading"):
+            assert d.grading_requested()
+        assert sleeps  # actually encountered contention before acquiring the priority lock
+    assert not d.grading_requested()
+
+
+def test_grader_priority_timeout_preserves_single_grader_exclusion(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    monkeypatch.setattr(d, "GRADING_PRIORITY_TIMEOUT", 0.1)
+    with d.exclusive(tmp_path / "grading-request.lock", timeout=0):
+        with pytest.raises(d.Busy) as rejected:
+            with d.worker_access("grading"):
+                pytest.fail("second grader entered")
+        assert rejected.value.path == tmp_path / "grading-request.lock"
+        assert not (tmp_path / "worker.lock").exists()
+
+
+def test_grading_logs_wait_before_worker_lock_and_failure(monkeypatch, tmp_path):
+    prediction_worker(monkeypatch, tmp_path, claude="claude.exe")
+    @contextmanager
+    def locked(path, timeout=120):
+        if path.name == "worker.lock":
+            log = (tmp_path / "grading.log").read_text()
+            assert "Grading started" in log and "Waiting for worker lock" in log
+            assert timeout == d.GRADING_LOCK_TIMEOUT
+            raise d.Busy(path)
+        yield
+    monkeypatch.setattr(d, "exclusive", locked)
+    assert d.main(["grading", str(tmp_path / "config.json")]) == 2
+    log = (tmp_path / "grading.log").read_text()
+    assert "Grading blocked by lock" in log and "exit=2" in log
+    assert "Worker lock acquired" not in log
+
+
+def test_predictions_yield_between_batches_to_grading(monkeypatch, tmp_path):
+    prediction_worker(monkeypatch, tmp_path, claude="claude.exe", gpt="codex.exe")
+    # A grading request arrives after the first batch starts, not before it.
+    pending = iter([False, False, True])
+    monkeypatch.setattr(d, "grading_requested", lambda: next(pending))
+    calls = []
+    monkeypatch.setattr(d, "analyze", lambda sport, games, stage, day, agent: calls.append(agent))
+    assert d.main() == 0
+    assert calls == ["claude"]
+    assert not d.retry_state("nba", AT.date(), "gpt")[1]
+    assert "yielding before next prediction batch" in (tmp_path / "predictions.log").read_text()
+
+
 def test_dirty_production_is_a_one_line_skip_not_a_traceback(monkeypatch, tmp_path, caplog):
     prediction_worker(monkeypatch, tmp_path, claude="claude.exe")
     def busy():
@@ -723,7 +828,10 @@ def test_grading_waits_quietly_for_the_nba_refresh(monkeypatch, tmp_path):
     monkeypatch.setattr(d, "grade", grade)
     monkeypatch.setattr(d, "prop_lab", lambda day: None)
     assert d.main() == 0 and graded == ["nba", "nfl"]
-    assert "nba waiting for data" in (tmp_path / "grading.log").read_text()
+    log = (tmp_path / "grading.log").read_text()
+    for marker in ("Grading started", "Waiting for worker lock", "Worker lock acquired",
+                   "nba waiting for data", "Grading finished", "exit=0"):
+        assert marker in log
     monkeypatch.setattr(d, "grade", lambda sport, day: (_ for _ in ()).throw(RuntimeError("real fault")))
     assert d.main() == 2
 
