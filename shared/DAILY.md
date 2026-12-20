@@ -83,7 +83,10 @@ credentials. The installer does not buy credits or configure a paid fallback.
   and retries at the next grading tick, while NFL grading can proceed. The worker compares
   local results to completed ESPN games. NFL uses fresh nflverse schedule and scores. It
   downloads season play-by-play only for pending props and requires END GAME for those props.
-  Disagreements stay open.
+  If fresh downloads fail after the built-in retry, grading may reuse validated captures from
+  the same day's runtime folder (including those downloaded by predictions). It logs this
+  fallback, preserves the cached files, and still requires the same final-score and play-by-play
+  checks. Missing, invalid or previous-day captures cannot substitute; disagreements stay open.
 - Both tasks use pythonw.exe and launch their child processes without a console window.
 - K7-predictions checks the ESPN schedule every five minutes, batching due games per sport.
   NBA initial at the earlier of 16:30 or five hours before tip, final at 45 minutes.
@@ -92,9 +95,12 @@ credentials. The installer does not buy credits or configure a paid fallback.
   No model call for empty windows. A missed initial window becomes a final review.
   The worker rechecks the live schedule under lock and rejects changed windows or games
   within five minutes of start. Schedule and source outages can cause missed calls.
-- A prediction tick that finds the worker lock held exits successfully and tries again
-  five minutes later. A grading run that waits 25 minutes for the lock exits with an error.
-  The worker logs and skips model candidates with a missing or non-numeric line or volume.
+- A grading run takes a separate OS-backed priority lock while waiting for the shared worker
+  lock and while grading. Prediction ticks yield at startup or between batches when grading
+  requests priority, without using a retry attempt for unstarted batches. An active model batch
+  is never interrupted. The next prediction tick tries again in five minutes; a grading run that
+  waits 25 minutes for the worker lock exits with an error. The worker logs and skips model
+  candidates with a missing or non-numeric line or volume.
 - The locked worker runs one batch at a time across both sports and agents, starting
   with the window that closes first. It rechecks the schedule before counting a retry.
   Long runs can still delay the next scan or miss a window.
@@ -131,6 +137,11 @@ Get-Content "$env:LOCALAPPDATA\SportsAssistantK7\grading.log" -Tail 40
 
 Manual starts are live. For read-only inspection use the installer without switches.
 Exit 0 means the worker ran, possibly with unresolved entries. Exit 2 indicates failure.
+Each grading invocation logs its start and process ID, lock wait/acquisition, per-sport and
+per-agent settled/open counts (or reasons for deferral), and final exit code. A start with no
+finish can mean the process is still waiting, was terminated, or failed unexpectedly. A Task
+Scheduler last-run result alone does not prove that any entries were settled. If no start
+appears, inspect the registered task action and Windows Task Scheduler Operational history.
 Review check.log, predictions.log, grading.log, refresh.log and sync.log under the same
 private folder. For authentication or quota errors check the affected agent's login and usage.
 For GPT, `codex login status` must confirm ChatGPT sign-in. For stale
