@@ -750,6 +750,33 @@ def test_grading_priority_lock_is_live_and_released(monkeypatch, tmp_path):
     assert not d.grading_requested()  # persistent filename alone never blocks predictions
 
 
+def test_grader_waits_for_transient_prediction_probe(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    from contextlib import ExitStack
+    with ExitStack() as probe:
+        probe.enter_context(d.exclusive(tmp_path / "grading-request.lock", timeout=0))
+        sleeps = []
+        def release_probe(seconds):
+            sleeps.append(seconds)
+            probe.close()
+        monkeypatch.setattr(d.time, "sleep", release_probe)
+        with d.worker_access("grading"):
+            assert d.grading_requested()
+        assert sleeps  # actually encountered contention before acquiring the priority lock
+    assert not d.grading_requested()
+
+
+def test_grader_priority_timeout_preserves_single_grader_exclusion(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    monkeypatch.setattr(d, "GRADING_PRIORITY_TIMEOUT", 0.1)
+    with d.exclusive(tmp_path / "grading-request.lock", timeout=0):
+        with pytest.raises(d.Busy) as rejected:
+            with d.worker_access("grading"):
+                pytest.fail("second grader entered")
+        assert rejected.value.path == tmp_path / "grading-request.lock"
+        assert not (tmp_path / "worker.lock").exists()
+
+
 def test_grading_logs_wait_before_worker_lock_and_failure(monkeypatch, tmp_path):
     prediction_worker(monkeypatch, tmp_path, claude="claude.exe")
     @contextmanager
