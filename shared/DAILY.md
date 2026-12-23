@@ -2,7 +2,7 @@
 
 New installations require the clean production Documents\betting-kb main checkout.
 Keep the existing Claude NBA daily and Tuesday NFL profile jobs. Check their actual schedule
-in Claude Desktop (09:00 daily and 09:30 Tuesday Eastern). Do not duplicate them in Windows.
+in Claude Desktop (09:00 daily and 09:30 Tuesday Eastern). Do not duplicate them in Windows, with one exception: the `K7-nba-fetch` Windows task (9:25 AM, repeating every 30 minutes for five hours) runs `update_nba_data.py --fetch-only --if-stale` with no Claude, so a Claude usage limit cannot leave the readiness check stale. It writes only gitignored data (`raw/`, the game logs, `fetch_stamp.json`), never state.json or tracked profile files, so it cannot dirty production or erase an identity-review flag; it exits at once when today's 9 AM+ fetch exists. `nba_ready` accepts whichever of state.json and fetch_stamp.json is newer. Its log is `nba_reasoning_engine/data/nba/<season>/fetch_only.log`.
 Their PR branch checkouts can block production. Have the refresh publisher use an isolated
 worktree for PRs and leave production on merged main with its local statistical feeds.
 The worker refuses a different branch, tracked edits or local commits missing from origin/main.

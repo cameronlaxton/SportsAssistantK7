@@ -153,9 +153,18 @@ def nba_ready(day):
     season = f"{year}-{(year+1)%100:02}"
     prior = f"{year-1}-{year%100:02}"
     folder = NBA / "data" / "nba" / season
-    state = json.loads((folder / "state.json").read_text(encoding="utf8"))
-    stamp = datetime.fromisoformat(state["fetched_at"])
-    stats_season = state["stats_season"]
+    # state.json comes from a full update_nba_data.py run, fetch_stamp.json from the unattended
+    # --fetch-only run; whichever fetched last decides.
+    fetches = []
+    for name in ("state.json", "fetch_stamp.json"):
+        try:
+            record = json.loads((folder / name).read_text(encoding="utf8"))
+            fetches.append((datetime.fromisoformat(record["fetched_at"]), record["stats_season"]))
+        except (OSError, ValueError, KeyError):
+            pass
+    if not fetches:
+        raise NotReady("Stale NBA release or missing logs")
+    stamp, stats_season = max(fetches, key=lambda f: f[0].timestamp() if f[0].tzinfo else 0)
     raw = folder / f"game_logs_{stats_season}.json"
     if (not stamp.tzinfo or stamp.astimezone(ET).date() != day or stamp > now()
             or stamp.astimezone(ET).hour < 9 or stats_season not in (season, prior)

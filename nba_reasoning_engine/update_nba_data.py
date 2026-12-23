@@ -26,6 +26,12 @@ Usage
     python update_nba_data.py                 # current season
     python update_nba_data.py --season 2025-26
     python update_nba_data.py --no-playtypes  # skip the 20 Synergy requests
+    python update_nba_data.py --fetch-only --if-stale
+        # unattended refresh (Windows task, no Claude): fetch the raw data and game logs the
+        # prediction and grading workers read, write only gitignored files (raw/, game logs,
+        # fetch_stamp.json), and skip when today's 9 AM+ ET fetch already exists. state.json,
+        # the profile files and CHANGES.md stay as the last full run left them, so the next full
+        # run still diffs against it and nothing flagged for an identity review is lost.
 """
 
 from __future__ import annotations
@@ -33,6 +39,7 @@ from __future__ import annotations
 import argparse
 import importlib
 import json
+import os
 import random
 import shutil
 import statistics
@@ -55,6 +62,8 @@ REQUEST_PAUSE_S = 0.6  # stats.nba.com throttles bursts; not a documented safe r
 TIMEOUT_S = 60
 RETRIES = 2
 PLAYTYPE_FAILURE_LIMIT = 2
+STAMP_FILE = "fetch_stamp.json"  # written by --fetch-only; shared/daily.py reads it beside state.json
+FETCH_LOCK_S = 30 * 60
 
 REGULAR = {"season_type_all_star": "Regular Season"}
 TEAM_MEASURES = ("Base", "Advanced", "Four Factors", "Opponent")
@@ -800,12 +809,72 @@ def write_outputs(league: Record, season_dir: Path, state_path: Path, today: dat
 # CLI
 # --------------------------------------------------------------------------------------------
 
+def fresh_today(season_data: Path, at: datetime) -> bool:
+    """True when state.json or the fetch stamp holds a fetch from today (ET), 9 AM or later.
+    This mirrors the readiness check in shared/daily.py."""
+    for name in ("state.json", STAMP_FILE):
+        try:
+            stamp = datetime.fromisoformat(json.loads((season_data / name).read_text(encoding="utf-8"))["fetched_at"])
+        except (OSError, ValueError, KeyError):
+            continue
+        local = stamp.astimezone(EASTERN)
+        if stamp.tzinfo and local.date() == at.astimezone(EASTERN).date() and local.hour >= 9 and stamp <= at:
+            return True
+    return False
+
+
+def fetch_only(client: Client | None, teams: list[Record] | None, season: str, season_data: Path,
+               args: argparse.Namespace) -> int:
+    """Unattended fetch: raw tables and game logs only, no tracked files, no state.json."""
+    season_data.mkdir(parents=True, exist_ok=True)
+    log = season_data / "fetch_only.log"
+
+    def note(text: str) -> None:
+        with log.open("a", encoding="utf-8") as f:
+            print(f"{_now().isoformat(timespec='seconds')} {text}", file=f)
+        print(text)
+
+    if args.if_stale and fresh_today(season_data, _now()):
+        note("fresh: today's fetch already exists, nothing to do")
+        return 0
+    lock = season_data / "fetch.lock"
+    try:
+        if lock.exists() and time.time() - lock.stat().st_mtime > FETCH_LOCK_S:
+            lock.unlink()  # a crashed run; never block tomorrow's fetch
+        os.close(os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+    except FileExistsError:
+        note("busy: another fetch holds the lock")
+        return 0
+    try:
+        stamp = f"{_now():%Y%m%d-%H%M%S}"
+        teams = teams or nba_teams()
+        try:
+            raw = fetch_all(client or NbaApiClient(), season, season_data / "raw" / stamp, season_data,
+                            playtypes=not args.no_playtypes,
+                            coach_team_ids=None if args.no_coaches else [t["id"] for t in teams])
+        except FetchError as err:
+            note(f"FAILED: {err}")
+            return 1
+        meta = raw["meta"]
+        _write_lf(season_data / STAMP_FILE, json.dumps({
+            "fetched_at": meta["fetched_at"], "stats_season": meta["stats_season"],
+            "requested_season": meta["requested_season"], "raw_stamp": stamp, "status": meta["status"]}))
+        note(f"ok: fetched {meta['fetched_at']} stats {meta['stats_season']} raw/{stamp}")
+        return 0
+    finally:
+        lock.unlink(missing_ok=True)
+
+
 def main(argv: list[str] | None = None, client: Client | None = None, teams: list[Record] | None = None,
          profiles_root: Path = PROFILES_ROOT, data_root: Path = DATA_ROOT, today: date | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--season", help=f"Season label, e.g. 2025-26 (default: {current_season()}).")
     parser.add_argument("--no-playtypes", action="store_true", help="Skip the 20 Synergy play-type requests.")
     parser.add_argument("--no-coaches", action="store_true", help="Skip the 30 coaching-staff requests.")
+    parser.add_argument("--fetch-only", action="store_true",
+                        help="Fetch raw data and game logs only; write no profile files and leave state.json alone.")
+    parser.add_argument("--if-stale", action="store_true",
+                        help="With --fetch-only: do nothing when a fetch from today (9 AM ET or later) exists.")
     parser.add_argument("--rerender", metavar="STAMP",
                         help="Fetch nothing: rebuild data/<team>.md from the saved raw/STAMP fetch "
                              "(after a rendering fix). Schedule, CHANGES.md and state.json are left alone.")
@@ -815,6 +884,10 @@ def main(argv: list[str] | None = None, client: Client | None = None, teams: lis
     season = args.season or current_season(today)
     stamp = f"{_now():%Y%m%d-%H%M%S}"
     season_data = data_root / season
+    if args.fetch_only:
+        return fetch_only(client, teams, season, season_data, args)
+    if args.if_stale:
+        parser.error("--if-stale needs --fetch-only")
     teams = teams or nba_teams()
     if args.rerender:
         raw = load_raw(season_data, args.rerender)

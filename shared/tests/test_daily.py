@@ -393,6 +393,26 @@ def test_opening_day_nba_prior_season_fallback(monkeypatch, tmp_path):
         d.nba_ready(AT.date())
 
 
+def test_nba_ready_takes_the_newest_of_state_and_fetch_stamp(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    monkeypatch.setattr(d, "NBA", tmp_path)
+    root = tmp_path / "data/nba/2025-26"
+    root.mkdir(parents=True)
+    (root / "game_logs_2025-26.json").write_text("[]")
+    (root / "state.json").write_text(json.dumps(dict(stats_season="2025-26",
+                                                     fetched_at=(AT - timedelta(days=2)).isoformat())))
+    with pytest.raises(d.NotReady):
+        d.nba_ready(AT.date())
+    (root / "fetch_stamp.json").write_text(json.dumps(dict(stats_season="2025-26",
+                                                           fetched_at=AT.replace(hour=9, minute=25).isoformat())))
+    d.nba_ready(AT.date())
+    (root / "state.json").unlink()
+    d.nba_ready(AT.date())
+    (root / "fetch_stamp.json").unlink()
+    with pytest.raises(d.NotReady):
+        d.nba_ready(AT.date())
+
+
 def test_grading_looks_up_game_date_and_nfl_capture_season(monkeypatch, tmp_path):
     fake(monkeypatch, tmp_path)
     monkeypatch.setattr(d, "transaction", lambda ledger: nullcontext())
