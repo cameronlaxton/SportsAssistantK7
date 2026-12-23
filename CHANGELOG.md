@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-23 — NBA daily data refresh
+
+- `update_nba_data.py --season 2026-27` fetched 2026-12-23T09:03:39-05:00; all 30 team data files,
+  the schedule and manifests regenerated. CHANGES.md flagged no team for identity review (games-played
+  increments for DAL, DET, GSW, OKC, TOR and WAS only), and no identity was revised for them.
+- `brooklyn-nets.md` revised to clear the review flagged by the 2026-12-22T21:52:04-05:00 run: opponent
+  eFG% rank improved, Murphy and Poole now have Brooklyn games, and the Jefferson and Bilodeau minutes jumps
+  come mostly from one short-handed game.
+
 ## 2026-12-22 — NBA data refresh after missed runs
 
 - The 2026-12-21 and 2026-12-22 9:00 AM refresh runs failed to start (Claude usage limit), so the last
