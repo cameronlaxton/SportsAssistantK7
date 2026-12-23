@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-23 — NBA daily data refresh
+
+- `update_nba_data.py --season 2026-27` fetched 2026-12-23T09:03:39-05:00; all 30 team data files,
+  the schedule and manifests regenerated. CHANGES.md flagged no team for identity review (games-played
+  increments for DAL, DET, GSW, OKC, TOR and WAS only), so no identity was revised. The BKN review
+  flagged by the 2026-12-22T21:52:04-05:00 run is still outstanding.
+
 ## 2026-12-22 — NBA data refresh after missed runs
 
 - The 2026-12-21 and 2026-12-22 9:00 AM refresh runs failed to start (Claude usage limit), so the last
