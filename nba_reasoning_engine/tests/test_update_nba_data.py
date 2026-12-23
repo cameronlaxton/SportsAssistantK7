@@ -1,7 +1,8 @@
 """update_nba_data with a fake nba_api client: fetch states, distill, writers, changes, archive."""
 
 import json
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 
 import pytest
 
@@ -241,3 +242,55 @@ def test_rerender_rebuilds_team_data_without_fetching(tmp_path):
     run(tmp_path, client=NoNetwork(), argv=["--rerender", stamp])
     assert "Pascal Siakam" in data.read_text(encoding="utf-8")
     assert (season_dir / "schedule.md").read_bytes() == schedule
+
+
+NOW = datetime(2026, 12, 22, 21, 50, tzinfo=ZoneInfo("America/New_York"))
+
+
+def fetch_only(tmp_path, monkeypatch, *argv, client=None, at=NOW):
+    monkeypatch.setattr(up, "_now", lambda: at)
+    client = client or FakeClient({"2026-27": None, "2025-26": league()})
+    code = up.main(["--fetch-only", *argv], client=client, teams=TEAMS, profiles_root=tmp_path / "profiles",
+                   data_root=tmp_path / "data", today=at.date())
+    return code, client, tmp_path / "data" / "2026-27"
+
+
+def test_fetch_only_writes_stamp_and_logs_but_no_tracked_files(tmp_path, monkeypatch):
+    code, client, data = fetch_only(tmp_path, monkeypatch)
+    assert code == 0 and (data / "game_logs_2025-26.json").is_file()
+    stamp = json.loads((data / "fetch_stamp.json").read_text())
+    assert stamp["fetched_at"] == NOW.isoformat(timespec="seconds") and stamp["stats_season"] == "2025-26"
+    assert not (data / "state.json").exists() and not (tmp_path / "profiles").exists()
+    assert not (data / "fetch.lock").exists()
+
+
+def test_fetch_only_leaves_state_json_for_the_next_full_run(tmp_path, monkeypatch):
+    _, season_dir = run(tmp_path)
+    state = (tmp_path / "data" / "2026-27" / "state.json").read_bytes()
+    changes = (season_dir / "CHANGES.md").read_bytes()
+    code, _, _ = fetch_only(tmp_path, monkeypatch)
+    assert code == 0
+    assert (tmp_path / "data" / "2026-27" / "state.json").read_bytes() == state
+    assert (season_dir / "CHANGES.md").read_bytes() == changes
+
+
+def test_if_stale_skips_only_a_fetch_from_today_after_nine(tmp_path, monkeypatch):
+    fetch_only(tmp_path, monkeypatch)
+    code, client, _ = fetch_only(tmp_path, monkeypatch, "--if-stale", at=NOW.replace(hour=22))
+    assert code == 0 and client.calls == []
+    code, client, _ = fetch_only(tmp_path, monkeypatch, "--if-stale", at=NOW.replace(day=23, hour=9, minute=25))
+    assert code == 0 and client.calls  # yesterday's fetch is stale
+    early = tmp_path / "data" / "2026-27" / "fetch_stamp.json"
+    early.write_text(json.dumps({"fetched_at": NOW.replace(day=24, hour=8).isoformat()}))
+    code, client, _ = fetch_only(tmp_path, monkeypatch, "--if-stale", at=NOW.replace(day=24, hour=9, minute=25))
+    assert client.calls  # a pre-9 AM fetch does not count
+
+
+def test_fetch_only_failure_and_lock(tmp_path, monkeypatch):
+    code, _, data = fetch_only(tmp_path, monkeypatch,
+                               client=FakeClient({"2026-27": None, "2025-26": league()}, fail="all_players"))
+    assert code == 1 and not (data / "fetch_stamp.json").exists() and not (data / "fetch.lock").exists()
+    assert "FAILED" in (data / "fetch_only.log").read_text()
+    (data / "fetch.lock").write_text("")
+    code, client, _ = fetch_only(tmp_path, monkeypatch)
+    assert code == 0 and client.calls == []  # a live lock means another fetch is running

@@ -133,3 +133,16 @@ if ($Claude -or $Codex) {
     $scan.Repetition = $repeat.Repetition
     Register-K7Worker 'predictions' $scan
 }
+
+# NBA data fetch: plain Python with no Claude, so a usage limit cannot stop it. It writes only
+# gitignored data (raw/, game logs, fetch_stamp.json), so it never touches production's git state.
+# Repeats are cheap: --if-stale exits at once when today's 9 AM+ fetch exists (for example the
+# nba-daily-refresh Claude task already made one), and a failed attempt is retried half-hourly.
+$fetchScript = Join-Path $root 'nba_reasoning_engine\update_nba_data.py'
+$fetchAt = Get-Date -Date '9:25 AM'
+$fetchTrigger = New-ScheduledTaskTrigger -Daily -At $fetchAt
+$fetchTrigger.StartBoundary = $fetchAt.ToString('s')
+$fetchTrigger.Repetition = (New-ScheduledTaskTrigger -Once -At $fetchAt -RepetitionInterval (New-TimeSpan -Minutes 30) -RepetitionDuration (New-TimeSpan -Hours 5)).Repetition
+$fetchAction = New-ScheduledTaskAction -Execute $Hidden -WorkingDirectory $root -Argument ('"{0}" --fetch-only --if-stale' -f $fetchScript)
+Register-ScheduledTask -TaskName 'K7-nba-fetch' -Action $fetchAction -Trigger $fetchTrigger -Principal $principal -Settings $settings -Description 'SportsAssistantK7 NBA data fetch (no Claude)' -Force | Out-Null
+Get-ScheduledTaskInfo -InputObject (Get-ScheduledTask -TaskName 'K7-nba-fetch' -TaskPath '\')

@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-22 — NBA data refresh after missed runs
+
+- The 2026-12-21 and 2026-12-22 9:00 AM refresh runs failed to start (Claude usage limit), so the last
+  NBA fetch was 2026-12-20T10:43:45-05:00 and every K7-predictions run on 2026-12-22 raised
+  `NotReady: Stale NBA release or missing logs`. `update_nba_data.py --season 2026-27` re-run by hand,
+  fetched 2026-12-22T21:52:04-05:00; all 30 team data files, the schedule and manifests regenerated.
+  CHANGES.md flagged BKN for identity review; no identity was revised in this run.
+- New `update_nba_data.py --fetch-only [--if-stale]`: an unattended fetch that writes only gitignored files
+  (raw tables, game logs, `fetch_stamp.json`) and leaves state.json and CHANGES.md alone, so identity-review
+  flags survive until a full run. `shared/daily.py` `nba_ready` takes the newer of state.json and
+  fetch_stamp.json. `install_daily.ps1 -Install` registers the Windows task `K7-nba-fetch` (9:25 AM, every
+  30 minutes for five hours) to run it without Claude.
+
 ## 2026-12-20 — NBA daily data refresh
 
 - `update_nba_data.py --season 2026-27` fetched 2026-12-20T10:43:45-05:00; all 30 team data files,
