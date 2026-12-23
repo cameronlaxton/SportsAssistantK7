@@ -1,7 +1,7 @@
 # File freshness manifest
 
-Generated at: 2026-12-23T14:04:42.816963+00:00
-Inventory ID: `a50fec521ab36dc3dcf5f7993af6e6d7f2f00ca5024523c76126303956bc617f`
+Generated at: 2026-12-23T14:48:19.435262+00:00
+Inventory ID: `0d321569380ac10d2453f0580f87523fc2df70b855d197a5573989f216392c3a`
 
 Scope: Active KB, engine guides and code, season profiles/JSON, NBA data/schedule/changes/state and source manifests/verification notes. Excludes archives, raw captures/logs, temporary files, tests and generated inventories themselves.
 
@@ -23,7 +23,7 @@ Hashes and full metadata are in MANIFEST.json. Recheck the files actually used b
 | _core_kb/11-llm-operating-guide.md | 2026-12-16T18:16:39.872983-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — reusable guidance; verify dated examples separately | — |
 | _core_kb/12-file-freshness-and-project-access.md | 2026-12-16T18:16:39.872983-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — reusable guidance; verify dated examples separately | — |
 | AGENTS.md | 2026-12-17T14:17:45.164143-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
-| CHANGELOG.md | 2026-12-23T09:04:41.780887-05:00 | N/A — reference/code | 2026-12-22T21:52:04-05:00 | UNVERIFIED — not stated | — |
+| CHANGELOG.md | 2026-12-23T09:48:18.290279-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | CLAUDE.md | 2026-12-16T18:16:39.765439-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | freshness_manifest.py | 2026-12-20T10:46:25.355036-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | nba_reasoning_engine/data/nba/2026-27/state.json | 2026-12-23T09:04:31.151962-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season; per-team windows in data profiles | — |
@@ -33,42 +33,42 @@ Hashes and full metadata are in MANIFEST.json. Recheck the files actually used b
 | nba_reasoning_engine/nba_qualitative_metrics.md | 2026-12-16T18:16:39.881859-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | nba_reasoning_engine/team_profiles/2026-27/atlanta-hawks.md | 2026-12-16T18:16:40.426910-05:00 | 2026-27 | 2026-12-14T23:15:52-05:00; identity reviewed 2026-12-14; team results through 2026-12-13 | 2026-27 regular season, 24 games (15-9). Results line: 2026-27 regular season, 24 games (15-9) | — |
 | nba_reasoning_engine/team_profiles/2026-27/boston-celtics.md | 2026-12-16T18:16:40.428919-05:00 | 2026-27 | 2026-12-14T23:15:52-05:00; identity reviewed 2026-12-14; team results through 2026-12-13 | 2026-27 regular season, 26 games (18-8). Results line: 2026-27 regular season, 25 games (17-8) | — |
-| nba_reasoning_engine/team_profiles/2026-27/brooklyn-nets.md | 2026-12-16T18:16:40.428919-05:00 | 2026-27 | 2026-12-14T23:15:52-05:00; identity reviewed 2026-12-14; team results through 2026-12-13 | 2026-27 regular season, 25 games (9-16). Results line: 2026-27 regular season, 24 games (8-16) | — |
-| nba_reasoning_engine/team_profiles/2026-27/CHANGES.md | 2026-12-23T09:04:31.149859-05:00 | 2026-27 (folder scope only; not proof of data season) | 2026-12-23T09:03:39-05:00 | Changes since the update of 2026-12-22T21:52:04-05:00 | — |
+| nba_reasoning_engine/team_profiles/2026-27/brooklyn-nets.md | 2026-12-23T09:48:18.288271-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00; identity reviewed 2026-12-23; team results through 2026-12-13 | 2026-27 regular season, 29 games (11-18). Results line: 2026-27 regular season, 24 games (8-16) | — |
+| nba_reasoning_engine/team_profiles/2026-27/CHANGES.md | 2026-12-23T09:46:42.471655-05:00 | 2026-27 (folder scope only; not proof of data season) | 2026-12-23T09:03:39-05:00 | Changes since the update of 2026-12-22T21:52:04-05:00 | — |
 | nba_reasoning_engine/team_profiles/2026-27/charlotte-hornets.md | 2026-12-16T18:16:40.428919-05:00 | 2026-27 | 2026-12-14T23:15:52-05:00; identity reviewed 2026-12-14; team results through 2026-12-13 | 2026-27 regular season, 24 games (7-17). Results line: 2026-27 regular season, 23 games (6-17) | — |
 | nba_reasoning_engine/team_profiles/2026-27/chicago-bulls.md | 2026-12-16T18:16:40.431617-05:00 | 2026-27 | 2026-12-14T23:15:52-05:00; identity reviewed 2026-12-14; team results through 2026-12-13 | 2026-27 regular season, 25 games (10-15). Results line: 2026-27 regular season, 24 games (10-14) | — |
 | nba_reasoning_engine/team_profiles/2026-27/cleveland-cavaliers.md | 2026-12-16T18:16:40.431617-05:00 | 2026-27 | 2026-12-14T23:15:52-05:00; identity reviewed 2026-12-14; team results through 2026-12-13 | 2026-27 regular season, 25 games (10-15). Results line: 2026-27 regular season, 25 games (10-15) | — |
 | nba_reasoning_engine/team_profiles/2026-27/dallas-mavericks.md | 2026-12-16T18:16:40.432686-05:00 | 2026-27 | 2026-12-14T23:15:52-05:00; identity reviewed 2026-12-14; team results through 2026-12-13 | 2026-27 regular season, 24 games (14-10). Results line: 2026-27 regular season, 23 games (13-10) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/atlanta-hawks.md | 2026-12-23T09:04:31.094469-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 28 games (17-11) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/boston-celtics.md | 2026-12-23T09:04:31.096569-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (21-8) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/brooklyn-nets.md | 2026-12-23T09:04:31.121083-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (11-18) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/charlotte-hornets.md | 2026-12-23T09:04:31.146397-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 28 games (10-18) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/chicago-bulls.md | 2026-12-23T09:04:31.100524-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (12-17) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/cleveland-cavaliers.md | 2026-12-23T09:04:31.096569-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 30 games (13-17) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/dallas-mavericks.md | 2026-12-23T09:04:31.104725-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 28 games (17-11) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/denver-nuggets.md | 2026-12-23T09:04:31.106579-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 27 games (15-12) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/detroit-pistons.md | 2026-12-23T09:04:31.144542-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (17-12) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/golden-state-warriors.md | 2026-12-23T09:04:31.108697-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (15-14) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/houston-rockets.md | 2026-12-23T09:04:31.110806-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (21-8) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/indiana-pacers.md | 2026-12-23T09:04:31.124810-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (12-17) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/los-angeles-clippers.md | 2026-12-23T09:04:31.112907-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 28 games (5-23) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/los-angeles-lakers.md | 2026-12-23T09:04:31.115026-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (23-6) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/memphis-grizzlies.md | 2026-12-23T09:04:31.140323-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 31 games (20-11) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/miami-heat.md | 2026-12-23T09:04:31.116880-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (20-9) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/milwaukee-bucks.md | 2026-12-23T09:04:31.116880-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 31 games (5-26) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/minnesota-timberwolves.md | 2026-12-23T09:04:31.118982-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 30 games (20-10) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/new-orleans-pelicans.md | 2026-12-23T09:04:31.098422-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 31 games (8-23) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/new-york-knicks.md | 2026-12-23T09:04:31.122690-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (15-14) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/oklahoma-city-thunder.md | 2026-12-23T09:04:31.134330-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (15-14) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/orlando-magic.md | 2026-12-23T09:04:31.122690-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 28 games (15-13) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/philadelphia-76ers.md | 2026-12-23T09:04:31.126912-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (19-10) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/phoenix-suns.md | 2026-12-23T09:04:31.126912-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (15-14) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/portland-trail-blazers.md | 2026-12-23T09:04:31.129013-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (17-12) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/sacramento-kings.md | 2026-12-23T09:04:31.130867-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 28 games (4-24) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/san-antonio-spurs.md | 2026-12-23T09:04:31.132598-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 31 games (25-6) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/toronto-raptors.md | 2026-12-23T09:04:31.136432-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (12-17) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/utah-jazz.md | 2026-12-23T09:04:31.138286-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 30 games (7-23) | — |
-| nba_reasoning_engine/team_profiles/2026-27/data/washington-wizards.md | 2026-12-23T09:04:31.142424-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 30 games (11-19) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/atlanta-hawks.md | 2026-12-23T09:46:42.503808-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 28 games (17-11) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/boston-celtics.md | 2026-12-23T09:46:42.503808-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (21-8) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/brooklyn-nets.md | 2026-12-23T09:46:42.503808-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (11-18) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/charlotte-hornets.md | 2026-12-23T09:46:42.503808-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 28 games (10-18) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/chicago-bulls.md | 2026-12-23T09:46:42.503808-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (12-17) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/cleveland-cavaliers.md | 2026-12-23T09:46:42.503808-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 30 games (13-17) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/dallas-mavericks.md | 2026-12-23T09:46:42.503808-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 28 games (17-11) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/denver-nuggets.md | 2026-12-23T09:46:42.503808-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 27 games (15-12) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/detroit-pistons.md | 2026-12-23T09:46:42.503808-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (17-12) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/golden-state-warriors.md | 2026-12-23T09:46:42.503808-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (15-14) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/houston-rockets.md | 2026-12-23T09:46:42.503808-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (21-8) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/indiana-pacers.md | 2026-12-23T09:46:42.503808-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (12-17) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/los-angeles-clippers.md | 2026-12-23T09:46:42.503808-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 28 games (5-23) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/los-angeles-lakers.md | 2026-12-23T09:46:42.503808-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (23-6) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/memphis-grizzlies.md | 2026-12-23T09:46:42.503808-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 31 games (20-11) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/miami-heat.md | 2026-12-23T09:46:42.519453-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (20-9) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/milwaukee-bucks.md | 2026-12-23T09:46:42.519453-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 31 games (5-26) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/minnesota-timberwolves.md | 2026-12-23T09:46:42.519453-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 30 games (20-10) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/new-orleans-pelicans.md | 2026-12-23T09:46:42.519453-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 31 games (8-23) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/new-york-knicks.md | 2026-12-23T09:46:42.519453-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (15-14) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/oklahoma-city-thunder.md | 2026-12-23T09:46:42.519453-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (15-14) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/orlando-magic.md | 2026-12-23T09:46:42.519453-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 28 games (15-13) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/philadelphia-76ers.md | 2026-12-23T09:46:42.519453-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (19-10) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/phoenix-suns.md | 2026-12-23T09:46:42.519453-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (15-14) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/portland-trail-blazers.md | 2026-12-23T09:46:42.519453-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (17-12) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/sacramento-kings.md | 2026-12-23T09:46:42.519453-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 28 games (4-24) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/san-antonio-spurs.md | 2026-12-23T09:46:42.519453-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 31 games (25-6) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/toronto-raptors.md | 2026-12-23T09:46:42.519453-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 29 games (12-17) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/utah-jazz.md | 2026-12-23T09:46:42.519453-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 30 games (7-23) | — |
+| nba_reasoning_engine/team_profiles/2026-27/data/washington-wizards.md | 2026-12-23T09:46:42.519453-05:00 | 2026-27 | 2026-12-23T09:03:39-05:00 | 2026-27 regular season, 30 games (11-19) | — |
 | nba_reasoning_engine/team_profiles/2026-27/denver-nuggets.md | 2026-12-17T13:59:21.164409-05:00 | 2026-27 | 2026-12-17T12:52:46-05:00; identity reviewed 2026-12-17; team results through 2026-12-13 | 2026-27 regular season, 24 games (14-10). Results line: 2026-27 regular season, 23 games (13-10) | — |
 | nba_reasoning_engine/team_profiles/2026-27/detroit-pistons.md | 2026-12-16T18:16:40.460104-05:00 | 2026-27 | 2026-12-14T23:15:52-05:00; identity reviewed 2026-12-14; team results through 2026-12-13 | 2026-27 regular season, 25 games (15-10). Results line: 2026-27 regular season, 24 games (15-9) | — |
 | nba_reasoning_engine/team_profiles/2026-27/golden-state-warriors.md | 2026-12-16T18:16:40.460104-05:00 | 2026-27 | 2026-12-14T23:15:52-05:00; identity reviewed 2026-12-14; team results through 2026-12-13 | 2026-27 regular season, 25 games (14-11). Results line: 2026-27 regular season, 24 games (14-10) | — |
@@ -90,11 +90,11 @@ Hashes and full metadata are in MANIFEST.json. Recheck the files actually used b
 | nba_reasoning_engine/team_profiles/2026-27/portland-trail-blazers.md | 2026-12-16T18:16:40.479023-05:00 | 2026-27 | 2026-12-14T23:15:52-05:00; identity reviewed 2026-12-14; team results through 2026-12-13 | 2026-27 regular season, 25 games (15-10). Results line: 2026-27 regular season, 25 games (15-10) | — |
 | nba_reasoning_engine/team_profiles/2026-27/sacramento-kings.md | 2026-12-16T18:16:40.479023-05:00 | 2026-27 | 2026-12-14T23:15:52-05:00; identity reviewed 2026-12-14; team results through 2026-12-13 | 2026-27 regular season, 24 games (3-21). Results line: 2026-27 regular season, 24 games (3-21) | — |
 | nba_reasoning_engine/team_profiles/2026-27/san-antonio-spurs.md | 2026-12-16T18:16:40.479023-05:00 | 2026-27 | 2026-12-14T23:15:52-05:00; identity reviewed 2026-12-14; team results through 2026-12-13 | 2026-27 regular season, 26 games (21-5). Results line: 2026-27 regular season, 26 games (21-5) | — |
-| nba_reasoning_engine/team_profiles/2026-27/schedule.md | 2026-12-23T09:04:31.148128-05:00 | 2026-27 (folder scope only; not proof of data season) | 2026-12-23T09:03:39-05:00 | Schedule horizon: 2026-12-23 + 7 days (not a stats window) | — |
+| nba_reasoning_engine/team_profiles/2026-27/schedule.md | 2026-12-23T09:46:42.519453-05:00 | 2026-27 (folder scope only; not proof of data season) | 2026-12-23T09:03:39-05:00 | Schedule horizon: 2026-12-23 + 7 days (not a stats window) | — |
 | nba_reasoning_engine/team_profiles/2026-27/toronto-raptors.md | 2026-12-16T18:16:40.482146-05:00 | 2026-27 | 2026-12-14T23:15:52-05:00; identity reviewed 2026-12-14; team results through 2026-12-13 | 2026-27 regular season, 25 games (10-15). Results line: 2026-27 regular season, 24 games (10-14) | — |
 | nba_reasoning_engine/team_profiles/2026-27/utah-jazz.md | 2026-12-16T18:16:40.482146-05:00 | 2026-27 | 2026-12-14T23:15:52-05:00; identity reviewed 2026-12-14; team results through 2026-12-13 | 2026-27 regular season, 26 games (7-19). Results line: 2026-27 regular season, 26 games (7-19) | — |
 | nba_reasoning_engine/team_profiles/2026-27/washington-wizards.md | 2026-12-16T18:16:40.482146-05:00 | 2026-27 | 2026-12-14T23:15:52-05:00; identity reviewed 2026-12-14; team results through 2026-12-13 | 2026-27 regular season, 26 games (9-17). Results line: 2026-27 regular season, 25 games (9-16) | — |
-| nba_reasoning_engine/update_nba_data.py | 2026-12-23T09:03:34.970753-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
+| nba_reasoning_engine/update_nba_data.py | 2026-12-23T09:05:42.713364-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | nfl_prediction_engine/05-simulation-and-calibration-toolkit.md | 2026-12-16T18:16:40.488623-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | nfl_prediction_engine/06-per-sport-per-prop-evaluation.md | 2026-12-16T18:16:40.490637-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | nfl_prediction_engine/conftest.py | 2026-12-16T18:16:40.490637-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
@@ -272,8 +272,8 @@ Hashes and full metadata are in MANIFEST.json. Recheck the files actually used b
 | PROJECT-SETUP.md | 2026-12-20T10:46:25.307146-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | README.md | 2026-12-18T01:15:09.296414-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | shared/bet_ledger.py | 2026-12-20T10:46:25.489739-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
-| shared/DAILY.md | 2026-12-23T09:03:34.970753-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
-| shared/daily.py | 2026-12-23T09:03:34.970753-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
+| shared/DAILY.md | 2026-12-23T09:05:42.722655-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
+| shared/daily.py | 2026-12-23T09:05:42.722655-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/DASHBOARD-ROADMAP.md | 2026-12-20T10:46:25.489739-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | shared/DASHBOARD.md | 2026-12-20T10:46:25.489739-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | shared/ledger_brief.py | 2026-12-18T18:15:07.784535-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |

@@ -1,6 +1,6 @@
 # Brooklyn Nets — Tactical Identity (2026-27)
 
-_Data: data/brooklyn-nets.md fetched 2026-12-14T23:15:52-05:00, stats window 2026-27 regular season, 25 games (9-16). Last reviewed 2026-12-14._
+_Data: data/brooklyn-nets.md fetched 2026-12-23T09:03:39-05:00, stats window 2026-27 regular season, 29 games (11-18). Last reviewed 2026-12-23._
 
 ## Regular-season form through 2026-12-13
 
@@ -8,35 +8,42 @@ _Data: data/brooklyn-nets.md fetched 2026-12-14T23:15:52-05:00, stats window 202
 
 Scored 111.0 and allowed 116.8 points per game. The approximate scoring margin of **-5.8 per game** ranks 25 of 30 using the displayed averages. These figures include the effects of pace and opponent strength.
 
-[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. The current-season sections below use the NBA API data fetched 2026-12-14T23:15:52-05:00.
+[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. The current-season sections below use the NBA API data fetched 2026-12-23T09:03:39-05:00.
 
-The NBA API window used below is 25 games (9-16): it includes games finished before the 2026-12-14T23:15:52-05:00 fetch, so it can run one game past the line above.
+The NBA API window used below is 29 games (11-18), through 2026-12-21, so it runs past the line above.
 
 ## Offensive Philosophy
 
-Randle is the hub: 22.7 points at 27.9% usage and 60.2% TS in 33.9 minutes. Around him, Brooklyn shoots a lot of threes (3PA share 48.4%, 4/30) and gets to the line (FT rate 0.307, 4/30). The shooting is good, eFG% 54.4% (10/30), but turnovers sink the offense: TOV% 17.6% (29/30) and ORtg 112.4 (22/30). Handoffs are a real strength, 10.7 a game at 1.07 points each (93rd percentile), and spot-ups score 1.07 (83rd). One reading is a shooting-and-handoff offense hurt by young handlers. An alternative is that the turnover rate reflects roster churn and should fall as the rotation settles.
+Randle is the hub: 22.2 points at 27.5% usage and 59.9% TS in 33.8 minutes. Around him, Brooklyn shoots a lot of threes (3PA share 49.1%, 4/30) and gets to the line (FT rate 0.300, 4/30). The shooting is above average, eFG% 54.2% (T-13/30), but turnovers sink the offense: TOV% 17.7% (29/30) and ORtg 112.3 (22/30). Handoffs are a real strength, 11.2 a game at 1.08 points each (97th percentile), and spot-ups score 1.08 (76th). Its own transition offense is poor, 1.04 points per possession (10th percentile). One reading is a shooting-and-handoff offense hurt by young handlers. An alternative is that the turnover rate reflects roster churn and should fall as the rotation settles.
 
-The December 10–11 trade with New Orleans moved Michael Porter Jr. and Terance Mann out and brought Trey Murphy III and Jordan Poole in. Murphy's 17 games (16.9 points, 61.0% TS) and Poole's 21 games (12.0 points, 64.1% TS) mostly came with New Orleans, so they say little yet about their roles in Brooklyn.
+The December 10–11 trade with New Orleans moved Michael Porter Jr. and Terance Mann out and brought Trey Murphy III and Jordan Poole in. Their first Brooklyn games split them. Murphy has kept a full role: 34.0 minutes, 16.5 points, 3.5 threes and 64.5% TS over 4 games. Poole's has shrunk: 16.8 minutes, 8.2 points and 52.7% TS over 6 games, against 21.9 minutes and 12.6 points in 19 with New Orleans. Both Brooklyn samples are small, and the season lines in the data file still mix the two teams.
 
 ## Defensive Scheme
 
-The defense is near the bottom: DRtg 118.0 (28/30) and opponent eFG% 55.9% (29/30). Opponents get to the line (opponent FT rate 0.309, 27/30) and run: transition defense allows 1.19 points per possession (3rd percentile) and roll-man defense 1.24 (3rd). Coverage labels are **UNVERIFIED**. The bad transition defense fits the high turnover rate, because live-ball turnovers feed opponent runs.
+The defense is still poor but no longer at the very bottom: DRtg 116.8 (26/30, from 28/30 on December 14) and opponent eFG% 55.0% (T-23/30, from 29/30). The window grew by only four games, so opponent shooting luck explains the move as well as better defense does. Opponents still get to the line (opponent FT rate 0.316, 26/30) and run: transition defense allows 1.15 points per possession (10th percentile), roll-man defense 1.20 (10th) and cuts 1.38 (10th). Pick-and-roll ball-handlers are held to 0.84 (83rd). Coverage labels are **UNVERIFIED**. Containing the handler while giving up rolls and cuts would fit coverage that commits two to the ball, but weak back-line personnel would produce the same pattern. The bad transition defense fits the high turnover rate, because live-ball turnovers feed opponent runs.
 
 ## Key Rotation
 
-- Randle 33.9, Sharpe 25.4 (27.7 over his last 10), Brown Jr. 25.6 (28.6 last 10), Clowney 23.4 (27.0 last 10), Wolf 23.9, Dëmin 22.3, Traore 22.3, Poole 21.3, Ellis 19.3, Wagner 17.1.
-- Last-10 minutes compared with the October snapshot: Sharpe 19.6 to 27.7, Clowney 20.0 to 27.0, Dëmin 27.4 to 20.8, Ellis 25.6 to 19.1. Several young players (Powell, Saraf, Minott) dropped out of the rotation.
-- The December 14 official injury report listed Murphy out (bilateral patellar tendinopathy, injury management), Traore out (right hamstring strain) and Wagner out (left knee, injury management). Powell and Saraf were on G League assignment.
+- Last-10 minutes: Randle 34.5, Murphy 33.8 (includes New Orleans games), Brown Jr. 30.4, Sharpe 28.7, Wolf 25.7, Clowney 25.1, Traore 24.2 (injured, so not recent), Dëmin 21.7, Ellis 17.6, Poole 17.6, Nelson 16.2, Wagner 14.4.
+- Clowney's minutes depend on Murphy: 20.5 in the 4 games Murphy played, 31.1 in the 2 he missed (38 and 24).
+- Joshua Jefferson and Tyler Bilodeau are not established rotation players. Their last-10 averages (15.0 and 10.8 minutes) cover 2 and 4 games and come mostly from December 21 against Portland, when Jefferson played 26 minutes and Bilodeau 32 (19 points). Murphy, Brown Jr. and Sharpe did not play, and Randle played 22 minutes in a 17-point win.
+- Murphy has sat out the second night of both back-to-backs since joining Brooklyn: December 14 at Detroit and December 21 against Portland, with bilateral patellar tendinopathy.
+- The December 23 official injury report (9:45 AM ET) listed Sharpe questionable (right hip impingement) and Traore out (right hamstring strain) for that night's San Antonio game. Murphy and Brown Jr., who missed December 21 for back injury management, were not listed.
 
 ## Exploitable Weaknesses
 
-- **Turnovers:** TOV% 17.6% (29/30). **Falsifier:** TOV% falls under 15% over the next 10 games as Murphy and Poole settle in.
-- **Transition and roll-man defense:** 1.19 and 1.24 points per possession allowed (3rd percentile each). **Falsifier:** both rise above the 30th percentile.
-- **Fouling:** opponent FT rate 0.309 (27/30) gives opponents free points. **Falsifier:** it moves into the top 20.
+- **Turnovers:** TOV% 17.7% (29/30), no better since the trade. **Falsifier:** TOV% falls under 15% over the next 10 games as Murphy and Poole settle in.
+- **Transition, roll-man and cut defense:** 1.15, 1.20 and 1.38 points per possession allowed (10th percentile each). **Falsifier:** all three rise above the 30th percentile.
+- **Fouling:** opponent FT rate 0.316 (26/30) gives opponents free points. **Falsifier:** it moves into the top 20.
 
 ## Prop-relevant notes
 
-Randle's usage (27.9%) is the anchor and his last-10 line is 25.1 points. Sharpe is the rebounder and connector, 8.3 rebounds and 4.0 assists over his last 10. Murphy's role and minutes in Brooklyn are unknown until he plays, and his patellar issue is listed as injury management. Poole and Brown Jr. both need shots, so Murphy's return probably takes from them first. That is a hypothesis to check against the first games together.
+- **Randle** remains the anchor at 27.5% usage, with 22.2 points over his last 10. In the 4 games with Murphy he averaged 23.2 points on 15.2 shots, so Murphy has not cut into him yet.
+- **Brown Jr.** has kept his shots: 18.4 points over his last 10, and 19.8 on 16.2 attempts in the 4 games with Murphy.
+- **Poole and Clowney** have given up the most. This replaces the December 14 hypothesis that Poole and Brown Jr. would. Clowney averaged 4.5 points on 4.8 shots in the 4 games with Murphy and 14.0 on 9.0 in the 2 without.
+- **Sharpe** is the rebounder and connector, 8.9 rebounds and 3.8 assists over his last 10. His hip status matters: Nelson and Wagner are the other bigs who took minutes on December 21.
+- **Murphy** should be checked before any back-to-back. The next is December 26 against New Orleans and December 27 at New York.
+- **Dëmin** gains when guards sit: 30 minutes and 19 points on December 21, against 21.7 and 12.0 over his last 10.
 
 ## Preseason scouting report (October 2026)
 
@@ -123,6 +130,10 @@ Separate Randle’s facilitating touches from Porter’s shot volume; their assi
 
 ## Sources
 
+- [Generated team data](data/brooklyn-nets.md), NBA API via update_nba_data.py, fetched 2026-12-23T09:03:39-05:00: team metrics, Synergy play types, season and last-10 player lines. Per-team, with/without-Murphy and single-game figures were computed from the player game logs in the same fetch.
+- [NBA official injury report, 2026-12-23 9:45 AM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-23_09_45AM.pdf): Sharpe questionable, Traore out; no other Nets player listed.
+- [Heavy / Erik C. Anderson, updated 2026-12-21](https://heavy.com/sports/nba/brooklyn-nets/trey-murphy-injury-update-nets), checked 2026-12-23: Murphy ruled out December 21 with bilateral patellar tendinopathy, his second missed back-to-back leg as a Net; Brown Jr. out for back injury management.
+- [NBC Sports player news, 2026-12-22](https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-22/trey-murphy-knees-off-injury-report-vs-sas), checked 2026-12-23: Murphy off the injury report for the San Antonio game.
 - [Generated team data](data/brooklyn-nets.md), NBA API via update_nba_data.py, fetched 2026-12-14T23:15:52-05:00: 2026-27 team metrics, Synergy play types, player lines and last-10 minutes; roster changes and minutes from CHANGES.md.
 - [ESPN NBA trade tracker, 2026-27](https://www.espn.com/nba/story/_/id/50433531/nba-trade-tracker-deal-details-2026-27-season), checked 2026-12-14: Nets acquire Trey Murphy III and Jordan Poole from New Orleans for Michael Porter Jr., Terance Mann and picks (dated December 10; Spotrac and CBS list December 11).
 - [NBA official injury report, 2026-12-14 8:00 PM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_08_00PM.pdf): Murphy, Traore and Wagner out for BKN@DET; Powell and Saraf on G League assignment.
