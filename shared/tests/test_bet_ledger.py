@@ -318,13 +318,15 @@ def test_nonfinite_log_stats_and_scores_stay_open(bad):
 
 def test_void_leg_refreshes_parlay_and_note_only_clv_not_counted(tmp_path):
     a = prop(player="A", odds=+100, other=-120)
-    b = prop(player="B", odds=+100, other=-120, game=dict(date="2026-01-10", away="CCC", home="DDD"))
+    b = prop(player="B", odds=+100, other=-120, game=dict(date="2026-01-10", away="CCC", home="DDD"),
+             conditions=["Fictional teammate plays"])
     run(tmp_path, "add", write_board(tmp_path, [a, b]))
     ids = list(state(tmp_path))
     run(tmp_path, "add", write_board(tmp_path, [dict(kind="parlay", legs=ids, stance="lean", reason="r",
                                                      counterargument="c")], "p.json"))
     run(tmp_path, "settle", "--stat", f"{ids[0]}=25", "--stat", f"{ids[1]}=25", "--source", "box")
-    run(tmp_path, "void", "--entry", ids[1], "--reason", "fictional late scratch")
+    assert run(tmp_path, "void", "--entry", ids[1], "--kind", "failed_condition", "--source", "box",
+               "--reason", "fictional late scratch") == 0
     p = next(e for e in state(tmp_path).values() if e["kind"] == "parlay")
     assert p["settlement"]["legs"][ids[1]] == "void" and p["settlement"]["graded_decimal"] == pytest.approx(2.0)
     run(tmp_path, "close", "--entry", ids[0], "--book", "B", "--seen-at", SEEN, "--source", "x", "--odds", "-110")
@@ -419,3 +421,61 @@ def test_attribute_fills_a_missing_author_and_keeps_the_grade(tmp_path):
     assert len(bl.read_events(tmp_path / "l.jsonl")) == n                 # already credited: nothing written
     assert run(tmp_path, "attribute", "--entry", eid, "--agent", "gpt", "--reason", "x") == 2
     assert run(tmp_path, "attribute", "--entry", "nope", "--agent", "gpt", "--reason", "x") == 2
+
+
+def test_void_guards_and_wins_void_like_losses(tmp_path):
+    cond = dict(conditions=["Fictional teammate plays"])
+    run(tmp_path, "add", write_board(tmp_path, [prop(player="Win", **cond), prop(player="Loss", **cond),
+                                                prop(player="Plain")]))
+    win, loss, plain = state(tmp_path)
+    run(tmp_path, "settle", "--stat", f"{win}=30", "--stat", f"{loss}=1", "--stat", f"{plain}=1", "--source", "box")
+    failed = ("--kind", "failed_condition", "--reason", "teammate sat")
+    assert run(tmp_path, "void", "--entry", win, *failed) == 2                       # no source
+    assert run(tmp_path, "void", "--entry", plain, *failed, "--source", "box") == 2  # no condition to fail
+    assert run(tmp_path, "void", "--entry", loss, "--reason", "changed my mind") == 2  # graded, never withdrawn
+    for eid in (win, loss):
+        assert run(tmp_path, "void", "--entry", eid, *failed, "--source", "box") == 0
+    assert run(tmp_path, "void", "--entry", win, *failed, "--source", "box") == 2    # already void
+    row = bl.summarize(state(tmp_path))["all singles"]
+    assert (row["win"], row["loss"], row["void"]) == (0, 1, 2)
+    assert state(tmp_path)[win]["settlement"]["result"] == "win"                     # history kept
+
+
+@pytest.mark.parametrize("bad", [[dict(player="A B", status="starts")], [dict(player="", status="out")],
+                                 [dict(player=[], status="out")], dict(player="A B", status="out"), ["A B"]])
+def test_requires_is_validated(bad):
+    with pytest.raises(bl.LedgerError):
+        bl.validate_single(prop(conditions=["c"], requires=bad))
+    with pytest.raises(bl.LedgerError, match="conditions too"):
+        bl.validate_single(prop(requires=[dict(player="A B", status="out")]))
+
+
+@pytest.mark.parametrize("requires,want", [
+    ([("Star Center", "plays")], "failed"), ([("Star Center", "out")], "met"),
+    ([("Luka Doncic", "plays")], "met"), ([("Jimmy Butler III", "out")], "failed"),
+    ([(["Star Center", "Jimmy Butler"], "out")], "met"), ([(["Luka Dončić", "Jimmy Butler"], "out")], "failed"),
+    ([("Nobody Known", "plays")], "unknown"), ([("Nobody Known", "out")], "unknown"),
+    ([("Nobody Known", "out"), ("Star Center", "plays")], "failed")])
+def test_check_requires(requires, want):
+    import settle_ledger as sl
+    entry = dict(game=dict(date="2026-01-10", away="AAA", home="BBB"),
+                 requires=[dict(player=p, status=s) for p, s in requires])
+    here = {sl.person("Luka Dončić"), sl.person("Jimmy Butler")}
+    seen = dict(games={"2026-01-10:AAA@BBB": here}, known=here | {sl.person("Star Center")})
+    assert sl.check_requires(entry, seen)[0] == want
+    assert sl.check_requires(entry, dict(seen, games={}))[0] == "unknown"
+
+
+def test_runner_voids_failed_requires_whatever_the_result(tmp_path, monkeypatch):
+    import settle_ledger as sl
+    total = lambda side, line, player: dict(game_bet("total", side, line), sport="nba", conditions=["c"],  # noqa: E731
+                                            requires=[dict(player=player, status="plays")])
+    run(tmp_path, "add", write_board(tmp_path, [total("over", 100.5, "Star Out"), total("over", 300.5, "Star Out"),
+                                                total("over", 101.5, "Star In"), total("over", 102.5, "Typo Name")]))
+    key = "2026-01-10:AAA@BBB"
+    seen = dict(games={key: {sl.person("Star In")}}, known={sl.person("Star In"), sl.person("Star Out")})
+    monkeypatch.setattr(sl, "nba_inputs", lambda entries: (
+        dict(generated_at="2026-01-11T12:00:00+00:00", players={}, appearances=seen), {key: (99.0, 104.0)}, "fixture", []))
+    assert sl.main(["--ledger", str(tmp_path / "l.jsonl"), "--sport", "nba", "--through", "2026-01-10"]) == 0
+    got = ["void" if e["voided"] else (e["settlement"] or {}).get("result", "open") for e in state(tmp_path).values()]
+    assert got == ["void", "void", "win", "open"]

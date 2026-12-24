@@ -59,6 +59,7 @@ def test_review_without_double_count(monkeypatch, tmp_path, agent):
               {KEY: GAME}, "nba", "final", AT.date(), agent)
     record, = state(tmp_path).values()
     assert record["reviews"][0]["action"] == "withdraw"
+    assert record["voided"]["kind"] == "withdrawn" and bl.summarize(state(tmp_path))["all singles"]["void"] == 1
     assert record["created_at"] == AT.isoformat() and record["status"] == "watchlist"
     assert record["selection"]["line"] == 20.5 and record["agent"] == agent
     runs = bl.read_runs(tmp_path / "l.jsonl")
@@ -451,6 +452,24 @@ def test_grading_reports_separate_agent_counts(monkeypatch, tmp_path):
     log = (tmp_path / "grading.log").read_text()
     assert "2 eligible, 1 settled, 1 still open" in log
     assert "claude: 1 settled, 0 open" in log and "gpt: 0 settled, 1 open" in log
+
+
+def test_nfl_snap_counts_decide_who_played(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    (tmp_path / "games.csv").write_text(
+        "game_id,gameday,away_team,home_team,away_score,home_score\n2025_18_AAA_BBB,2026-01-10,AAA,BBB,23,10\n")
+    monkeypatch.setattr(d, "fetch", lambda url: b"game_id,player\n2025_18_AAA_BBB,Fiction Al\n2025_17_AAA_CCC,Other Bo\n")
+    d.snap_counts({2025}, tmp_path)
+    seen = d.settle.nfl_inputs([], tmp_path)[0]["appearances"]
+    call = dict(game=dict(date="2026-01-10", away="AAA", home="BBB"), requires=[dict(player=["Fiction Al", "Other Bo"], status="out")])
+    assert d.settle.check_requires(call, seen)[0] == "met"
+    call["requires"][0]["player"] = "Fiction Al Jr."
+    assert d.settle.check_requires(call, seen)[0] == "failed"
+    def offline(url):
+        raise OSError("fixture outage")
+    monkeypatch.setattr(d, "fetch", offline)
+    d.snap_counts({2024}, tmp_path)
+    assert "unavailable" in (tmp_path / "refresh.log").read_text()
 
 
 def test_final_reviews_every_prior_id_with_same_market_key(monkeypatch, tmp_path):

@@ -15,6 +15,10 @@ Run after the data refresh. It needs no hand-made logs:
   (`update_nfl_data.py`), builds player logs with `nfl_game_logs.py` (props should carry
   `selection.log_key`, the play-by-play name such as `G.Kittle`), and takes final scores from
   games.csv.
+* An entry whose `requires` failed (a player who had to play did not, or one who had to be out
+  played) is voided before grading, whether its side hit or missed. NBA appearances come from the
+  same logs; NFL ones from nflverse snap counts, which the daily worker downloads. A name or game
+  the data does not have leaves the entry open.
 * Everything is then passed to `bet_ledger.py settle`, so its rules apply: DNP voids (NBA),
   NFL gaps stay open for a box score, existing settlements are never changed without --regrade,
   parlays are re-derived from their legs.
@@ -30,6 +34,7 @@ import gzip
 import json
 import sys
 import tempfile
+import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -52,6 +57,37 @@ def yesterday_eastern(now: datetime | None = None) -> str:
 def open_singles(state: dict, sport: str, through: str) -> list[dict]:
     return [e for e in state.values() if e["kind"] == "single" and e["sport"] == sport
             and not e.get("settlement") and not e.get("voided") and e["slate_date"] <= through]
+
+
+def person(name: str) -> str:
+    """Name key across sources: no accents, punctuation, case or generational suffix."""
+    text = unicodedata.normalize("NFKD", str(name)).encode("ascii", "ignore").decode().lower()
+    words = ["".join(ch for ch in w if ch.isalnum()) for w in text.replace("-", " ").split()]
+    if len(words) > 2 and words[-1] in {"jr", "sr", "ii", "iii", "iv", "v"}:
+        words.pop()
+    return "".join(words)
+
+
+def check_requires(entry: dict, appearances: dict) -> tuple[str, str]:
+    """('met' | 'failed' | 'unknown', explanation) for an entry's checkable conditions.
+
+    `appearances` is {"games": {game_key: set of person keys who played}, "known": every key seen
+    in the data}. An unknown name is never read as absent: it may be a spelling difference."""
+    here = appearances["games"].get(bl.game_key(entry))
+    if here is None:
+        return "unknown", f"no appearance data for {bl.game_key(entry)}"
+    unknown = []
+    for r in entry["requires"]:
+        names = r["player"] if isinstance(r["player"], list) else [r["player"]]
+        if any((person(n) in here) == (r["status"] == "plays") for n in names if person(n) in appearances["known"]):
+            continue
+        if missing := [n for n in names if person(n) not in appearances["known"]]:
+            unknown.append(f"{', '.join(missing)} not found in the data")
+            continue
+        who = " or ".join(names)
+        return "failed", (f"required {who} to play; did not play" if r["status"] == "plays"
+                          else f"required {who} out; played")
+    return ("unknown", "; ".join(unknown)) if unknown else ("met", "")
 
 
 # ------------------------------------------------------------------ NBA
@@ -115,7 +151,7 @@ def nba_inputs(entries: list[dict], fetcher=None):
     for rows in logs.values():
         for r in rows:
             games.setdefault(str(r["GAME_ID"]), []).append(r)
-    scores = {}
+    scores, played = {}, {}
     for gid, rows in games.items():
         final_pts, sum_pts, home, away = {}, {}, None, None
         for r in rows:
@@ -138,6 +174,7 @@ def nba_inputs(entries: list[dict], fetcher=None):
                 day = rows[0]["GAME_DATE"][:10]
                 pts = {t: final_pts[t] if t in final_pts else sum_pts[t] for t in (away, home)}
                 scores[f"{day}:{away}@{home}"] = (pts[away], pts[home])
+                played[f"{day}:{away}@{home}"] = {person(r["PLAYER_NAME"]) for r in rows}
     notes += [w for p in built.values() for w in p.get("warnings", [])]
     # files on disk are labelled by who wrote them (update_nba_data.py or fetch_espn_game_logs.py)
     disk_parts = list(dict.fromkeys(
@@ -146,7 +183,9 @@ def nba_inputs(entries: list[dict], fetcher=None):
         [f"ESPN player box scores via sportsdataverse-data releases ({', '.join(espn_boxes.values())})"]
         if espn_boxes else [])
     source = "; ".join(parts)
-    return dict(generated_at=datetime.now(timezone.utc).isoformat(), players=built), scores, source, notes
+    known = {person(r["PLAYER_NAME"]) for rows in logs.values() for r in rows}
+    return dict(generated_at=datetime.now(timezone.utc).isoformat(), players=built,
+                appearances=dict(games=played, known=known)), scores, source, notes
 
 
 # ------------------------------------------------------------------ NFL
@@ -163,12 +202,13 @@ def nfl_inputs(entries: list[dict], captures=None):
     if games_path is None:
         return None, {}, None, ["no nflverse games.csv capture found; run update_nfl_data.py first"]
     opener = gzip.open if games_path.suffix == ".gz" else open
-    scores = {}
+    scores, key_of = {}, {}
     with opener(games_path, "rt", encoding="utf-8") as fh:
         for row in csv.DictReader(fh):
             if row.get("away_score") not in (None, "") and row.get("home_score") not in (None, ""):
                 scores[f"{row['gameday']}:{row['away_team']}@{row['home_team']}"] = (
                     float(row["away_score"]), float(row["home_score"]))
+                key_of[row["game_id"]] = f"{row['gameday']}:{row['away_team']}@{row['home_team']}"
     notes, built = [], {}
     props = [e for e in entries if e["market"] == "player_prop"]
     if props:
@@ -183,8 +223,16 @@ def nfl_inputs(entries: list[dict], captures=None):
             out = nfl.build_logs(pbp, games_path, selectors, postseason=True)
             built = out["players"]
             notes += [w for p in built.values() for w in p.get("warnings", [])]
+    played, known = {}, set()
+    for snaps in sorted(captures.glob("snaps-*.csv")) if captures else []:
+        with open(snaps, encoding="utf-8") as fh:
+            for row in csv.DictReader(fh):
+                known.add(person(row["player"]))
+                if row["game_id"] in key_of:
+                    played.setdefault(key_of[row["game_id"]], set()).add(person(row["player"]))
     source = f"nflverse captures ({games_path.name})"
-    return dict(generated_at=datetime.now(timezone.utc).isoformat(), players=built), scores, source, notes
+    return dict(generated_at=datetime.now(timezone.utc).isoformat(), players=built,
+                appearances=dict(games=played, known=known)), scores, source, notes
 
 
 # ------------------------------------------------------------------ run
@@ -231,6 +279,26 @@ def grade(args, through, path, *, finals=None, captures=None, complete=()):
         for n in notes:
             print(f"  note: {n}")
         if logs is None:
+            continue
+        appearances, voids, held = logs.pop("appearances", dict(games={}, known=set())), [], set()
+        for e in entries:
+            if not e.get("requires"):
+                continue
+            verdict, why = check_requires(e, appearances)
+            if verdict == "met":
+                continue
+            held.add(e["id"])
+            if verdict == "unknown":
+                print(f"  note: {e['id']}: condition not checked ({why}); left open")
+            elif args.dry_run:
+                print(f"  would void {e['id']}: {why}")
+            else:
+                voids.append(bl.void_entry(state, e["id"], "failed_condition", why, source))
+                print(f"voided {e['id']}: {why}")
+        if voids:
+            bl.append_events(path, voids + bl.refresh_parlays(state))
+        entries = [e for e in entries if e["id"] not in held]
+        if not entries:
             continue
         keys = {bl.game_key(e) for e in entries}
         cli = ["--ledger", str(path), "settle", "--source", source, "--source-at", logs["generated_at"]]
