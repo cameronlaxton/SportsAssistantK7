@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-24 — NBA daily data refresh
+
+- `update_nba_data.py --season 2026-27` fetched 2026-12-24T09:03:00-05:00; all 30 team data files,
+  the schedule and manifests regenerated. CHANGES.md flagged no team for identity review (one more game
+  played for every team; rank moves of 5+ for ATL, CHI, DEN, MIA and PHX did not trigger a review), so no
+  identity was revised.
+
 ## 2026-12-23 — NBA daily data refresh
 
 - `update_nba_data.py --season 2026-27` fetched 2026-12-23T09:03:39-05:00; all 30 team data files,
