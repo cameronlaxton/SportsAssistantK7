@@ -127,9 +127,27 @@ def _source_record(path: Path):
 # Schedule tags
 # --------------------------------------------------------------------------------------
 
+def set_rest_from_dates(games) -> None:
+    """Overwrite away_rest/home_rest with days since the team's previous game that season.
+
+    The schedule file keeps its original rest values when a game is moved (2026 Week 16 Saturday
+    games). A team's first listed game of a season has no earlier date, so the file's value stays.
+    """
+    previous = {}
+    for game in sorted((g for g in games if g.get("gameday")), key=lambda g: g["gameday"]):
+        day = date.fromisoformat(game["gameday"])
+        for side in ("away", "home"):
+            key = (game.get("season"), game[f"{side}_team"])
+            if key in previous:
+                game[f"{side}_rest"] = str((day - previous[key]).days)
+            previous[key] = day
+
+
 def load_schedule(path: Path) -> dict:
     with _open(path) as fh:
-        return {row["game_id"]: row for row in csv.DictReader(fh)}
+        schedule = {row["game_id"]: row for row in csv.DictReader(fh)}
+    set_rest_from_dates(schedule.values())
+    return schedule
 
 
 def game_context(game: dict, team: str) -> dict:

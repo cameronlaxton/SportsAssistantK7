@@ -39,6 +39,7 @@ Baseline: the October release profile `../philadelphia-eagles.md` (Weeks 1–4) 
 - Judge any prop against the line with shared/prop_research.py; nothing here is a pick.
 
 ## Availability
+- J.Hurts is out for the season with blood clots. (Yahoo Sports Week 15 injury report, read 2026-12-16)
 - T.McKee starts Week 16; J.Milton has a high ankle sprain. (Yahoo Sports, 2026-12-22)
 - S.Barkley and W.Shipley were listed as not practicing on the Week 16 report as read December 23; game status UNVERIFIED. (NFL official injury report, read 2026-12-23)
 - D.Cooper did not practice; D.Goedert returned to full practice. (NFL official injury report, read 2026-12-23)
@@ -54,6 +55,7 @@ Baseline: the October release profile `../philadelphia-eagles.md` (Weeks 1–4) 
 ## Sources
 - `../data/philadelphia-eagles.md` (nfl_team_data.py, generated 2026-12-23T14:50:27.931159+00:00) from nflverse play-by-play, schedule and FTN charting; capture URLs, times and sha256 in `../sources/nflverse-source-manifest.json`: all metrics, ranks, usage shares and results.
 - Yahoo Sports, NFL news live updates, 2026-12-22: https://sports.yahoo.com/nfl/live/nfl-news-injury-updates-week-16-131528276.html
+- Yahoo Sports, "Fantasy Football Week 15 Injury Report", https://sports.yahoo.com/fantasy/articles/fantasy-football-week-15-injury-050931818.html, read 2026-12-16.
 - NFL official injury report, Week 16, read 2026-12-23: https://www.nfl.com/injuries/league/2026/REG16
 - NFL official injury report, Week 15, read 2026-12-23: https://www.nfl.com/injuries/league/2026/REG15
 - nflverse 2026 roster file, file updated 2026-12-23: https://github.com/nflverse/nflverse-data/releases/download/rosters/roster_2026.csv

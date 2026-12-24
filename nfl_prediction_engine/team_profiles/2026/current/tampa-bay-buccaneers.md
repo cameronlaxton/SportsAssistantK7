@@ -17,7 +17,7 @@ Baseline: the October release profile `../tampa-bay-buccaneers.md` (Weeks 1–4)
 ## Defensive identity
 - Pass defense: EPA/dropback allowed -0.029 (4/32), last 4 +0.097 (18/32); sack rate 5.2% (T-24/32).
 - Run defense: EPA/designed run allowed -0.034 (18/32), last 4 +0.065 (T-29/32); success rate allowed 42.4% (10/32); explosive play rate allowed 7.6% (10/32); takeaways per game 1.79 (T-1/32).
-- The run defense has gone from -0.034 (18/32) for the season to +0.065 (T-29/32) over the last 4. Success rate allowed is good (39.4% (3/32)), so the damage comes from big plays (9.7% (24/32)). Ranks are not opponent-adjusted. Coverage shells are UNVERIFIED: play-by-play does not chart them. FTN charting via nflverse: four-man rush 58.0%, any blitzer 39.9% of charted dropbacks.
+- The run defense has gone from -0.034 (18/32) for the season to +0.065 (T-29/32) over the last 4. Across all plays, passes included, the last-4 success rate allowed is 39.4% (3/32) and the explosive play rate allowed is 9.7% (24/32); neither is a run-only figure. Ranks are not opponent-adjusted. Coverage shells are UNVERIFIED: play-by-play does not chart them. FTN charting via nflverse: four-man rush 58.0%, any blitzer 39.9% of charted dropbacks.
 
 ## Usage and quarterback
 - Quarterbacks (season dropbacks, EPA/dropback; last-4 dropbacks from the per-game results table): B.Mayfield 412, -0.059, last 4 183; J.Daniels 130, -0.069, last 4 0.

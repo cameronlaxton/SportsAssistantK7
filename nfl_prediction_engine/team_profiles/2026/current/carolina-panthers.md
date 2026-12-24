@@ -12,7 +12,7 @@ Baseline: the October release profile `../carolina-panthers.md` (Weeks 1–4) st
 - Passing: EPA/dropback +0.129 (8/32), last 4 +0.330 (1/32); sack rate 6.9% (21/32).
 - Running: EPA/designed run +0.046 (1/32), last 4 +0.197 (1/32); success rate 45.1% (13/32); explosive play rate 9.8% (4/32).
 - Style: PROE +1.3 (T-7/32), last 4 -1.3 (T-14/32); plays per game 67.7 (T-2/32). Style ranks are hypotheses: game script and quarterback changes move both.
-- C.Hubbard has 78.9% of last-4 carries with J.Brooks up to 18.3%; the run game leads the league for the season (+0.046 (1/32)) and the last 4 (+0.197 (1/32)). B.Young started every game (EPA/dropback +0.330 (1/32) last 4).
+- C.Hubbard has 78.9% of last-4 carries with J.Brooks up to 18.3%; the run game leads the league for the season (+0.046 (1/32)) and the last 4 (+0.197 (1/32)). B.Young started every game. The team's EPA/dropback is +0.330 (1/32) over the last 4, which includes two K.Pickett dropbacks.
 
 ## Defensive identity
 - Pass defense: EPA/dropback allowed +0.087 (21/32), last 4 +0.080 (16/32); sack rate 4.8% (29/32).

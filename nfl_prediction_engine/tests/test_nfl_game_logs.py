@@ -241,3 +241,14 @@ def test_slate_combines_explicit_names_and_ids_by_identity(sources):
     assert set(doc["players"]) == {"X.Receiver@BBB", "Q1", "J.Same"}
     assert "several players" in doc["players"]["J.Same"]["warnings"][0]
     assert len(prop_lab.build_snapshot([doc], [])["players"]) == 2
+
+
+def test_rest_days_follow_game_dates_when_a_game_is_moved():
+    games = [
+        dict(season="2026", gameday="2026-12-26", away_team="AAA", home_team="CCC", away_rest="7", home_rest="7"),
+        dict(season="2026", gameday="2026-12-20", away_team="AAA", home_team="BBB", away_rest="7", home_rest="9"),
+        dict(season="2025", gameday="2025-12-28", away_team="BBB", home_team="AAA", away_rest="7", home_rest="7"),
+    ]
+    gl.set_rest_from_dates(games)
+    assert (games[0]["away_rest"], games[0]["home_rest"]) == ("6", "7")  # CCC has no earlier game
+    assert (games[1]["away_rest"], games[1]["home_rest"]) == ("7", "9")  # first game listed that season

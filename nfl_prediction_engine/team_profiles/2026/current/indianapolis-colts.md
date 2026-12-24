@@ -1,12 +1,12 @@
 # Indianapolis Colts — Current-Season Profile (2026)
-_Data: data/indianapolis-colts.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (4-10). Last-4 window: Weeks 11–15, 4 games (1-3). Last reviewed 2026-12-23._
+_Data: data/indianapolis-colts.md generated 2026-12-24T18:28:28.827605+00:00, stats window 2026 regular season Weeks 1–15, 14 games (4-10). Last-4 window: Weeks 11–15, 4 games (1-3). Last reviewed 2026-12-23._
 
 Baseline: the October release profile `../indianapolis-colts.md` (Weeks 1–4) stays as history; where it disagrees with this file, this file is newer.
 
 ## Form
 - 2026 regular season Weeks 1–15, 14 games (4-10). Last-4 window: Weeks 11–15, 4 games (1-3). Offense EPA/play -0.076 (31/32), defense EPA/play allowed +0.020 (15/32); last 4: -0.023 (24/32) and -0.029 (10/32).
 - Season: straight up 4-10, against the spread 7-7, over/under 7-7 (14 games). Last 4: ATS 2-2, O/U 1-3. Past cover counts describe the past; they are not probabilities.
-- 4-10 and eliminated. The passing game is last for the season (-0.136 (32/32)) and still low, though less so, since A.Richardson took over in Week 12 (-0.020 (26/32) last 4). (Playoff status: Yahoo Sports, 2026-12-22.)
+- 4-10 and eliminated. The passing game is last for the season (-0.136 (32/32)) and still low, though less so, over the last 4 (-0.020 (26/32)), a window that includes D.Jones' Week 11 start. A.Richardson has started since Week 12. (Playoff status: Yahoo Sports, 2026-12-22.)
 
 ## Offensive identity
 - Passing: EPA/dropback -0.136 (32/32), last 4 -0.020 (26/32); sack rate 6.2% (17/32).
@@ -48,10 +48,10 @@ Baseline: the October release profile `../indianapolis-colts.md` (Weeks 1–4) s
 - Check the official NFL injury report for practice designations before using any usage share above: https://www.nfl.com/injuries/
 
 ## Next game
-- Week 16: vs. CIN, Saturday 2026-12-26 16:30 ET; Lucas Oil Stadium (roof UNVERIFIED). Schedule line: underdog by 7, total 53.5. Rest 7 days vs. 7 days. Lines are the schedule file's snapshot at capture time, not a live price.
+- Week 16: vs. CIN, Saturday 2026-12-26 16:30 ET; Lucas Oil Stadium (roof UNVERIFIED). Schedule line: underdog by 7, total 53.5. Rest 6 days vs. 6 days. Lines are the schedule file's snapshot at capture time, not a live price.
 
 ## Sources
-- `../data/indianapolis-colts.md` (nfl_team_data.py, generated 2026-12-23T14:50:27.931159+00:00) from nflverse play-by-play, schedule and FTN charting; capture URLs, times and sha256 in `../sources/nflverse-source-manifest.json`: all metrics, ranks, usage shares and results.
+- `../data/indianapolis-colts.md` (nfl_team_data.py, generated 2026-12-24T18:28:28.827605+00:00) from nflverse play-by-play, schedule and FTN charting; capture URLs, times and sha256 in `../sources/nflverse-source-manifest.json`: all metrics, ranks, usage shares and results.
 - Yahoo Sports, NFL news live updates, 2026-12-22: https://sports.yahoo.com/nfl/live/nfl-news-injury-updates-week-16-131528276.html
 - NFL official injury report, Week 15, read 2026-12-23: https://www.nfl.com/injuries/league/2026/REG15
 - NFL official injury report, Week 16, read 2026-12-23: https://www.nfl.com/injuries/league/2026/REG16

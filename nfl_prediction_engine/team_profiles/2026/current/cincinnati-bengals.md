@@ -1,5 +1,5 @@
 # Cincinnati Bengals — Current-Season Profile (2026)
-_Data: data/cincinnati-bengals.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (9-5). Last-4 window: Weeks 12–15, 4 games (2-2). Last reviewed 2026-12-23._
+_Data: data/cincinnati-bengals.md generated 2026-12-24T18:28:28.827605+00:00, stats window 2026 regular season Weeks 1–15, 14 games (9-5). Last-4 window: Weeks 12–15, 4 games (2-2). Last reviewed 2026-12-23._
 
 Baseline: the October release profile `../cincinnati-bengals.md` (Weeks 1–4) stays as history; where it disagrees with this file, this file is newer.
 
@@ -46,10 +46,10 @@ Baseline: the October release profile `../cincinnati-bengals.md` (Weeks 1–4) s
 - Check the official NFL injury report for practice designations before using any usage share above: https://www.nfl.com/injuries/
 
 ## Next game
-- Week 16: at IND, Saturday 2026-12-26 16:30 ET; Lucas Oil Stadium (roof UNVERIFIED). Schedule line: favored by 7, total 53.5. Rest 7 days vs. 7 days. Lines are the schedule file's snapshot at capture time, not a live price.
+- Week 16: at IND, Saturday 2026-12-26 16:30 ET; Lucas Oil Stadium (roof UNVERIFIED). Schedule line: favored by 7, total 53.5. Rest 6 days vs. 6 days. Lines are the schedule file's snapshot at capture time, not a live price.
 
 ## Sources
-- `../data/cincinnati-bengals.md` (nfl_team_data.py, generated 2026-12-23T14:50:27.931159+00:00) from nflverse play-by-play, schedule and FTN charting; capture URLs, times and sha256 in `../sources/nflverse-source-manifest.json`: all metrics, ranks, usage shares and results.
+- `../data/cincinnati-bengals.md` (nfl_team_data.py, generated 2026-12-24T18:28:28.827605+00:00) from nflverse play-by-play, schedule and FTN charting; capture URLs, times and sha256 in `../sources/nflverse-source-manifest.json`: all metrics, ranks, usage shares and results.
 - Yahoo Sports, NFL news live updates, 2026-12-22: https://sports.yahoo.com/nfl/live/nfl-news-injury-updates-week-16-131528276.html
 - Yahoo Sports / Rotoworld, NFL Week 16 injury report, 2026-12-22: https://sports.yahoo.com/fantasy/articles/nfl-week-16-injury-report-222502637.html
 - NFL official injury report, Week 15, read 2026-12-23: https://www.nfl.com/injuries/league/2026/REG15

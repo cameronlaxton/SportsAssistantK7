@@ -1,5 +1,5 @@
 # Washington Commanders — Current-Season Profile (2026)
-_Data: data/washington-commanders.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (6-7-1). Last-4 window: Weeks 12–15, 4 games (2-2). Last reviewed 2026-12-23._
+_Data: data/washington-commanders.md generated 2026-12-24T18:28:28.827605+00:00, stats window 2026 regular season Weeks 1–15, 14 games (6-7-1). Last-4 window: Weeks 12–15, 4 games (2-2). Last reviewed 2026-12-23._
 
 Baseline: the October release profile `../washington-commanders.md` (Weeks 1–4) stays as history; where it disagrees with this file, this file is newer.
 
@@ -12,7 +12,7 @@ Baseline: the October release profile `../washington-commanders.md` (Weeks 1–4
 - Passing: EPA/dropback +0.026 (21/32), last 4 -0.023 (27/32); sack rate 6.0% (15/32).
 - Running: EPA/designed run -0.042 (14/32), last 4 +0.026 (9/32); success rate 43.1% (21/32); explosive play rate 8.0% (T-18/32).
 - Style: PROE +0.3 (13/32), last 4 -0.3 (11/32); plays per game 61.7 (28/32). Style ranks are hypotheses: game script and quarterback changes move both.
-- J.Daniels started three of the last 4 (M.Mariota took Week 13). J.Croskey-Merritt has 64.7% of last-4 carries with A.Ekeler at 21.2%; the run game (+0.026 (9/32)) is ahead of the pass game (-0.023 (27/32)). Few plays lately (54.5 (31/32) a game).
+- J.Daniels is the listed starter in all of the last 4, but in Week 13 M.Mariota had 31 dropbacks to his 6. J.Croskey-Merritt has 64.7% of last-4 carries with A.Ekeler at 21.2%; the run game (+0.026 (9/32)) is ahead of the pass game (-0.023 (27/32)). Few plays lately (54.5 (31/32) a game).
 
 ## Defensive identity
 - Pass defense: EPA/dropback allowed +0.084 (19/32), last 4 +0.056 (14/32); sack rate 4.4% (32/32).
@@ -47,10 +47,10 @@ Baseline: the October release profile `../washington-commanders.md` (Weeks 1–4
 - Check the official NFL injury report for practice designations before using any usage share above: https://www.nfl.com/injuries/
 
 ## Next game
-- Week 16: at MIN, Saturday 2026-12-26 20:00 ET; U.S. Bank Stadium (dome). Schedule line: underdog by 7, total 42.5. Rest 7 days vs. 7 days. Lines are the schedule file's snapshot at capture time, not a live price.
+- Week 16: at MIN, Saturday 2026-12-26 20:00 ET; U.S. Bank Stadium (dome). Schedule line: underdog by 7, total 42.5. Rest 6 days vs. 6 days. Lines are the schedule file's snapshot at capture time, not a live price.
 
 ## Sources
-- `../data/washington-commanders.md` (nfl_team_data.py, generated 2026-12-23T14:50:27.931159+00:00) from nflverse play-by-play, schedule and FTN charting; capture URLs, times and sha256 in `../sources/nflverse-source-manifest.json`: all metrics, ranks, usage shares and results.
+- `../data/washington-commanders.md` (nfl_team_data.py, generated 2026-12-24T18:28:28.827605+00:00) from nflverse play-by-play, schedule and FTN charting; capture URLs, times and sha256 in `../sources/nflverse-source-manifest.json`: all metrics, ranks, usage shares and results.
 - NFL official injury report, Week 16, read 2026-12-23: https://www.nfl.com/injuries/league/2026/REG16
 - Yahoo Sports / Rotoworld, NFL Week 16 injury report, 2026-12-22: https://sports.yahoo.com/fantasy/articles/nfl-week-16-injury-report-222502637.html
 - Yahoo Sports, NFL news live updates, 2026-12-22: https://sports.yahoo.com/nfl/live/nfl-news-injury-updates-week-16-131528276.html

@@ -26,6 +26,11 @@
   - NYJ: run defense recovered. PHI: McKee replaces Milton. PIT: Howard replaces Rudolph; Rodgers was released.
   - SF: pass rush up; Evans' Achilles. SEA: Charbonnet concussion. TB: Tucker leads with Irving out.
   - TEN: pass defense off the bottom; Tate ankle. WAS: defense improved; Diggs and Burks not practicing.
+- `nfl_team_data.py` and `nfl_game_logs.py` now count rest days from game dates. The nflverse schedule file
+  keeps the original rest values when a game is moved: it listed CIN, IND, MIN and WAS with 7 days' rest for
+  Week 16 instead of 6. Those four data pages were rebuilt from the same captures on 2026-12-24.
+- Review fixes in the CAR, IND, PHI, TB and WAS profiles: team and window labels on passing and defense figures,
+  Hurts' season-ending status restored, and Week 13 quarterback workload separated from the listed start.
 
 ## 2026-12-23 — NBA daily data refresh
 
