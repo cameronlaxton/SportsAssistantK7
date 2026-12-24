@@ -1,6 +1,6 @@
 # Current NFL profile coverage
 
-Inventory generated at: 2026-12-23T14:56:19.807652+00:00
+Inventory generated at: 2026-12-24T18:28:49.011979+00:00
 Published release as-of: 2026-10-07T12:54:19.137197+00:00
 
 Week below is the next fixture week, not the statistical cutoff. Bye teams may have a later fixture week.
@@ -54,21 +54,21 @@ Written weekly from the generated data/<team>.md (NFL-OPERATING-GUIDE.md §2); t
 | [buffalo-bills](current/buffalo-bills.md) | Data: data/buffalo-bills.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (12-2). Last-4 window: Weeks 12–15, 4 games (3-1). Last reviewed 2026-12-23. |
 | [carolina-panthers](current/carolina-panthers.md) | Data: data/carolina-panthers.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (8-6). Last-4 window: Weeks 12–15, 4 games (3-1). Last reviewed 2026-12-23. |
 | [chicago-bears](current/chicago-bears.md) | Data: data/chicago-bears.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (11-3). Last-4 window: Weeks 12–15, 4 games (3-1). Last reviewed 2026-12-23. |
-| [cincinnati-bengals](current/cincinnati-bengals.md) | Data: data/cincinnati-bengals.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (9-5). Last-4 window: Weeks 12–15, 4 games (2-2). Last reviewed 2026-12-23. |
+| [cincinnati-bengals](current/cincinnati-bengals.md) | Data: data/cincinnati-bengals.md generated 2026-12-24T18:28:28.827605+00:00, stats window 2026 regular season Weeks 1–15, 14 games (9-5). Last-4 window: Weeks 12–15, 4 games (2-2). Last reviewed 2026-12-23. |
 | [cleveland-browns](current/cleveland-browns.md) | Data: data/cleveland-browns.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (8-6). Last-4 window: Weeks 12–15, 4 games (2-2). Last reviewed 2026-12-23. |
 | [dallas-cowboys](current/dallas-cowboys.md) | Data: data/dallas-cowboys.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (5-9). Last-4 window: Weeks 11–15, 4 games (1-3). Last reviewed 2026-12-23. |
 | [denver-broncos](current/denver-broncos.md) | Data: data/denver-broncos.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (11-3). Last-4 window: Weeks 12–15, 4 games (3-1). Last reviewed 2026-12-23. |
 | [detroit-lions](current/detroit-lions.md) | Data: data/detroit-lions.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (11-3). Last-4 window: Weeks 12–15, 4 games (3-1). Last reviewed 2026-12-23. |
 | [green-bay-packers](current/green-bay-packers.md) | Data: data/green-bay-packers.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (8-6). Last-4 window: Weeks 12–15, 4 games (2-2). Last reviewed 2026-12-23. |
 | [houston-texans](current/houston-texans.md) | Data: data/houston-texans.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (5-9). Last-4 window: Weeks 12–15, 4 games (1-3). Last reviewed 2026-12-23. |
-| [indianapolis-colts](current/indianapolis-colts.md) | Data: data/indianapolis-colts.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (4-10). Last-4 window: Weeks 11–15, 4 games (1-3). Last reviewed 2026-12-23. |
+| [indianapolis-colts](current/indianapolis-colts.md) | Data: data/indianapolis-colts.md generated 2026-12-24T18:28:28.827605+00:00, stats window 2026 regular season Weeks 1–15, 14 games (4-10). Last-4 window: Weeks 11–15, 4 games (1-3). Last reviewed 2026-12-23. |
 | [jacksonville-jaguars](current/jacksonville-jaguars.md) | Data: data/jacksonville-jaguars.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (10-4). Last-4 window: Weeks 12–15, 4 games (3-1). Last reviewed 2026-12-23. |
 | [kansas-city-chiefs](current/kansas-city-chiefs.md) | Data: data/kansas-city-chiefs.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (9-5). Last-4 window: Weeks 12–15, 4 games (1-3). Last reviewed 2026-12-23. |
 | [las-vegas-raiders](current/las-vegas-raiders.md) | Data: data/las-vegas-raiders.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (5-9). Last-4 window: Weeks 11–15, 4 games (1-3). Last reviewed 2026-12-23. |
 | [los-angeles-chargers](current/los-angeles-chargers.md) | Data: data/los-angeles-chargers.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (2-12). Last-4 window: Weeks 12–15, 4 games (1-3). Last reviewed 2026-12-23. |
 | [los-angeles-rams](current/los-angeles-rams.md) | Data: data/los-angeles-rams.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (8-6). Last-4 window: Weeks 12–15, 4 games (2-2). Last reviewed 2026-12-23. |
 | [miami-dolphins](current/miami-dolphins.md) | Data: data/miami-dolphins.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (1-13). Last-4 window: Weeks 12–15, 4 games (0-4). Last reviewed 2026-12-23. |
-| [minnesota-vikings](current/minnesota-vikings.md) | Data: data/minnesota-vikings.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (10-4). Last-4 window: Weeks 12–15, 4 games (3-1). Last reviewed 2026-12-23. |
+| [minnesota-vikings](current/minnesota-vikings.md) | Data: data/minnesota-vikings.md generated 2026-12-24T18:28:28.827605+00:00, stats window 2026 regular season Weeks 1–15, 14 games (10-4). Last-4 window: Weeks 12–15, 4 games (3-1). Last reviewed 2026-12-23. |
 | [new-england-patriots](current/new-england-patriots.md) | Data: data/new-england-patriots.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (8-6). Last-4 window: Weeks 12–15, 4 games (3-1). Last reviewed 2026-12-23. |
 | [new-orleans-saints](current/new-orleans-saints.md) | Data: data/new-orleans-saints.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (4-10). Last-4 window: Weeks 12–15, 4 games (1-3). Last reviewed 2026-12-23. |
 | [new-york-giants](current/new-york-giants.md) | Data: data/new-york-giants.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (8-5-1). Last-4 window: Weeks 12–15, 4 games (2-2). Last reviewed 2026-12-23. |
@@ -79,7 +79,7 @@ Written weekly from the generated data/<team>.md (NFL-OPERATING-GUIDE.md §2); t
 | [seattle-seahawks](current/seattle-seahawks.md) | Data: data/seattle-seahawks.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (9-5). Last-4 window: Weeks 12–15, 4 games (3-1). Last reviewed 2026-12-23. |
 | [tampa-bay-buccaneers](current/tampa-bay-buccaneers.md) | Data: data/tampa-bay-buccaneers.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (5-9). Last-4 window: Weeks 12–15, 4 games (2-2). Last reviewed 2026-12-23. |
 | [tennessee-titans](current/tennessee-titans.md) | Data: data/tennessee-titans.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (3-11). Last-4 window: Weeks 12–15, 4 games (2-2). Last reviewed 2026-12-23. |
-| [washington-commanders](current/washington-commanders.md) | Data: data/washington-commanders.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (6-7-1). Last-4 window: Weeks 12–15, 4 games (2-2). Last reviewed 2026-12-23. |
+| [washington-commanders](current/washington-commanders.md) | Data: data/washington-commanders.md generated 2026-12-24T18:28:28.827605+00:00, stats window 2026 regular season Weeks 1–15, 14 games (6-7-1). Last-4 window: Weeks 12–15, 4 games (2-2). Last reviewed 2026-12-23. |
 
 ## Provider windows stated in profiles
 
