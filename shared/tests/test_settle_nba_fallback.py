@@ -116,3 +116,29 @@ def test_team_score_ignores_missing_player_pts(data_root):
     ])
     _, scores, _, _ = sl.nba_inputs(entries(), fetcher=lambda url: out.getvalue().encode())
     assert scores == {"2026-12-16:BOS@IND": (105, 112)}
+
+
+def test_appearance_under_30_seconds_still_counts_as_playing(data_root):
+    extra = "7,2,2026-12-16,3,Cameo Cy,1,IND,BOS,home,True,110,{},0,0,0,{}" + "," * 13 + "\n"
+    call = dict(game=dict(date="2026-12-16", away="BOS", home="IND"), requires=[dict(player="Cameo Cy", status="out")])
+
+    def verdict(row):
+        return sl.check_requires(call, sl.nba_inputs(entries(), fetcher=lambda url: box_csv() + row.encode())[0]["appearances"])[0]
+
+    assert verdict(extra.format("0", "False")) == "failed"
+    assert verdict("") == "unknown"                       # never seen: not read as absent
+    earlier = extra.replace("7,2,2026-12-16", "6,2,2026-12-15")
+    assert verdict(earlier.format("20", "False") + extra.format("", "True")) == "met"
+
+
+def test_brief_appearances_survive_the_files_on_disk(data_root):
+    import fetch_espn_game_logs as espn
+    cameo = b"7,2,2026-12-16,3,Cameo Cy,1,IND,BOS,home,True,110,0,0,0,0,False" + b"," * 13 + b"\n"
+    schedule = b"game_id,home_abbreviation,away_abbreviation,start_date,game_date,broadcast,neutral_site\n"
+    espn.main(["--season", "2026-27", "--no-previous"], data_root=data_root,
+              fetcher=lambda url: schedule if "schedule" in url else box_csv() + cameo)
+
+    def no_network(url):
+        raise OSError("fixture: must use the files on disk")
+    seen = sl.nba_inputs(entries(), fetcher=no_network)[0]["appearances"]
+    assert sl.person("Cameo Cy") in seen["games"]["2026-12-16:BOS@IND"]

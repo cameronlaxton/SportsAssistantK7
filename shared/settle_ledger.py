@@ -110,7 +110,7 @@ def nba_inputs(entries: list[dict], fetcher=None):
         s = ngl.season_now(datetime.fromisoformat(e["slate_date"]).date())
         need_by_season[s] = max(need_by_season.get(s, ""), e["slate_date"])
     seasons = sorted(need_by_season)
-    logs, disk_sources = {}, {}
+    logs, disk_sources, brief = {}, {}, {}      # brief: ESPN appearances too short to have a log row
     for season in seasons:
         season_dir = ngl.DATA_ROOT / season
         try:
@@ -120,7 +120,10 @@ def nba_inputs(entries: list[dict], fetcher=None):
         logs.update(loaded)
         files = sorted(season_dir.glob("game_logs_*.json"))
         label = ngl.source_labels(season_dir, files)["source_ref"]
-        is_espn = ngl.espn_source(season_dir, files) is not None
+        espn_doc = ngl.espn_source(season_dir, files)
+        is_espn = espn_doc is not None
+        for info in (espn_doc or {}).get("seasons", []):
+            brief[info["season"]] = info.get("brief_appearances", [])
         for loaded_season in loaded:
             disk_sources[loaded_season] = (label, is_espn)
     notes, espn_boxes = [], {}
@@ -139,6 +142,7 @@ def nba_inputs(entries: list[dict], fetcher=None):
                 notes.append(f"{what} {'missing' if not have else 'end ' + have}; slate needs {need}: "
                              f"graded from ESPN box scores (latest game {latest})")
                 logs[season] = rows
+                brief[season] = box["brief_appearances"]
                 espn_boxes[season] = f"{box['url'].rsplit('/', 1)[-1]} sha256 {box['sha256'][:12]}"
         except (SystemExit, OSError) as err:   # download() exits on an HTTP error
             notes.append(f"ESPN fallback unavailable: {err}")
@@ -151,7 +155,7 @@ def nba_inputs(entries: list[dict], fetcher=None):
     for rows in logs.values():
         for r in rows:
             games.setdefault(str(r["GAME_ID"]), []).append(r)
-    scores, played = {}, {}
+    scores, played, key_of = {}, {}, {}
     for gid, rows in games.items():
         final_pts, sum_pts, home, away = {}, {}, None, None
         for r in rows:
@@ -174,7 +178,8 @@ def nba_inputs(entries: list[dict], fetcher=None):
                 day = rows[0]["GAME_DATE"][:10]
                 pts = {t: final_pts[t] if t in final_pts else sum_pts[t] for t in (away, home)}
                 scores[f"{day}:{away}@{home}"] = (pts[away], pts[home])
-                played[f"{day}:{away}@{home}"] = {person(r["PLAYER_NAME"]) for r in rows}
+                key_of[gid] = f"{day}:{away}@{home}"
+                played[key_of[gid]] = {person(r["PLAYER_NAME"]) for r in rows}
     notes += [w for p in built.values() for w in p.get("warnings", [])]
     # files on disk are labelled by who wrote them (update_nba_data.py or fetch_espn_game_logs.py)
     disk_parts = list(dict.fromkeys(
@@ -184,6 +189,10 @@ def nba_inputs(entries: list[dict], fetcher=None):
         if espn_boxes else [])
     source = "; ".join(parts)
     known = {person(r["PLAYER_NAME"]) for rows in logs.values() for r in rows}
+    for r in (r for rows in brief.values() for r in rows):
+        known.add(person(r["PLAYER_NAME"]))
+        if key := key_of.get(str(r["GAME_ID"])):
+            played[key].add(person(r["PLAYER_NAME"]))
     return dict(generated_at=datetime.now(timezone.utc).isoformat(), players=built,
                 appearances=dict(games=played, known=known)), scores, source, notes
 
