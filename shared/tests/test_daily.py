@@ -59,6 +59,7 @@ def test_review_without_double_count(monkeypatch, tmp_path, agent):
               {KEY: GAME}, "nba", "final", AT.date(), agent)
     record, = state(tmp_path).values()
     assert record["reviews"][0]["action"] == "withdraw"
+    assert record["voided"]["kind"] == "withdrawn" and bl.summarize(state(tmp_path))["all singles"]["void"] == 1
     assert record["created_at"] == AT.isoformat() and record["status"] == "watchlist"
     assert record["selection"]["line"] == 20.5 and record["agent"] == agent
     runs = bl.read_runs(tmp_path / "l.jsonl")

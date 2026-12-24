@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-24 — Withdrawn and failed-condition picks grade void
+
+- A pick its agent withdraws at the final review is voided in the same write, and a pick whose stated
+  condition failed is void too. The rule ignores the result: wins are voided like losses.
+- New optional `requires` on singles (`{player, status: plays|out}`) states a condition the grader can check.
+  `settle_ledger.py` voids the pick when it failed, from NBA game logs or nflverse snap counts (downloaded
+  only when a pick needs them), and leaves it open when the data cannot answer. Manual `settle` skips such
+  picks unless `--requires-met ID` says the condition was checked.
+- `bet_ledger.py void` takes `--kind withdrawn|failed_condition` and `--source`. It refuses to void a graded
+  pick as withdrawn when no withdrawal is on record. The recap lists each void with its reason.
+
 ## 2026-12-23 — NBA daily data refresh
 
 - `update_nba_data.py --season 2026-27` fetched 2026-12-23T09:03:39-05:00; all 30 team data files,
