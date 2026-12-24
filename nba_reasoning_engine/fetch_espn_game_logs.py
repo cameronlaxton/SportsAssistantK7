@@ -178,6 +178,14 @@ def build_rows(raw: bytes, season: str) -> tuple[list[Record], list[str]]:
     return rows, warnings
 
 
+def brief_appearances(raw: bytes) -> list[Record]:
+    """Players who appeared for under 30 seconds. build_rows drops them because ESPN rounds their
+    minutes to 0, but they did play, which matters to a check on who played."""
+    return [{"GAME_ID": r["game_id"], "PLAYER_NAME": r["athlete_display_name"]} for r in _read(raw)
+            if r["season_type"] == REGULAR_SEASON and not _flag(r["did_not_play"])
+            and (_num(r["minutes"]) or 0) <= 0]
+
+
 # --------------------------------------------------------------------------------------
 # Schedule -> CDN leagueSchedule shape (what nba_game_logs.load_schedules reads)
 # --------------------------------------------------------------------------------------
@@ -222,7 +230,8 @@ def fetch_logs(season: str, fetcher=download) -> tuple[list[Record], list[str], 
     url = BOX_URL.format(year=espn_year(season))
     box = fetcher(url)
     rows, warnings = build_rows(box, season)
-    return rows, warnings, {"url": url, "bytes": len(box), "sha256": hashlib.sha256(box).hexdigest()}
+    return rows, warnings, {"url": url, "bytes": len(box), "sha256": hashlib.sha256(box).hexdigest(),
+                            "brief_appearances": brief_appearances(box)}
 
 
 def fetch_season(season: str, root: Path, log_dir: Path, fetcher=download) -> tuple[Record, list[str]]:
@@ -243,6 +252,7 @@ def fetch_season(season: str, root: Path, log_dir: Path, fetcher=download) -> tu
         "box_url": box_url, "box_bytes": len(box), "box_sha256": hashlib.sha256(box).hexdigest(),
         "schedule_url": schedule_url, "schedule_bytes": len(schedule),
         "schedule_sha256": hashlib.sha256(schedule).hexdigest(),
+        "brief_appearances": brief_appearances(box),
     }
     return info, warnings
 

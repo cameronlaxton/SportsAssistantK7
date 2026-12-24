@@ -117,8 +117,12 @@ credentials. The installer does not buy credits or configure a paid fallback.
   and markets. Each agent has separate retry state, so a failure does not skip the
   other agent. The host executes local research and ledger commands. Model claims about live
   reports and quotes still require source scrutiny. No sportsbook execution.
-- The original call is always graded for accuracy. Confirmations, revisions and withdrawals
+- The original call is graded for accuracy. Confirmations, revisions and withdrawals
   are timestamped annotations in the private ledger. A revision never adds a second result.
+- A withdrawal at the final review also voids the call, so it counts in no record whether its
+  side hit or missed. So does a failed `requires` (a named player who had to play or be out):
+  the grader checks it against who played, using the NBA game logs or nflverse snap counts, and
+  voids the call before grading. If the data cannot answer, the call stays open and is noted.
   Calls with unresolved conditions are marked conditional even without a price. Other unpriced
   calls are watchlisted. Season windows start October 1 for NBA and August 1 for NFL.
   MAE is available where the ledger has numeric actuals (props). Game scores are strings.

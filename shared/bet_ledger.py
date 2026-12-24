@@ -8,7 +8,7 @@ fold of its events, so nothing is overwritten and every change keeps its time an
     suggest   a new entry (single or parlay), with line, side, price if seen, stance, context
     close     the closing line and closing prices of both sides, with source and time
     settle    the result: an actual stat (props) or a final score (game bets), or void
-    void      an entry withdrawn before the game (with the reason)
+    void      an entry withdrawn before the game, or whose stated condition failed (with the reason)
     annotate  structured factors / projection added to an entry before its result
 
 Every entry is graded on whether its side hit, priced or not (watchlist entries included): hit
@@ -36,6 +36,11 @@ Grading rules:
   * Props: over/under at the line against the actual stat; equal is a push. A game the player
     did not play (a builder `gap` or participated=false) voids the prop. Missing data never
     becomes zero: an entry with no result stays open.
+  * A pick its agent withdrew before tip, or whose own stated condition failed, is void whether
+    its side hit or missed: nobody should have placed it. The settlement, if any, stays in the
+    file, so the hidden result can still be read. `requires` states a condition the grader can
+    check itself (a named player plays or is out); settle_ledger.py voids the entry when it
+    fails. A condition nobody can show to have failed leaves the pick graded.
   * Spread: team margin + line (>0 win, 0 push). Total: points vs line. Moneyline: margin > 0
     wins, a tie pushes. Team total: team points vs line.
   * Parlays are graded only from their legs: any losing leg loses; void and push legs drop out
@@ -83,6 +88,8 @@ STATUSES = ("suggested", "conditional", "watchlist")
 SIDES = {"player_prop": ("over", "under"), "total": ("over", "under"),
          "team_total": ("over", "under"), "spread": ("team",), "moneyline": ("team",)}
 RESULTS = ("win", "loss", "push", "void")
+VOID_KINDS = ("withdrawn", "failed_condition")
+REQUIRE_STATUSES = ("plays", "out")
 # Structured reasons: what each call leaned on, so results can later be broken down by factor
 # (calibrating context and interpretation, not only hit rate).
 FACTOR_KINDS = ("recent_form", "season_form", "situational_split", "matchup", "role_usage",
@@ -226,6 +233,10 @@ def validate_single(entry: dict) -> dict:
     if status == "conditional" and not e.get("conditions"):
         raise LedgerError("a conditional entry needs its conditions")
     e["status"] = status
+    if e.get("requires"):
+        if not e.get("conditions"):
+            raise LedgerError("requires restates a condition for the grader; put the wording in conditions too")
+        e["requires"] = validate_requires(e["requires"])
     if e.get("stance") not in STANCES:
         raise LedgerError(f"stance must be one of {STANCES}")
     for k in ("reason", "counterargument", "falsifier"):
@@ -240,6 +251,24 @@ def validate_single(entry: dict) -> dict:
     e["created_at"] = _aware(e.get("created_at") or _now(), "created_at")
     e["id"] = entry_id(e) if e.get("agent") else e.get("id") or entry_id(e)
     return e
+
+
+def validate_requires(requires) -> list[dict]:
+    """Conditions the grader can check from a box score: [{player, status: plays|out}, ...].
+
+    Every item must hold. A list of players in one item means at least one of them must."""
+    if not isinstance(requires, list):
+        raise LedgerError("requires must be a list of {player, status}")
+    out = []
+    for i, r in enumerate(requires):
+        players = r.get("player") if isinstance(r, dict) else None
+        names = players if isinstance(players, list) else [players]
+        if not names or not all(isinstance(n, str) and n.strip() for n in names):
+            raise LedgerError(f"requires[{i}].player must be a full name or a list of full names")
+        if r.get("status") not in REQUIRE_STATUSES:
+            raise LedgerError(f"requires[{i}].status must be one of {REQUIRE_STATUSES}")
+        out.append(dict(player=players, status=r["status"]))
+    return out
 
 
 def validate_factors(factors) -> list[dict]:
@@ -881,7 +910,8 @@ def cmd_settle(args, eligible=None) -> int:
     for eid in args.dnp or []:
         settled[eid] = _settlement("void", None, args.source, source_at, "did not play")
     for eid, e in targets.items():
-        if e["kind"] == "single" and e["market"] in GAME_MARKETS and eid not in settled:
+        if (e["kind"] == "single" and e["market"] in GAME_MARKETS and eid not in settled
+                and not e.get("voided")):
             key = game_key(e)
             if key in scores:
                 a, h = scores[key]
@@ -889,9 +919,14 @@ def cmd_settle(args, eligible=None) -> int:
                                            args.source or "builder logs", source_at, "final score")
     if (args.stat or args.dnp or args.score) and not args.source:
         raise LedgerError("manual results need --source (where the box score or final came from)")
+    checked = set(args.requires_met or []) if eligible is None else set(eligible)   # the grader has checked its own
     for eid, s in settled.items():
         if eid not in state:
             raise LedgerError(f"unknown entry {eid}")
+        if state[eid].get("requires") and eid not in checked and not state[eid].get("settlement"):
+            notes.append(f"{eid}: left open, its requires is unchecked: grade it with settle_ledger.py, or if you "
+                         "checked who played add --requires-met ID (void it instead if the condition failed)")
+            continue
         cur = state[eid].get("settlement")
         if cur and cur["result"] == s["result"] and cur.get("actual") == s.get("actual"):
             continue
@@ -925,15 +960,35 @@ def refresh_parlays(state: dict) -> list[dict]:
     return events
 
 
+def void_entry(state: dict, eid: str, kind: str, reason: str, source: str | None = None) -> dict:
+    """Void an entry in `state` and return its event. Call refresh_parlays(state) afterwards."""
+    if kind not in VOID_KINDS:
+        raise LedgerError(f"void kind must be one of {VOID_KINDS}")
+    void = dict(kind=kind, reason=reason, **({"source": source} if source else {}))
+    state[eid]["voided"] = void
+    return dict(event="void", id=eid, at=_now(), void=void)
+
+
 def cmd_void(args) -> int:
     path = ledger_path(args.ledger)
     state = fold(read_events(path))
-    if args.entry not in state:
+    e = state.get(args.entry)
+    if not e:
         raise LedgerError(f"no entry {args.entry}")
-    state[args.entry]["voided"] = dict(reason=args.reason)
-    append_events(path, [dict(event="void", id=args.entry, at=_now(), void=dict(reason=args.reason))]
-                  + refresh_parlays(state))
-    print(f"voided {args.entry}")
+    if e.get("voided"):
+        raise LedgerError(f"{args.entry} is already void: {e['voided'].get('reason', '')}")
+    if args.kind == "failed_condition":
+        if not e.get("conditions"):
+            raise LedgerError("only an entry logged with conditions can fail one")
+        if not args.source:
+            raise LedgerError("a failed condition needs --source (what shows that it failed)")
+    elif e.get("settlement") and not any(r["action"] == "withdraw" for r in e.get("reviews") or []):
+        # Without this a graded loss could be voided as "withdrawn" after the fact.
+        raise LedgerError(f"{args.entry} is already graded and its agent never withdrew it")
+    events = [void_entry(state, args.entry, args.kind, args.reason, args.source)]
+    append_events(path, events + refresh_parlays(state))
+    was = (e.get("settlement") or {}).get("result")
+    print(f"voided {args.entry}" + (f" (was {was})" if was else ""))
     return 0
 
 
@@ -1002,7 +1057,7 @@ def cmd_list(args) -> int:
 
 
 def accuracy_windows(state, today):
-    """Keep original calls in shadow accuracy, including later withdrawals."""
+    """Accuracy by period. Voided calls (withdrawn, failed condition) count in no hit rate."""
     lines = ["", "## Accuracy windows through " + today.isoformat(), ""]
     windows = {}
     for n in (7, 30):
@@ -1023,7 +1078,7 @@ def accuracy_windows(state, today):
         for stat, row in sorted(projection_errors(subset).items()):
             lines.append(f"| {stat} | {row['n']} | {row['mean_abs_error']} |")
         lines.append("")
-    lines += ["## Reviews (original recommendations remain graded)", ""]
+    lines += ["## Reviews (a revised call is graded as first logged; a withdrawn call is void)", ""]
     for eid, entry in state.items():
         for review in entry.get("reviews", []):
             lines.append(f"- {eid} {review['at']} {review['action']}")
@@ -1066,10 +1121,14 @@ def main(argv=None, *, locked=False, eligible=None) -> int:
     s.add_argument("--dnp", action="append", metavar="ID")
     s.add_argument("--source", help="Where manual results came from")
     s.add_argument("--source-at", help="Time of that source (ISO with timezone)")
+    s.add_argument("--requires-met", action="append", metavar="ID",
+                   help="You checked that this entry's requires held, so grade it")
     s.add_argument("--regrade", action="store_true", help="Replace an existing settlement")
-    v = sub.add_parser("void", help="Withdraw an entry before its game")
+    v = sub.add_parser("void", help="Void an entry that was withdrawn before tip or whose stated condition failed")
     v.add_argument("--entry", required=True)
     v.add_argument("--reason", required=True)
+    v.add_argument("--kind", default="withdrawn", choices=VOID_KINDS)
+    v.add_argument("--source", help="What shows the condition failed; required with --kind failed_condition")
     an = sub.add_parser("annotate", help="Add structured factors / projection to an entry before its result")
     an.add_argument("--entry", required=True)
     an.add_argument("--file", required=True, help='JSON with "factors" and/or "projection"')

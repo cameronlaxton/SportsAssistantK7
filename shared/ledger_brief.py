@@ -314,6 +314,11 @@ def recap(state, day) -> tuple[str, list[dict]]:
                                    factors=e.get("factors"), reviews=e.get("reviews"),
                                    source=s.get("source")))
         lines.append("")
+        if off := [e for e in es if e.get("voided")]:
+            lines += ["Void, so in no record:"] + [
+                f"- `{e['id']}` {bl.describe(e, state)}: {e['voided'].get('reason', '')}"
+                + (f" (would have been a {e['settlement']['result']})" if e.get("settlement") else "")
+                for e in off] + [""]
     open_ = [e for e in singles(state, day) if result(e) == "open"]
     if open_:
         lines += ["Still open (grading retries at 11:45 AM and 2:45 PM ET): "
