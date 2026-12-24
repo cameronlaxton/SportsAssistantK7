@@ -142,3 +142,16 @@ def test_brief_appearances_survive_the_files_on_disk(data_root):
         raise OSError("fixture: must use the files on disk")
     seen = sl.nba_inputs(entries(), fetcher=no_network)[0]["appearances"]
     assert sl.person("Cameo Cy") in seen["games"]["2026-12-16:BOS@IND"]
+
+
+def test_older_espn_files_without_brief_appearances_answer_nothing(data_root):
+    import fetch_espn_game_logs as espn
+    schedule = b"game_id,home_abbreviation,away_abbreviation,start_date,game_date,broadcast,neutral_site\n"
+    espn.main(["--season", "2026-27", "--no-previous"], data_root=data_root,
+              fetcher=lambda url: schedule if "schedule" in url else box_csv())
+    path = data_root / "2026-27" / espn.SOURCE_FILE
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    del doc["seasons"][0]["brief_appearances"]
+    path.write_text(json.dumps(doc), encoding="utf-8")
+    logs, scores, _, _ = sl.nba_inputs(entries())
+    assert scores and logs["appearances"]["games"] == {}      # still settles; conditions stay unchecked

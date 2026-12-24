@@ -479,3 +479,39 @@ def test_runner_voids_failed_requires_whatever_the_result(tmp_path, monkeypatch)
     assert sl.main(["--ledger", str(tmp_path / "l.jsonl"), "--sport", "nba", "--through", "2026-01-10"]) == 0
     got = ["void" if e["voided"] else (e["settlement"] or {}).get("result", "open") for e in state(tmp_path).values()]
     assert got == ["void", "void", "win", "open"]
+
+
+def test_nfl_snap_counts_decide_who_played(tmp_path):
+    import settle_ledger as sl
+    (tmp_path / "games.csv").write_text(
+        "game_id,gameday,away_team,home_team,away_score,home_score\n2025_18_AAA_BBB,2026-01-10,AAA,BBB,23,10\n")
+    call = dict(game=dict(date="2026-01-10", away="AAA", home="BBB"), slate_date="2026-01-10", market="total")
+    csv_ = (b"game_id,player,offense_snaps,defense_snaps,st_snaps\n2025_18_AAA_BBB,Fiction Al,0,0,4\n"
+            b"2025_18_AAA_BBB,Bench Ed,0,0,0\n2025_17_AAA_CCC,Other Bo,30,0,0\n")
+    urls = []
+
+    def verdict(player, status, fetcher=lambda url: urls.append(url) or csv_):
+        e = dict(call, requires=[dict(player=player, status=status)])
+        return sl.check_requires(e, sl.nfl_inputs([e], tmp_path, fetcher)[0]["appearances"])[0]
+
+    assert verdict("Fiction Al Jr.", "out") == "failed" and "snap_counts_2025.csv" in urls[0]
+    assert verdict(["Fiction Al", "Other Bo"], "out") == "met"
+    assert verdict("Bench Ed", "plays") == "failed" and verdict("Bench Ed", "out") == "met"
+
+    def offline(url):
+        raise OSError("fixture outage")
+    assert verdict("Fiction Al", "plays", offline) == "unknown"
+    assert any("unavailable" in n for n in sl.nfl_inputs([dict(call, requires=[1])], tmp_path, offline)[3])
+    sl.nfl_inputs([call], tmp_path, offline)          # no requires: nothing is downloaded
+
+
+def test_manual_settle_does_not_bypass_requires(tmp_path):
+    gated = dict(conditions=["Star plays"], requires=[dict(player="Star Center", status="plays")])
+    total = dict(game_bet("total", "over", 100.5), sport="nba", **gated)
+    run(tmp_path, "add", write_board(tmp_path, [prop(player="Gated", **gated), total]))
+    a, b = state(tmp_path)
+    results = ("--stat", f"{a}=30", "--score", "2026-01-10:AAA@BBB=99-104", "--source", "box")
+    assert run(tmp_path, "settle", *results) == 0
+    assert all(e["settlement"] is None for e in state(tmp_path).values())
+    run(tmp_path, "settle", *results, "--requires-met", b)
+    assert state(tmp_path)[a]["settlement"] is None and state(tmp_path)[b]["settlement"]["result"] == "win"

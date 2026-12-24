@@ -1,7 +1,7 @@
 # File freshness manifest
 
-Generated at: 2026-12-24T17:31:29.026672+00:00
-Inventory ID: `6b01f4b42959bca82542bc845e2c10dd4770118f12183d5a4730a7a738d77fa7`
+Generated at: 2026-12-24T17:43:50.505269+00:00
+Inventory ID: `d5a41c658c47ce7207e4d313f79e4ec5045156417a3411b3cd63a4efd18bd76c`
 
 Scope: Active KB, engine guides and code, season profiles/JSON, NBA data/schedule/changes/state and source manifests/verification notes. Excludes archives, raw captures/logs, temporary files, tests and generated inventories themselves.
 
@@ -13,7 +13,7 @@ Hashes and full metadata are in MANIFEST.json. Recheck the files actually used b
 | File | Modified (America/Indianapolis) | Season | Content as-of/review | Statistical window | Flags |
 |---|---|---|---|---|---|
 | AGENTS.md | 2026-12-24T12:21:47.031578-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
-| CHANGELOG.md | 2026-12-24T12:26:13.220081-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
+| CHANGELOG.md | 2026-12-24T12:43:23.123904-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | CLAUDE.md | 2026-12-24T12:21:47.031578-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | PROJECT-SETUP.md | 2026-12-24T12:21:47.031578-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | README.md | 2026-12-24T12:21:47.031578-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
@@ -274,14 +274,14 @@ Hashes and full metadata are in MANIFEST.json. Recheck the files actually used b
 | shared/DASHBOARD-ROADMAP.md | 2026-12-24T12:21:47.615754-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | shared/DASHBOARD.md | 2026-12-24T12:21:47.615754-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | shared/PROP-LAB.md | 2026-12-24T12:21:47.615754-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
-| shared/PROP-RESEARCH.md | 2026-12-24T12:26:13.219296-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
-| shared/bet_ledger.py | 2026-12-24T12:25:37.561978-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
-| shared/daily.py | 2026-12-24T12:26:13.217355-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
+| shared/PROP-RESEARCH.md | 2026-12-24T12:43:23.123095-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
+| shared/bet_ledger.py | 2026-12-24T12:43:23.121855-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
+| shared/daily.py | 2026-12-24T12:43:23.120337-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/ledger_brief.py | 2026-12-24T12:25:37.564862-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/ledger_io.py | 2026-12-24T12:21:47.617254-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/matchup_evidence.py | 2026-12-24T12:21:47.617254-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/prop_lab.py | 2026-12-24T12:21:47.617254-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/prop_research.py | 2026-12-24T12:21:47.617254-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
-| shared/settle_ledger.py | 2026-12-24T12:31:04.783962-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
+| shared/settle_ledger.py | 2026-12-24T12:43:23.121083-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/sim_toolkit.py | 2026-12-24T12:21:47.617254-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/track_a_evaluator.py | 2026-12-24T12:21:47.619365-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |

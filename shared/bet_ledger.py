@@ -919,9 +919,14 @@ def cmd_settle(args, eligible=None) -> int:
                                            args.source or "builder logs", source_at, "final score")
     if (args.stat or args.dnp or args.score) and not args.source:
         raise LedgerError("manual results need --source (where the box score or final came from)")
+    checked = set(args.requires_met or []) if eligible is None else set(eligible)   # the grader has checked its own
     for eid, s in settled.items():
         if eid not in state:
             raise LedgerError(f"unknown entry {eid}")
+        if state[eid].get("requires") and eid not in checked and not state[eid].get("settlement"):
+            notes.append(f"{eid}: left open, its requires is unchecked: grade it with settle_ledger.py, or if you "
+                         "checked who played add --requires-met ID (void it instead if the condition failed)")
+            continue
         cur = state[eid].get("settlement")
         if cur and cur["result"] == s["result"] and cur.get("actual") == s.get("actual"):
             continue
@@ -1116,6 +1121,8 @@ def main(argv=None, *, locked=False, eligible=None) -> int:
     s.add_argument("--dnp", action="append", metavar="ID")
     s.add_argument("--source", help="Where manual results came from")
     s.add_argument("--source-at", help="Time of that source (ISO with timezone)")
+    s.add_argument("--requires-met", action="append", metavar="ID",
+                   help="You checked that this entry's requires held, so grade it")
     s.add_argument("--regrade", action="store_true", help="Replace an existing settlement")
     v = sub.add_parser("void", help="Void an entry that was withdrawn before tip or whose stated condition failed")
     v.add_argument("--entry", required=True)

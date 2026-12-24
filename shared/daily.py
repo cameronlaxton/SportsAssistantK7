@@ -32,7 +32,6 @@ NBA = settle.NBA_ENGINE
 NFL = settle.NFL_ENGINE
 GAMES = "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv"
 PBP = "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_{}.csv.gz"
-SNAPS = "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_{}.csv"
 
 MODEL_TIMEOUT = 600
 GRADING_PRIORITY_TIMEOUT = 2  # let a transient prediction probe release the request lock
@@ -209,18 +208,6 @@ def captures(years, day, force=False):
     return folder
 
 
-def snap_counts(years, folder):
-    """Who played, for picks that require a player in or out. Without it those picks stay open."""
-    for y in sorted(years):
-        try:
-            data = fetch(SNAPS.format(y))
-        except (OSError, HTTPException) as err:
-            audit("refresh", f"NFL snap counts {y} unavailable: {err}")
-            continue
-        if b"game_id" in data.split(b"\n", 1)[0]:
-            replace_bytes(folder / f"snaps-{y}.csv", data)
-
-
 def finished_pbp(folder, years):
     complete = set()
     for y in years:
@@ -245,8 +232,6 @@ def grade(sport, day):
                      if e["market"] == "player_prop" and bl.game_key(e) in finals}
             folder = captures(years, day, force=True)
             complete = finished_pbp(folder, years)
-            snap_counts({season(date.fromisoformat(e["game"]["date"])) for e in entries
-                         if e.get("requires") and bl.game_key(e) in finals}, folder)
         args = argparse.Namespace(sport=[sport], dry_run=False)
         if settle.grade(args, through, ledger, finals=finals, captures=folder, complete=complete):
             raise RuntimeError("Settlement failed")

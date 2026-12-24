@@ -17,8 +17,8 @@ Run after the data refresh. It needs no hand-made logs:
   games.csv.
 * An entry whose `requires` failed (a player who had to play did not, or one who had to be out
   played) is voided before grading, whether its side hit or missed. NBA appearances come from the
-  same logs; NFL ones from nflverse snap counts, which the daily worker downloads. A name or game
-  the data does not have leaves the entry open.
+  same logs; NFL ones from nflverse snap counts, downloaded in memory only when an entry needs them.
+  A name or game the data does not have leaves the entry open.
 * Everything is then passed to `bet_ledger.py settle`, so its rules apply: DNP voids (NBA),
   NFL gaps stay open for a box score, existing settlements are never changed without --regrade,
   parlays are re-derived from their legs.
@@ -31,12 +31,15 @@ from __future__ import annotations
 import argparse
 import csv
 import gzip
+import io
 import json
 import sys
 import tempfile
 import unicodedata
 from datetime import datetime, timedelta, timezone
+from http.client import HTTPException
 from pathlib import Path
+from urllib.request import urlopen
 from zoneinfo import ZoneInfo
 
 import bet_ledger as bl
@@ -47,6 +50,7 @@ from ledger_io import transaction, SyncError
 REPO = Path(__file__).resolve().parent.parent
 NBA_ENGINE = REPO / "nba_reasoning_engine"
 NFL_ENGINE = REPO / "nfl_prediction_engine"
+SNAPS = "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_{}.csv"
 
 
 def yesterday_eastern(now: datetime | None = None) -> str:
@@ -110,7 +114,8 @@ def nba_inputs(entries: list[dict], fetcher=None):
         s = ngl.season_now(datetime.fromisoformat(e["slate_date"]).date())
         need_by_season[s] = max(need_by_season.get(s, ""), e["slate_date"])
     seasons = sorted(need_by_season)
-    logs, disk_sources, brief = {}, {}, {}      # brief: ESPN appearances too short to have a log row
+    logs, disk_sources = {}, {}
+    brief, incomplete = {}, set()    # ESPN appearances too short for a log row; seasons not listing them
     for season in seasons:
         season_dir = ngl.DATA_ROOT / season
         try:
@@ -124,6 +129,8 @@ def nba_inputs(entries: list[dict], fetcher=None):
         is_espn = espn_doc is not None
         for info in (espn_doc or {}).get("seasons", []):
             brief[info["season"]] = info.get("brief_appearances", [])
+            if "brief_appearances" not in info:       # written before the field existed
+                incomplete.add(info["season"])
         for loaded_season in loaded:
             disk_sources[loaded_season] = (label, is_espn)
     notes, espn_boxes = [], {}
@@ -143,6 +150,7 @@ def nba_inputs(entries: list[dict], fetcher=None):
                              f"graded from ESPN box scores (latest game {latest})")
                 logs[season] = rows
                 brief[season] = box["brief_appearances"]
+                incomplete.discard(season)
                 espn_boxes[season] = f"{box['url'].rsplit('/', 1)[-1]} sha256 {box['sha256'][:12]}"
         except (SystemExit, OSError) as err:   # download() exits on an HTTP error
             notes.append(f"ESPN fallback unavailable: {err}")
@@ -178,8 +186,9 @@ def nba_inputs(entries: list[dict], fetcher=None):
                 day = rows[0]["GAME_DATE"][:10]
                 pts = {t: final_pts[t] if t in final_pts else sum_pts[t] for t in (away, home)}
                 scores[f"{day}:{away}@{home}"] = (pts[away], pts[home])
-                key_of[gid] = f"{day}:{away}@{home}"
-                played[key_of[gid]] = {person(r["PLAYER_NAME"]) for r in rows}
+                if rows[0].get("SEASON_YEAR") not in incomplete:
+                    key_of[gid] = f"{day}:{away}@{home}"
+                    played[key_of[gid]] = {person(r["PLAYER_NAME"]) for r in rows}
     notes += [w for p in built.values() for w in p.get("warnings", [])]
     # files on disk are labelled by who wrote them (update_nba_data.py or fetch_espn_game_logs.py)
     disk_parts = list(dict.fromkeys(
@@ -204,7 +213,29 @@ def _latest(pattern: str) -> Path | None:
     return hits[-1] if hits else None
 
 
-def nfl_inputs(entries: list[dict], captures=None):
+def _fetch(url: str) -> bytes:
+    with urlopen(url, timeout=60) as response:
+        return response.read()
+
+
+def snap_counts(seasons, fetcher=None) -> tuple[list[dict], list[str]]:
+    """nflverse snap-count rows. A failed download is a note: the picks that need it stay open."""
+    rows, notes = [], []
+    for season in seasons:
+        try:
+            raw = (fetcher or _fetch)(SNAPS.format(season)).decode("utf-8")
+        except (OSError, HTTPException) as err:
+            notes.append(f"nflverse snap counts {season} unavailable: {err}")
+            continue
+        rows += csv.DictReader(io.StringIO(raw))
+    return rows, notes
+
+
+def _nfl_season(day: str) -> int:
+    return int(day[:4]) - (1 if day[5:7] < "08" else 0)
+
+
+def nfl_inputs(entries: list[dict], captures=None, fetcher=None):
     sys.path.insert(0, str(NFL_ENGINE))
     import nfl_game_logs as nfl  # noqa: E402
     games_path = captures / "games.csv" if captures else _latest("nflverse-games-*.csv")
@@ -221,7 +252,7 @@ def nfl_inputs(entries: list[dict], captures=None):
     notes, built = [], {}
     props = [e for e in entries if e["market"] == "player_prop"]
     if props:
-        seasons = sorted({int(e["slate_date"][:4]) - (1 if e["slate_date"][5:7] < "08" else 0) for e in props})
+        seasons = sorted({_nfl_season(e["slate_date"]) for e in props})
         pbp = [p for s in seasons if (p := _latest(f"nflverse-pbp-{s}-*.csv*")) is not None]
         if captures:
             pbp = [captures / f"{s}.csv.gz" for s in seasons if (captures / f"{s}.csv.gz").exists()]
@@ -233,12 +264,15 @@ def nfl_inputs(entries: list[dict], captures=None):
             built = out["players"]
             notes += [w for p in built.values() for w in p.get("warnings", [])]
     played, known = {}, set()
-    for snaps in sorted(captures.glob("snaps-*.csv")) if captures else []:
-        with open(snaps, encoding="utf-8") as fh:
-            for row in csv.DictReader(fh):
-                known.add(person(row["player"]))
-                if row["game_id"] in key_of:
-                    played.setdefault(key_of[row["game_id"]], set()).add(person(row["player"]))
+    rows, missing = snap_counts(sorted({_nfl_season(e["slate_date"]) for e in entries if e.get("requires")}), fetcher)
+    notes += missing
+    for row in rows:
+        known.add(person(row["player"]))
+        if row["game_id"] in key_of:
+            here = played.setdefault(key_of[row["game_id"]], set())
+            # an active player who never took a snap has a row of zeros
+            if any(float(row.get(c) or 0) > 0 for c in ("offense_snaps", "defense_snaps", "st_snaps")):
+                here.add(person(row["player"]))
     source = f"nflverse captures ({games_path.name})"
     return dict(generated_at=datetime.now(timezone.utc).isoformat(), players=built,
                 appearances=dict(games=played, known=known)), scores, source, notes

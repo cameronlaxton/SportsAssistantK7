@@ -244,7 +244,9 @@ python shared/bet_ledger.py report --markdown ledger_report.md
   item must hold, and a list of players means any one of them is enough). The grader then checks it
   and voids the pick itself. Any other failed condition is voided by hand with what shows it:
   `bet_ledger.py void --entry ID --kind failed_condition --reason "..." --source "..."`. A condition
-  that was never confirmed has not failed: the pick stays graded. Judge a condition on what was
+  in words that was never confirmed has not failed: the pick stays graded. A `requires` the data
+  cannot answer leaves the pick open until someone checks who played, then voids it or settles it
+  with `--requires-met ID`. Judge a condition on what was
   known before tip, so low minutes in the game itself never void a pick.
 - A prop on a game the player missed is void, never a zero. An entry without a result stays open.
 - Closing-line value (line points and, at an unchanged line, the devigged closing probability
