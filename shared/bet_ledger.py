@@ -1089,9 +1089,13 @@ def update_report(path):
     state = fold(read_events(path))
     from zoneinfo import ZoneInfo
     today = datetime.now(ZoneInfo("America/New_York")).date()
-    import game_context
-    report = (render_markdown(summarize(state), state) + game_context.render(state, game_context.read(path))
-              + accuracy_windows(state, today))
+    try:  # grades are already written: a bad context file must not stop them from being reported and pushed
+        import game_context
+        context = game_context.render(state, game_context.read(path))
+    except Exception as err:
+        print(f"note: game context left out of the report: {type(err).__name__} {err}", file=sys.stderr)
+        context = "\n\n## Results by what the game was like\n\ncontext.jsonl could not be read, so this is left out.\n"
+    report = render_markdown(summarize(state), state) + context + accuracy_windows(state, today)
     replace_bytes(path.with_name("REPORT.md"), report.encode())
 
 

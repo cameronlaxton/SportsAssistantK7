@@ -118,7 +118,7 @@ def test_notes_need_a_picked_game_and_a_source(tmp_path):
     good = dict(game=KEY, note="Starter left hurt", source="https://example.com/recap")
     assert gc.add_notes(path, [good, good]) == 1
     assert gc.add_notes(path, [good]) == 0
-    assert gc.read(path)[KEY]["facts"] is None          # a note alone does not stop the facts from being saved
+    assert gc.read(path)["nfl", KEY]["facts"] is None          # a note alone does not stop the facts from being saved
     assert KEY in gc.missing(state(tmp_path), gc.read(path), "nfl")
     for bad in (dict(good, game="2026-01-10:CCC@DDD"), dict(good, source=""), dict(good, note=" "),
                 dict(good, entry="nope")):
@@ -136,3 +136,27 @@ def test_void_and_open_picks_do_not_count(tmp_path):
     for e in st.values():
         e.update(voided=None, settlement=None)
     assert gc.missing(st, {}, "nfl") == {}
+
+
+def test_same_matchup_in_both_leagues_stays_apart(tmp_path):
+    path = graded_ledger(tmp_path)
+    assert run(tmp_path, "add", write_board(tmp_path, [prop(agent="gpt", player="Pat Doe")])) == 0
+    note = dict(game=KEY, note="Starter left hurt", source="https://example.com/recap")
+    with pytest.raises(bl.LedgerError, match="both leagues"):
+        gc.add_notes(path, [note])
+    assert gc.add_notes(path, [dict(note, sport="nba")]) == 1
+    gc.append(path, [dict(game=KEY, sport="nba", source="fixture", facts=dict(
+        score=[99, 98], overtime=False, players={}, back_to_back=[], possessions=99, season_possessions=99))])
+    assert set(gc.missing(state(tmp_path), gc.read(path), "nfl")) == {KEY}     # NBA facts do not stand in
+    assert gc.update(path, "nfl", nfl_pbp=[pbp(tmp_path)]) == (1, [])
+    assert "weather" in gc.read(path)["nfl", KEY]["facts"] and not gc.read(path)["nfl", KEY]["notes"]
+    assert "rain" in gc.render(state(tmp_path), gc.read(path))
+
+
+def test_bad_context_file_never_blocks_the_report(tmp_path):
+    path = graded_ledger(tmp_path)
+    gc.context_path(path).write_text("{broken")
+    bl.update_report(path)
+    report = (tmp_path / "REPORT.md").read_text()
+    assert "context.jsonl could not be read" in report and "## Accuracy windows" in report
+    assert gc.context_path(path).read_text() == "{broken"

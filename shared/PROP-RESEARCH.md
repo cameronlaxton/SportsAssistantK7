@@ -239,12 +239,12 @@ python shared/bet_ledger.py report --markdown ledger_report.md
   game with a graded pick, won or lost, in `context.jsonl` beside the ledger. NFL: weather at kickoff,
   roof, final margin, overtime, pass attempts, rushes, sacks taken and possession per team. NBA:
   possessions against the season average, margin, overtime, back-to-backs, and the picked player's
-  minutes and shots against his last 10. REPORT.md shows results by condition.
-  - Before a pick, `game_context.py show --tag rain` (or `wind_15`, `back_to_back`, `low_minutes` and so
+  minutes and shots against his last 10 this season. REPORT.md shows results by condition.
+  - Before a pick, `python shared/game_context.py show --tag rain` (or `wind_15`, `back_to_back`, `low_minutes` and so
     on) lists how earlier picks did in games like it. It leaves out today's slate. Count games, not
     picks: a condition seen in a few games is a note to check, never a reason alone.
   - When a recap confirms a cause the numbers cannot show, such as an injury exit, save it with
-    `game_context.py note --file notes.jsonl` (game, note, https source, optional entry).
+    `python shared/game_context.py note --file notes.jsonl` (game, note, https source, optional entry).
 - A parlay is logged only from legs that are already logged singles (each must stand on its
   own); same-game legs need a correlation note. Parlays are graded from their legs and reported
   apart from singles; void or push legs drop out and the price is recomputed from the rest.

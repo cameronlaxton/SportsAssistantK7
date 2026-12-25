@@ -10,8 +10,8 @@ pick gets a row, wins as well as losses, so a pattern is never built from misses
 
 `context.jsonl` sits next to `ledger.jsonl` in the private ledger repository and is append-only. A
 line holds either `facts` (from play-by-play or box scores; the latest line for a game wins) or a
-`note` (`{"game": "2026-12-24:HOU@PHI", "note": "...", "source": "https://...", "entry": "<id>"}`,
-entry optional). Only facts are stored. Tags are worked out from them on reading, so a cutoff can
+`note` (`{"sport": "nfl", "game": "2026-12-24:HOU@PHI", "note": "...", "source": "https://...",
+"entry": "<id>"}`; entry is optional, and so is sport unless both leagues had that matchup that day). Only facts are stored. Tags are worked out from them on reading, so a cutoff can
 change without rewriting history. A game the data does not have yet gets no row and is tried again.
 """
 from __future__ import annotations
@@ -40,7 +40,7 @@ TAG_TEXT = {
     "blowout": "decided by 17+ (NFL) or 20+ (NBA)", "close": "decided by 8 or less (NFL) or 5 or less (NBA)",
     "overtime": "overtime", "fast": "4+ possessions above the season average",
     "slow": "4+ possessions below the season average", "back_to_back": "the picked team also played the day before",
-    "low_minutes": "the player got under 70% of his usual minutes",
+    "low_minutes": "the player got under 70% of his usual minutes this season",
 }
 
 
@@ -50,17 +50,22 @@ def context_path(ledger) -> Path:
     return Path(ledger).with_name("context.jsonl")
 
 
-def read(ledger) -> dict[str, dict]:
-    """{game key: {"sport", "facts", "source", "notes": [...]}}"""
+def key_of(entry: dict) -> tuple[str, str]:
+    """(sport, game key). Both leagues can have CLE@DEN on one day, so the sport is part of the key."""
+    return entry["sport"], bl.game_key(entry)
+
+
+def read(ledger) -> dict[tuple, dict]:
+    """{(sport, game key): {"facts", "source", "notes": [...]}}"""
     path, games = context_path(ledger), {}
     if path.exists():
         for line in path.read_text(encoding="utf-8").splitlines():
             if not line.strip():
                 continue
             row = json.loads(line)
-            game = games.setdefault(row["game"], dict(sport=None, facts=None, source=None, notes=[]))
+            game = games.setdefault((row["sport"], row["game"]), dict(facts=None, source=None, notes=[]))
             if "facts" in row:
-                game.update(sport=row["sport"], facts=row["facts"], source=row["source"])
+                game.update(facts=row["facts"], source=row["source"])
             else:
                 game["notes"].append(row)
     return games
@@ -90,8 +95,8 @@ def missing(state: dict, games: dict, sport: str) -> dict[str, set]:
     for e in graded(state, sport):
         need[bl.game_key(e)].update(
             [e["selection"]["player"]] if sport == "nba" and e["market"] == "player_prop" else [])
-    return {k: players for k, players in need.items() if not (games.get(k) or {}).get("facts")
-            or players - set(games[k]["facts"].get("players", {}))}
+    return {k: players for k, players in need.items() if not (games.get((sport, k)) or {}).get("facts")
+            or players - set(games[sport, k]["facts"].get("players", {}))}
 
 
 # ---------------------------------------------------------------- NFL facts
@@ -235,11 +240,15 @@ def update(ledger, sport: str, *, state=None, nfl_pbp=()) -> tuple[int, list[str
         import nba_game_logs as ngl
         facts, source = {}, "NBA player game logs"
         for season in sorted({ngl.season_now(date.fromisoformat(k[:10])) for k in need}):
-            try:
-                logs = ngl.load_logs(ngl.DATA_ROOT / season)
-            except SystemExit:              # the season was never downloaded here
-                continue
-            facts.update(nba_facts(need, logs.get(season) or []))
+            start = int(season[:4]) + 1     # the next season's folder keeps this season's logs too
+            for folder in (season, f"{start}-{(start + 1) % 100:02}"):
+                try:
+                    rows = ngl.load_logs(ngl.DATA_ROOT / folder).get(season)
+                except SystemExit:          # never downloaded here
+                    continue
+                if rows:
+                    facts.update(nba_facts(need, rows))
+                    break
     append(ledger, [dict(game=k, sport=sport, at=bl._now(), source=source, facts=facts[k]) for k in sorted(facts)])
     return len(facts), sorted(set(need) - set(facts))
 
@@ -288,7 +297,7 @@ def record(state: dict, games: dict) -> dict[tuple, dict]:
     """{(sport, tag): {"games": set, "over": Counter, "under": Counter, "team": Counter}}; tag "all" is every game."""
     out = defaultdict(lambda: dict(games=set(), over=Counter(), under=Counter(), team=Counter()))
     for e in graded(state):
-        key = bl.game_key(e)
+        key = key_of(e)
         facts = (games.get(key) or {}).get("facts")
         if facts:
             side = e["selection"]["side"] if e["selection"].get("side") in ("over", "under") else "team"
@@ -318,10 +327,10 @@ def render(state: dict, games: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
-def describe_game(key: str, game: dict) -> str:
-    f, (away, home) = game["facts"], key.split(":")[1].split("@")
+def describe_game(sport: str, key: str, f: dict) -> str:
+    away, home = key.split(":")[1].split("@")
     parts = [f"{away} {f['score'][0]}, {home} {f['score'][1]}" + (" (OT)" if f["overtime"] else "")]
-    if game["sport"] == "nfl":
+    if sport == "nfl":
         w = f["weather"]
         parts.append(w["roof"] if w["roof"] in ("dome", "closed") else ", ".join(
             x for x in (w["sky"] or "sky not reported", w["temp_f"] is not None and f"{w['temp_f']} F",
@@ -343,13 +352,13 @@ def show(state, games, *, sport=None, tag=None, before=None) -> str:
     before = before or datetime.now(ZoneInfo("America/New_York")).date().isoformat()
     lines, picks = [], defaultdict(list)
     for e in graded(state, sport):
-        key = bl.game_key(e)
-        if key[:10] < before and (games.get(key) or {}).get("facts"):
+        key = key_of(e)
+        if key[1][:10] < before and (games.get(key) or {}).get("facts"):
             tags = pick_tags(e, games[key]["facts"])
             if tag is None or tag in tags:
                 picks[key].append((e, tags))
-    for key in sorted(picks):
-        lines.append(describe_game(key, games[key]))
+    for key in sorted(picks, key=lambda k: (k[1], k[0])):
+        lines.append(describe_game(*key, games[key]["facts"]))
         for e, tags in picks[key]:
             s, p = e["settlement"], (games[key]["facts"].get("players") or {}).get(e["selection"].get("player"))
             extra = f"; {p['min']:g} min, usually {p['usual_min']:g}" if p and p["usual_min"] is not None else ""
@@ -361,18 +370,22 @@ def show(state, games, *, sport=None, tag=None, before=None) -> str:
 
 def add_notes(ledger, notes: list[dict]) -> int:
     state, games = bl.fold(bl.read_events(ledger)), read(ledger)
-    keys, rows = {bl.game_key(e) for e in state.values() if e["kind"] == "single"}, []
-    seen = {(k, n["note"]) for k, g in games.items() for n in g["notes"]}
+    keys, rows = {key_of(e) for e in state.values() if e["kind"] == "single"}, []
+    seen = {(*k, n["note"]) for k, g in games.items() for n in g["notes"]}
     for n in notes:
-        if n.get("game") not in keys:
+        sports = [s for s, g in keys if g == n.get("game") and n.get("sport") in (None, s)]
+        if not sports:
             raise bl.LedgerError(f"note: no ledger pick on game {n.get('game')!r} (expects DATE:AWAY@HOME)")
+        if len(sports) > 1:
+            raise bl.LedgerError(f"note: both leagues had {n['game']}; add \"sport\"")
         if not str(n.get("note") or "").strip() or not str(n.get("source") or "").startswith("https://"):
             raise bl.LedgerError(f"note on {n['game']} needs text and an https source")
-        if n.get("entry") and (n["entry"] not in state or bl.game_key(state[n["entry"]]) != n["game"]):
+        if n.get("entry") and (n["entry"] not in state or key_of(state[n["entry"]]) != (sports[0], n["game"])):
             raise bl.LedgerError(f"note: entry {n['entry']!r} is not a pick on {n['game']}")
-        if (n["game"], n["note"]) not in seen:
-            seen.add((n["game"], n["note"]))
-            rows.append(dict({k: n[k] for k in ("game", "note", "source", "entry") if n.get(k)}, at=bl._now()))
+        if (sports[0], n["game"], n["note"]) not in seen:
+            seen.add((sports[0], n["game"], n["note"]))
+            rows.append(dict({k: n[k] for k in ("game", "note", "source", "entry") if n.get(k)},
+                             sport=sports[0], at=bl._now()))
     append(ledger, rows)
     return len(rows)
 
