@@ -246,9 +246,8 @@ def update(ledger, sport: str, *, state=None, nfl_pbp=()) -> tuple[int, list[str
                     rows = ngl.load_logs(ngl.DATA_ROOT / folder).get(season)
                 except SystemExit:          # never downloaded here
                     continue
-                if rows:
-                    facts.update(nba_facts(need, rows))
-                    break
+                left = {k: v for k, v in need.items() if k not in facts}
+                facts.update(nba_facts(left, rows or []))
     append(ledger, [dict(game=k, sport=sport, at=bl._now(), source=source, facts=facts[k]) for k in sorted(facts)])
     return len(facts), sorted(set(need) - set(facts))
 

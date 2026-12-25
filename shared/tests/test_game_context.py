@@ -160,3 +160,19 @@ def test_bad_context_file_never_blocks_the_report(tmp_path):
     report = (tmp_path / "REPORT.md").read_text()
     assert "context.jsonl could not be read" in report and "## Accuracy windows" in report
     assert gc.context_path(path).read_text() == "{broken"
+
+
+def test_stale_season_folder_falls_through_to_the_next(tmp_path, monkeypatch):
+    import settle_ledger
+    monkeypatch.syspath_prepend(str(settle_ledger.NBA_ENGINE))
+    import nba_game_logs as ngl
+    path = tmp_path / "l.jsonl"
+    assert run(tmp_path, "add", write_board(tmp_path, [prop(agent="gpt", player="Pat Doe")])) == 0
+    assert run(tmp_path, "settle", "--stat", f"{next(iter(state(tmp_path)))}=9", "--source", "fixture",
+               "--source-at", "2026-01-11T12:00:00Z") == 0
+    old = [row("Pat Doe", "AAA", "2026-01-08", 30), row("Lee Poe", "BBB", "2026-01-08", 30, home=True, opp="AAA")]
+    new = [row("Pat Doe", "AAA", "2026-01-10", 30), row("Lee Poe", "BBB", "2026-01-10", 30, home=True, opp="AAA")]
+    folders = {"2025-26": old, "2026-27": old + new}
+    monkeypatch.setattr(ngl, "load_logs", lambda folder: {"2025-26": folders[folder.name]})
+    assert gc.update(path, "nba") == (1, [])
+    assert gc.read(path)["nba", KEY]["facts"]["players"]["Pat Doe"]["usual_games"] == 1
