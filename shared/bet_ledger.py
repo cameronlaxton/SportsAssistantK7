@@ -1089,7 +1089,9 @@ def update_report(path):
     state = fold(read_events(path))
     from zoneinfo import ZoneInfo
     today = datetime.now(ZoneInfo("America/New_York")).date()
-    report = render_markdown(summarize(state), state) + accuracy_windows(state, today)
+    import game_context
+    report = (render_markdown(summarize(state), state) + game_context.render(state, game_context.read(path))
+              + accuracy_windows(state, today))
     replace_bytes(path.with_name("REPORT.md"), report.encode())
 
 

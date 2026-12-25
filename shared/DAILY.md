@@ -95,6 +95,9 @@ credentials. The installer does not buy credits or configure a paid fallback.
   No model call for empty windows. A missed initial window becomes a final review.
   The worker rechecks the live schedule under lock and rejects changed windows or games
   within five minutes of start. Schedule and source outages can cause missed calls.
+- After grading, the worker saves what each graded game was like to `context.jsonl` beside the ledger
+  (`game_context.py`). It fills in any earlier graded game that lacks a row. A failure is written to
+  grading.log, never blocks grades, and is retried at the next run.
 - A grading run takes a separate OS-backed priority lock while waiting for the shared worker
   lock and while grading. Prediction ticks yield at startup or between batches when grading
   requests priority, without using a retry attempt for unstarted batches. An active model batch

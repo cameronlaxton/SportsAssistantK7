@@ -1,0 +1,138 @@
+"""Fictional games: what each graded pick's game was like."""
+import csv
+
+import pytest
+
+import bet_ledger as bl
+import game_context as gc
+from test_bet_ledger import game_bet, prop, run, state, write_board
+
+KEY = "2026-01-10:AAA@BBB"
+PBP = ("game_date away_team home_team away_score home_score roof weather qtr desc posteam play_type two_point_attempt "
+       "sack rush_attempt complete_pass incomplete_pass interception fixed_drive drive_time_of_possession").split()
+
+
+def pbp(tmp_path, *, weather="Rain Temp: 41° F, Humidity: 90%, Wind: NW 18 mph", roof="outdoors", finished=True):
+    base = dict.fromkeys(PBP, "0") | dict(game_date="2026-01-10", away_team="AAA", home_team="BBB", away_score="10",
+                                          home_score="30", roof=roof, weather=weather, qtr="1", desc="a play")
+    plays = [dict(posteam="AAA", play_type="pass", complete_pass="1", fixed_drive="1", drive_time_of_possession="5:30"),
+             dict(posteam="AAA", play_type="pass", sack="1", fixed_drive="1", drive_time_of_possession="5:30"),
+             dict(posteam="AAA", play_type="pass", two_point_attempt="1", complete_pass="1", fixed_drive="1",
+                  drive_time_of_possession="5:30"),
+             dict(posteam="BBB", play_type="run", rush_attempt="1", fixed_drive="2", drive_time_of_possession="4:00"),
+             dict(posteam="AAA", play_type="", fixed_drive="1", drive_time_of_possession=""),
+             dict(posteam="", desc="END GAME" if finished else "a play", drive_time_of_possession="")]
+    path = tmp_path / "2025.csv"
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(fh, PBP)
+        writer.writeheader()
+        writer.writerows(base | p for p in plays)
+    return path
+
+
+def row(player, team, day, minutes, *, home=False, opp="BBB", game=None, pts=10):
+    return dict(PLAYER_NAME=player, TEAM_ABBREVIATION=team, GAME_ID=game or day, GAME_DATE=day + "T00:00:00",
+                MATCHUP=f"{team} vs. {opp}" if home else f"{team} @ {opp}", MIN=minutes, PTS=pts, FGA=8, FTA=2,
+                OREB=1, TOV=1)
+
+
+def test_nfl_facts_and_tags(tmp_path):
+    facts = gc.nfl_facts({KEY: set()}, [pbp(tmp_path)])[KEY]
+    assert facts["score"] == [10, 30] and not facts["overtime"]
+    assert facts["weather"] == dict(roof="outdoors", sky="Rain", temp_f=41, wind_mph=18)
+    # a sack is not a pass attempt, a two-point try is neither, and a drive's clock counts once, blank rows aside
+    assert facts["teams"]["AAA"] == dict(pass_attempts=1, sacks_taken=1, rushes=0, possession_s=330)
+    assert gc.game_tags("nfl", facts) == {"rain", "wind_15", "blowout"}
+
+
+def test_unfinished_game_waits(tmp_path):
+    assert gc.nfl_facts({KEY: set()}, [pbp(tmp_path, finished=False)]) == {}
+
+
+@pytest.mark.parametrize("weather, roof, expected", [
+    ("Rainy Temp: 61° F, Wind: NW 20 mph", "closed", {"indoors"}),      # outdoor weather under a closed roof
+    ("Cloudy Temp: 28° F, Wind: W 3 mph", "outdoors", {"dry", "cold"}),
+    ("Cloudy, chance of rain Temp: 50° F, Wind: 5 mph", "outdoors", set()),   # neither rain nor known dry
+    ("Temp: 50° F, Humidity: 41%, Wind: mph", "outdoors", set()),       # sky not reported is not dry
+    ("Light Snow Temp: 30° F, Wind: 5 mph", "open", {"snow", "cold"}),
+])
+def test_weather_is_not_guessed(tmp_path, weather, roof, expected):
+    facts = gc.nfl_facts({KEY: set()}, [pbp(tmp_path, weather=weather, roof=roof)])[KEY]
+    assert gc.game_tags("nfl", facts) - {"blowout"} == expected
+
+
+def test_nba_facts(tmp_path):
+    days = [f"2026-01-0{d}" for d in range(4, 10)]
+    rows = [r for d in days for r in (row("Pat Doe", "AAA", d, 30), row("Sam Roe", "CCC", d, 30, home=True, opp="AAA"))]
+    rows += [row("Pat Doe", "AAA", "2026-01-10", 12, pts=99), row("Lee Poe", "BBB", "2026-01-10", 30, home=True, opp="AAA", pts=98)]
+    facts = gc.nba_facts({KEY: {"Pat Doe", "Not Listed"}}, rows)[KEY]
+    assert facts["score"] == [99, 98] and facts["back_to_back"] == ["AAA"]
+    assert facts["players"]["Not Listed"] is None
+    assert facts["players"]["Pat Doe"] == dict(team="AAA", min=12, fga=8, usual_min=30, usual_fga=8, usual_games=6)
+    entry = dict(sport="nba", selection=dict(player="Pat Doe", side="over"))
+    assert {"low_minutes", "back_to_back", "close"} <= gc.pick_tags(entry, facts)
+    assert "back_to_back" not in gc.pick_tags(dict(sport="nba", selection=dict(team="BBB")), facts)
+
+
+def test_overtime_from_rounded_minutes():
+    assert gc._length([dict(MIN=v) for v in [48] * 9 + [50]]) == 48
+    assert gc._length([dict(MIN=53)] * 10) == 53
+    assert gc._minutes("31:30") == 31.5
+
+
+def graded_ledger(tmp_path):
+    board = [dict(game_bet("total", "over", 44.5), agent="gpt"), dict(game_bet("total", "under", 39.5), agent="claude"),
+             dict(game_bet("spread", "team", 3, "BBB"), agent="claude")]
+    assert run(tmp_path, "add", write_board(tmp_path, board)) == 0
+    assert run(tmp_path, "settle", "--score", f"{KEY}=10-30", "--source", "fixture") == 0
+    return tmp_path / "l.jsonl"
+
+
+def test_update_covers_wins_and_losses_once(tmp_path):
+    path = graded_ledger(tmp_path)
+    sport = next(iter(state(tmp_path).values()))["sport"]
+    assert sport == "nfl"
+    assert gc.update(path, "nfl", nfl_pbp=[pbp(tmp_path, finished=False)]) == (0, [KEY])
+    assert not gc.context_path(path).exists()
+    assert gc.update(path, "nfl", nfl_pbp=[pbp(tmp_path)]) == (1, [])
+    first = gc.context_path(path).read_bytes()
+    assert gc.update(path, "nfl", nfl_pbp=[pbp(tmp_path)]) == (0, [])
+    assert gc.context_path(path).read_bytes() == first
+    rows = gc.record(state(tmp_path), gc.read(path))["nfl", "rain"]
+    assert len(rows["games"]) == 1
+    assert (rows["over"], rows["under"], rows["team"]) == ({"loss": 1}, {"loss": 1}, {"win": 1})
+    bl.update_report(path)
+    assert "| NFL | rain | 1 | 0-1 | 0-1 | 1-0 |" in (tmp_path / "REPORT.md").read_text()
+
+
+def test_show_hides_the_current_slate(tmp_path):
+    path = graded_ledger(tmp_path)
+    gc.update(path, "nfl", nfl_pbp=[pbp(tmp_path)])
+    st, games = state(tmp_path), gc.read(path)
+    assert gc.show(st, games, before="2026-01-10") == "No graded games match."
+    assert "Rain, 41 F, wind 18 mph" in gc.show(st, games, tag="rain", before="2026-01-11")
+
+
+def test_notes_need_a_picked_game_and_a_source(tmp_path):
+    path = graded_ledger(tmp_path)
+    good = dict(game=KEY, note="Starter left hurt", source="https://example.com/recap")
+    assert gc.add_notes(path, [good, good]) == 1
+    assert gc.add_notes(path, [good]) == 0
+    assert gc.read(path)[KEY]["facts"] is None          # a note alone does not stop the facts from being saved
+    assert KEY in gc.missing(state(tmp_path), gc.read(path), "nfl")
+    for bad in (dict(good, game="2026-01-10:CCC@DDD"), dict(good, source=""), dict(good, note=" "),
+                dict(good, entry="nope")):
+        with pytest.raises(bl.LedgerError):
+            gc.add_notes(path, [bad])
+
+
+def test_void_and_open_picks_do_not_count(tmp_path):
+    graded_ledger(tmp_path)
+    st = state(tmp_path)
+    assert set(gc.missing(st, {}, "nfl")) == {KEY}
+    for e in st.values():
+        e["voided"] = dict(kind="withdrawn")
+    assert gc.missing(st, {}, "nfl") == {}
+    for e in st.values():
+        e.update(voided=None, settlement=None)
+    assert gc.missing(st, {}, "nfl") == {}

@@ -22,6 +22,7 @@ from urllib.request import urlopen, Request
 from zoneinfo import ZoneInfo
 
 import bet_ledger as bl
+import game_context
 import settle_ledger as settle
 from ledger_io import NO_WINDOW, Busy, exclusive, git, replace_bytes, transaction
 from matchup_evidence import matchup_evidence
@@ -235,6 +236,7 @@ def grade(sport, day):
         args = argparse.Namespace(sport=[sport], dry_run=False)
         if settle.grade(args, through, ledger, finals=finals, captures=folder, complete=complete):
             raise RuntimeError("Settlement failed")
+        save_context(sport, day, folder)
         bl.update_report(ledger)
         remaining = settle.open_singles(bl.fold(bl.read_events(ledger)), sport, through)
     audit("sync", f"{sport} grading synchronized")
@@ -245,6 +247,25 @@ def grade(sport, day):
         for agent in (*bl.AGENTS, None))
     audit("grading", f"{sport} {len(entries)} eligible, {len(entries) - len(remaining)} settled, "
           f"{len(remaining)} still open ({breakdown})")
+
+
+def save_context(sport, day, folder):
+    """Save what the graded games were like. It never blocks grading: a miss is retried next run."""
+    try:
+        state = bl.fold(bl.read_events(ledger))
+        need = game_context.missing(state, game_context.read(ledger), sport)
+        pbp = []
+        if sport == "nfl" and need:
+            years = {season(date.fromisoformat(key[:10])) for key in need}
+            if folder is None or any(not (folder / f"{y}.csv.gz").exists() for y in years):
+                folder = captures(years, day, force=True)
+            pbp = [folder / f"{y}.csv.gz" for y in sorted(years)]
+        added, waiting = game_context.update(ledger, sport, state=state, nfl_pbp=pbp)
+        if need:
+            audit("grading", f"{sport} game context: {added} saved" + (f"; waiting on {', '.join(waiting)}" if waiting else ""))
+    except Exception as err:
+        logging.exception("%s game context failed", sport)
+        audit("grading", f"{sport} game context not saved: {err}")
 
 
 class UsageLimit(RuntimeError):
