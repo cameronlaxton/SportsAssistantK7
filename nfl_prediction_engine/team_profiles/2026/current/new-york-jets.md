@@ -1,50 +1,55 @@
 # New York Jets — Current-Season Profile (2026)
-_Data: data/new-york-jets.md generated 2026-12-16T22:44:43.448786+00:00, stats window 2026 regular season Weeks 1–14, 13 games (4-9). Last-4 window: Weeks 10–14, 4 games (2-2). Last reviewed 2026-12-16._
+_Data: data/new-york-jets.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (5-9). Last-4 window: Weeks 11–15, 4 games (3-1). Last reviewed 2026-12-23._
 
 Baseline: the October release profile `../new-york-jets.md` (Weeks 1–4) stays as history; where it disagrees with this file, this file is newer.
 
 ## Form
-- 2026 regular season Weeks 1–14, 13 games (4-9). Last-4 window: Weeks 10–14, 4 games (2-2). Offense EPA/play +0.001 (19/32), defense EPA/play allowed +0.059 (T-24/32); last 4: -0.004 (21/32) and +0.049 (17/32).
-- Season: straight up 4-9, against the spread 7-5-1, over/under 6-7 (13 games). Last 4: ATS 3-1, O/U 2-2. Past cover counts describe the past; they are not probabilities.
-- An average offense with G.Smith and a defense that gets home (sack rate 7.6% (3/32), 9.8% (4/32) last 4).
+- 2026 regular season Weeks 1–15, 14 games (5-9). Last-4 window: Weeks 11–15, 4 games (3-1). Offense EPA/play +0.007 (17/32), defense EPA/play allowed +0.043 (22/32); last 4: +0.047 (12/32) and -0.058 (6/32).
+- Season: straight up 5-9, against the spread 8-5-1, over/under 7-7 (14 games). Last 4: ATS 4-0, O/U 3-1. Past cover counts describe the past; they are not probabilities.
+- 5-9 but 3-1 over the last 4, all four against the spread. EPA/dropback is +0.204 (7/32) over that span with G.Smith.
 
 ## Offensive identity
-- Passing: EPA/dropback +0.043 (19/32), last 4 +0.010 (22/32); sack rate 7.7% (T-25/32).
-- Running: EPA/designed run -0.059 (18/32), last 4 -0.022 (T-13/32); success rate 45.4% (T-11/32); explosive play rate 8.9% (T-10/32).
-- Style: PROE -3.8 (25/32), last 4 -6.0 (24/32); plays per game 61.6 (T-26/32). Style ranks are hypotheses: game script and quarterback changes move both.
-- Run-leaning (PROE -3.8 (25/32)); B.Allen and B.Hall split last-4 carries (47.7% each way).
+- Passing: EPA/dropback +0.070 (17/32), last 4 +0.204 (7/32); sack rate 7.6% (T-25/32).
+- Running: EPA/designed run -0.078 (22/32), last 4 -0.098 (26/32); success rate 45.6% (T-10/32); explosive play rate 9.0% (9/32).
+- Style: PROE -3.6 (25/32), last 4 -6.3 (23/32); plays per game 62.1 (27/32). Style ranks are hypotheses: game script and quarterback changes move both.
+- Run-leaning (PROE -6.3 (23/32) last 4) without the efficiency (-0.098 (26/32)). B.Allen has 53.1% of last-4 carries and B.Hall 42.3%.
 
 ## Defensive identity
-- Pass defense: EPA/dropback allowed +0.120 (25/32), last 4 +0.012 (13/32); sack rate 7.6% (3/32).
-- Run defense: EPA/designed run allowed -0.026 (22/32), last 4 +0.109 (31/32); success rate allowed 47.5% (28/32); explosive play rate allowed 8.5% (T-18/32); takeaways per game 1.00 (T-21/32).
-- The run defense fell to +0.109 (31/32) over the last 4. Coverage shells are UNVERIFIED: play-by-play does not chart them (the data page's FTN line gives four-man rush and blitz rates where charted).
+- Pass defense: EPA/dropback allowed +0.106 (25/32), last 4 -0.031 (6/32); sack rate 7.3% (T-6/32).
+- Run defense: EPA/designed run allowed -0.049 (15/32), last 4 -0.114 (5/32); success rate allowed 47.2% (27/32); explosive play rate allowed 8.4% (T-15/32); takeaways per game 1.14 (T-17/32).
+- Much better lately (-0.058 (6/32) last 4 vs +0.043 (22/32) season), including against the run (-0.114 (5/32)), where last week's review had them near the bottom. Weeks 11-15 opponents were mostly weak offenses. Ranks are not opponent-adjusted. Coverage shells are UNVERIFIED: play-by-play does not chart them. FTN charting via nflverse: four-man rush 62.6%, any blitzer 33.6% of charted dropbacks.
 
 ## Usage and quarterback
-- Quarterbacks (season dropbacks, EPA/dropback; last-4 dropbacks from the per-game results table): G.Smith 444, +0.058, last 4 116; C.Klubnik 26, -0.201, last 4 26.
-- G.Wilson: target share 25.3% season (95 targets), 27.1% last 4; air-yard share 35.3%.
-- A.Mitchell: target share 14.6% season (55 targets), 17.8% last 4; air-yard share 32.3%.
-- K.Sadiq: target share 10.6% season (40 targets), 7.6% last 4; air-yard share 6.4%.
-- M.Taylor: target share 10.4% season (39 targets), 11.9% last 4; air-yard share 10.2%.
-- B.Allen: carry share 53.6% season (173 carries), 47.7% last 4; EPA/carry -0.013.
-- B.Hall: carry share 36.8% season (119 carries), 47.7% last 4; EPA/carry -0.077.
-- A last-4 share of 0.0% means no target or carry in those games: check availability rather than reading it as a role.
+- Quarterbacks (season dropbacks, EPA/dropback; last-4 dropbacks from the per-game results table): G.Smith 472, +0.075, last 4 120; C.Klubnik 28, -0.007, last 4 2.
+- G.Wilson: target share 25.7% season (103 targets), 25.2% last 4; air-yard share 35.1%.
+- A.Mitchell: target share 14.2% season (57 targets), 14.6% last 4; air-yard share 31.8%.
+- K.Sadiq: target share 11.0% season (44 targets), 10.7% last 4; air-yard share 7.2%.
+- M.Taylor: target share 10.5% season (42 targets), 12.6% last 4; air-yard share 10.5%.
+- B.Allen: carry share 54.4% season (197 carries), 53.1% last 4; EPA/carry -0.029.
+- B.Hall: carry share 36.5% season (132 carries), 42.3% last 4; EPA/carry -0.086.
 
 ## Exploitable weaknesses
-- Defense EPA/designed run: -0.026 (22/32) season, +0.109 (31/32) last 4. Falsifier: 16/32 or better over the next two games on a normal sample (20+ dropbacks or 15+ designed runs a game).
-- Defense Success rate: 47.5% (28/32) season, 43.5% (12/32) last 4. Falsifier: 16/32 or better over the next two games on a normal sample (20+ dropbacks or 15+ designed runs a game).
-- Offense Sack rate (per dropback): 7.7% (T-25/32) season, 5.6% (13/32) last 4. Falsifier: 16/32 or better over the next two games on a normal sample (20+ dropbacks or 15+ designed runs a game).
-- Run defense over the last 4 (see above).
+- Offense EPA/designed run: -0.078 (22/32) season, -0.098 (26/32) last 4. Falsifier: 16/32 or better over the next two games on a normal sample (20+ dropbacks or 15+ designed runs a game).
+- Offense Sack rate: 7.6% (T-25/32) season, 4.9% (12/32) last 4. Falsifier: 16/32 or better over the next two games on a normal sample (20+ dropbacks or 15+ designed runs a game).
+- Defense Success rate allowed: 47.2% (27/32) season, 42.7% (12/32) last 4. Falsifier: 16/32 or better over the next two games on a normal sample (20+ dropbacks or 15+ designed runs a game).
 
 ## Prop-relevant notes
-- G.Wilson holds 27.1% of last-4 targets and 35.3% of air yards; A.Mitchell is No. 2 (17.8%).
+- G.Wilson leads last-4 targets (25.2%); A.Mitchell (14.6%) and B.Hall (13.6%) follow. Allen's share edged ahead of Hall's, but it is still a split.
 - Judge any prop against the line with shared/prop_research.py; nothing here is a pick.
 
 ## Availability
+- No fantasy-relevant injuries came out of Week 15. (Yahoo Sports / Rotoworld, 2026-12-22)
+- Week 15 official game statuses (final, from the NFL injury report): Tyler Baron (DE, knee) out; Anez Cooper (G, shoulder) out.
+- The Week 16 practice report for this team was not posted when read on 2026-12-23; Week 16 availability is UNVERIFIED.
+- On a reserve list (mostly injured reserve) in the nflverse roster file updated 2026-12-23: Arian Smith (WR), Dominic Richardson (RB), Chip Trayanum (RB), Connor Hulstein (TE).
 - Check the official NFL injury report for practice designations before using any usage share above: https://www.nfl.com/injuries/
 
 ## Next game
-- Week 15: at ARI, Sunday 2026-12-20 16:05 ET; State Farm Stadium (roof UNVERIFIED). Schedule line: favored by 4.5, total 43.5. Rest 7 days vs. 14 days. Lines are the schedule file's snapshot at capture time, not a live price.
+- Week 16: vs. NE, Sunday 2026-12-27 13:00 ET; MetLife Stadium (outdoors). Schedule line: favored by 1.5, total 40.5. Rest 7 days vs. 6 days; division game. Lines are the schedule file's snapshot at capture time, not a live price.
 
 ## Sources
-- `../data/new-york-jets.md` (nfl_team_data.py, generated 2026-12-16T22:44:43.448786+00:00) from nflverse play-by-play, schedule and FTN charting; capture URLs, times and sha256 in `../sources/nflverse-source-manifest.json`: all metrics, ranks, usage shares and results.
+- `../data/new-york-jets.md` (nfl_team_data.py, generated 2026-12-23T14:50:27.931159+00:00) from nflverse play-by-play, schedule and FTN charting; capture URLs, times and sha256 in `../sources/nflverse-source-manifest.json`: all metrics, ranks, usage shares and results.
+- Yahoo Sports / Rotoworld, NFL Week 16 injury report, 2026-12-22: https://sports.yahoo.com/fantasy/articles/nfl-week-16-injury-report-222502637.html
+- NFL official injury report, Week 15, read 2026-12-23: https://www.nfl.com/injuries/league/2026/REG15
+- nflverse 2026 roster file, file updated 2026-12-23: https://github.com/nflverse/nflverse-data/releases/download/rosters/roster_2026.csv
 - October baseline: `../new-york-jets.md` and its source list.

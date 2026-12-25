@@ -25,6 +25,38 @@
 - `bet_ledger.py void` takes `--kind withdrawn|failed_condition` and `--source`. It refuses to void a graded
   pick as withdrawn when no withdrawal is on record. The recap lists each void with its reason.
 
+## 2026-12-23 — NFL weekly refresh through Week 15
+
+- `update_nfl_data.py --season 2026` saved play-by-play, schedule and FTN charting captures dated
+  2026-12-23 and rebuilt the 32 team data pages and INDEX.md. Latest complete week: 15 (16 of 16 games
+  in play-by-play). A first attempt lost the schedule download to a connection reset; the rerun succeeded.
+- All 32 `team_profiles/2026/current/` profiles gained a game and were revised: numbers and ranks from the
+  new pages, weaknesses with falsifiers, next game, and availability from the NFL injury report, the
+  nflverse roster file and dated news. Metric falsifiers need two games; only one has been played since the
+  last review, so none could trigger. Week 16 practice reports were posted for 12 teams; for the other 20,
+  Week 16 availability is UNVERIFIED.
+- Main reason for each revision:
+  - ARI: C.Beck starts Week 16 (Slovis abdominal). ATL: D.Jones becomes the starter; London and Bi.Robinson hurt.
+  - BAL: Bateman on the exempt list, Flowers' share up. BUF: pass defense slipped, passing offense recovered.
+  - CAR: first in offense EPA/play over the last 4, run defense last. CHI: Monangai leads the backfield, defense eased.
+  - CIN: pass defense now a weakness; C.Brown ankle. CLE: R.Sanders and Sampson carry with Judkins out.
+  - DAL: success rate allowed last over the last 4. DEN: Bryant leads recent targets; McGlinchey ankle.
+  - DET: St. Brown ribs; run defense softened. GB: Kraft likely done, Jacobs back in the lead role.
+  - HOU: offense collapsed over the last 4; Montgomery on injured reserve. IND: Allen and Downs no longer Colts.
+  - JAX: Ewers started Week 15, Lawrence expected back; new left tackle. KC: K.Walker retook the backfield.
+  - LV: Bowers' target share recovering. LAC: interim play-caller Shane Day; Hampton's share up.
+  - LA: Corum took over the backfield; Adams back at practice. MIA: Willis replaced McCord.
+  - MIN: pass defense back to first. NE: DeVito 3-1 as starter, defense carrying the team.
+  - NO: Rattler in place of Shough. NYG: run game up, pass defense last over the last 4.
+  - NYJ: run defense recovered. PHI: McKee replaces Milton. PIT: Howard replaces Rudolph; Rodgers was released.
+  - SF: pass rush up; Evans' Achilles. SEA: Charbonnet concussion. TB: Tucker leads with Irving out.
+  - TEN: pass defense off the bottom; Tate ankle. WAS: defense improved; Diggs and Burks not practicing.
+- `nfl_team_data.py` and `nfl_game_logs.py` now count rest days from game dates. The nflverse schedule file
+  keeps the original rest values when a game is moved: it listed CIN, IND, MIN and WAS with 7 days' rest for
+  Week 16 instead of 6. Those four data pages were rebuilt from the same captures on 2026-12-24.
+- Review fixes in the CAR, IND, PHI, TB and WAS profiles: team and window labels on passing and defense figures,
+  Hurts' season-ending status restored, and Week 13 quarterback workload separated from the listed start.
+
 ## 2026-12-23 — NBA daily data refresh
 
 - `update_nba_data.py --season 2026-27` fetched 2026-12-23T09:03:39-05:00; all 30 team data files,

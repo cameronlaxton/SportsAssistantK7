@@ -141,3 +141,10 @@ def test_turnover_counted_once_and_spike_counts_as_attempt(tmp_path):
     assert qb["att"] == 5 and qb["dropbacks"] == 5  # 4 non-sack attempts + spike; 4 dropbacks + interception play
     page = td.render_team("SF", data)
     assert "SF.QB 3" in page and "First game without a final score" in page
+
+
+def test_next_game_rest_uses_dates_not_the_schedule_files_stale_value(tmp_path):
+    games = tmp_path / "games.csv"
+    games.write_text(GAMES.replace("2031-09-21,Sunday", "2031-09-20,Saturday"))  # moved; file still says 7
+    nxt = td.next_games(td.load_games(games, 2031))
+    assert nxt["SF"]["rest"] == nxt["SF"]["opp_rest"] == 6

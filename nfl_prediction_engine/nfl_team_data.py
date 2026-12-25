@@ -52,6 +52,8 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+from nfl_game_logs import set_rest_from_dates
+
 ENGINE_ROOT = Path(__file__).resolve().parent
 PROFILES_ROOT = ENGINE_ROOT / "team_profiles"
 LAST_N = 4
@@ -117,6 +119,7 @@ def load_games(path: Path, season: int) -> list[dict]:
         if str(row.get("season")) != str(season) or row.get("game_type") != "REG":
             continue
         out.append(row)
+    set_rest_from_dates(out)
     return sorted(out, key=lambda r: (r["gameday"], r.get("gametime") or "", r["game_id"]))
 
 
