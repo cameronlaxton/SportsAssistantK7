@@ -162,6 +162,8 @@ def _pick_block(e, state) -> list[str]:
         out.append("- Conditions: " + "; ".join(conditions))
     for r in e.get("reviews") or []:
         out.append(f"- Review {r['at'][11:16]} UTC: {r['action']}: {r.get('reason', '')}")
+    if back := e.get("reinstated"):
+        out.append(f"- Reinstated {back['at'][11:16]} UTC: {back['reason']}")
     if e.get("voided"):
         out.append(f"- Voided: {e['voided'].get('reason', '')}")
     return out
@@ -572,7 +574,8 @@ def _bet_row(e, state, history) -> dict:
                         if isinstance(x, dict)],
                data_note=e.get("data_note"),
                reviews=[dict(at=x.get("at"), action=x.get("action"), reason=x.get("reason"))
-                        for x in e.get("reviews") or []])
+                        for x in [*(e.get("reviews") or []),
+                                  *([dict(e["reinstated"], action="reinstated")] if e.get("reinstated") else [])]])
     if e["kind"] == "parlay":
         legs = [state[i] for i in e["legs"] if i in state]
         games = {f"{x['game']['away']} at {x['game']['home']}" for x in legs}

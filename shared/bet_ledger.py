@@ -237,6 +237,8 @@ def validate_single(entry: dict) -> dict:
         if not e.get("conditions"):
             raise LedgerError("requires restates a condition for the grader; put the wording in conditions too")
         e["requires"] = validate_requires(e["requires"])
+    if not isinstance(e.get("from_user", False), bool):
+        raise LedgerError("from_user must be true or false")
     if e.get("stance") not in STANCES:
         raise LedgerError(f"stance must be one of {STANCES}")
     for k in ("reason", "counterargument", "falsifier"):
@@ -982,13 +984,42 @@ def cmd_void(args) -> int:
             raise LedgerError("only an entry logged with conditions can fail one")
         if not args.source:
             raise LedgerError("a failed condition needs --source (what shows that it failed)")
-    elif e.get("settlement") and not any(r["action"] == "withdraw" for r in e.get("reviews") or []):
+    elif e.get("settlement") and (e.get("from_user")
+                                  or not any(r["action"] == "withdraw" for r in e.get("reviews") or [])):
         # Without this a graded loss could be voided as "withdrawn" after the fact.
         raise LedgerError(f"{args.entry} is already graded and its agent never withdrew it")
     events = [void_entry(state, args.entry, args.kind, args.reason, args.source)]
     append_events(path, events + refresh_parlays(state))
     was = (e.get("settlement") or {}).get("result")
     print(f"voided {args.entry}" + (f" (was {was})" if was else ""))
+    return 0
+
+
+def cmd_reinstate(args) -> int:
+    """Put bets the user supplied back in the record after an agent's review withdrew them. Written as
+    annotate events, so every reader of the ledger folds them; the review and the void stay in the history."""
+    path = ledger_path(args.ledger)
+    state = fold(read_events(path))
+    events = []
+    for eid in dict.fromkeys(args.entry):
+        e = state.get(eid)
+        if not e:
+            raise LedgerError(f"no entry {eid}")
+        void = e.get("voided")
+        if not void or void.get("kind") != "withdrawn":
+            raise LedgerError(f"{eid} was not withdrawn, so there is nothing to reinstate")
+        at = _now()
+        note = dict(voided=None, from_user=True, reinstated=dict(at=at, reason=args.reason, was=void))
+        e.update(note)
+        events.append(dict(event="annotate", id=eid, at=at, annotation=note))
+    reopened = []
+    for pid, p in state.items():      # a leg that is open again leaves its parlay undecided
+        if p["kind"] == "parlay" and p.get("settlement") and grade_parlay(p, state) is None:
+            p["settlement"] = None
+            reopened.append(dict(event="annotate", id=pid, at=_now(), annotation=dict(settlement=None)))
+    append_events(path, events + reopened + refresh_parlays(state))
+    for ev in events:
+        print(f"reinstated {ev['id']}: {describe(state[ev['id']], state)}")
     return 0
 
 
@@ -1078,10 +1109,12 @@ def accuracy_windows(state, today):
         for stat, row in sorted(projection_errors(subset).items()):
             lines.append(f"| {stat} | {row['n']} | {row['mean_abs_error']} |")
         lines.append("")
-    lines += ["## Reviews (a revised call is graded as first logged; a withdrawn call is void)", ""]
+    lines += ["## Reviews (a revised call is graded as first logged; a withdrawn call is void unless reinstated)", ""]
     for eid, entry in state.items():
         for review in entry.get("reviews", []):
             lines.append(f"- {eid} {review['at']} {review['action']}")
+        if back := entry.get("reinstated"):
+            lines.append(f"- {eid} {back['at']} reinstated")
     return "\n".join(lines)
 
 
@@ -1135,6 +1168,9 @@ def main(argv=None, *, locked=False, eligible=None) -> int:
     v.add_argument("--reason", required=True)
     v.add_argument("--kind", default="withdrawn", choices=VOID_KINDS)
     v.add_argument("--source", help="What shows the condition failed; required with --kind failed_condition")
+    re_ = sub.add_parser("reinstate", help="Grade bets the user supplied that an agent's review withdrew")
+    re_.add_argument("--entry", required=True, action="append", metavar="ID", help="Repeatable")
+    re_.add_argument("--reason", required=True, help="Why, e.g. who asked and when")
     an = sub.add_parser("annotate", help="Add structured factors / projection to an entry before its result")
     an.add_argument("--entry", required=True)
     an.add_argument("--file", required=True, help='JSON with "factors" and/or "projection"')
@@ -1151,7 +1187,7 @@ def main(argv=None, *, locked=False, eligible=None) -> int:
     try:
         path = ledger_path(args.ledger).resolve()
         args.ledger = str(path)
-        command = dict(add=cmd_add, close=cmd_close, settle=cmd_settle, void=cmd_void,
+        command = dict(add=cmd_add, close=cmd_close, settle=cmd_settle, void=cmd_void, reinstate=cmd_reinstate,
                        annotate=cmd_annotate, attribute=cmd_attribute, report=cmd_report, list=cmd_list, run=cmd_run)[args.cmd]
         if args.cmd == "report" and args.markdown:
             target = Path(args.markdown).resolve()

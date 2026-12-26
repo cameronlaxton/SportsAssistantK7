@@ -258,6 +258,11 @@ python shared/bet_ledger.py report --markdown ledger_report.md
   cannot answer leaves the pick open until someone checks who played, then voids it or settles it
   with `--requires-met ID`. Judge a condition on what was
   known before tip, so low minutes in the game itself never void a pick.
+- **Bets the user supplies** (pasted from elsewhere, to track under an agent's name) get
+  `"from_user": true` on each single. The scheduled review then leaves them alone and they are
+  graded as given. If a review already withdrew one, and only when the user asks, put it back with
+  `bet_ledger.py reinstate --entry ID [--entry ID ...] --reason "..."`. An agent's own withdrawn
+  pick stays void. A failed `requires` still voids a supplied bet.
 - A prop on a game the player missed is void, never a zero. An entry without a result stays open.
 - Closing-line value (line points and, at an unchanged line, the devigged closing probability
   against the price taken) is computed only inside the grading report. It never appears with a

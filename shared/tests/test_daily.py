@@ -68,6 +68,28 @@ def test_review_without_double_count(monkeypatch, tmp_path, agent):
     assert all(r["agent"] == agent and r["source"] == "K7-predictions" for r in runs)
 
 
+def test_review_leaves_supplied_bets_alone(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    facts = dict(odds=None, projection=dict(value=23, method="fixture"), sources=["fixture"], agent="gpt")
+    path = tmp_path / "board.json"
+    path.write_text(json.dumps([prop(player="Pasted", from_user=True, **facts), prop(player="Own", **facts)]))
+    assert bl.main(["--ledger", str(d.ledger), "add", str(path)]) == 0
+    pasted, own = state(tmp_path)
+    monkeypatch.setattr(d, "now", lambda: GAME["start"]-timedelta(minutes=40))
+    final = lambda entries, *reviews: d.publish(dict(entries=entries, reviews=list(reviews)),  # noqa: E731
+                                                {KEY: GAME}, "nba", "final", AT.date(), "gpt")
+    keep, drop = dict(action="confirm", id=own, reason="fine"), dict(action="withdraw", id=pasted, reason="weak")
+    with pytest.raises(ValueError, match="Invalid review target"):
+        final([], keep, drop)
+    facts.pop("agent")
+    with pytest.raises(ValueError, match="existing market"):
+        final([prop(player="Pasted", line=21.5, **facts)], keep)
+    final([], keep)                                     # complete without a review of the pasted bet
+    after = state(tmp_path)
+    assert after[pasted]["voided"] is None and not after[pasted].get("reviews")
+    assert after[own]["reviews"][0]["action"] == "confirm"
+
+
 @pytest.mark.parametrize("agent", bl.AGENTS)
 def test_failed_run_is_recorded(monkeypatch, tmp_path, agent):
     fake(monkeypatch, tmp_path)
