@@ -1,7 +1,7 @@
 # File freshness manifest
 
-Generated at: 2026-12-26T15:28:22.655341+00:00
-Inventory ID: `285f0e74b26cef4ba498fb563e609ab0e4c534fe855a8ee23dc7cf702a2caedd`
+Generated at: 2026-12-26T15:31:27.702889+00:00
+Inventory ID: `ceb694a9040f8f255724ce859180e5f6eeaa96af2963f00037c6af289be50b7e`
 
 Scope: Active KB, engine guides and code, season profiles/JSON, NBA data/schedule/changes/state and source manifests/verification notes. Excludes archives, raw captures/logs, temporary files, tests and generated inventories themselves.
 
@@ -12,10 +12,10 @@ Hashes and full metadata are in MANIFEST.json. Recheck the files actually used b
 
 | File | Modified (America/Indianapolis) | Season | Content as-of/review | Statistical window | Flags |
 |---|---|---|---|---|---|
-| AGENTS.md | 2026-12-25T16:41:32.699706-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
-| CHANGELOG.md | 2026-12-26T10:28:22.156460-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
+| AGENTS.md | 2026-12-26T10:31:20.668658-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
+| CHANGELOG.md | 2026-12-26T10:31:23.799750-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | CLAUDE.md | 2026-12-25T16:41:32.699706-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
-| PROJECT-SETUP.md | 2026-12-25T16:41:32.699706-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
+| PROJECT-SETUP.md | 2026-12-26T10:31:20.672658-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | README.md | 2026-12-25T16:41:32.699706-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | _core_kb/00-README-INDEX.md | 2026-12-25T16:41:32.710877-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — reusable guidance; verify dated examples separately | — |
 | _core_kb/01-edge-and-market-framework.md | 2026-12-25T16:41:32.712265-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — reusable guidance; verify dated examples separately | — |
@@ -275,7 +275,7 @@ Hashes and full metadata are in MANIFEST.json. Recheck the files actually used b
 | shared/DASHBOARD.md | 2026-12-25T16:41:33.172023-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | shared/PROP-LAB.md | 2026-12-25T16:41:33.172023-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | shared/PROP-RESEARCH.md | 2026-12-26T10:28:04.045634-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
-| shared/bet_ledger.py | 2026-12-26T10:28:04.043889-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
+| shared/bet_ledger.py | 2026-12-26T10:31:07.172657-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/daily.py | 2026-12-26T10:28:04.044271-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/game_context.py | 2026-12-25T16:59:07.934269-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/ledger_brief.py | 2026-12-26T10:28:04.044927-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
