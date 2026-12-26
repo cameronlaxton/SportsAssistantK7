@@ -131,6 +131,20 @@ def test_appearance_under_30_seconds_still_counts_as_playing(data_root):
     assert verdict(earlier.format("20", "False") + extra.format("", "True")) == "met"
 
 
+def test_a_brief_appearance_is_not_voided_as_a_dnp(data_root):
+    row = "{},2,{},3,Cameo Cy,1,IND,BOS,home,True,110,{},4,0,0,{}" + "," * 13 + "\n"
+    earlier = row.format("6", "2026-12-15", "20", "False")
+    call = [dict(slate_date="2026-12-16", market="player_prop", selection=dict(player="Cameo Cy"))]
+
+    def gaps(today):
+        csv_ = box_csv() + (earlier + today).encode()
+        logs, _, _, notes = sl.nba_inputs(call, fetcher=lambda url: csv_)
+        return logs["players"]["Cameo Cy"]["gaps"], any("under 30 seconds" in n for n in notes)
+    assert gaps(row.format("7", "2026-12-16", "0", "False")) == ([], True)      # seconds on the floor: left open
+    absent, noted = gaps(row.format("7", "2026-12-16", "", "True"))
+    assert [g["date"] for g in absent] == ["2026-12-16"] and not noted          # a real DNP still voids
+
+
 def test_brief_appearances_survive_the_files_on_disk(data_root):
     import fetch_espn_game_logs as espn
     cameo = b"7,2,2026-12-16,3,Cameo Cy,1,IND,BOS,home,True,110,0,0,0,0,False" + b"," * 13 + b"\n"

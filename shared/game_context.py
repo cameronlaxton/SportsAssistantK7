@@ -206,6 +206,8 @@ def nba_facts(need: dict, rows: list[dict]) -> dict[str, dict]:
             continue
         (home,), (away,) = home, away
         key = f"{day}:{away}@{home}"
+        if any(r.get(k) is None for r in box for k in ("MIN", "PTS", "FGA", "FTA", "OREB", "TOV")):
+            continue        # ESPN can leave a counter blank: this game waits, the others are saved
         pace[key] = _possessions(box)
         if key not in need or not _adds_up(box, away, home):
             continue

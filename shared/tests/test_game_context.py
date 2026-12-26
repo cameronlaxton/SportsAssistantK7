@@ -195,6 +195,9 @@ def test_a_box_score_that_does_not_add_up_uses_espn(tmp_path, monkeypatch):
     down = lambda *a: (_ for _ in ()).throw(OSError("fixture outage"))  # noqa: E731
     monkeypatch.setattr(espn, "fetch_logs", down)
     assert gc.update(path, "nba") == (0, [KEY])                          # 7 apart, plus/minus says 2: wait
+    blank = [dict(r, TEAM_SCORE=s, FGA=None) for r, s in zip(box(20), (96, 98))]
+    monkeypatch.setattr(espn, "fetch_logs", lambda season, fetcher: (blank, [], {}))
+    assert gc.update(path, "nba") == (0, [KEY])                          # a blank counter waits, without an error
     monkeypatch.setattr(espn, "fetch_logs", lambda season, fetcher: ([
         dict(r, TEAM_SCORE=s) for r, s in zip(box(20), (96, 98))], [], {}))
     assert gc.update(path, "nba") == (1, [])

@@ -205,6 +205,16 @@ def nba_inputs(entries: list[dict], fetcher=None, *, espn_only=False):
         known.add(person(r["PLAYER_NAME"]))
         if key := key_of.get(str(r["GAME_ID"])):
             played[key].add(person(r["PLAYER_NAME"]))
+    for p in built.values():      # he played, if only for seconds: no line to grade, but not a DNP to void
+        who, kept = person(p.get("name") or ""), []
+        for gap in p.get("gaps", []):
+            game = next((k for k, names in played.items() if who in names and k[:10] == gap.get("date")
+                         and gap.get("team") in k[11:].split("@")), None)
+            if game:
+                notes.append(f"{p['name']} played under 30 seconds in {game}; left open")
+            else:
+                kept.append(gap)
+        p["gaps"] = kept
     return dict(generated_at=datetime.now(timezone.utc).isoformat(), players=built,
                 appearances=dict(games=played, known=known)), scores, source, notes
 
