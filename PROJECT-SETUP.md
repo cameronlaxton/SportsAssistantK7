@@ -15,7 +15,7 @@ instructions and the kickoff message).
   Project settings > General. Project memory is a set of Claude-written files that every new
   thread reads at start. Changes reach new threads, not running ones. ([docs](https://code.claude.com/docs/en/claude-projects), [enjoy.dev](https://enjoy.dev/blog/claude-code-projects/))
 - **Repositories.** A repo must be on github.com, with your push access and the Claude GitHub App
-  installed on it. Threads work on their own branches and open PRs; you merge.
+  installed on it. Threads work on their own branches, open PRs and merge them under the conditions in AGENTS.md.
 - **Scheduled tasks (routines).** You can ask for them in the project chat. Cron schedules are
   in UTC and can't run more often than hourly. They run as full cloud sessions under your
   account and commit to `claude/` branches.
@@ -78,7 +78,7 @@ Data and tools
 - A tool built for one sport needs a counterpart for the other, or it goes in shared/.
 
 Git and the public repo
-- Work in the agent-specific development worktree on a claude/ or codex/ branch and open a PR. Never push to main and never merge; I merge.
+- Work in the agent-specific development worktree on a claude/ or codex/ branch and open a PR. Never push to main directly. Claude merges its own PRs under the conditions in AGENTS.md; GPT never merges.
 - The repo is public. Never commit copies of third-party web pages, screenshots, PDFs or paywalled data. .gitignore covers html/png/jpg/web-*.txt under team_profiles/*/sources/; check any new capture type. Commit extracted facts with source URL, date and hash. Never commit secrets.
 - Never commit slate analyses or picks to the public repo. Log every call in the same turn via shared/bet_ledger.py add to the shared private ledger (BET_LEDGER); managed writes commit and push automatically. Give the picks and logged entry IDs in the thread.
 - Keep attribution and effective dates. Never hand-edit generated files (nba team_profiles/<season>/data/*.md, MANIFEST.md/json).
@@ -110,7 +110,7 @@ Please:
 4. After both refreshes have run cleanly once, suggest scheduled tasks:
    - an NBA daily data refresh at 10:00 UTC (after the night's games);
    - an NFL weekly refresh on Tuesday at 14:00 UTC (after Monday night).
-   Each should open a PR for me to review and skip profile rewrites when nothing material changed.
+   Each should open a PR, merge it under the conditions in AGENTS.md, and skip profile rewrites when nothing material changed.
 5. After setup I'll ask for analysis in plain language, like "analyze tonight's Pacers game", "best 5 NBA props today" or "is Kittle over 4.5 receptions at -120 worth it this week?". Answer those in a thread using the tools. Never commit picks to the public repo; log every call in the same turn to the shared private ledger (BET_LEDGER) via shared/bet_ledger.py add, without waiting for me to ask, and list the logged entry IDs beside each pick in the thread.
 
 Keep it to one or two threads at a time while we set this up, and check with me before starting each one.
