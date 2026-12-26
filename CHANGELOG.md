@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-26 — NBA play-type shares: missing is not zero
+
+- In the Dec 26 fetch, 11 play-type rows each for Boston and Miami had a 0 share next to real possession counts.
+  `update_nba_data.py` now shows such a share as n/a and orders play types by possessions.
+
 ## 2026-12-25 — Save what each graded game was like
 
 - New `shared/game_context.py` saves the actual conditions of every game with a graded pick, won or lost, to

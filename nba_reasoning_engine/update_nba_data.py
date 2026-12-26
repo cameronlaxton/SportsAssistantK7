@@ -484,6 +484,12 @@ def rest_days(schedule: list[Record]) -> dict[str, Record]:
     return out
 
 
+def play_share(row: Record) -> float | None:
+    """Share of possessions. Synergy sometimes sends 0 for a play type the team did run: that is missing, not zero."""
+    share = row.get("POSS_PCT")
+    return None if not share and row.get("POSS") else share
+
+
 def build_league(raw: dict[str, Any], teams: list[Record], today: date) -> Record:
     """Everything the writers need, keyed by team abbreviation."""
     meta = raw["meta"]
@@ -550,10 +556,10 @@ def build_league(raw: dict[str, Any], teams: list[Record], today: date) -> Recor
                                                      "l": base_row.get("L")},
             "metrics": metrics,
             "playtypes": {g: sorted(({"play_type": r.get("PLAY_TYPE"), "gp": r.get("GP"), "poss": r.get("POSS"),
-                                      "freq": r.get("POSS_PCT"), "ppp": r.get("PPP"),
+                                      "freq": play_share(r), "ppp": r.get("PPP"),
                                       "percentile": r.get("PERCENTILE")}
                                      for r in raw.get(f"playtypes_{g}", []) if r.get("TEAM_ID") == tid),
-                                    key=lambda e: -(e["freq"] or 0))
+                                    key=lambda e: (-(e["poss"] or 0), -(e["freq"] or 0)))
                           for g in ("offensive", "defensive")},
             "players": players, "departed": departed,
             "upcoming": [{**g, "rest": rest.get(f"{g['game_id']}:{abbr}")} for g in upcoming],
