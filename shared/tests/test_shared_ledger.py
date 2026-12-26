@@ -108,6 +108,10 @@ def test_managed_git_and_retry(tmp_path, monkeypatch):
     assert not git(tmp_path, "status", "--porcelain", "--", "runs.jsonl")
     assert [r["agent"] for r in bl.read_runs(path)] == ["gpt"]
     assert len(bl.read_events(path)) == 1
+    with ledger_io.transaction(path):
+        (tmp_path / "context.jsonl").write_text("{}\n")
+    assert git(tmp_path, "ls-files", "context.jsonl") == "context.jsonl"    # game context committed and pushed
+    assert remote[0] == git(tmp_path, "rev-parse", "HEAD")
     assert "agent / gpt" in (tmp_path / "REPORT.md").read_text()
     with ledger_io.exclusive(tmp_path / ".git" / "ledger.lock"):
         with pytest.raises(ledger_io.SyncError):
