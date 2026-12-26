@@ -463,6 +463,22 @@ def test_reinstate_puts_a_supplied_bet_back_in_the_record(tmp_path):
     assert "reinstated" in bl.accuracy_windows(state(tmp_path), bl.date(2026, 1, 11))
 
 
+def test_reinstating_an_open_leg_reopens_its_parlay(tmp_path):
+    run(tmp_path, "add", write_board(tmp_path, [prop(player="Back"), prop(player="Won")]))
+    back, won = state(tmp_path)
+    parlay = dict(kind="parlay", legs=[back, won], stance="lean", reason="r", counterargument="c",
+                  correlation_note="fictional same game")
+    assert run(tmp_path, "add", write_board(tmp_path, [parlay])) == 0
+    pid = list(state(tmp_path))[-1]
+    run(tmp_path, "void", "--entry", back, "--reason", "review")
+    run(tmp_path, "settle", "--stat", f"{won}=30", "--source", "box")
+    assert state(tmp_path)[pid]["settlement"]["result"] == "win"
+    assert run(tmp_path, "reinstate", "--entry", back, "--reason", "fictional request") == 0
+    assert state(tmp_path)[pid]["settlement"] is None
+    run(tmp_path, "settle", "--stat", f"{back}=1", "--source", "box")
+    assert state(tmp_path)[pid]["settlement"]["result"] == "loss"
+
+
 def test_a_graded_supplied_bet_cannot_be_withdrawn(tmp_path):
     run(tmp_path, "add", write_board(tmp_path, [prop(from_user=True)]))
     eid, = state(tmp_path)

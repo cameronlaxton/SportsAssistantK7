@@ -1012,7 +1012,12 @@ def cmd_reinstate(args) -> int:
         note = dict(voided=None, from_user=True, reinstated=dict(at=at, reason=args.reason, was=void))
         e.update(note)
         events.append(dict(event="annotate", id=eid, at=at, annotation=note))
-    append_events(path, events + refresh_parlays(state))
+    reopened = []
+    for pid, p in state.items():      # a leg that is open again leaves its parlay undecided
+        if p["kind"] == "parlay" and p.get("settlement") and grade_parlay(p, state) is None:
+            p["settlement"] = None
+            reopened.append(dict(event="annotate", id=pid, at=_now(), annotation=dict(settlement=None)))
+    append_events(path, events + reopened + refresh_parlays(state))
     for ev in events:
         print(f"reinstated {ev['id']}: {describe(state[ev['id']], state)}")
     return 0
