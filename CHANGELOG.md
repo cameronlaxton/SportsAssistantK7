@@ -7,6 +7,20 @@
   one game; MIA offensive rating rank 5 -> 10; Gary Trent Jr. removed from MIL and added to POR), so no
   identity was revised.
 
+## 2026-12-26 — NBA play-type shares: missing is not zero
+
+- In the Dec 26 fetch, 11 play-type rows each for Boston and Miami had a 0 share next to real possession counts.
+  `update_nba_data.py` now shows such a share as n/a and orders play types by possessions.
+
+## 2026-12-25 — Save what each graded game was like
+
+- New `shared/game_context.py` saves the actual conditions of every game with a graded pick, won or lost, to
+  `context.jsonl` in the private ledger repository: NFL weather, roof, margin, overtime and team volume from
+  play-by-play; NBA possessions, margin, overtime, back-to-backs and the picked player's minutes from game logs.
+- Daily grading runs it after the grades and fills in earlier games on its first run. Its failure never blocks grading.
+- REPORT.md gains "Results by what the game was like", with overs and unders apart and the number of games shown.
+  `show` lists past picks under a condition; `note` saves a cause a public source confirms.
+
 ## 2026-12-25 — NBA daily data refresh
 
 - `update_nba_data.py --season 2026-27` fetched 2026-12-25T09:03:12-05:00; all 30 team data files,

@@ -184,6 +184,24 @@ def test_no_playtypes_reuses_the_last_fetch(tmp_path):
     assert "carried over from the fetch of" in ind
 
 
+def test_a_zero_share_beside_real_possessions_is_missing(tmp_path):
+    rows = {"Isolation": (10.0, 0.0), "Transition": (14.0, 0.124), "Handoff": (0.0, 0.0)}
+
+    class ZeroShares(FakeClient):
+        def fetch(self, endpoint, raw=False, **p):
+            result = super().fetch(endpoint, raw=raw, **p)
+            if endpoint == "playtypes" and p["play_type_nullable"] in rows:
+                poss, share = rows[p["play_type_nullable"]]
+                result["SynergyPlayType"][0].update(POSS=poss, POSS_PCT=share)
+            return result
+
+    _, season_dir = run(tmp_path, client=ZeroShares({"2026-27": None, "2025-26": league()}))
+    ind = (season_dir / "data" / "indiana-pacers.md").read_text(encoding="utf-8")
+    assert "| Isolation | 79 | 10.0 | n/a | 1.00 |" in ind
+    assert "| Handoff | 79 | 0.0 | 0.0% | 1.00 |" in ind  # a true zero stays
+    assert ind.index("| Transition |") < ind.index("| Isolation |") < ind.index("| Spotup |")
+
+
 def test_failed_fetch_overwrites_nothing(tmp_path):
     _, season_dir = run(tmp_path)
     before = (season_dir / "data" / "indiana-pacers.md").read_text(encoding="utf-8")

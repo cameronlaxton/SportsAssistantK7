@@ -454,6 +454,27 @@ def test_grading_reports_separate_agent_counts(monkeypatch, tmp_path):
     assert "claude: 1 settled, 0 open" in log and "gpt: 0 settled, 1 open" in log
 
 
+def test_grading_saves_game_context_and_survives_its_failure(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    key = "2026-01-09:AAA@BBB"
+    monkeypatch.setattr(d.bl, "read_events", lambda ledger: [])
+    monkeypatch.setattr(d.bl, "fold", lambda events: {})
+    monkeypatch.setattr(d.game_context, "read", lambda ledger: {})
+    monkeypatch.setattr(d.game_context, "missing", lambda state, games, sport: {key: set()})
+    monkeypatch.setattr(d, "captures", lambda years, day, force: tmp_path)
+    seen = []
+    monkeypatch.setattr(d.game_context, "update",
+                        lambda ledger, sport, state, nfl_pbp: seen.append(nfl_pbp) or (0, [key]))
+    d.save_context("nfl", AT.date(), None)
+    assert seen == [[tmp_path / "2025.csv.gz"]]          # January belongs to the season that began in 2025
+    assert f"0 saved; waiting on {key}" in (tmp_path / "grading.log").read_text()
+    def offline(*args, **kwargs):
+        raise OSError("offline")
+    monkeypatch.setattr(d, "captures", offline)
+    d.save_context("nfl", AT.date(), None)
+    assert "game context not saved: offline" in (tmp_path / "grading.log").read_text()
+
+
 def test_final_reviews_every_prior_id_with_same_market_key(monkeypatch, tmp_path):
     fake(monkeypatch, tmp_path)
     two = [prop(agent="claude", line=line) for line in (20.5, 21.5)]
