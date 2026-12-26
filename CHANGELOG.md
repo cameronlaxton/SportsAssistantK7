@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-26 — NBA daily data refresh
+
+- `update_nba_data.py --season 2026-27` fetched 2026-12-26T09:03:23-05:00; all 30 team data files,
+  the schedule and manifests regenerated. CHANGES.md flagged no team for identity review (ten teams added
+  one game; MIA offensive rating rank 5 -> 10; Gary Trent Jr. removed from MIL and added to POR), so no
+  identity was revised.
+
 ## 2026-12-26 — NBA play-type shares: missing is not zero
 
 - In the Dec 26 fetch, 11 play-type rows each for Boston and Miami had a 0 share next to real possession counts.
