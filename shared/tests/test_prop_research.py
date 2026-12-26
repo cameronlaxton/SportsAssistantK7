@@ -346,3 +346,10 @@ def test_json_interface_round_trips_without_datetime_objects():
     assert r["analyst_view"]["context"] == ("Fixture game-plan note",)
     json.dumps(r, allow_nan=False)
     assert "Fixture game-plan note" in render_report(r)
+
+
+def test_player_lookup_ignores_accents():
+    from prop_research import _find_player
+    players = {"Test Čenterić": {}, "Test Center": {}}
+    assert _find_player(players, "test centeric") == "Test Čenterić"
+    assert _find_player(players, "test center") == "Test Center"

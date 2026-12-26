@@ -189,3 +189,14 @@ def test_unmatched_roster_falls_back_only_for_disjoint_id_sets(logs):
     roster["players"]["1"] = dict(name="Test Scorer", team="BOS")
     _, ids, _ = gl.slate(logs, SCHEDULE, "2026-11-08", roster)
     assert ids == []
+
+
+def test_names_match_without_accents():
+    rows = [row(3, "Test Čenterić", "DEN", "G9", "2026-11-01", "DEN @ GSW", 20),
+            row(4, "Test Center", "GSW", "G9", "2026-11-01", "GSW vs. DEN", 10)]
+    assert gl.find_player(rows, "test centeric") == gl.find_player(rows, "Čenterić") == (3, "Test Čenterić")
+    assert gl.find_player(rows, "Test Center") == (4, "Test Center")          # exact still wins over a longer name
+    twins = [*rows, row(5, "Test Centeric", "BOS", "G8", "2026-11-01", "BOS @ IND", 9)]
+    assert gl.find_player(twins, "Test Centeric") == (5, "Test Centeric")
+    with pytest.raises(LookupError):
+        gl.find_player(twins, "TEST CENTERIĆ")                                 # two players fit: refuse to guess

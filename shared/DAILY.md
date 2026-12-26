@@ -81,7 +81,8 @@ credentials. The installer does not buy credits or configure a paid fallback.
   the worker lock. It covers open singles through yesterday for both agents. NBA requires
   today's post-09:00 state and logs. If the release is pending, NBA logs "waiting for data"
   and retries at the next grading tick, while NFL grading can proceed. The worker compares
-  local results to completed ESPN games. NFL uses fresh nflverse schedule and scores. It
+  local results to completed ESPN games, and grades an NBA game from ESPN's box score when the
+  local one does not add up to the final. NFL uses fresh nflverse schedule and scores. It
   downloads season play-by-play only for pending props and requires END GAME for those props.
   If fresh downloads fail after the built-in retry, grading may reuse validated captures from
   the same day's runtime folder (including those downloaded by predictions). It logs this

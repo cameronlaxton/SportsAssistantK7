@@ -66,6 +66,7 @@ import json
 import os
 import statistics
 import sys
+import unicodedata
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -550,7 +551,8 @@ def clv(entry: dict) -> dict | None:
 # ---------------------------------------------------------------- settle from builder logs
 
 def _norm(s: str) -> str:
-    return "".join(ch for ch in s.lower() if ch.isalnum())
+    """Letters and digits only; NFKD splits accents off, so "Jokic" matches "Jokić"."""
+    return "".join(ch for ch in unicodedata.normalize("NFKD", s.lower()) if ch.isalnum())
 
 
 def _game_day(game: dict) -> str | None:

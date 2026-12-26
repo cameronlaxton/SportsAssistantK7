@@ -178,6 +178,17 @@ def _length(rows) -> int:
     return 48 + 5 * max(0, round((sum(_minutes(r["MIN"]) for r in rows) / 10 - 48) / 5))
 
 
+def _adds_up(box, away, home) -> bool:
+    """Plus/minus totals five times the margin, so a box score that lost points gives itself away.
+    ESPN rows carry the final score and need no check."""
+    if any(r.get("TEAM_SCORE") is not None or r.get("PLUS_MINUS") is None for r in box):
+        return True
+    def total(team, field):
+        return sum(r[field] for r in box if r["TEAM_ABBREVIATION"] == team)
+    margin = total(home, "PTS") - total(away, "PTS")
+    return total(home, "PLUS_MINUS") == 5 * margin and total(away, "PLUS_MINUS") == -5 * margin
+
+
 def nba_facts(need: dict, rows: list[dict]) -> dict[str, dict]:
     """Facts per game from one season's player game logs (update_nba_data.py or ESPN rows)."""
     from settle_ledger import person
@@ -185,7 +196,8 @@ def nba_facts(need: dict, rows: list[dict]) -> dict[str, dict]:
     for r in rows:
         by_game[str(r["GAME_ID"])].append(r)
         played[r["TEAM_ABBREVIATION"]].add(r["GAME_DATE"][:10])
-        appearances[person(r["PLAYER_NAME"])].append(r)
+        if r.get("MIN") is not None and r.get("FGA") is not None:
+            appearances[person(r["PLAYER_NAME"])].append(r)
     out, pace = {}, {}
     for box in by_game.values():
         day = box[0]["GAME_DATE"][:10]
@@ -195,8 +207,10 @@ def nba_facts(need: dict, rows: list[dict]) -> dict[str, dict]:
             continue
         (home,), (away,) = home, away
         key = f"{day}:{away}@{home}"
+        if any(r.get(k) is None for r in box for k in ("MIN", "PTS", "FGA", "FTA", "OREB", "TOV")):
+            continue        # ESPN can leave a counter blank: this game waits, the others are saved
         pace[key] = _possessions(box)
-        if key not in need:
+        if key not in need or not _adds_up(box, away, home):
             continue
         score = []
         for team in (away, home):
@@ -225,12 +239,13 @@ def nba_facts(need: dict, rows: list[dict]) -> dict[str, dict]:
 
 # ---------------------------------------------------------------- update
 
-def update(ledger, sport: str, *, state=None, nfl_pbp=()) -> tuple[int, list[str]]:
+def update(ledger, sport: str, *, state=None, nfl_pbp=(), fetcher=None) -> tuple[int, list[str]]:
     """Append facts for graded games that lack them. Returns (rows added, game keys still waiting).
     Call inside the ledger transaction."""
     need = missing(state or bl.fold(bl.read_events(ledger)), read(ledger), sport)
     if not need:
         return 0, []
+    sources = {}
     if sport == "nfl":
         facts = nfl_facts(need, nfl_pbp)
         source = "nflverse play-by-play"
@@ -248,7 +263,18 @@ def update(ledger, sport: str, *, state=None, nfl_pbp=()) -> tuple[int, list[str
                     continue
                 left = {k: v for k, v in need.items() if k not in facts}
                 facts.update(nba_facts(left, rows or []))
-    append(ledger, [dict(game=k, sport=sport, at=bl._now(), source=source, facts=facts[k]) for k in sorted(facts)])
+        for season in sorted({ngl.season_now(date.fromisoformat(k[:10])) for k in need if k not in facts}):
+            try:        # not in our logs, or a box score that does not add up: ask ESPN
+                import fetch_espn_game_logs as espn
+                rows = espn.fetch_logs(season, fetcher or espn.download)[0]
+            except (SystemExit, OSError) as err:
+                print(f"note: ESPN box scores unavailable for {season}: {err}", file=sys.stderr)
+                continue
+            found = nba_facts({k: v for k, v in need.items() if k not in facts}, rows)
+            facts.update(found)
+            sources.update(dict.fromkeys(found, "ESPN player box scores"))
+    append(ledger, [dict(game=k, sport=sport, at=bl._now(), source=sources.get(k, source), facts=facts[k])
+                    for k in sorted(facts)])
     return len(facts), sorted(set(need) - set(facts))
 
 

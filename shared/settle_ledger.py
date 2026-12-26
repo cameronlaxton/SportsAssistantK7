@@ -100,12 +100,13 @@ def _latest_day(logs: dict) -> str:
     return max((r["GAME_DATE"][:10] for rows in logs.values() for r in rows), default="")
 
 
-def nba_inputs(entries: list[dict], fetcher=None):
+def nba_inputs(entries: list[dict], fetcher=None, *, espn_only=False):
     """Return (logs dict, {game_key: (away, home)}, source text, notes).
 
     Uses the repo's nba_api logs. When a needed season is missing, or ends before the newest open
     slate in that season and the ESPN box scores (fetch_espn_game_logs.py, downloaded in memory,
-    nothing overwritten) go further, those are used instead, and the source text says so."""
+    nothing overwritten) go further, those are used instead, and the source text says so.
+    espn_only skips the files on disk, for games whose nba_api box score is wrong."""
     sys.path.insert(0, str(NBA_ENGINE))
     import nba_game_logs as ngl  # noqa: E402
     import fetch_espn_game_logs as espn  # noqa: E402
@@ -116,7 +117,7 @@ def nba_inputs(entries: list[dict], fetcher=None):
     seasons = sorted(need_by_season)
     logs, disk_sources = {}, {}
     brief, incomplete = {}, set()    # ESPN appearances too short for a log row; seasons not listing them
-    for season in seasons:
+    for season in [] if espn_only else seasons:
         season_dir = ngl.DATA_ROOT / season
         try:
             loaded = ngl.load_logs(season_dir)
@@ -146,7 +147,9 @@ def nba_inputs(entries: list[dict], fetcher=None):
             if latest > have:
                 _, disk_is_espn = disk_sources.get(season, (None, False))
                 what = "local ESPN logs" if disk_is_espn else "nba_api logs"
-                notes.append(f"{what} {'missing' if not have else 'end ' + have}; slate needs {need}: "
+                why = ("nba_api box score is not the confirmed final" if espn_only else
+                       f"{what} {'missing' if not have else 'end ' + have}; slate needs {need}")
+                notes.append(f"{why}: "
                              f"graded from ESPN box scores (latest game {latest})")
                 logs[season] = rows
                 brief[season] = box["brief_appearances"]
@@ -202,6 +205,16 @@ def nba_inputs(entries: list[dict], fetcher=None):
         known.add(person(r["PLAYER_NAME"]))
         if key := key_of.get(str(r["GAME_ID"])):
             played[key].add(person(r["PLAYER_NAME"]))
+    for p in built.values():      # he played, if only for seconds: no line to grade, but not a DNP to void
+        who, kept = person(p.get("name") or ""), []
+        for gap in p.get("gaps", []):
+            game = next((k for k, names in played.items() if who in names and k[:10] == gap.get("date")
+                         and gap.get("team") in k[11:].split("@")), None)
+            if game:
+                notes.append(f"{p['name']} played under 30 seconds in {game}; left open")
+            else:
+                kept.append(gap)
+        p["gaps"] = kept
     return dict(generated_at=datetime.now(timezone.utc).isoformat(), players=built,
                 appearances=dict(games=played, known=known)), scores, source, notes
 
@@ -300,9 +313,15 @@ def main(argv=None) -> int:
         return 2
 
 
+def confirmed(entries, scores, finals):
+    """Entries whose computed score is the confirmed final, and the ones where it is not."""
+    good = [e for e in entries if scores.get(bl.game_key(e)) == finals[bl.game_key(e)]]
+    return good, [e for e in entries if scores.get(bl.game_key(e)) != finals[bl.game_key(e)]]
+
+
 def grade(args, through, path, *, finals=None, captures=None, complete=()):
-    state = bl.fold(bl.read_events(path))
     for sport in args.sport or bl.SPORTS:
+        state = bl.fold(bl.read_events(path))
         entries = open_singles(state, sport, through)
         if finals is not None:
             entries = [e for e in entries if bl.game_key(e) in finals and
@@ -314,50 +333,61 @@ def grade(args, through, path, *, finals=None, captures=None, complete=()):
             logs, scores, source, notes = nfl_inputs(entries, captures)
         else:
             logs, scores, source, notes = (nba_inputs if sport == "nba" else nfl_inputs)(entries)
+        batches = [(entries, logs, scores, source, notes)]
         if finals is not None:
-            entries = [e for e in entries if scores.get(bl.game_key(e)) == finals[bl.game_key(e)]]
-            if not entries:
-                print("No matching confirmed final scores. Leaving open.")
-                continue
-        for n in notes:
-            print(f"  note: {n}")
-        if logs is None:
-            continue
-        appearances, voids, held = logs.pop("appearances", dict(games={}, known=set())), [], set()
-        for e in entries:
-            if not e.get("requires"):
-                continue
-            verdict, why = check_requires(e, appearances)
-            if verdict == "met":
-                continue
-            held.add(e["id"])
-            if verdict == "unknown":
-                print(f"  note: {e['id']}: condition not checked ({why}); left open")
-            elif args.dry_run:
-                print(f"  would void {e['id']}: {why}")
-            else:
-                voids.append(bl.void_entry(state, e["id"], "failed_condition", why, source))
-                print(f"voided {e['id']}: {why}")
-        if voids:
-            bl.append_events(path, voids + bl.refresh_parlays(state))
-        entries = [e for e in entries if e["id"] not in held]
-        if not entries:
-            continue
-        keys = {bl.game_key(e) for e in entries}
-        cli = ["--ledger", str(path), "settle", "--source", source, "--source-at", logs["generated_at"]]
-        for key in sorted(keys & set(scores)):
-            a, h = scores[key]
-            cli += ["--score", f"{key}={a:g}-{h:g}"]
-        if args.dry_run:
-            print(f"  would settle with {len(keys & set(scores))} final scores and logs for {len(logs['players'])} players")
-            continue
-        with tempfile.TemporaryDirectory() as tmp:
-            lp = Path(tmp) / f"{sport}_logs.json"
-            lp.write_text(json.dumps(logs), encoding="utf-8")
-            code = bl.main(cli + ["--logs", str(lp)], locked=True, eligible=[e["id"] for e in entries])
-        if code:
-            return code
+            good, off = confirmed(entries, scores, finals)
+            batches = [(good, logs, scores, source, notes)]
+            if off and sport == "nba":     # NBA.com can publish a box score that misses points: ask ESPN
+                logs, scores, source, notes = nba_inputs(off, espn_only=True)
+                good, off = confirmed(off, scores, finals)
+                batches.append((good, logs, scores, source, notes))
+            for key in sorted({bl.game_key(e) for e in off}):
+                print(f"  note: {key}: no box score matches the confirmed final {finals[key]}; left open")
+        for batch in batches:
+            if code := settle_batch(args, path, sport, *batch):
+                return code
     return 0
+
+
+def settle_batch(args, path, sport, entries, logs, scores, source, notes) -> int:
+    """Void failed conditions, then settle these entries from one source."""
+    for n in notes:
+        print(f"  note: {n}")
+    if logs is None or not entries:
+        return 0
+    state = bl.fold(bl.read_events(path))
+    appearances, voids, held = logs.pop("appearances", dict(games={}, known=set())), [], set()
+    for e in entries:
+        if not e.get("requires"):
+            continue
+        verdict, why = check_requires(e, appearances)
+        if verdict == "met":
+            continue
+        held.add(e["id"])
+        if verdict == "unknown":
+            print(f"  note: {e['id']}: condition not checked ({why}); left open")
+        elif args.dry_run:
+            print(f"  would void {e['id']}: {why}")
+        else:
+            voids.append(bl.void_entry(state, e["id"], "failed_condition", why, source))
+            print(f"voided {e['id']}: {why}")
+    if voids:
+        bl.append_events(path, voids + bl.refresh_parlays(state))
+    entries = [e for e in entries if e["id"] not in held]
+    if not entries:
+        return 0
+    keys = {bl.game_key(e) for e in entries}
+    cli = ["--ledger", str(path), "settle", "--source", source, "--source-at", logs["generated_at"]]
+    for key in sorted(keys & set(scores)):
+        a, h = scores[key]
+        cli += ["--score", f"{key}={a:g}-{h:g}"]
+    if args.dry_run:
+        print(f"  would settle with {len(keys & set(scores))} final scores and logs for {len(logs['players'])} players")
+        return 0
+    with tempfile.TemporaryDirectory() as tmp:
+        lp = Path(tmp) / f"{sport}_logs.json"
+        lp.write_text(json.dumps(logs), encoding="utf-8")
+        return bl.main(cli + ["--logs", str(lp)], locked=True, eligible=[e["id"] for e in entries])
 
 
 if __name__ == "__main__":
