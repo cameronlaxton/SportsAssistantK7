@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-26 — Grade picks that a name or a bad box score left open
+
+- Player lookups ignore accents, so "Jokic" finds NBA.com's "Jokić" in game logs, prop research and grading.
+- When NBA.com's box score does not add up to the confirmed final, the grader uses ESPN's box score if that one
+  matches; otherwise the pick stays open and the log names the game. NBA.com's MIN @ MIL on 2026-12-23 is 25 points
+  short, which had left three picks open without a message.
+- Saved game context skips such a box score too and takes ESPN's.
+
 ## 2026-12-26 — Bets the user supplies are graded as given
 
 - A single with `from_user: true` is left out of the scheduled final review, which can otherwise withdraw (void) it.

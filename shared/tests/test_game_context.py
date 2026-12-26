@@ -176,3 +176,28 @@ def test_stale_season_folder_falls_through_to_the_next(tmp_path, monkeypatch):
     monkeypatch.setattr(ngl, "load_logs", lambda folder: {"2025-26": folders[folder.name]})
     assert gc.update(path, "nba") == (1, [])
     assert gc.read(path)["nba", KEY]["facts"]["players"]["Pat Doe"]["usual_games"] == 1
+
+
+def test_a_box_score_that_does_not_add_up_uses_espn(tmp_path, monkeypatch):
+    import settle_ledger
+    monkeypatch.syspath_prepend(str(settle_ledger.NBA_ENGINE))
+    import fetch_espn_game_logs as espn
+    import nba_game_logs as ngl
+    path = tmp_path / "l.jsonl"
+    run(tmp_path, "add", write_board(tmp_path, [prop(agent="gpt", player="Pat Doe")]))
+    run(tmp_path, "settle", "--stat", f"{next(iter(state(tmp_path)))}=9", "--source", "fixture",
+        "--source-at", "2026-01-11T12:00:00Z")
+
+    def box(pts, **extra):
+        return [dict(row("Pat Doe", "AAA", "2026-01-10", 30, pts=pts), PLUS_MINUS=-10, **extra),
+                dict(row("Lee Poe", "BBB", "2026-01-10", 30, home=True, opp="AAA", pts=22), PLUS_MINUS=10, **extra)]
+    monkeypatch.setattr(ngl, "load_logs", lambda folder: {"2025-26": box(15)})
+    down = lambda *a: (_ for _ in ()).throw(OSError("fixture outage"))  # noqa: E731
+    monkeypatch.setattr(espn, "fetch_logs", down)
+    assert gc.update(path, "nba") == (0, [KEY])                          # 7 apart, plus/minus says 2: wait
+    monkeypatch.setattr(espn, "fetch_logs", lambda season, fetcher: ([
+        dict(r, TEAM_SCORE=s) for r, s in zip(box(20), (96, 98))], [], {}))
+    assert gc.update(path, "nba") == (1, [])
+    saved = gc.read(path)["nba", KEY]
+    assert saved["facts"]["score"] == [96, 98] and saved["source"] == "ESPN player box scores"
+    assert gc._adds_up(box(20), "AAA", "BBB")

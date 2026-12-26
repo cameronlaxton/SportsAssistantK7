@@ -155,3 +155,22 @@ def test_older_espn_files_without_brief_appearances_answer_nothing(data_root):
     path.write_text(json.dumps(doc), encoding="utf-8")
     logs, scores, _, _ = sl.nba_inputs(entries())
     assert scores and logs["appearances"]["games"] == {}      # still settles; conditions stay unchecked
+
+
+def test_a_box_score_that_misses_points_is_graded_from_espn(data_root, monkeypatch, tmp_path, capsys):
+    import argparse
+    import bet_ledger as bl
+    import fetch_espn_game_logs as espn
+    from test_bet_ledger import prop, run, state, write_board
+    pc_logs(data_root, "2026-12-16")                                    # adds up to IND 21, not the real 110
+    monkeypatch.setattr(espn, "download", lambda url: box_csv())
+    call = prop(player="Fiction Al", line=20.5, game=dict(date="2026-12-16", away="BOS", home="IND"))
+    assert run(tmp_path, "add", write_board(tmp_path, [call])) == 0
+    path, args = tmp_path / "l.jsonl", argparse.Namespace(sport=["nba"], dry_run=False)
+    key = bl.game_key(call)
+    assert sl.grade(args, "2026-12-16", path, finals={key: (101, 110)}) == 0     # neither source has this final
+    assert f"{key}: no box score matches the confirmed final" in capsys.readouterr().out
+    assert not next(iter(state(tmp_path).values()))["settlement"]
+    assert sl.grade(args, "2026-12-16", path, finals={key: (100, 110)}) == 0
+    settled = next(iter(state(tmp_path).values()))["settlement"]
+    assert (settled["result"], settled["actual"]) == ("loss", 20)       # ESPN's 20, not the 21 on disk

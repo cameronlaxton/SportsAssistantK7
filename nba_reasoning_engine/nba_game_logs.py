@@ -29,6 +29,7 @@ from datetime import date, datetime, timedelta, timezone
 import hashlib
 import json
 from pathlib import Path
+import unicodedata
 
 TOOL_VERSION = "1.0.0"
 ENGINE_ROOT = Path(__file__).resolve().parent
@@ -160,6 +161,11 @@ def _source_labels(files, source) -> dict:
     return dict(source_ref=f"nba_api league game logs ({names}) written by update_nba_data.py")
 
 
+def unaccented(name: str) -> str:
+    """Lower case without accents: nba_api writes "Jokić", most other sources "Jokic"."""
+    return "".join(ch for ch in unicodedata.normalize("NFKD", name.strip().lower()) if not unicodedata.combining(ch))
+
+
 def find_player(rows, name: str) -> tuple[int, str]:
     q = name.strip().lower()
     latest = max((r for r in rows if str(r["PLAYER_ID"]) == q),
@@ -170,7 +176,11 @@ def find_player(rows, name: str) -> tuple[int, str]:
     exact = [n for n in names if n[1].lower() == q]
     if len(exact) == 1:
         return exact[0]
-    partial = sorted({n for n in names if q in n[1].lower()}, key=lambda n: n[1])
+    plain = unaccented(name)
+    same = [n for n in names if unaccented(n[1]) == plain]
+    if len(same) == 1:
+        return same[0]
+    partial = sorted({n for n in names if plain in unaccented(n[1])}, key=lambda n: n[1])
     if len(partial) == 1:
         return partial[0]
     raise LookupError(f"player {name!r} not found uniquely (matches: "

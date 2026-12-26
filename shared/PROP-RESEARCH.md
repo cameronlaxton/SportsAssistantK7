@@ -234,7 +234,9 @@ python shared/bet_ledger.py report --markdown ledger_report.md
   `update_nba_data.py` wrote (so it runs where the NBA updater runs, after it), NFL from the
   newest nflverse captures. NFL props should carry `selection.log_key`, the play-by-play name
   (`G.Kittle`). Team codes must match the data (NBA `NYK`, `GSW`; nflverse `LA`, `WAS`).
-  Entries it cannot grade stay open and are listed.
+  Entries it cannot grade stay open and are listed. In the daily run, an NBA.com box score that does
+  not add up to the confirmed final is replaced by ESPN's for that game; if neither matches, the
+  entry stays open.
 - **What the game was like** (`shared/game_context.py`): grading saves the actual conditions of every
   game with a graded pick, won or lost, in `context.jsonl` beside the ledger. NFL: weather at kickoff,
   roof, final margin, overtime, pass attempts, rushes, sacks taken and possession per team. NBA:

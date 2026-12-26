@@ -34,6 +34,7 @@ import json
 import math
 from pathlib import Path
 import sys
+import unicodedata
 
 try:
     from sports_sim import american_to_prob, prop_over_under_push
@@ -821,7 +822,10 @@ def _parse_tag_value(text):
 def _find_player(players, query):
     if query in players:
         return query
-    matches = [k for k in players if query.lower() in k.lower()]
+    def plain(name):      # nba_api writes "Jokić", most other sources "Jokic"
+        return "".join(ch for ch in unicodedata.normalize("NFKD", name.lower()) if not unicodedata.combining(ch))
+    matches = ([k for k in players if plain(k) == plain(query)]
+               or [k for k in players if plain(query) in plain(k)])
     if len(matches) != 1:
         raise SystemExit(f"error: player {query!r} matches {matches or 'nothing'} in the logs file")
     return matches[0]

@@ -564,3 +564,9 @@ def test_manual_settle_does_not_bypass_requires(tmp_path):
     assert all(e["settlement"] is None for e in state(tmp_path).values())
     run(tmp_path, "settle", *results, "--requires-met", b)
     assert state(tmp_path)[a]["settlement"] is None and state(tmp_path)[b]["settlement"]["result"] == "win"
+
+
+def test_player_match_ignores_accents():
+    e = prop(player="Test Centeric")
+    assert bl._player_match({"3": dict(name="Test Čenterić")}, e)["name"] == "Test Čenterić"
+    assert bl._player_match({"3": dict(name="Test Čenterić"), "5": dict(name="Test Centeric")}, e) is None
