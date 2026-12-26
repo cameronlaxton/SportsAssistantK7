@@ -54,8 +54,8 @@ How possessions ended, not the coverage faced. Percentile: higher is better for 
 | Cut | 31 | 6.8 | 6.0% | 1.38 | 0.17 |
 | PRRollMan | 31 | 6.7 | 5.9% | 0.90 | 0.97 |
 | OffRebound | 31 | 5.7 | 5.0% | 1.22 | 0.03 |
-| Isolation | 31 | 5.5 | 4.9% | 0.81 | 0.93 |
 | Handoff | 31 | 5.6 | 4.9% | 0.87 | 0.72 |
+| Isolation | 31 | 5.5 | 4.9% | 0.81 | 0.93 |
 | OffScreen | 31 | 5.3 | 4.6% | 1.04 | 0.38 |
 | Postup | 31 | 3.6 | 3.2% | 1.05 | 0.17 |
 

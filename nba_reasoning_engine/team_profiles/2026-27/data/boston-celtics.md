@@ -33,15 +33,15 @@ How possessions ended, not the coverage faced. Percentile: higher is better for 
 | Play type | Games | Poss/g | Share | Pts/poss | Percentile |
 |---|---|---|---|---|---|
 | Spotup | 29 | 25.9 | 22.9% | 1.12 | 0.97 |
+| PRBallHandler | 29 | 19.9 | n/a | 0.87 | 0.55 |
 | Transition | 29 | 14.0 | 12.4% | 1.06 | 0.17 |
+| Isolation | 29 | 10.0 | n/a | 0.91 | 0.45 |
 | Cut | 29 | 7.2 | 6.4% | 1.28 | 0.48 |
+| PRRollMan | 29 | 7.2 | n/a | 1.13 | 0.72 |
+| OffRebound | 29 | 6.6 | n/a | 0.93 | 0.03 |
+| Handoff | 29 | 6.1 | n/a | 1.10 | 0.97 |
+| OffScreen | 29 | 5.0 | n/a | 1.12 | 0.86 |
 | Postup | 29 | 3.7 | 3.3% | 0.98 | 0.59 |
-| Isolation | 29 | 10.0 | 0.0% | 0.91 | 0.45 |
-| PRBallHandler | 29 | 19.9 | 0.0% | 0.87 | 0.55 |
-| PRRollMan | 29 | 7.2 | 0.0% | 1.13 | 0.72 |
-| Handoff | 29 | 6.1 | 0.0% | 1.10 | 0.97 |
-| OffScreen | 29 | 5.0 | 0.0% | 1.12 | 0.86 |
-| OffRebound | 29 | 6.6 | 0.0% | 0.93 | 0.03 |
 
 ## Defensive play types (Synergy, 2026-27, per game)
 How possessions ended, not the coverage faced. Percentile: higher is better for this team.
@@ -50,14 +50,14 @@ How possessions ended, not the coverage faced. Percentile: higher is better for 
 |---|---|---|---|---|---|
 | Spotup | 29 | 32.7 | 29.3% | 0.96 | 0.97 |
 | Transition | 29 | 18.7 | 16.7% | 1.02 | 0.97 |
+| PRBallHandler | 29 | 16.3 | n/a | 0.82 | 0.86 |
 | Handoff | 29 | 6.4 | 5.7% | 0.97 | 0.17 |
 | Cut | 29 | 5.7 | 5.1% | 1.33 | 0.28 |
+| OffRebound | 29 | 5.7 | n/a | 1.01 | 0.79 |
+| Isolation | 29 | 5.0 | n/a | 0.98 | 0.34 |
+| PRRollMan | 29 | 5.0 | n/a | 1.02 | 0.79 |
+| OffScreen | 29 | 4.1 | n/a | 0.94 | 0.79 |
 | Postup | 29 | 3.3 | 2.9% | 0.93 | 0.69 |
-| Isolation | 29 | 5.0 | 0.0% | 0.98 | 0.34 |
-| PRBallHandler | 29 | 16.3 | 0.0% | 0.82 | 0.86 |
-| PRRollMan | 29 | 5.0 | 0.0% | 1.02 | 0.79 |
-| OffScreen | 29 | 4.1 | 0.0% | 0.94 | 0.79 |
-| OffRebound | 29 | 5.7 | 0.0% | 1.01 | 0.79 |
 
 ## Roster and player lines
 Season columns are 2026-27 per game; a team in brackets means some or all of the player's 2026-27 numbers came with that team (from the game logs). Last 10 = MIN / PTS / REB / AST / 3PM over the player's most recent games, any team. A roster listing is not a confirmed rotation.

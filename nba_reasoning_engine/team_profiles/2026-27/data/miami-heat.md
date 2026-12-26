@@ -35,13 +35,13 @@ How possessions ended, not the coverage faced. Percentile: higher is better for 
 | Spotup | 31 | 31.3 | 27.3% | 1.03 | 0.41 |
 | Transition | 31 | 26.0 | 22.7% | 0.98 | 0.00 |
 | Postup | 31 | 9.4 | 8.2% | 1.07 | 0.86 |
+| Isolation | 31 | 8.7 | n/a | 1.05 | 0.90 |
+| PRBallHandler | 31 | 7.4 | n/a | 0.93 | 0.76 |
 | Cut | 31 | 6.5 | 5.7% | 1.44 | 1.00 |
-| Isolation | 31 | 8.7 | 0.0% | 1.05 | 0.90 |
-| PRBallHandler | 31 | 7.4 | 0.0% | 0.93 | 0.76 |
-| PRRollMan | 31 | 3.9 | 0.0% | 1.16 | 0.90 |
-| Handoff | 31 | 5.2 | 0.0% | 0.97 | 0.76 |
-| OffScreen | 31 | 3.5 | 0.0% | 0.94 | 0.31 |
-| OffRebound | 31 | 6.3 | 0.0% | 1.10 | 0.66 |
+| OffRebound | 31 | 6.3 | n/a | 1.10 | 0.66 |
+| Handoff | 31 | 5.2 | n/a | 0.97 | 0.76 |
+| PRRollMan | 31 | 3.9 | n/a | 1.16 | 0.90 |
+| OffScreen | 31 | 3.5 | n/a | 0.94 | 0.31 |
 
 ## Defensive play types (Synergy, 2026-27, per game)
 How possessions ended, not the coverage faced. Percentile: higher is better for this team.
@@ -50,14 +50,14 @@ How possessions ended, not the coverage faced. Percentile: higher is better for 
 |---|---|---|---|---|---|
 | Spotup | 31 | 29.5 | 25.7% | 1.09 | 0.21 |
 | Transition | 31 | 19.9 | 17.3% | 1.05 | 0.76 |
+| PRBallHandler | 31 | 15.6 | n/a | 0.91 | 0.24 |
+| Isolation | 31 | 9.6 | n/a | 1.02 | 0.17 |
 | Cut | 31 | 7.8 | 6.8% | 1.29 | 0.48 |
+| PRRollMan | 31 | 6.5 | n/a | 1.20 | 0.10 |
+| OffRebound | 31 | 6.1 | n/a | 0.90 | 1.00 |
 | Handoff | 31 | 5.4 | 4.7% | 0.99 | 0.14 |
+| OffScreen | 31 | 4.6 | n/a | 1.02 | 0.45 |
 | Postup | 31 | 3.0 | 2.6% | 1.02 | 0.34 |
-| Isolation | 31 | 9.6 | 0.0% | 1.02 | 0.17 |
-| PRBallHandler | 31 | 15.6 | 0.0% | 0.91 | 0.24 |
-| PRRollMan | 31 | 6.5 | 0.0% | 1.20 | 0.10 |
-| OffScreen | 31 | 4.6 | 0.0% | 1.02 | 0.45 |
-| OffRebound | 31 | 6.1 | 0.0% | 0.90 | 1.00 |
 
 ## Roster and player lines
 Season columns are 2026-27 per game; a team in brackets means some or all of the player's 2026-27 numbers came with that team (from the game logs). Last 10 = MIN / PTS / REB / AST / 3PM over the player's most recent games, any team. A roster listing is not a confirmed rotation.
