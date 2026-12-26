@@ -441,6 +441,39 @@ def test_void_guards_and_wins_void_like_losses(tmp_path):
     assert state(tmp_path)[win]["settlement"]["result"] == "win"                     # history kept
 
 
+def test_reinstate_puts_a_supplied_bet_back_in_the_record(tmp_path):
+    cond = dict(conditions=["Fictional teammate plays"])
+    run(tmp_path, "add", write_board(tmp_path, [prop(player="Hit"), prop(player="Miss"), prop(player="Sat", **cond)]))
+    hit, miss, sat = state(tmp_path)
+    for eid in (hit, miss):
+        assert run(tmp_path, "void", "--entry", eid, "--reason", "review") == 0
+    run(tmp_path, "void", "--entry", sat, "--kind", "failed_condition", "--reason", "sat", "--source", "box")
+    back = ("--reason", "fictional request")
+    assert run(tmp_path, "reinstate", "--entry", hit, "--entry", sat, *back) == 2    # a failed condition stays void
+    assert state(tmp_path)[hit]["voided"]                                            # and nothing was half written
+    assert run(tmp_path, "reinstate", "--entry", "nope", *back) == 2
+    assert run(tmp_path, "reinstate", "--entry", hit, "--entry", miss, *back) == 0
+    assert run(tmp_path, "reinstate", "--entry", hit, *back) == 2                    # no longer void
+    e = state(tmp_path)[hit]
+    assert e["voided"] is None and e["from_user"] and e["reinstated"]["was"]["reason"] == "review"
+    assert bl.read_events(tmp_path / "l.jsonl")[-1]["event"] == "annotate"           # older readers fold it too
+    run(tmp_path, "settle", "--stat", f"{hit}=30", "--stat", f"{miss}=1", "--source", "box")
+    row = bl.summarize(state(tmp_path))["all singles"]
+    assert (row["win"], row["loss"], row["void"]) == (1, 1, 1)
+    assert "reinstated" in bl.accuracy_windows(state(tmp_path), bl.date(2026, 1, 11))
+
+
+def test_a_graded_supplied_bet_cannot_be_withdrawn(tmp_path):
+    run(tmp_path, "add", write_board(tmp_path, [prop(from_user=True)]))
+    eid, = state(tmp_path)
+    review = dict(event="annotate", id=eid, at=bl._now(), annotation=dict(reviews=[dict(action="withdraw", at=bl._now())]))
+    bl.append_events(tmp_path / "l.jsonl", [review])
+    run(tmp_path, "settle", "--stat", f"{eid}=1", "--source", "box")
+    assert run(tmp_path, "void", "--entry", eid, "--reason", "hindsight") == 2
+    with pytest.raises(bl.LedgerError, match="from_user"):
+        bl.validate_single(prop(from_user="yes"))
+
+
 @pytest.mark.parametrize("bad", [[dict(player="A B", status="starts")], [dict(player="", status="out")],
                                  [dict(player=[], status="out")], dict(player="A B", status="out"), ["A B"]])
 def test_requires_is_validated(bad):

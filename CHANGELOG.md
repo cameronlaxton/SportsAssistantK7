@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-26 — Bets the user supplies are graded as given
+
+- A single with `from_user: true` is left out of the scheduled final review, which can otherwise withdraw (void) it.
+- New `bet_ledger.py reinstate` puts back supplied bets that a review withdrew. The review and the void stay in
+  the history. An agent's own withdrawn picks stay void, and a graded supplied bet cannot be withdrawn.
+
 ## 2026-12-26 — NBA daily data refresh
 
 - `update_nba_data.py --season 2026-27` fetched 2026-12-26T09:03:23-05:00; all 30 team data files,

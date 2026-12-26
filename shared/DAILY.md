@@ -122,6 +122,8 @@ credentials. The installer does not buy credits or configure a paid fallback.
   reports and quotes still require source scrutiny. No sportsbook execution.
 - The original call is graded for accuracy. Confirmations, revisions and withdrawals
   are timestamped annotations in the private ledger. A revision never adds a second result.
+- Bets the user supplied (`from_user: true`) are left out of the review and graded as given. The
+  worker does not log their markets again.
 - A withdrawal at the final review also voids the call, so it counts in no record whether its
   side hit or missed. So does a failed `requires` (a named player who had to play or be out):
   the grader checks it against who played, using the NBA game logs or nflverse snap counts, and
