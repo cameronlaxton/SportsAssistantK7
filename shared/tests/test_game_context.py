@@ -198,9 +198,11 @@ def test_a_box_score_that_does_not_add_up_uses_espn(tmp_path, monkeypatch):
     blank = [dict(r, TEAM_SCORE=s, FGA=None) for r, s in zip(box(20), (96, 98))]
     monkeypatch.setattr(espn, "fetch_logs", lambda season, fetcher: (blank, [], {}))
     assert gc.update(path, "nba") == (0, [KEY])                          # a blank counter waits, without an error
-    monkeypatch.setattr(espn, "fetch_logs", lambda season, fetcher: ([
+    before = dict(row("Pat Doe", "AAA", "2026-01-08", 30), FGA=None, TEAM_SCORE=90)   # blank in an earlier game
+    monkeypatch.setattr(espn, "fetch_logs", lambda season, fetcher: ([before] + [
         dict(r, TEAM_SCORE=s) for r, s in zip(box(20), (96, 98))], [], {}))
     assert gc.update(path, "nba") == (1, [])
     saved = gc.read(path)["nba", KEY]
+    assert saved["facts"]["players"]["Pat Doe"]["usual_games"] == 0
     assert saved["facts"]["score"] == [96, 98] and saved["source"] == "ESPN player box scores"
     assert gc._adds_up(box(20), "AAA", "BBB")

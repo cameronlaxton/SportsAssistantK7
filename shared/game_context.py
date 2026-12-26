@@ -196,7 +196,8 @@ def nba_facts(need: dict, rows: list[dict]) -> dict[str, dict]:
     for r in rows:
         by_game[str(r["GAME_ID"])].append(r)
         played[r["TEAM_ABBREVIATION"]].add(r["GAME_DATE"][:10])
-        appearances[person(r["PLAYER_NAME"])].append(r)
+        if r.get("MIN") is not None and r.get("FGA") is not None:
+            appearances[person(r["PLAYER_NAME"])].append(r)
     out, pace = {}, {}
     for box in by_game.values():
         day = box[0]["GAME_DATE"][:10]
