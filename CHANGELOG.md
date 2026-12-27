@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-27 — NBA daily data refresh
+
+- `update_nba_data.py --season 2026-27` fetched 2026-12-27T09:02:38-05:00; all 30 team data files,
+  the schedule and manifests regenerated. CHANGES.md flagged WAS only.
+- Washington Wizards identity revised: flagged for John Ukomadu's last-10 minutes (1.8 -> 7.0, one 17-minute
+  game). The review also records interim coach Adam Caporn, Will Riley's larger role, and Davis and George out Dec 26.
+
 ## 2026-12-27 — A review no longer confirms a pick it could not check
 
 - The scheduled review looks up each player whose news would cancel a pick. If one has no same-day sourced status,
