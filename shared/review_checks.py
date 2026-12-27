@@ -67,8 +67,10 @@ def needed(entry: dict, teams: dict) -> list[dict]:
     needs = []
     for r in entry.get("requires") or []:
         players = r["player"] if isinstance(r["player"], list) else [r["player"]]
-        if not own or person(own) not in map(person, players):
-            needs.append(dict(players=players, status=r["status"]))
+        others = [p for p in players if not own or person(p) != person(own)]
+        # "Any one of them plays" is settled by the prop's own player; "any one is out" is not.
+        if others and (len(others) == len(players) or r["status"] == "out"):
+            needs.append(dict(players=others, status=r["status"]))
     conditions = entry.get("conditions") or []
     text = _plain(" ; ".join([conditions] if isinstance(conditions, str) else map(str, conditions))
                   + " ; " + str(entry.get("falsifier") or ""))

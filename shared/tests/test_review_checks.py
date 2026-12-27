@@ -46,6 +46,31 @@ def test_requires_and_conditions():
     assert names(e) == [(["Sam Hill", "Lee Walker"], "out"), (["Rui Example"], None)]
 
 
+def test_a_group_with_the_props_own_player():
+    group = lambda status: names(entry(requires=[dict(player=["Test Player", "Sam Hill"], status=status)],  # noqa: E731
+                                       conditions=["Test Player or Sam Hill"]))
+    assert group("out") == [(["Sam Hill"], "out")]        # if he plays, the other must be out
+    assert group("plays") == []                           # his own absence voids the prop anyway
+
+
+@pytest.mark.parametrize("verified", [True, False, None])
+def test_nfl_unlisted_needs_the_official_inactives(monkeypatch, tmp_path, verified):
+    fake(monkeypatch, tmp_path)
+    assert run(tmp_path, "add", write_board(tmp_path, [prop(agent="gpt", sport="nfl", falsifier="Example out.")])) == 0
+    eid, = state(tmp_path)
+    at = GAME["start"] - d.timedelta(minutes=85)
+    for name, value in dict(now=lambda: at, guard=lambda: None, captures=lambda *a: tmp_path,
+                            matchup_evidence=lambda *a: "").items():
+        monkeypatch.setattr(d, name, value)
+    monkeypatch.setattr(rc, "nfl_names", lambda path: {"AAA": {"R.Example"}})
+    answers = [dict(availability="fixture", markets=["fixture"], candidates=[], report_verified=verified,
+                    player_status=[row("unlisted", player="R.Example", as_of=at.isoformat())]),
+               dict(entries=[], reviews=[dict(id=eid, action="confirm", reason="x")])]
+    monkeypatch.setattr(d, "ask", lambda *a: answers.pop(0))
+    d.analyze("nfl", {KEY: GAME}, "final", at.date(), "gpt")
+    assert state(tmp_path)[eid]["reviews"][0]["action"] == ("confirm" if verified else "unconfirmed")
+
+
 def row(status="plays", **kw):
     return {**dict(player="Rui Example", status=status, source="https://example.invalid/a",
                    as_of="2026-01-10T17:30:00-05:00"), **kw}

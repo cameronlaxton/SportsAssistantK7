@@ -664,6 +664,8 @@ as_of (ISO time with offset when the source was current, today)}}]. status is pl
 unlisted if you read the official report or inactives and he is not on it; otherwise unknown, including
 questionable, doubtful, probable or not mentioned. Not being on an unofficial list is unknown, not plays.
 """
+    if status_rule and sport == "nfl":
+        status_rule += "Set report_verified to true only if you read the official inactives for these games, else false.\n"
     prompt = f"""You are {agent}. Research only these {sport} games for {stage} at {now()}.
 {json.dumps(games, default=str)}
 Prior {agent} calls only: {json.dumps(prior)}
@@ -740,7 +742,7 @@ No fabricated numbers.
 """ + json.dumps([evidence, results]), agent)
     for review in board["reviews"]:
         review_checks.downgrade(review, review_checks.unchecked(
-            needs.get(review["id"], []), evidence.get("player_status"), official=not conditional, at=now()))
+            needs.get(review["id"], []), evidence.get("player_status"), official=evidence.get("report_verified") is True and not conditional, at=now()))
     if conditional:
         for review in board["reviews"]:
             if review["action"] == "confirm":
