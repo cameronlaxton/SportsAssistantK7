@@ -26,6 +26,14 @@ For NBA games the worker retries the official PDF with backoff, then requires th
 to verify the report. If either step fails, the model is told to use public injury pages (nba.com index, ESPN,
 team beat reports) with URL and time, and new picks and revisions carry a mandatory
 availability condition. Verified markets and successful prop research are still required.
+NFL works the same way with the official inactives: until the model has read them for every game
+in the batch, each new pick and revision carries the condition.
+
+A run fails for missing data only when no market was found for any of its games. Anything else the
+model could not get is a gap: the run finishes, and its record in `runs.jsonl` lists up to 12 `gaps`,
+shown in the brief. A drafted pick that cannot be logged (no matching research, a price over an hour
+old, invalid fields, a market that already has a call) is left out and listed there too. A revision
+that cannot be logged leaves the original pick standing, marked `unconfirmed`.
 
 ## Install after merge
 
@@ -91,7 +99,7 @@ credentials. The installer does not buy credits or configure a paid fallback.
 - Both tasks use pythonw.exe and launch their child processes without a console window.
 - K7-predictions checks the ESPN schedule every five minutes, batching due games per sport.
   NBA initial at the earlier of 16:30 or five hours before tip, final at 45 minutes.
-  NFL initial four hours before kickoff, final at 90 minutes. Three attempts per stage, with
+  NFL initial four hours before kickoff, final at 75 minutes (teams post inactives at 90). Three attempts per stage, with
   at least 15 minutes between a failed try and the next, so one injury-page outage cannot use all three.
   No model call for empty windows. A missed initial window becomes a final review.
   The worker rechecks the live schedule under lock and rejects changed windows or games

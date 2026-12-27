@@ -22,7 +22,7 @@ GAME = dict(scheduled=True, start=AT.replace(hour=19, minute=30))
 @pytest.mark.parametrize("sport,hour,lead,expected", [
     ("nba", 19, 150, "initial"), ("nba", 13, 180, "initial"),
     ("nba", 19, 45, "final"), ("nfl", 9, 240, "initial"),
-    ("nfl", 9, 90, "final"), ("nfl", 20, 0, None),
+    ("nfl", 9, 75, "final"), ("nfl", 9, 76, "initial"), ("nfl", 20, 0, None),
     ("nba", 16, -10, None), ("nba", 19, 301, None), ("nba", 19, 300, "initial"),
     ("nba", 22, 331, None), ("nba", 22, 330, "initial")])
 def test_windows(sport, hour, lead, expected):
@@ -194,7 +194,7 @@ def test_gpt_own_calls_and_reviews(monkeypatch, tmp_path, sport):
     monkeypatch.setattr(d, "nba_ready", lambda day: None)
     monkeypatch.setattr(d, "captures", lambda *args: tmp_path)
     monkeypatch.setattr(d, "matchup_evidence", lambda *args: "fictional matchup")
-    monkeypatch.setattr(d, "now", lambda: GAME["start"] - timedelta(minutes=40 if sport == "nba" else 85))
+    monkeypatch.setattr(d, "now", lambda: GAME["start"] - timedelta(minutes=40 if sport == "nba" else 70))
     requests = []
     def model(prompt, agent):
         assert agent == "gpt" and "secret-claude" not in prompt and "own-gpt" in prompt
@@ -308,7 +308,7 @@ def test_worker_prioritizes_earliest_deadline_for_each_agent(monkeypatch, tmp_pa
     prediction_worker(monkeypatch, tmp_path, claude="claude.exe", gpt="codex.exe")
     # NFL initial closes in 10 minutes, NBA final in 20, and NBA initial in 135.
     early = dict(GAME, start=AT + timedelta(minutes=25))
-    nfl = dict(GAME, start=AT + timedelta(minutes=100))
+    nfl = dict(GAME, start=AT + timedelta(minutes=85))
     monkeypatch.setattr(d, "scoreboard", lambda sport, day: (
         {"early": early, KEY: GAME} if sport == "nba" else {"football": nfl}))
     path, _ = d.retry_state("nfl", AT.date(), "claude")
@@ -1057,15 +1057,81 @@ def test_nba_injury_outage_logs_conditional(monkeypatch, tmp_path, failure):
         assert d.NBA_CONDITION in saved["conditions"]
 
 
-@pytest.mark.parametrize("sport", ["nba", "nfl"])
-def test_injury_fallback_never_waives_markets_or_nfl_inactives(monkeypatch, tmp_path, sport):
+def analyzer(monkeypatch, tmp_path, sport, minutes, *responses):
+    """Run the final review `minutes` before the start with these model answers; returns the prompts."""
     fake(monkeypatch, tmp_path)
-    monkeypatch.setattr(d, "nba_ready", lambda day: None)
-    monkeypatch.setattr(d, "captures", lambda *a: tmp_path)
-    monkeypatch.setattr(d, "matchup_evidence", lambda *a: "")
-    monkeypatch.setattr(d, "ask", lambda *a: dict(markets=["fixture"] if sport == "nfl" else []))
-    with pytest.raises(ValueError, match="Missing injuries or markets"):
-        d.analyze(sport, {KEY: GAME}, "final", AT.date())
+    for name, value in dict(guard=lambda: None, nba_ready=lambda day: None, captures=lambda *a: tmp_path,
+                            matchup_evidence=lambda *a: "", research=lambda *a: "fixture stats",
+                            now=lambda: GAME["start"] - timedelta(minutes=minutes)).items():
+        monkeypatch.setattr(d, name, value)
+    prompts, answers = [], list(responses)
+    monkeypatch.setattr(d, "ask", lambda prompt, agent: prompts.append(prompt) or answers.pop(0))
+    stage = d.phase(GAME, d.now(), sport)
+    return prompts, lambda: d.analyze(sport, {KEY: GAME}, stage, AT.date())
+
+
+@pytest.mark.parametrize("sport", ["nba", "nfl"])
+def test_no_markets_is_still_a_failed_run(monkeypatch, tmp_path, sport):
+    _, go = analyzer(monkeypatch, tmp_path, sport, 40, dict(markets=[], availability=["fixture"], gaps=["prices"]))
+    with pytest.raises(ValueError, match="Missing markets"):
+        go()
+    _, go = analyzer(monkeypatch, tmp_path, sport, 40, dict(markets=[], retry="No lines posted"))
+    with pytest.raises(ValueError, match="No lines posted"):
+        go()
+
+
+@pytest.mark.parametrize("verified", [True, False])
+@pytest.mark.parametrize("minutes", [200, 70])
+def test_nfl_run_finishes_with_gaps(monkeypatch, tmp_path, minutes, verified):
+    total = dict(game_bet("total", "over", 44.5), price=None, sources=["fixture"], sport="nfl")
+    prompts, go = analyzer(monkeypatch, tmp_path, "nfl", minutes, dict(
+        markets=["fixture"], availability=["fixture"], candidates=[], report_verified=verified,
+        gaps=["Team totals not found"], retry="Refresh alternate ladders"), dict(entries=[total], reviews=[], summary="One call."))
+    go()
+    saved, = state(tmp_path).values()
+    assert saved["status"] == ("watchlist" if verified else "conditional")
+    assert (d.NFL_CONDITION in (saved.get("conditions") or [])) != verified
+    assert "Refresh alternate ladders" in prompts[1]
+    record, = bl.read_runs(tmp_path / "l.jsonl")
+    assert record["status"] == "ok" and record["gaps"] == ["Team totals not found", "Refresh alternate ladders"]
+
+
+def test_nfl_retry_about_inactives_leaves_picks_conditional(monkeypatch, tmp_path):
+    total = dict(game_bet("total", "over", 44.5), price=None, sources=["fixture"], sport="nfl")
+    _, go = analyzer(monkeypatch, tmp_path, "nfl", 70, dict(
+        markets=["fixture"], availability=["fixture"], report_verified=True, retry="Recheck official inactives"),
+        dict(entries=[total], reviews=[]))
+    go()
+    assert next(iter(state(tmp_path).values()))["conditions"] == [d.NFL_CONDITION]
+
+
+def test_one_bad_entry_does_not_cost_the_run(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    mine = [prop(agent="claude", player=name) for name in ("Kept", "Revised")]
+    assert run(tmp_path, "add", write_board(tmp_path, mine)) == 0
+    kept, revised = state(tmp_path)
+    facts = dict(projection=dict(value=23, method="fixture"), sources=["fixture"])
+    good = prop(odds=None, player="Good", **facts)
+    stale = dict(prop(odds=None, player="Stale", **facts),
+                 price=dict(odds=-110, book="Fixture", seen_at=(AT - timedelta(hours=5)).isoformat()))
+    bad = [prop(odds=None, player="Unresearched", **facts), stale, prop(odds=None, player="Kept", **facts), good,
+           dict(market="total"), "text"]
+    candidates = [dict(player=p, stat="points", line=20.5) for p in ("Good", "Stale", "Kept")]
+    _, go = analyzer(monkeypatch, tmp_path, "nba", 40,
+                     dict(markets=["fixture"], availability=["fixture"], report_verified=True, candidates=candidates),
+                     dict(entries=[good, *bad], reviews=[
+                         dict(id=kept, action="confirm", reason="fine"),
+                         dict(id=revised, action="revise", reason="moved", replacement=prop(player="Revised", line=9.5, **facts))]))
+    go()
+    after = state(tmp_path)
+    assert [e["selection"]["player"] for e in after.values()] == ["Kept", "Revised", "Good"]
+    assert after[kept]["reviews"][0]["action"] == "confirm"
+    review = after[revised]["reviews"][0]
+    assert review["action"] == "unconfirmed" and "replacement" not in review
+    assert review["unchecked"] == ["the revision (Prop lacks matching research)"]
+    gaps = bl.read_runs(tmp_path / "l.jsonl")[-1]["gaps"]
+    assert len(gaps) == 6 and "Unresearched" in gaps[0] and "Stale or future price" in gaps[1]
+    assert "already has a call" in gaps[2] and "already has a call" in gaps[3]
 
 
 def test_missing_cli_at_launch_names_executable(monkeypatch, tmp_path):

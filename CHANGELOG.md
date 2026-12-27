@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-27 — Scheduled runs finish with what they have
+
+- A scheduled run that found markets no longer fails because something else is missing (inactives not posted, team
+  totals, alternate prices). It finishes and records the missing items as `gaps`. 87 of the 116 NFL runs that failed
+  from Dec 17 to Dec 27 had stopped this way.
+- NFL picks are conditional until the official inactives have been read for every game in the batch. The NFL final
+  review opens 75 minutes before kickoff instead of 90, so the inactives are up.
+- One pick that cannot be logged is left out and listed instead of failing the whole run and its reviews.
+
 ## 2026-12-27 — NBA daily data refresh
 
 - `update_nba_data.py --season 2026-27` fetched 2026-12-27T09:02:38-05:00; all 30 team data files,

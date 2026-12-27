@@ -402,14 +402,18 @@ def runs_path(path: Path) -> Path:
 
 
 def record_run(path: Path, agent: str, status: str, *, source: str, added: int = 0, reviewed: int = 0,
-               sport: str | None = None, stage: str | None = None, summary: str = "", at: str | None = None) -> dict:
-    """Append a picks-run record (both agents, worker or CLI). Call inside the ledger transaction."""
+               sport: str | None = None, stage: str | None = None, summary: str = "", at: str | None = None,
+               gaps: list | None = None) -> dict:
+    """Append a picks-run record (both agents, worker or CLI). Call inside the ledger transaction.
+    `gaps` lists what the run could not get or log, for a run that finished anyway."""
     if agent not in AGENTS:
         raise LedgerError("run agent must be claude or gpt")
     if status not in RUN_STATUSES:
         raise LedgerError(f"run status must be one of {RUN_STATUSES}")
     run = dict(at=_aware(at, "at") if at else _now(), agent=agent, status=status, source=source,
                added=int(added), reviewed=int(reviewed), sport=sport, stage=stage, summary=str(summary)[:500])
+    if gaps:
+        run["gaps"] = [str(g)[:300] for g in gaps[:12]]
     rp = runs_path(path)
     prior = rp.read_bytes() if rp.exists() else b""
     if prior and not prior.endswith(b"\n"):
