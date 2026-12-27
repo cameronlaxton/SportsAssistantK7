@@ -145,12 +145,18 @@ def _conditions(e) -> list[str]:
     return [str(item) for item in items] if isinstance(items, list) else [str(items)]
 
 
+def unchecked(e) -> list[str]:
+    """Players the latest review could not check, so the pick stands unconfirmed."""
+    return ((e.get("reviews") or [{}])[-1]).get("unchecked") or []
+
+
 def _pick_block(e, state) -> list[str]:
     price = e.get("price") or {}
     book = f", {price['book']}" if price.get("book") else ""
     proj = e.get("projection") or {}
     out = [f"**{bl.describe(e, state)}{book}** · {e['sport'].upper()} {game_label(e)} · {e['stance']}"
-           f"{' · ' + e['status'] if e.get('status') in ('watchlist', 'conditional') else ''} · `{e['id']}`"]
+           f"{' · ' + e['status'] if e.get('status') in ('watchlist', 'conditional') else ''}"
+           f"{' · unconfirmed' if unchecked(e) else ''} · `{e['id']}`"]
     if proj:
         c = cushion(e, proj.get("value"))
         out.append(f"- Projection {proj['value']:g} vs line {e['selection'].get('line', 'n/a')}"
@@ -572,7 +578,7 @@ def _bet_row(e, state, history) -> dict:
                              weight=f.get("weight"), n=f.get("n")) for f in e.get("factors") or []],
                sources=[dict(ref=x.get("ref"), as_of=x.get("as_of")) for x in e.get("evidence") or []
                         if isinstance(x, dict)],
-               data_note=e.get("data_note"),
+               data_note=e.get("data_note"), unchecked=unchecked(e),
                reviews=[dict(at=x.get("at"), action=x.get("action"), reason=x.get("reason"))
                         for x in [*(e.get("reviews") or []),
                                   *([dict(e["reinstated"], action="reinstated")] if e.get("reinstated") else [])]])

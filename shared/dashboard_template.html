@@ -629,6 +629,7 @@ footer{border-top:1px solid var(--line);padding-block:16px 30px;color:var(--mute
     const label = make('div');
     const title = make('strong',null,pick.name);
     if (pick.status === 'conditional' || pick.status === 'watchlist') title.append(make('span','tag',pick.status === 'conditional' ? 'Conditional' : 'Watchlist'));
+    if (pick.unchecked && pick.unchecked.length) title.append(make('span','tag','Unconfirmed'));
     label.append(title,make('span','note',`${pick.pick} · ${pick.sports.join('/')} · ${pick.game}`));
     if (pick.conditions && pick.conditions.length) {
       const only = make('span','only');

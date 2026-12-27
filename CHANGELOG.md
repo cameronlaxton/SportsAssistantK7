@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-27 — A review no longer confirms a pick it could not check
+
+- The scheduled review looks up each player whose news would cancel a pick. If one has no same-day sourced status,
+  the review is recorded as `unconfirmed` and names him; the pick is still graded. Both agents, NBA and NFL.
+  Requested by the user after a Dec 25 pick was confirmed without its two named players being checked.
+- The brief and dashboard mark such picks "unconfirmed".
+
 ## 2026-12-26 — Grade picks that a name or a bad box score left open
 
 - Player lookups ignore accents, so "Jokic" finds NBA.com's "Jokić" in game logs, prop research and grading.

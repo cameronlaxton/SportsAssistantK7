@@ -23,6 +23,7 @@ from zoneinfo import ZoneInfo
 
 import bet_ledger as bl
 import game_context
+import review_checks
 import settle_ledger as settle
 from ledger_io import NO_WINDOW, Busy, exclusive, git, replace_bytes, transaction
 from matchup_evidence import matchup_evidence
@@ -149,11 +150,16 @@ def phase(game, at, sport):
     return "final" if at >= final_open(start, sport) else "initial" if at >= initial else None
 
 
-def nba_ready(day):
+def nba_folder(day):
     year = day.year - int(day.month < 10)
-    season = f"{year}-{(year+1)%100:02}"
+    return NBA / "data" / "nba" / f"{year}-{(year+1)%100:02}"
+
+
+def nba_ready(day):
+    folder = nba_folder(day)
+    season = folder.name
+    year = int(season[:4])
     prior = f"{year-1}-{year%100:02}"
-    folder = NBA / "data" / "nba" / season
     # state.json comes from a full update_nba_data.py run, fetch_stamp.json from the unattended
     # --fetch-only run; whichever fetched last decides.
     fetches = []
@@ -588,7 +594,8 @@ def publish(board, games, sport, stage, day, agent="claude"):
             eid = review["id"]
             if eid not in own_ids or eid in reviewed:
                 raise ValueError("Invalid review target")
-            if review["action"] not in ("confirm", "revise", "withdraw") or not review.get("reason"):
+            if (review["action"] not in ("confirm", "revise", "withdraw", "unconfirmed") or not review.get("reason")
+                    or review["action"] == "unconfirmed" and not review.get("unchecked")):
                 raise ValueError("Invalid review")
             reviewed.add(eid)
             if review["action"] == "revise":
@@ -645,6 +652,20 @@ Set report_verified to true only if you read the current official report and
 verified availability for these games. A reachable link alone is not verification.
 If unavailable, set report_verified to false and continue collecting markets and candidates.
 Keep picks conditional on availability, never infer health. Retry only for missing markets."""
+    needs = {}
+    if prior:
+        teams = (review_checks.nba_names(nba_folder(day)) if sport == "nba"
+                 else review_checks.nfl_names(folder / f"{season(day)}.csv.gz"))
+        needs = {e["id"]: review_checks.needed(e, teams) for e in prior}
+    ask_for = sorted({p for n in needs.values() for need in n for p in need["players"]})
+    status_rule = "" if not ask_for else f"""Prior calls would be cancelled by these players' availability: {json.dumps(ask_for)}
+Look each one up and also return player_status: [{{player (exactly as written here), status, source (URL),
+as_of (ISO time with offset when the source was current, today)}}]. status is plays or out only if the source says so by name;
+unlisted if you read the official report or inactives and he is not on it; otherwise unknown, including
+questionable, doubtful, probable or not mentioned. Not being on an unofficial list is unknown, not plays.
+"""
+    if status_rule and sport == "nfl":
+        status_rule += "Set report_verified to true only if you read the official inactives for these games, else false.\n"
     prompt = f"""You are {agent}. Research only these {sport} games for {stage} at {now()}.
 {json.dumps(games, default=str)}
 Prior {agent} calls only: {json.dumps(prior)}
@@ -665,7 +686,7 @@ Return an object with availability (official report URLs and times), markets (al
 observed lines, prices and context), and candidates (array of player, team (abbreviation), stat, line, volume_stat,
 volume, volume_why for the host research scripts; use nflverse short names for NFL).
 {injury_rule}
-Do not issue recommendations yet."""
+{status_rule}Do not issue recommendations yet."""
     evidence = ask(prompt, agent)
     # Older responses sometimes stop at a PDF error without collecting any lines.
     report_error = re.compile(r"injur|ak-static|official.{0,20}report|pdf", re.I)
@@ -707,6 +728,9 @@ projection {value,method} (stat or total; picked team's margin for spread/moneyl
 counterargument, falsifier, conditions if needed, requires if a condition needs a named player to play or
 be out: [{player: full name, status: plays/out}] beside its wording in conditions (every item must hold;
 player may be a list when any one of them is enough), factors [{factor,kind,points,weight,n}].
+Confirm a prior call only if you checked the news that would cancel it. If a player it hangs on has no plays,
+out or official unlisted answer in player_status, name him in the review's unchecked list; the host then records
+the call as unconfirmed, still graded. Withdraw if the cancelling news is reported, never merely because it is unchecked.
 A withdrawn call, or one whose requires fails, is graded void whether it would have won or lost.
 Use at least one factor toward and one against. Allowed kinds: """ + ", ".join(bl.FACTOR_KINDS) + """.
 Allowed points: """ + ", ".join(bl.FACTOR_POINTS) + """. Explicitly choose each weight from: """ + ", ".join(bl.FACTOR_WEIGHTS) + """.
@@ -716,6 +740,9 @@ and watchlist entries. Skip unsupported calls rather than inventing a projection
 Omit only optional unavailable fields. Price may be null. No missing lines except moneyline.
 No fabricated numbers.
 """ + json.dumps([evidence, results]), agent)
+    for review in board["reviews"]:
+        review_checks.downgrade(review, review_checks.unchecked(
+            needs.get(review["id"], []), evidence.get("player_status"), official=evidence.get("report_verified") is True and not conditional, at=now()))
     if conditional:
         for review in board["reviews"]:
             if review["action"] == "confirm":

@@ -260,6 +260,9 @@ python shared/bet_ledger.py report --markdown ledger_report.md
   cannot answer leaves the pick open until someone checks who played, then voids it or settles it
   with `--requires-met ID`. Judge a condition on what was
   known before tip, so low minutes in the game itself never void a pick.
+- A pick whose latest review is `unconfirmed` was not cleared before tip: the review could not check
+  the players named in `unchecked`. It is graded like any other. Name those players in the falsifier or
+  conditions (surnames are enough there; `requires` needs full names) so the review knows whom to check.
 - **Bets the user supplies** (pasted from elsewhere, to track under an agent's name) get
   `"from_user": true` on each single. The scheduled review then leaves them alone and they are
   graded as given. If a review already withdrew one, and only when the user asks, put it back with
