@@ -241,6 +241,9 @@ def _run_line(r) -> str:
     if r["status"] != "failed":
         body += f", {r.get('added', 0)} added" + (f", {r['reviewed']} reviews" if r.get("reviewed") else "")
     summary = _short_error(r["summary"]) if r["status"] == "failed" else r.get("summary")
+    if gaps := r.get("gaps"):
+        body += f", {len(gaps)} gap{'s' if len(gaps) != 1 else ''}: " + "; ".join(g.rstrip(".") for g in gaps[:3])
+        body += "; ..." if len(gaps) > 3 else ""
     return body + (f" ({summary})" if summary else "") + f" [{r.get('source', '')}]"
 
 

@@ -58,7 +58,7 @@ def test_nfl_unlisted_needs_the_official_inactives(monkeypatch, tmp_path, verifi
     fake(monkeypatch, tmp_path)
     assert run(tmp_path, "add", write_board(tmp_path, [prop(agent="gpt", sport="nfl", falsifier="Example out.")])) == 0
     eid, = state(tmp_path)
-    at = GAME["start"] - d.timedelta(minutes=85)
+    at = GAME["start"] - d.timedelta(minutes=70)
     for name, value in dict(now=lambda: at, guard=lambda: None, captures=lambda *a: tmp_path,
                             matchup_evidence=lambda *a: "").items():
         monkeypatch.setattr(d, name, value)
@@ -134,7 +134,7 @@ def test_review_without_the_injury_is_unconfirmed_and_still_graded(monkeypatch, 
     call = prop(agent=agent, sport=sport, falsifier="News that Example is out.")
     assert run(tmp_path, "add", write_board(tmp_path, [call])) == 0
     eid, = state(tmp_path)
-    at = GAME["start"] - d.timedelta(minutes=40 if sport == "nba" else 85)
+    at = GAME["start"] - d.timedelta(minutes=40 if sport == "nba" else 70)
     for name, value in dict(now=lambda: at, guard=lambda: None, nba_ready=lambda day: None, nba_report=lambda day: None,
                             captures=lambda *a: tmp_path, matchup_evidence=lambda *a: "").items():
         monkeypatch.setattr(d, name, value)
@@ -170,3 +170,9 @@ def test_an_unconfirmed_review_must_name_someone(monkeypatch, tmp_path):
     with pytest.raises(ValueError, match="Invalid review"):
         d.publish(dict(entries=[], reviews=[dict(id=eid, action="unconfirmed", reason="x")]),
                   {KEY: GAME}, "nba", "final", AT.date())
+
+
+def test_brief_lists_a_runs_gaps():
+    line = ledger_brief._run_line(dict(at="2026-01-10T18:00:00-05:00", status="ok", added=1, sport="nfl", stage="final",
+                                       source="K7-predictions", summary="Done.", gaps=["No team totals.", "b", "c", "d"]))
+    assert "1 added, 4 gaps: No team totals; b; c; ... (Done.)" in line

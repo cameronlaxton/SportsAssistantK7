@@ -40,6 +40,7 @@ GRADING_PRIORITY_TIMEOUT = 2  # let a transient prediction probe release the req
 GRADING_LOCK_TIMEOUT = 1500
 RETRY_GAP = timedelta(minutes=15)  # a failed batch waits before the next try, so one outage cannot burn all three
 NBA_CONDITION = "Official NBA injury report unverified. Confirm player availability and projected roles before tip."
+NFL_CONDITION = "Official NFL inactives unverified. Confirm the players named are active, and their roles, before kickoff."
 
 class NotReady(ValueError):
     """Input data that a later refresh will supply; not a fault of the worker."""
@@ -135,7 +136,8 @@ def scoreboard(sport, day):
 
 
 def final_open(start, sport):
-    return start - timedelta(minutes=45 if sport == "nba" else 90)
+    # NFL teams must post inactives 90 minutes out; opening then finds them half posted.
+    return start - timedelta(minutes=45 if sport == "nba" else 75)
 
 
 def phase(game, at, sport):
@@ -618,9 +620,54 @@ def publish(board, games, sport, stage, day, agent="claude"):
                     raise ValueError("Board rejected")
         bl.append_events(ledger, events + voids + (bl.refresh_parlays(state) if voids else []))
         bl.record_run(ledger, agent, "ok" if new else "no_picks", source="K7-predictions", added=len(new),
-                      reviewed=len(events), sport=sport, stage=stage, summary=board.get("summary", ""))
+                      reviewed=len(events), sport=sport, stage=stage, summary=board.get("summary", ""),
+                      gaps=board.get("gaps"))
         bl.update_report(ledger)
     audit("sync", f"{agent} {sport} {stage} {len(new)} added {len(events)} reviews synchronized")
+
+
+def as_list(value):
+    return [] if not value else [str(x) for x in value] if isinstance(value, list) else [str(value)]
+
+
+def check_entry(e, results, sport, games, agent):
+    """Raise when a drafted single cannot be logged: no matching research, or invalid fields."""
+    if e["market"] == "player_prop":
+        s = e["selection"]
+        if not any(c["player"] == (s.get("log_key") or s.get("player")) and c["stat"] == s.get("stat")
+                   and candidate_number(c, "line") == s.get("line") for c, _ in results):
+            raise ValueError("Prop lacks matching research")
+    validate(e, sport, games, now(), agent)
+
+
+def drop_unusable(board, prior, taken, results, sport, games, agent):
+    """Leave out what cannot be logged, so one bad entry does not cost the rest of the run. The
+    reasons go to the board's gaps. A review whose replacement fails is kept, as unconfirmed."""
+    kept, taken = [], set(taken)
+    for e in board["entries"]:
+        try:
+            check_entry(e, results, sport, games, agent)
+            if market_key(e) in taken:
+                raise ValueError("this market already has a call")
+            taken.add(market_key(e))
+            kept.append(e)
+        except (ValueError, KeyError, TypeError, AttributeError) as err:
+            s = e.get("selection") if isinstance(e, dict) else None
+            s = s if isinstance(s, dict) else {}
+            name = " ".join(str(s[k]) for k in ("player", "team", "side", "line", "stat") if s.get(k) is not None)
+            board["gaps"].append(f"Not logged, {name or 'unnamed entry'}: {type(err).__name__} {err}")
+    board["entries"] = kept
+    logged = {e["id"]: e for e in prior}
+    for review in board["reviews"]:
+        if review["action"] != "revise" or review["id"] not in logged:
+            continue
+        try:
+            check_entry(review["replacement"], results, sport, games, agent)
+            if market_key(review["replacement"]) != market_key(logged[review["id"]]):
+                raise ValueError("Review changed market")
+        except (ValueError, KeyError, TypeError, AttributeError) as err:
+            review.pop("replacement", None)
+            review.update(action="confirm", unchecked=[*as_list(review.get("unchecked")), f"the revision ({err})"])
 
 
 def analyze(sport, games, stage, day, agent="claude"):
@@ -632,6 +679,7 @@ def analyze(sport, games, stage, day, agent="claude"):
     with transaction(ledger):
         prior = [e for e in bl.fold(bl.read_events(ledger)).values() if e.get("agent") == agent
                  and e["kind"] == "single" and e["sport"] == sport and bl.game_key(e) in games]
+    taken = {market_key(e) for e in prior}
     withdrawn = [bl.describe(e) for e in prior if e.get("voided")]
     supplied = [bl.describe(e) for e in prior if e.get("from_user") and not e.get("voided")]
     prior = [e for e in prior if not e.get("voided") and not e.get("from_user")]
@@ -641,7 +689,10 @@ def analyze(sport, games, stage, day, agent="claude"):
     guide = "\n".join((ROOT / g).read_text(encoding="utf8") for g in guides)
     matchup = matchup_evidence(ROOT, sport, games, day)
     report = nba_report(day) if sport == "nba" else None
-    injury_rule = "Return a retry string for missing reports, final NFL inactives or current markets."
+    condition = NBA_CONDITION if sport == "nba" else NFL_CONDITION
+    injury_rule = """Read the official NFL inactives (nfl.com or the team sites) once posted, about 90 minutes before kickoff.
+Set report_verified to true only if you read them for every one of these games. Until then set it to false, use the
+latest official game-status reports with URL and time, and keep picks conditional. Never infer health."""
     if sport == "nba":
         target = (f"Read the official NBA injury report at {report} and check for newer reports." if report else
                   "Host retries failed. Skip the NBA PDF. Use public injury pages (the nba.com index, ESPN injuries, "
@@ -651,7 +702,7 @@ def analyze(sport, games, stage, day, agent="claude"):
 Set report_verified to true only if you read the current official report and
 verified availability for these games. A reachable link alone is not verification.
 If unavailable, set report_verified to false and continue collecting markets and candidates.
-Keep picks conditional on availability, never infer health. Retry only for missing markets."""
+Keep picks conditional on availability, never infer health."""
     needs = {}
     if prior:
         teams = (review_checks.nba_names(nba_folder(day)) if sport == "nba"
@@ -664,8 +715,6 @@ as_of (ISO time with offset when the source was current, today)}}]. status is pl
 unlisted if you read the official report or inactives and he is not on it; otherwise unknown, including
 questionable, doubtful, probable or not mentioned. Not being on an unofficial list is unknown, not plays.
 """
-    if status_rule and sport == "nfl":
-        status_rule += "Set report_verified to true only if you read the official inactives for these games, else false.\n"
     prompt = f"""You are {agent}. Research only these {sport} games for {stage} at {now()}.
 {json.dumps(games, default=str)}
 Prior {agent} calls only: {json.dumps(prior)}
@@ -686,23 +735,26 @@ Return an object with availability (official report URLs and times), markets (al
 observed lines, prices and context), and candidates (array of player, team (abbreviation), stat, line, volume_stat,
 volume, volume_why for the host research scripts; use nflverse short names for NFL).
 {injury_rule}
-{status_rule}Do not issue recommendations yet."""
+{status_rule}Work with what you can verify now; there may be no later run. List what you could not get or confirm in gaps (an
+array of short strings, most important first). One missing item never holds back the other games or markets. Return a
+retry string only if you found no market at all for any of these games.
+Do not issue recommendations yet."""
     evidence = ask(prompt, agent)
     # Older responses sometimes stop at a PDF error without collecting any lines.
-    report_error = re.compile(r"injur|ak-static|official.{0,20}report|pdf", re.I)
-    if sport == "nba" and report_error.search(str(evidence.get("retry"))):
+    report_error = re.compile(r"injur|inactive|ak-static|official.{0,20}report|pdf", re.I)
+    if report_error.search(str(evidence.get("retry"))):
         if not evidence.get("markets"):
             evidence = ask(prompt + "\nSkip the unavailable report. Return verified markets and candidates now.", agent)
-        if evidence.get("markets") and report_error.search(str(evidence.get("retry"))):
-            evidence.pop("retry")
         evidence["report_verified"] = False
-    conditional = sport == "nba" and (not report or evidence.get("report_verified") is not True
-                                       or not evidence.get("availability"))
-    if evidence.get("retry") or not evidence.get("markets") or (sport == "nfl" and not evidence.get("availability")):
-        raise ValueError(evidence.get("retry") or "Missing injuries or markets")
+    if not evidence.get("markets"):
+        raise ValueError(evidence.get("retry") or "Missing markets")
+    # With markets in hand, whatever else the model still wanted is a gap, not a failed run.
+    evidence["gaps"] = as_list(evidence.get("gaps")) + as_list(evidence.pop("retry", None))
+    conditional = (sport == "nba" and not report or evidence.get("report_verified") is not True
+                   or not evidence.get("availability"))
     if conditional:
-        audit("predictions", f"{agent} {stage}: {NBA_CONDITION}")
-        evidence["required_condition"] = NBA_CONDITION
+        audit("predictions", f"{agent} {stage}: {condition}")
+        evidence["required_condition"] = condition
 
     results = []
     with tempfile.TemporaryDirectory(dir=runtime) as tmp:
@@ -737,28 +789,22 @@ Allowed points: """ + ", ".join(bl.FACTOR_POINTS) + """. Explicitly choose each 
 Include n (a nonnegative integer) for factors based on a counted sample; omit n when no sample applies.
 Projection value and method and evidence sources are mandatory for every single, including replacements
 and watchlist entries. Skip unsupported calls rather than inventing a projection or evidence.
-Omit only optional unavailable fields. Price may be null. No missing lines except moneyline.
+Omit only optional unavailable fields. No missing lines except moneyline. Price is null when you have none
+seen within the last hour; the call is then a watchlist idea. Judge each call on its own evidence: skip
+one that a gap undercuts, and never skip the others for it. Name the gaps that matter in a call's conditions.
 No fabricated numbers.
 """ + json.dumps([evidence, results]), agent)
+    if conditional:
+        for entry in board["entries"] + [r.get("replacement") for r in board["reviews"] if r["action"] == "revise"]:
+            if isinstance(entry, dict) and condition not in as_list(entry.get("conditions")):
+                entry["conditions"] = [*as_list(entry.get("conditions")), condition]
+    board["gaps"] = list(evidence["gaps"])
+    drop_unusable(board, prior, taken, results, sport, games, agent)
     for review in board["reviews"]:
         review_checks.downgrade(review, review_checks.unchecked(
-            needs.get(review["id"], []), evidence.get("player_status"), official=evidence.get("report_verified") is True and not conditional, at=now()))
-    if conditional:
-        for review in board["reviews"]:
-            if review["action"] == "confirm":
-                review["reason"] = f"{NBA_CONDITION} {review['reason']}"
-    for entry in board["entries"] + [r["replacement"] for r in board["reviews"] if r["action"] == "revise"]:
-        if conditional:
-            conditions = entry.get("conditions") or []
-            if isinstance(conditions, str):
-                conditions = [conditions]
-            if NBA_CONDITION not in conditions:
-                entry["conditions"] = [*conditions, NBA_CONDITION]
-        if entry["market"] == "player_prop":
-            s = entry["selection"]
-            if not any(c["player"] == (s.get("log_key") or s.get("player")) and c["stat"] == s.get("stat")
-                       and candidate_number(c, "line") == s.get("line") for c, _ in results):
-                raise ValueError("Prop lacks matching research")
+            needs.get(review["id"], []), evidence.get("player_status"), official=not conditional, at=now()))
+        if conditional and review["action"] == "confirm":
+            review["reason"] = f"{condition} {review['reason']}"
     guard()
     publish(board, games, sport, stage, day, agent)
     audit("predictions", f"{agent} {board.get('summary', 'completed')}")
