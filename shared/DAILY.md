@@ -123,6 +123,12 @@ credentials. The installer does not buy credits or configure a paid fallback.
   reports and quotes still require source scrutiny. No sportsbook execution.
 - The original call is graded for accuracy. Confirmations, revisions and withdrawals
   are timestamped annotations in the private ledger. A revision never adds a second result.
+- A review confirms a pick only after checking the players whose news would cancel it. The worker
+  reads their names from `requires`, the conditions and the falsifier, and asks for each one's
+  status. An answer counts only if it is from the review's own day, has a source URL and says the
+  player plays or is out; not being listed counts only on the official report. Anyone unanswered
+  makes the review `unconfirmed` and is named in its `unchecked` list (a revision stays a
+  revision, with the same list). The pick is not withdrawn: it is still graded as logged.
 - Bets the user supplied (`from_user: true`) are left out of the review and graded as given. The
   worker does not log their markets again.
 - A withdrawal at the final review also voids the call, so it counts in no record whether its
