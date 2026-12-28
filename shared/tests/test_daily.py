@@ -2,6 +2,7 @@
 import argparse
 import gzip
 import json
+import re
 import subprocess
 import sys
 from contextlib import contextmanager, nullcontext
@@ -781,10 +782,11 @@ def test_stat_names():
             d.stat_name(sport, bad)
     for sport, names in d.STAT_ALIASES.items():
         assert set(names.values()) <= set(d.STAT_NAMES[sport].split())
-    source = (d.NBA / "nba_game_logs.py").read_text(encoding="utf8")
-    assert all(f'"{name}": (' in source for name in d.STAT_NAMES["nba"].split())
-    source = (d.NFL / "nfl_game_logs.py").read_text(encoding="utf8")
-    assert [name for name in d.STAT_NAMES["nfl"].split() if name not in source] == []
+    # Every documented stat is accepted, so the name check never narrows what can be researched.
+    guide = (d.ROOT / "shared/PROP-RESEARCH.md").read_text(encoding="utf8")
+    nfl, nba = guide.split("**Stats:** NFL")[1].split("**Gaps:**")[0].split("NBA")
+    for sport, text in (("nfl", nfl), ("nba", nba)):
+        assert set(re.findall(r"[a-z][a-z0-9_]+", text)) == set(d.STAT_NAMES[sport].split())
 
 
 def test_research_builds_logs_once_and_survives_a_bad_volume(monkeypatch, tmp_path):

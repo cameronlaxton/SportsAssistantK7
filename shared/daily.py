@@ -515,12 +515,14 @@ def run_script(cmd, timeout):
         raise ValueError(f"{Path(cmd[0]).name}: {said[-1] if said else f'exit {err.returncode}'}") from err
 
 
-# What the game-log builders write per game; the model must use these names for host research.
+# The player stats the game-log builders write (shared/PROP-RESEARCH.md, Stats).
 STAT_NAMES = {
-    "nba": "points rebounds assists threes steals blocks turnovers pra pr pa ra stocks fgm fga fg3a ftm fta oreb dreb",
+    "nba": "points rebounds assists threes steals blocks turnovers pra pr pa ra stocks minutes fgm fga fg3a ftm fta oreb "
+           "dreb plus_minus double_double triple_double",
     "nfl": "passing_yards passing_tds passing_attempts passing_completions interceptions rushing_yards rushing_attempts "
-           "rushing_tds longest_rush receptions receiving_yards receiving_tds targets rushing_receiving_yards "
-           "passing_rushing_yards anytime_tds"}
+           "rushing_tds longest_rush receptions receiving_yards receiving_tds longest_reception targets air_yards "
+           "rushing_receiving_yards passing_rushing_yards anytime_tds sacks_taken scrambles team_pass_attempts "
+           "team_dropbacks"}
 STAT_ALIASES = {
     "nba": {"pts": "points", "reb": "rebounds", "rebs": "rebounds", "ast": "assists", "asts": "assists",
             "3pm": "threes", "fg3m": "threes", "3pt": "threes", "3s": "threes", "three_pointers": "threes",
