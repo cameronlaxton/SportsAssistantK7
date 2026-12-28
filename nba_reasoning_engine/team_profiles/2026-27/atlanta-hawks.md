@@ -1,6 +1,6 @@
 # Atlanta Hawks — Tactical Identity (2026-27)
 
-_Data: data/atlanta-hawks.md fetched 2026-12-14T23:15:52-05:00, stats window 2026-27 regular season, 24 games (15-9). Last reviewed 2026-12-14._
+_Data: data/atlanta-hawks.md fetched 2026-12-28T09:03:17-05:00, stats window 2026-27 regular season, 31 games (18-13). Last reviewed 2026-12-28._
 
 ## Regular-season form through 2026-12-13
 
@@ -8,31 +8,41 @@ _Data: data/atlanta-hawks.md fetched 2026-12-14T23:15:52-05:00, stats window 202
 
 Scored 114.5 and allowed 111.7 points per game. The approximate scoring margin of **+2.8 per game** ranks 10 of 30 using the displayed averages. These figures include the effects of pace and opponent strength.
 
-[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. The current-season sections below use the NBA API data fetched 2026-12-14T23:15:52-05:00.
+[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. The current-season sections below use the NBA API data fetched 2026-12-28T09:03:17-05:00.
+
+The NBA API window used below is 31 games (18-13), through the December 27 loss at San Antonio, so it runs past the December 13 results line above. The Synergy play-type tables cover 29 of those games.
 
 ## Offensive Philosophy
 
-Atlanta plays the fastest pace in the league (101.7, 1/30) and shares the ball (AST% 70.0%, T-2/30), but the offense is below average: ORtg 112.0 (23/30), eFG% 52.4% (T-25/30) and FT rate 0.224 (30/30). Transition is nearly as common as spot-ups (26.7 against 28.5 possessions a game) yet scores only 1.08 points each (34th percentile). Isolation barely exists and fails when used (0.66, 0th percentile). Roll-man play is excellent but rare (1.31, 100th percentile, 3.9 a game). Alexander-Walker is the volume scorer (20.5 points, 9.4 three-point attempts) and Johnson the hub (19.7 points, 8.9 rebounds, 6.2 assists). The October reading of a fast, shared-ball offense holds; the shooting has not.
+Atlanta still plays fast (pace 100.6, 3/30) and shares the ball (AST% 69.5%, 4/30), but the offense is below average: ORtg 112.3 (21/30), eFG% 52.2% (T-25/30) and FT rate 0.228 (30/30). It does protect the ball (TOV% 14.2%, 8/30). Transition is nearly as common as spot-ups (26.2 against 29.0 possessions a game), yet both score poorly: 1.06 points each in transition (24th percentile) and 1.00 on spot-ups (10th). Isolation is rare and fails when used (0.79, 3rd percentile). Roll-man play is excellent but rare (1.38, 100th percentile, 3.9 a game). Alexander-Walker is the volume scorer (20.1 points, 9.3 three-point attempts). Johnson is the hub when healthy (19.7 points, 8.9 rebounds, 6.2 assists), but he has not played since leaving the December 12 game after 9 minutes. Atlanta is 3-4 since. Flemings and Daniels now run the offense, and Okongwu has become a larger scorer.
 
 ## Defensive Scheme
 
-The defense carries the team: DRtg 109.4 (5/30) and forced TOV% 17.4% (4/30). Transition defense (1.03, 90th percentile) and pick-and-roll ball-handler defense (0.83, 79th) are strong. Daniels (8.0 rebounds, 5.5 assists in 32.4 minutes) is the disruptor. The gaps are inside: putbacks allowed score 1.24 (3rd percentile), roll men 1.17 (21st), cutters 1.35 (21st). Pressure that gives up the rim behind it would fit, but the coverage is **UNVERIFIED**.
+The defense is still the better side of the ball, but it has slipped: DRtg 111.2 (7/30, from 109.4 and 5/30 on December 14). Forced TOV% is 16.7% (5/30), while opponent eFG% is only average (54.2%, 16/30), so the value comes from turnovers more than from contesting shots. Transition defense (1.03, 93rd percentile) and handoff defense (0.79, 93rd) are strong; pick-and-roll ball-handler defense is now middling (0.87, 55th). Daniels (8.4 rebounds, 5.7 assists in 32.3 minutes) remains the disruptor. The gaps are inside: putbacks allowed score 1.17 (14th percentile), roll men 1.20 (14th), cutters 1.36 (21st). Pressure that gives up the rim behind it would fit; the missing frontcourt players are an alternative explanation. The coverage is **UNVERIFIED**.
 
 ## Key Rotation
 
-- Minutes: Johnson 33.1 (21 GP), Daniels 32.4, Alexander-Walker 31.8, Okongwu 30.9, McCollum 26.4 (14 GP), Wiggins 26.2, Dort 24.4, Flemings 24.1.
-- Last-10 minutes compared with the October snapshot: Wiggins 15.6 to 26.9; Finney-Smith 16.1 to 4.1.
-- The December 14 official injury report listed Johnson (left ankle sprain), McCollum (left calf strain), Newell (left great toe surgery), Veesaar (right ACL repair) and Gueye (left foot fracture) out for ATL@PHX. Dort was available (left shoulder AC joint sprain).
+- Season minutes: Johnson 33.1 (21 GP), Daniels 32.3, Alexander-Walker 31.7, Okongwu 30.5, McCollum 26.4 (14 GP), Flemings 26.3, Dort 25.8, Wiggins 25.7, Kispert 17.0, Ejiofor 16.1.
+- The seven games without Johnson (December 14-27): Flemings 32.6, Daniels 32.0, Alexander-Walker 31.6, Dort 30.0, Okongwu 29.0, Kispert 23.8 (6 GP), Ejiofor 20.8, Landale 17.0, Dennis 13.4 (6 GP).
+- Jalen Wilson, on a [two-way contract](https://gleague.nba.com/news/atlanta-hawks-sign-forward-jalen-wilson-to-two-way-contract) since July, played 25.7 minutes and scored 16 points on December 27. His other three appearances were 2.8, 5.6 and 4.2 minutes. The jump in his average (4.2 to 9.6) is that one game, a 132-96 loss on a back-to-back with Johnson, McCollum, Wiggins and Kispert out. It is not yet a rotation role.
+- The December 27 official injury report (9:00 PM ET) listed Johnson (left ankle sprain), McCollum (left calf strain), Wiggins (left Achilles tendinitis), Kispert (personal reasons), Newell (left great toe surgery), Veesaar (right ACL repair) and Gueye (left foot fracture) out for ATL@SAS. Atlanta had not submitted for the December 29 game against Chicago as of the 9:00 AM ET report on December 28.
+- Johnson was hurt December 12 and McCollum November 15. The Hawks gave each a 10-to-14-day re-evaluation window, on December 14 and 15. Both were still out on December 27, and no return date was found. ESPN's December 19 entry gives Wiggins the same window.
 
 ## Exploitable Weaknesses
 
-- **Shooting and free throws:** eFG% 52.4% (T-25/30) and FT rate 0.224 (30/30). **Falsifier:** eFG% rises above 54% over 10 games.
-- **Interior defense:** 1.24 points per putback and 1.35 per cut allowed. **Falsifier:** both rise above the 40th percentile.
-- **Transition offense efficiency:** 26.7 possessions a game at the 34th percentile. **Falsifier:** it rises above the 60th percentile.
+- **Shooting and free throws:** eFG% 52.2% (T-25/30) and FT rate 0.228 (30/30). **Falsifier:** eFG% rises above 54% over 10 games.
+- **Interior defense:** 1.17 points per putback (14th percentile), 1.20 per roll man (14th) and 1.36 per cut (21st) allowed. **Falsifier:** all three rise above the 40th percentile.
+- **Transition offense efficiency:** 26.2 possessions a game at the 24th percentile. **Falsifier:** it rises above the 60th percentile.
 
 ## Prop-relevant notes
 
-With Johnson out, Daniels (5.5 assists) and Flemings (5.6 assists over his last 10) take the playmaking, and Okongwu's rebounds (8.0) matter more. Alexander-Walker's three-point volume (9.4 attempts) is the most stable shooting role. Wiggins has become a 2.8-made-threes player in 26.9 minutes. The league-fastest pace lifts counting stats for both teams.
+All figures here are from the seven games since Johnson's injury unless stated, so they are small samples.
+
+- **Playmaking:** Daniels (6.6 assists, 9.9 rebounds) and Flemings (5.9 assists, 14.1 points) share it. Flemings's last-10 assist average (7.0) includes 17 on December 12, the game Johnson left early.
+- **Scoring:** Okongwu is up to 19.1 points and 3.1 made threes on 6.6 attempts, against 15.3 and 2.1 for the season. Alexander-Walker keeps his volume (18.7 points, 8.9 three-point attempts). Dort has 12.1 points in 30.0 minutes, including one 27-point game.
+- **Bench frontcourt:** Ejiofor (9.3 points, 5.4 rebounds) and Landale (6.7 points, 4.4 rebounds) carry the backup minutes.
+- **What would change this:** Johnson's return takes back creation and rebounds from Daniels, Flemings and Okongwu. McCollum, Wiggins or Kispert returning cuts the minutes of Dennis and Wilson first.
+- **Pace:** the third-fastest pace in the league lifts counting stats for both teams.
 
 ## Preseason scouting report (October 2026)
 
@@ -119,6 +129,13 @@ Johnson’s all-category opportunity must be read with Flemings/McCollum guard i
 
 ## Sources
 
+- [Generated team data](data/atlanta-hawks.md), NBA API via update_nba_data.py, fetched 2026-12-28T09:03:17-05:00: team metrics, Synergy play types, player lines and last-10 averages. The averages and record since Johnson's injury, and Wilson's game-by-game minutes, were computed from the player game logs in the same fetch.
+- [NBA official injury report, 2026-12-27 9:00 PM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_09_00PM.pdf), checked 2026-12-28: Atlanta's availability for ATL@SAS.
+- [NBA official injury report, 2026-12-28 9:00 AM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_09_00AM.pdf), checked 2026-12-28: Atlanta not yet submitted for CHI@ATL.
+- [Yardbarker / Field Level Media recap](https://yardbarker.com/nba/articles/dylan_harper_lifts_wemby_less_spurs_past_hawks/s1_17045_44767321), 2026-12-27, checked 2026-12-28: the 132-96 loss, the back-to-back and Wilson's team-high 16 points.
+- [SportsTalk ATL](https://sportstalkatl.com/hawks-injury-updates-on-jalen-johnson-and-cj-mccollum/), 2026-12-15, checked 2026-12-28: injury dates and re-evaluation windows for Johnson and McCollum.
+- [ESPN Hawks injuries](https://www.espn.com/nba/team/injuries/_/name/atl/atlanta-hawks), undated page, checked 2026-12-28: Wiggins's re-evaluation window (entry dated December 19).
+- [NBA G League](https://gleague.nba.com/news/atlanta-hawks-sign-forward-jalen-wilson-to-two-way-contract), checked 2026-12-28: Wilson's two-way contract; the July 2026 timing is from [NBC Sports](https://www.nbcsports.com/fantasy/basketball/player-news/2026-07-20/report-hawks-sign-jalen-wilson-to-two-way-deal), 2026-07-20.
 - [Generated team data](data/atlanta-hawks.md), NBA API via update_nba_data.py, fetched 2026-12-14T23:15:52-05:00: 2026-27 team metrics, Synergy play types, player lines and last-10 minutes; roster and minutes changes from CHANGES.md.
 - [NBA official injury report, 2026-12-14 8:00 PM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_08_00PM.pdf): Johnson, McCollum, Newell, Veesaar and Gueye out, Dort available for ATL@PHX.
 - [Generated team data](data/atlanta-hawks.md), NBA API, fetched 2026-10-19T12:11:01-04:00: historical window above; roster, departures and coach captured for 2026-27. This generated file was not hand-edited.

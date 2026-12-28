@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-28 — NBA daily data refresh
+
+- `update_nba_data.py --season 2026-27` fetched 2026-12-28T09:03:17-05:00; all 30 team data files,
+  the schedule and manifests regenerated. CHANGES.md flagged ATL only.
+- Atlanta Hawks identity revised: flagged for Jalen Wilson's last-10 minutes (4.2 -> 9.6, one 26-minute game).
+  The review also records the seven games without Jalen Johnson, the defense slipping from 5th to 7th, and
+  Johnson, McCollum, Wiggins and Kispert out Dec 27.
+
 ## 2026-12-27 — Scheduled runs finish with what they have
 
 - A scheduled run that found markets no longer fails because something else is missing (inactives not posted, team
