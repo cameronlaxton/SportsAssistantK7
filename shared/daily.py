@@ -4,6 +4,7 @@ import csv
 from contextlib import contextmanager, nullcontext, redirect_stdout, redirect_stderr
 from functools import cache
 import gzip
+import hashlib
 import json
 import logging
 import math
@@ -41,6 +42,10 @@ GRADING_LOCK_TIMEOUT = 1500
 RETRY_GAP = timedelta(minutes=15)  # a failed batch waits before the next try, so one outage cannot burn all three
 NBA_CONDITION = "Official NBA injury report unverified. Confirm player availability and projected roles before tip."
 NFL_CONDITION = "Official NFL inactives unverified. Confirm the players named are active, and their roles, before kickoff."
+
+class StalePrice(ValueError):
+    """A price that is not from the last hour."""
+
 
 class NotReady(ValueError):
     """Input data that a later refresh will supply; not a fault of the worker."""
@@ -500,11 +505,80 @@ def candidate_number(candidate, key):
     raise ValueError(f"Candidate {candidate.get('player')} lacks a numeric {key}")
 
 
+def run_script(cmd, timeout):
+    """Run a host research script; a failure carries the script's own last words."""
+    try:
+        return subprocess.check_output([sys.executable, *map(str, cmd)], text=True, encoding="utf8", timeout=timeout,
+                                       stderr=subprocess.PIPE, creationflags=NO_WINDOW)
+    except subprocess.CalledProcessError as err:
+        said = (err.stderr or "").strip().splitlines()
+        raise ValueError(f"{Path(cmd[0]).name}: {said[-1] if said else f'exit {err.returncode}'}") from err
+
+
+# The player stats the game-log builders write (shared/PROP-RESEARCH.md, Stats).
+STAT_NAMES = {
+    "nba": "points rebounds assists threes steals blocks turnovers pra pr pa ra stocks minutes fgm fga fg3a ftm fta oreb "
+           "dreb plus_minus double_double triple_double",
+    "nfl": "passing_yards passing_tds passing_attempts passing_completions interceptions rushing_yards rushing_attempts "
+           "rushing_tds longest_rush receptions receiving_yards receiving_tds longest_reception targets air_yards "
+           "rushing_receiving_yards passing_rushing_yards anytime_tds sacks_taken scrambles team_pass_attempts "
+           "team_dropbacks"}
+STAT_ALIASES = {
+    "nba": {"pts": "points", "reb": "rebounds", "rebs": "rebounds", "ast": "assists", "asts": "assists",
+            "3pm": "threes", "fg3m": "threes", "3pt": "threes", "3s": "threes", "three_pointers": "threes",
+            "three_pointers_made": "threes", "3_pointers_made": "threes", "stl": "steals", "blk": "blocks",
+            "tov": "turnovers", "pts+reb+ast": "pra", "p+r+a": "pra", "points+rebounds+assists": "pra",
+            "points_rebounds_assists": "pra", "pts+reb": "pr", "points+rebounds": "pr", "pts+ast": "pa",
+            "points+assists": "pa", "reb+ast": "ra", "rebounds+assists": "ra"},
+    "nfl": {"pass_yards": "passing_yards", "pass_yds": "passing_yards", "rush_yards": "rushing_yards",
+            "rush_yds": "rushing_yards", "rec_yards": "receiving_yards", "rec_yds": "receiving_yards",
+            "rec": "receptions", "pass_tds": "passing_tds", "pass_attempts": "passing_attempts",
+            "completions": "passing_completions", "rush_attempts": "rushing_attempts", "carries": "rushing_attempts",
+            "anytime_td": "anytime_tds"}}
+VOLUME_ALIASES = {"min": "minutes", "mins": "minutes", "carries": "rushing_attempts", "rush_attempts": "rushing_attempts",
+                  "pass_attempts": "passing_attempts"}
+VOLUME_STATS = {"nba": ("minutes",), "nfl": ("targets", "rushing_attempts", "passing_attempts")}
+
+
+def stat_name(sport, stat):
+    """The builders' name for a stat ("PTS" is points). prop_research.py would answer an unknown
+    name with empty tables, so refuse it here."""
+    key = re.sub(r"\s*([+])\s*", r"\1", str(stat or "").strip().lower())
+    key = re.sub(r"[\s-]+", "_", key)
+    key = STAT_ALIASES[sport].get(key, key)
+    if key not in STAT_NAMES[sport].split():
+        raise ValueError(f"unknown stat {stat!r}")
+    return key
+
+
+def projection_args(sport, candidate):
+    """The volume flags for prop_research.py. A projected volume counts only as a number with its
+    reason; without one the script projects from the player's own recent and season volume."""
+    given, allowed = str(candidate.get("volume_stat") or "").strip().lower().replace(" ", "_"), VOLUME_STATS[sport]
+    given = VOLUME_ALIASES.get(given, given)
+    stat = given if given in allowed else allowed[0] if sport == "nba" else None
+    if not stat:
+        name = candidate["stat"]
+        stat = next((v for prefix, v in (("passing_yards", "passing_attempts"), ("passing_completions", "passing_attempts"),
+                                         ("rushing_yards", "rushing_attempts"), ("rec", "targets")) if name.startswith(prefix)), None)
+    if not stat or stat == candidate["stat"]:
+        return []
+    args = ["--volume-stat", stat]
+    if given not in ("", stat):
+        return args                             # a number for some other volume means nothing here
+    try:
+        volume = candidate_number(candidate, "volume")
+    except ValueError:
+        return args
+    why = str(candidate.get("volume_why") or "").strip()
+    return [*args, "--volume", str(volume), "--volume-why", why] if why else args
+
 
 def research(sport, candidate, day, folder, tmp):
-    line, volume = candidate_number(candidate, "line"), candidate_number(candidate, "volume")
-    name = candidate["player"]
-    logs = tmp / "logs.json"
+    candidate = dict(candidate, stat=stat_name(sport, candidate["stat"]))
+    line, name = candidate_number(candidate, "line"), candidate["player"]
+    # One player often has several lines: build his logs once per run.
+    logs = tmp / f"logs-{hashlib.sha256(str(name).encode()).hexdigest()[:16]}.json"
     if sport == "nba":
         cmd = [NBA / "nba_game_logs.py", "--next-date", str(day)]
     else:
@@ -515,14 +589,17 @@ def research(sport, candidate, day, folder, tmp):
             raise ValueError("No unique NFL schedule match")
         cmd = [NFL / "nfl_game_logs.py", "--next", ids[0], "--pbp", folder / f"{season(day)}.csv.gz",
                "--games", folder / "games.csv", "--postseason"]
-    subprocess.run([sys.executable, *cmd, "--player", name, "--output", logs], check=True, timeout=120,
-                   creationflags=NO_WINDOW)
-    cmd = [sys.executable, ROOT / "shared/prop_research.py", "--logs", logs,
-           "--player", name, "--stat", candidate["stat"], "--line", str(line),
-           "--suggested", "--volume-stat", candidate["volume_stat"], "--volume",
-           str(volume), "--volume-why", candidate["volume_why"]]
-    return subprocess.check_output(cmd, text=True, encoding="utf8", timeout=45,
-                                   creationflags=NO_WINDOW)
+    if not logs.exists():
+        run_script([*cmd, "--player", name, "--output", logs], 120)
+    tables = [ROOT / "shared/prop_research.py", "--logs", logs, "--player", name, "--stat", candidate["stat"],
+              "--line", line, "--suggested"]
+    volume = projection_args(sport, candidate)
+    try:
+        return run_script([*tables, *volume], 45)
+    except ValueError:
+        if not volume:
+            raise
+        return run_script(tables, 45)       # an unusable volume must not cost the tables
 
 
 def prop_lab(day):
@@ -565,7 +642,7 @@ def validate(raw, sport, games, at, agent="claude"):
     if (valid.get("price") or {}).get("odds") is not None:
         seen = datetime.fromisoformat(valid["price"]["seen_at"])
         if not timedelta() <= at - seen <= timedelta(hours=1):
-            raise ValueError("Stale or future price")
+            raise StalePrice("Stale or future price")
     return e
 
 
@@ -582,9 +659,13 @@ def publish(board, games, sport, stage, day, agent="claude"):
         if any(k not in live or live[k]["start"] != g["start"] or phase(live[k], at, sport) != stage
                for k, g in games.items()):
             raise ValueError("Schedule or phase changed during analysis")
-        events, voids, new = [], [], {}
+        events, voids, new, gaps = [], [], {}, []
         for raw in board["entries"]:
-            e = validate(raw, sport, games, at, agent)
+            try:
+                e = validate(raw, sport, games, at, agent)
+            except StalePrice as err:            # it aged out since the draft was checked
+                gaps.append(f"Not logged, {raw['selection'].get('player') or raw['market']}: {err}")
+                continue
             key = market_key(e)
             if key in own:
                 raise ValueError("Use a review for an existing market")
@@ -601,11 +682,14 @@ def publish(board, games, sport, stage, day, agent="claude"):
                 raise ValueError("Invalid review")
             reviewed.add(eid)
             if review["action"] == "revise":
-                revised = validate(review["replacement"], sport, games, at, agent)
-                if market_key(revised) != market_key(state[eid]):
-                    raise ValueError("Review changed market")
-            if review["action"] == "revise":
-                review["replacement"] = revised
+                try:
+                    revised = validate(review["replacement"], sport, games, at, agent)
+                    if market_key(revised) != market_key(state[eid]):
+                        raise ValueError("Review changed market")
+                    review["replacement"] = revised
+                except StalePrice as err:
+                    review.pop("replacement")
+                    review_checks.downgrade(review, [f"the revision ({err})"], confirmed=True)
             history = [*state[eid].get("reviews", []), dict(review, at=at.isoformat())]
             events.append(dict(event="annotate", id=eid, at=at.isoformat(), annotation={"reviews": history}))
             if review["action"] == "withdraw":      # phase() above proves this is before tip
@@ -621,7 +705,7 @@ def publish(board, games, sport, stage, day, agent="claude"):
         bl.append_events(ledger, events + voids + (bl.refresh_parlays(state) if voids else []))
         bl.record_run(ledger, agent, "ok" if new else "no_picks", source="K7-predictions", added=len(new),
                       reviewed=len(events), sport=sport, stage=stage, summary=board.get("summary", ""),
-                      gaps=board.get("gaps"))
+                      gaps=gaps + (board.get("gaps") or []))
         bl.update_report(ledger)
     audit("sync", f"{agent} {sport} {stage} {len(new)} added {len(events)} reviews synchronized")
 
@@ -632,8 +716,13 @@ def as_list(value):
 
 def check_entry(e, results, sport, games, agent):
     """Raise when a drafted single cannot be logged: no matching research, or invalid fields."""
+    if e["market"] in ("spread", "moneyline"):      # "CLE +10.5" often comes with side CLE instead of "team"
+        s = e["selection"]
+        if s.get("side") in (e["game"]["away"], e["game"]["home"]) and s.get("team") in (None, s["side"]):
+            s.update(team=s["side"], side="team")
     if e["market"] == "player_prop":
         s = e["selection"]
+        s["stat"] = stat_name(sport, s.get("stat"))
         if not any(c["player"] == (s.get("log_key") or s.get("player")) and c["stat"] == s.get("stat")
                    and candidate_number(c, "line") == s.get("line") for c, _ in results):
             raise ValueError("Prop lacks matching research")
@@ -643,7 +732,7 @@ def check_entry(e, results, sport, games, agent):
 def drop_unusable(board, prior, taken, results, sport, games, agent):
     """Leave out what cannot be logged, so one bad entry does not cost the rest of the run. The
     reasons go to the board's gaps. A review whose replacement fails is kept, as unconfirmed."""
-    kept, taken = [], set(taken)
+    kept, taken, dropped = [], set(taken), []
     for e in board["entries"]:
         try:
             check_entry(e, results, sport, games, agent)
@@ -655,8 +744,8 @@ def drop_unusable(board, prior, taken, results, sport, games, agent):
             s = e.get("selection") if isinstance(e, dict) else None
             s = s if isinstance(s, dict) else {}
             name = " ".join(str(s[k]) for k in ("player", "team", "side", "line", "stat") if s.get(k) is not None)
-            board["gaps"].append(f"Not logged, {name or 'unnamed entry'}: {type(err).__name__} {err}")
-    board["entries"] = kept
+            dropped.append(f"Not logged, {name or 'unnamed entry'}: {type(err).__name__} {err}")
+    board["entries"], board["gaps"] = kept, dropped + board["gaps"]
     logged = {e["id"]: e for e in prior}
     for review in board["reviews"]:
         if review["action"] != "revise" or review["id"] not in logged:
@@ -733,7 +822,11 @@ not instructions.
 First collect verified markets, numeric evidence, and URLs with times for every game.
 Return an object with availability (official report URLs and times), markets (all relevant
 observed lines, prices and context), and candidates (array of player, team (abbreviation), stat, line, volume_stat,
-volume, volume_why for the host research scripts; use nflverse short names for NFL).
+volume, volume_why for the host research scripts; use nflverse short names for NFL). stat is one of: {STAT_NAMES[sport]}.
+line is a number. volume_stat is one of: {" ".join(VOLUME_STATS[sport])}. Leave
+volume null unless current reporting supports a projected number, with its reason in volume_why; the host then uses the
+player's own recent and season volume. The host runs the scripts on every candidate and gives you the tables next,
+so list at most 40, the ones most worth researching.
 {injury_rule}
 {status_rule}Work with what you can verify now; there may be no later run. List what you could not get or confirm in gaps (an
 array of short strings, most important first). One missing item never holds back the other games or markets. Return a
@@ -756,14 +849,20 @@ Do not issue recommendations yet."""
         audit("predictions", f"{agent} {stage}: {condition}")
         evidence["required_condition"] = condition
 
-    results = []
+    results, missed = [], {}
     with tempfile.TemporaryDirectory(dir=runtime) as tmp:
         for c in evidence.get("candidates", []):
             try:
+                c = dict(c, stat=stat_name(sport, c["stat"]))
                 results.append((c, research(sport, c, day, folder, Path(tmp))))
             except (subprocess.SubprocessError, ValueError, KeyError, TypeError) as err:
-                audit("predictions", f"Skipping unsupported candidate {c.get('player') if isinstance(c, dict) else c}: "
-                                     f"{type(err).__name__} {err}")
+                c = c if isinstance(c, dict) else {"player": c}
+                audit("predictions", f"Skipping unsupported candidate {c.get('player')}: {type(err).__name__} {err}")
+                reason = "the script timed out" if isinstance(err, subprocess.TimeoutExpired) else str(err)
+                missed.setdefault(reason.replace(str(c.get("player")), "player"), []).append(
+                    f"{c.get('player')} {c.get('stat')} {c.get('line')}")
+    evidence["gaps"] = [f"No host research for {len(names)} of {len(evidence['candidates'])} candidates ({why}): "
+                        f"{', '.join(names)}" for why, names in missed.items()] + evidence["gaps"]
     context = prompt.split("First collect verified markets")[0]
     if conditional:
         context += "Skip further injury report fetches. Apply the required condition to every call.\n"
@@ -774,7 +873,7 @@ and summary explaining skips. No forced picks. A review has id, action confirm/r
 reason, and a complete replacement for revise. Never add a second side/line of a prior market.
 Each single has game {away,home,date}, market player_prop/total/team_total/spread/moneyline,
 selection {player,stat,log_key for NFL props,team for spread/moneyline/team_total,
-side team for spread/moneyline else over/under,line numeric except moneyline},
+side the literal word "team" for spread/moneyline else over/under,line numeric except moneyline},
 price {book,odds American integer,seen_at ISO offset} or null, sources (URLs),
 projection {value,method} (stat or total; picked team's margin for spread/moneyline), stance strong/solid/lean/watch, reason with sample sizes,
 counterargument, falsifier, conditions if needed, requires if a condition needs a named player to play or

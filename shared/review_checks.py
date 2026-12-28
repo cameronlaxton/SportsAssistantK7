@@ -132,8 +132,11 @@ def unchecked(needs: list[dict], rows, *, official: bool, at: datetime) -> list[
     return gaps
 
 
-def downgrade(review: dict, gaps: list[str]) -> None:
-    """Mark a confirmed or revised pick whose cancelling news was not checked. Edits in place."""
+def downgrade(review: dict, gaps: list[str], *, confirmed: bool = False) -> None:
+    """Mark a confirmed or revised pick whose cancelling news was not checked. Edits in place.
+    `confirmed` treats a revision that could not be used as a confirmation of the original."""
+    if confirmed:
+        review["action"] = "confirm"
     said = review.pop("unchecked", None) or []
     said = [said] if isinstance(said, str) else [str(x) for x in said] if isinstance(said, list) else []
     have = {person(g) for g in gaps}
