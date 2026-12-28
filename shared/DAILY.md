@@ -111,8 +111,10 @@ credentials. The installer does not buy credits or configure a paid fallback.
   lock and while grading. Prediction ticks yield at startup or between batches when grading
   requests priority, without using a retry attempt for unstarted batches. An active model batch
   is never interrupted. The next prediction tick tries again in five minutes; a grading run that
-  waits 25 minutes for the worker lock exits with an error. The worker logs and skips model
-  candidates with a missing or non-numeric line or volume.
+  waits 25 minutes for the worker lock exits with an error. The worker skips model
+  candidates with no numeric line, an unknown stat name or no game logs, and lists them with the
+  reason in the run's `gaps`. A projected volume is optional: without a number and its reason,
+  `prop_research.py` projects from the player's own recent and season volume.
 - The locked worker runs one batch at a time across both sports and agents, starting
   with the window that closes first. It rechecks the schedule before counting a retry.
   Long runs can still delay the next scan or miss a window.

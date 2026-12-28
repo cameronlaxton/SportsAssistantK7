@@ -413,7 +413,8 @@ def record_run(path: Path, agent: str, status: str, *, source: str, added: int =
     run = dict(at=_aware(at, "at") if at else _now(), agent=agent, status=status, source=source,
                added=int(added), reviewed=int(reviewed), sport=sport, stage=stage, summary=str(summary)[:500])
     if gaps:
-        run["gaps"] = [str(g)[:300] for g in gaps[:12]]
+        kept = gaps if len(gaps) <= 12 else [*gaps[:11], f"{len(gaps) - 11} more not listed"]
+        run["gaps"] = [str(g)[:300] for g in kept]
     rp = runs_path(path)
     prior = rp.read_bytes() if rp.exists() else b""
     if prior and not prior.endswith(b"\n"):

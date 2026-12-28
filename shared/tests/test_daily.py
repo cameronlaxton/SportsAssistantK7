@@ -755,6 +755,95 @@ def test_candidate_without_numeric_line_or_volume_is_skipped_not_fatal(bad):
         d.candidate_number({k: v for k, v in good.items() if k != "line"}, "line")
 
 
+@pytest.mark.parametrize("sport,candidate,flags", [
+    ("nba", dict(), ["--volume-stat", "minutes"]),
+    ("nba", dict(volume=None, volume_stat="minutes", volume_why=""), ["--volume-stat", "minutes"]),
+    ("nba", dict(volume="34-36", volume_stat="minutes", volume_why="Coach"), ["--volume-stat", "minutes"]),
+    ("nba", dict(volume=34, volume_stat="minutes"), ["--volume-stat", "minutes"]),
+    ("nba", dict(volume=34, volume_why="Coach"), ["--volume-stat", "minutes", "--volume", "34.0", "--volume-why", "Coach"]),
+    ("nba", dict(volume=20, volume_stat="fga", volume_why="Usage"), ["--volume-stat", "minutes"]),
+    ("nfl", dict(stat="receiving_yards"), ["--volume-stat", "targets"]),
+    ("nfl", dict(stat="rushing_yards", volume_stat="carries", volume=18, volume_why="x"),
+     ["--volume-stat", "rushing_attempts", "--volume", "18.0", "--volume-why", "x"]),
+    ("nfl", dict(stat="receptions", volume_stat="targets", volume=8, volume_why="x"),
+     ["--volume-stat", "targets", "--volume", "8.0", "--volume-why", "x"]),
+    ("nfl", dict(stat="anytime_tds"), []), ("nfl", dict(stat="targets"), []),
+])
+def test_volume_is_optional(sport, candidate, flags):
+    assert d.projection_args(sport, dict(dict(stat="points", player="A"), **candidate)) == flags
+
+
+def test_stat_names():
+    assert [d.stat_name("nba", s) for s in ("points", "PTS", "3PM", "Pts + Reb + Ast")] == ["points", "points", "threes", "pra"]
+    assert [d.stat_name("nfl", s) for s in ("Rushing Yards", "rec yds")] == ["rushing_yards", "receiving_yards"]
+    for sport, bad in (("nba", "fouls"), ("nfl", "points"), ("nba", None)):
+        with pytest.raises(ValueError, match="unknown stat"):
+            d.stat_name(sport, bad)
+    for sport, names in d.STAT_ALIASES.items():
+        assert set(names.values()) <= set(d.STAT_NAMES[sport].split())
+    source = (d.NBA / "nba_game_logs.py").read_text(encoding="utf8")
+    assert all(f'"{name}": (' in source for name in d.STAT_NAMES["nba"].split())
+    source = (d.NFL / "nfl_game_logs.py").read_text(encoding="utf8")
+    assert [name for name in d.STAT_NAMES["nfl"].split() if name not in source] == []
+
+
+def test_research_builds_logs_once_and_survives_a_bad_volume(monkeypatch, tmp_path):
+    calls = []
+    def run_tools(cmd, **k):
+        name = d.Path(cmd[1]).name
+        calls.append((name, "--volume-stat" in cmd))
+        if name == "nba_game_logs.py":
+            d.Path(cmd[cmd.index("--output") + 1]).write_text("{}")
+        elif "--volume-stat" in cmd and "assists" in cmd:
+            raise subprocess.CalledProcessError(1, cmd, "", "Traceback\nerror: no volume")
+        return "tables"
+    monkeypatch.setattr(d.subprocess, "check_output", run_tools)
+    for stat in ("PTS", "assists"):
+        assert d.research("nba", dict(player="A B", stat=stat, line=5.5), AT.date(), None, tmp_path) == "tables"
+    assert calls == [("nba_game_logs.py", False), ("prop_research.py", True), ("prop_research.py", True), ("prop_research.py", False)]
+    monkeypatch.setattr(d.subprocess, "check_output", lambda cmd, **k: (_ for _ in ()).throw(
+        subprocess.CalledProcessError(1, cmd, "", "error: no games for A B")))
+    with pytest.raises(ValueError, match="^prop_research.py: error: no games for A B$"):
+        d.research("nba", dict(player="A B", stat="points", line=5.5), AT.date(), None, tmp_path)
+
+
+def test_draft_shapes_the_models_send(monkeypatch, tmp_path):
+    facts = dict(price=None, sources=["fixture"])
+    spread = dict(game_bet("spread", "BBB", 10.5), **facts)
+    spread["selection"].pop("team", None)
+    points = prop(odds=None, player="Star", projection=dict(value=23, method="fixture"), sources=["fixture"])
+    points["selection"]["stat"] = "PTS"
+    _, go = analyzer(monkeypatch, tmp_path, "nba", 40, dict(
+        markets=["fixture"], availability=["fixture"], report_verified=True,
+        candidates=[dict(player="Star", stat="Pts", line=20.5, volume=None)]), dict(entries=[spread, points], reviews=[]))
+    go()
+    first, second = (e["selection"] for e in state(tmp_path).values())
+    assert (first["side"], first["team"], second["stat"]) == ("team", "BBB", "points")
+
+
+def test_price_that_ages_out_before_publishing(monkeypatch, tmp_path):
+    fake(monkeypatch, tmp_path)
+    assert run(tmp_path, "add", write_board(tmp_path, [prop(agent="claude", player="Old")])) == 0
+    eid, = state(tmp_path)
+    monkeypatch.setattr(d, "now", lambda: GAME["start"] - timedelta(minutes=40))
+    facts = dict(projection=dict(value=23, method="fixture"), sources=["fixture"])
+    stale = dict(odds=-110, book="Fixture", seen_at=(d.now() - timedelta(minutes=61)).isoformat())
+    d.publish(dict(entries=[dict(prop(odds=None, player="New", **facts), price=stale), prop(odds=None, player="Fine", **facts)],
+                   gaps=["a"], reviews=[dict(id=eid, action="revise", reason="moved",
+                                             replacement=dict(prop(odds=None, player="Old", line=21.5, **facts), price=stale))]),
+              {KEY: GAME}, "nba", "final", AT.date())
+    after = state(tmp_path)
+    assert [e["selection"]["player"] for e in after.values()] == ["Old", "Fine"]
+    assert after[eid]["reviews"][0]["action"] == "unconfirmed"
+    assert bl.read_runs(tmp_path / "l.jsonl")[-1]["gaps"] == ["Not logged, New: Stale or future price", "a"]
+
+
+def test_long_gap_lists_say_how_many_are_left_out(tmp_path):
+    record = bl.record_run(tmp_path / "l.jsonl", "gpt", "ok", source="t", gaps=[str(i) for i in range(20)])
+    assert len(record["gaps"]) == 12 and record["gaps"][-1] == "9 more not listed"
+    assert bl.record_run(tmp_path / "l.jsonl", "gpt", "ok", source="t", gaps=list("abcdefghijkl"))["gaps"][-1] == "l"
+
+
 def test_analyze_skips_incomplete_and_malformed_candidates(monkeypatch, tmp_path):
     fake(monkeypatch, tmp_path)
     monkeypatch.setattr(d, "NBA", tmp_path)
@@ -778,14 +867,16 @@ def test_analyze_skips_incomplete_and_malformed_candidates(monkeypatch, tmp_path
     monkeypatch.setattr(d, "ask", ask)
     researched = []
     def run_tools(cmd, *a, **k):
-        researched.append(cmd[cmd.index("--player") + 1])
+        researched.append((cmd[cmd.index("--player") + 1], "--volume" in cmd))
         return "ok"
     monkeypatch.setattr(d.subprocess, "run", run_tools)
     monkeypatch.setattr(d.subprocess, "check_output", run_tools)
     monkeypatch.setattr(d, "publish", lambda *a, **k: None)
     d.analyze("nba", {KEY: GAME}, "initial", AT.date())
-    assert researched == ["Fictional Player"] * 2  # game logs, then prop_research; invalid candidates never reach a tool
+    # Game logs, then prop_research. No line: never reaches a tool. No volume: the script projects it.
+    assert researched == [("No Volume", False)] * 2 + [("Fictional Player", False), ("Fictional Player", True)]
     board_prompt = prompts[-1]
+    assert "lacks a numeric line): No Line points None" in board_prompt
     for values in (bl.FACTOR_KINDS, bl.FACTOR_POINTS, bl.FACTOR_WEIGHTS):
         assert ", ".join(values) in board_prompt
     assert "factors [{factor,kind,points,weight,n}]" in board_prompt

@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-28 — Scheduled runs research players without a projected volume
+
+- The scheduled worker dropped every prop candidate that had no projected volume, though the guides ask for one only
+  when current reporting supports it. Claude's NBA runs skipped nearly 600 candidates (retries included), almost all
+  for this, from Dec 26 to Dec 28. Volume is now optional; `prop_research.py` projects from the player's own recent and season volume when none is given.
+- Common stat names ("PTS", "3PM", "Rushing Yards") are read as the builders' names; an unknown one is refused instead
+  of returning empty tables. Candidates that still get no research are listed with the reason in the run's `gaps`.
+- A spread or moneyline pick whose side is the team's abbreviation is logged instead of dropped.
+- Picks that were not logged come first in `gaps`, and a long list says how many it leaves out. A price that turns an
+  hour old just before publishing drops that pick, not the whole run.
+
 ## 2026-12-28 — NBA daily data refresh
 
 - `update_nba_data.py --season 2026-27` fetched 2026-12-28T09:03:17-05:00; all 30 team data files,
