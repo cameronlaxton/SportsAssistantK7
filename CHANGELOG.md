@@ -1,5 +1,33 @@
 # Changelog
 
+## 2026-12-29 — NFL weekly refresh through Week 16
+
+- `update_nfl_data.py --season 2026` saved play-by-play, schedule and FTN charting captures dated 2026-12-29
+  and rebuilt the 32 team data pages and INDEX.md. Latest complete week: 16.
+- All 32 `team_profiles/2026/current/` profiles gained a game and were revised: numbers and ranks from the new
+  pages, next game, and availability from the NFL injury report, club reports, the nflverse roster file and dated news.
+- Two games have now been played since the Dec 16 review, so its metric falsifiers were checked on Weeks 15–16.
+  Those met are named in each profile and dropped from its weaknesses; new ones name the weeks they cover.
+- NFL.com's Week 17 injury page still showed the Week 16 report. Only BAL and CIN (Thursday) had posted a Week 17
+  report, an estimate from walkthroughs; other Week 17 availability is UNVERIFIED unless a dated source is cited.
+- Main reason for each revision:
+  - ARI: Beck keeps the job; Love back in a split. ATL: Jones' first start, without London and Bi.Robinson.
+  - BAL: pass rush first over the last 4; Hill close to a split with Henry. BUF: offense first, defense near last.
+  - CAR: run-defense falsifier met. CHI: Monangai MCL sprain returns the backfield to Swift; Loveland back.
+  - CIN: Perine's 137 yards with C.Brown out; explosives allowed last. CLE: Judkins back; Sanders sacked seven times.
+  - DAL: Lamb concussion; Ferguson on injured reserve. DEN: offense up to fifth over the last 4; Bryant leads targets.
+  - DET: defense fourth over the last 4; Branch hurt. GB: Jacobs' volume up; pass-defense falsifier met.
+  - HOU: offense 27th, defense third over the last 4. IND: five turnovers; pass rush up.
+  - JAX: Lawrence back; Dobbins a real second back. KC: Walker's lead role grew; offense faded.
+  - LV: Bowers leads targets; Washington and Thomas concussions. LAC: offense mid-table over the last 4.
+  - LA: defense 28th over the last 4; Adams doubtful to return. MIA: Willis out for the season.
+  - MIN: second straight loss; turnovers. NE: DeVito benched in a 0-34 loss; Maye not practicing this week.
+  - NO: run-game falsifier met; Shough out again. NYG: McCarthy thumb; three falsifiers met.
+  - NYJ: defense first over the last 4; Klubnik in for Smith (MCL). PHI: Barkley and Milton out for the season.
+  - PIT: Allar replaces Howard. SF: Evans and Samuel out in the second loss. SEA: offense second over the last 4.
+  - TB: Tucker is the lead back; defense recovered. TEN: Tate out; pass defense improved.
+  - WAS: Croskey-Merritt has the backfield; run game third over the last 4.
+
 ## 2026-12-29 — NBA daily data refresh
 
 - `update_nba_data.py --season 2026-27` fetched 2026-12-29T09:03:33-05:00; all 30 team data files,

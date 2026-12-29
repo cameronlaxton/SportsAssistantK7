@@ -1,58 +1,59 @@
 # Cincinnati Bengals — Current-Season Profile (2026)
-_Data: data/cincinnati-bengals.md generated 2026-12-24T18:28:28.827605+00:00, stats window 2026 regular season Weeks 1–15, 14 games (9-5). Last-4 window: Weeks 12–15, 4 games (2-2). Last reviewed 2026-12-23._
+_Data: data/cincinnati-bengals.md generated 2026-12-29T14:37:08.953672+00:00, stats window 2026 regular season Weeks 1–16, 15 games (10-5). Last-4 window: Weeks 13–16, 4 games (2-2). Last reviewed 2026-12-29._
 
 Baseline: the October release profile `../cincinnati-bengals.md` (Weeks 1–4) stays as history; where it disagrees with this file, this file is newer.
 
 ## Form
-- 2026 regular season Weeks 1–15, 14 games (9-5). Last-4 window: Weeks 12–15, 4 games (2-2). Offense EPA/play +0.108 (5/32), defense EPA/play allowed +0.037 (T-20/32); last 4: -0.006 (21/32) and +0.092 (24/32).
-- Season: straight up 9-5, against the spread 7-6-1, over/under 8-6 (14 games). Last 4: ATS 2-2, O/U 2-2. Past cover counts describe the past; they are not probabilities.
-- 9-5 after a 20-45 loss at Carolina. The season offense is top-five (+0.108 (5/32)) but the last 4 are below average (-0.006 (21/32)).
+- 2026 regular season Weeks 1–16, 15 games (10-5). Last-4 window: Weeks 13–16, 4 games (2-2). Offense EPA/play +0.113 (4/32), defense EPA/play allowed +0.030 (T-17/32); last 4: +0.024 (16/32) and +0.085 (27/32).
+- Season: straight up 10-5, against the spread 8-6-1, over/under 9-6 (15 games). Last 4: ATS 2-2, O/U 3-1. Past cover counts describe the past; they are not probabilities.
+- 10-5 after winning 41-23 at Indianapolis with five takeaways. A win over Baltimore on Thursday clinches the AFC North. (Playoff scenarios: Sports Illustrated, 2026-12-29.)
 
 ## Offensive identity
-- Passing: EPA/dropback +0.189 (5/32), last 4 +0.026 (18/32); sack rate 4.8% (T-7/32).
-- Running: EPA/designed run -0.062 (19/32), last 4 -0.066 (22/32); success rate 49.7% (T-4/32); explosive play rate 9.1% (T-7/32).
-- Style: PROE +9.4 (1/32), last 4 +4.8 (4/32); plays per game 63.3 (19/32). Style ranks are hypotheses: game script and quarterback changes move both.
-- J.Burrow started every game; J.Chase has 39.7% of last-4 targets. Still the most pass-heavy team for the season (PROE +9.4 (1/32)), less so lately (+4.8 (4/32)).
+- Passing: EPA/dropback +0.193 (3/32), last 4 +0.038 (15/32); sack rate 4.8% (8/32).
+- Running: EPA/designed run -0.045 (14/32), last 4 -0.001 (11/32); success rate, all plays 50.0% (T-3/32); explosive play rate, all plays 9.1% (8/32).
+- Style: PROE +9.0 (1/32), last 4 +5.4 (3/32); plays per game 63.1 (T-19/32). Style ranks are hypotheses: game script and quarterback changes move both.
+- J.Burrow started every game; J.Chase has 38.5% of last-4 targets. S.Perine ran 20 times for 137 yards in Week 16 with C.Brown out. Most pass-heavy team for the season (PROE +9.0 (1/32)).
 
 ## Defensive identity
-- Pass defense: EPA/dropback allowed +0.076 (T-17/32), last 4 +0.204 (25/32); sack rate 6.3% (14/32).
-- Run defense: EPA/designed run allowed -0.030 (20/32), last 4 -0.077 (10/32); success rate allowed 45.6% (21/32); explosive play rate allowed 10.0% (T-29/32); takeaways per game 1.21 (T-13/32).
-- Now a clear weakness through the air (EPA/dropback allowed +0.204 (25/32) last 4) with explosives at 11.6% (31/32); the run defense has held (-0.077 (10/32)). Ranks are not opponent-adjusted. Coverage shells are UNVERIFIED: play-by-play does not chart them. FTN charting via nflverse: four-man rush 77.4%, any blitzer 18.9% of charted dropbacks.
+- Pass defense: EPA/dropback allowed +0.062 (19/32), last 4 +0.145 (24/32); sack rate 6.0% (16/32).
+- Run defense: EPA/designed run allowed -0.025 (25/32), last 4 +0.001 (24/32). All plays: success rate allowed 46.3% (24/32); explosive play rate allowed 10.0% (31/32); takeaways per game 1.47 (T-6/32).
+- Takeaways hide the problem: 2.25 (T-1/32) a game over the last 4, but +0.145 (24/32) against the pass and last in explosives allowed (11.8% (32/32)). Ranks are not opponent-adjusted. Coverage shells are UNVERIFIED: play-by-play does not chart them. FTN charting via nflverse: four-man rush 75.6%, any blitzer 20.6% of charted dropbacks.
 
 ## Usage and quarterback
-- Quarterbacks (season dropbacks, EPA/dropback; last-4 dropbacks from the per-game results table): J.Burrow 595, +0.191, last 4 170.
-- J.Chase: target share 29.5% season (148 targets), 39.7% last 4; air-yard share 40.6%.
-- T.Higgins: target share 17.9% season (90 targets), 10.7% last 4; air-yard share 29.6%.
-- C.Brown: target share 15.3% season (77 targets), 11.5% last 4; air-yard share -0.6%.
-- M.Gesicki: target share 8.6% season (43 targets), 6.9% last 4; air-yard share 11.5%.
-- C.Brown: carry share 57.9% season (165 carries), 50.5% last 4; EPA/carry -0.062.
-- S.Perine: carry share 30.9% season (88 carries), 33.0% last 4; EPA/carry -0.051.
+- Quarterbacks (season dropbacks, EPA/dropback; last-4 dropbacks from the per-game results table): J.Burrow 623, +0.196, last 4 168.
+- J.Chase: target share 29.2% season (153 targets), 38.5% last 4; air-yard share 39.9%.
+- T.Higgins: target share 17.6% season (92 targets), 11.9% last 4; air-yard share 29.7%.
+- C.Brown: target share 14.7% season (77 targets), 9.6% last 4; air-yard share -0.6%.
+- C.Brown: carry share 52.4% season (165 carries), 36.2% last 4; EPA/carry -0.062.
+- S.Perine: carry share 34.3% season (108 carries), 38.3% last 4; EPA/carry -0.015.
 
 ## Exploitable weaknesses
-- Defense Explosive play rate allowed: 10.0% (T-29/32) season, 11.6% (31/32) last 4. Falsifier: 16/32 or better over the next two games on a normal sample (20+ dropbacks or 15+ designed runs a game).
-- Defense EPA/play allowed: +0.037 (T-20/32) season, +0.092 (24/32) last 4. Falsifier: 16/32 or better over the next two games on a normal sample (20+ dropbacks or 15+ designed runs a game).
-- Defense EPA/dropback allowed: +0.076 (T-17/32) season, +0.204 (25/32) last 4. Falsifier: 16/32 or better over the next two games on a normal sample (20+ dropbacks or 15+ designed runs a game).
+- Defense Explosive play rate allowed: 10.0% (31/32) season, 11.8% (32/32) last 4. Falsifier: 16/32 or better over Weeks 17–18 on a normal sample (20+ dropbacks or 15+ designed runs a game).
+- Defense Success rate allowed: 46.3% (24/32) season, 48.6% (T-27/32) last 4. Falsifier: 16/32 or better over Weeks 17–18 on a normal sample (20+ dropbacks or 15+ designed runs a game).
+- Defense EPA/play allowed: +0.030 (T-17/32) season, +0.085 (27/32) last 4. Falsifier: 16/32 or better over Weeks 16–17 on a normal sample (20+ dropbacks or 15+ designed runs a game).
+- Falsifier not met over Weeks 15–16: Defense explosive play rate allowed 12.4% (31/32).
 
 ## Prop-relevant notes
-- Chase is the most concentrated target here; T.Higgins is at 10.7% over the last 4 against 17.9% for the season. C.Brown (50.5%) and S.Perine (33.0%) split carries, and Perine is next in line if Brown sits.
+- Chase dominates targets while T.Higgins is at 11.9% over the last 4 against 17.6% for the season. If Brown plays, expect a split with Perine rather than his season share (52.4%). Thursday game.
 - Judge any prop against the line with shared/prop_research.py; nothing here is a pick.
 
 ## Availability
-- C.Brown has an ankle sprain and his Saturday availability is in serious doubt per an Ian Rapoport report; coach Zac Taylor said he has a chance to play. (Yahoo Sports, 2026-12-22; Yahoo Sports / Rotoworld, 2026-12-22)
-- J.Burrow is limited with soreness; no indication he will miss Saturday's game. (Yahoo Sports, 2026-12-22)
-- Week 15 official game statuses (final, from the NFL injury report): Oren Burks (LB, groin) doubtful; Samaje Perine (RB, hip) questionable.
-- Week 16 practice so far (NFL injury report, read 2026-12-23; game statuses not yet posted): Chase Brown (RB) limited; Joe Burrow (QB) limited; Samaje Perine (RB) limited; Colbie Young (WR) limited. Other non-participants: Jonathan Allen (DT), Swayze Bozeman (LB), Cedric Johnson (DE).
-- On a reserve list (mostly injured reserve) in the nflverse roster file updated 2026-12-23: Tanner Hudson (TE), Erick All (TE).
+- C.Brown (ankle) was estimated as a full participant on Monday's report after missing Week 16; coach Zac Taylor called him day-by-day. (Bengals injury report, Monday 2026-12-28; Forbes via Yahoo Sports, 2026-12-28)
+- J.Burrow (ribs) was estimated as a full participant and S.Perine (knee) as limited; Monday was a walkthrough, so the report is an estimate. (Bengals injury report, Monday 2026-12-28)
+- Week 16 official game statuses (final, from the NFL injury report): Jonathan Allen (DT, not injury related - resting player) questionable; Swayze Bozeman (LB, neck) out; Chase Brown (RB, ankle) questionable; Oren Burks (LB, groin) questionable; Kyle Dugger (S, ankle) out; Cedric Johnson (DE, shoulder) out; Colbie Young (WR, ribs) questionable.
+- Only Monday's estimated participation was posted for Week 17; game statuses are UNVERIFIED.
+- On a reserve list (mostly injured reserve) in the nflverse roster file updated 2026-12-29: Tanner Hudson (TE), Erick All (TE).
 - Check the official NFL injury report for practice designations before using any usage share above: https://www.nfl.com/injuries/
 
 ## Next game
-- Week 16: at IND, Saturday 2026-12-26 16:30 ET; Lucas Oil Stadium (roof UNVERIFIED). Schedule line: favored by 7, total 53.5. Rest 6 days vs. 6 days. Lines are the schedule file's snapshot at capture time, not a live price.
+- Week 17: vs. BAL, Thursday 2026-12-31 20:15 ET; Paycor Stadium (outdoors). Schedule line: favored by 8.5, total 51.5. Rest 5 days vs. 4 days; division game. Lines are the schedule file's snapshot at capture time, not a live price.
 
 ## Sources
-- `../data/cincinnati-bengals.md` (nfl_team_data.py, generated 2026-12-24T18:28:28.827605+00:00) from nflverse play-by-play, schedule and FTN charting; capture URLs, times and sha256 in `../sources/nflverse-source-manifest.json`: all metrics, ranks, usage shares and results.
-- Yahoo Sports, NFL news live updates, 2026-12-22: https://sports.yahoo.com/nfl/live/nfl-news-injury-updates-week-16-131528276.html
-- Yahoo Sports / Rotoworld, NFL Week 16 injury report, 2026-12-22: https://sports.yahoo.com/fantasy/articles/nfl-week-16-injury-report-222502637.html
-- NFL official injury report, Week 15, read 2026-12-23: https://www.nfl.com/injuries/league/2026/REG15
-- NFL official injury report, Week 16, read 2026-12-23: https://www.nfl.com/injuries/league/2026/REG16
-- nflverse 2026 roster file, file updated 2026-12-23: https://github.com/nflverse/nflverse-data/releases/download/rosters/roster_2026.csv
+- `../data/cincinnati-bengals.md` (nfl_team_data.py, generated 2026-12-29T14:37:08.953672+00:00) from nflverse play-by-play, schedule and FTN charting; capture URLs, times and sha256 in `../sources/nflverse-source-manifest.json`: all metrics, ranks, usage shares and results. Single-game Week 16 figures and the Weeks 15–16 falsifier ranks were computed from the same captures with nfl_team_data.py's play filter.
+- Forbes via Yahoo Sports, Fantasy Football Week 17 Injury Report, 2026-12-28: https://sports.yahoo.com/fantasy/articles/fantasy-football-week-17-injury-034850726.html
+- Sports Illustrated, NFL Week 17 clinching scenarios, 2026-12-29: https://www.si.com/nfl/nfl-week-17-playoff-clinching-scenarios-2026
+- Cincinnati Bengals official injury report, Week 17, 2026-12-28, read 2026-12-29: https://www.bengals.com/team/injury-report/week/REG-17
+- Bengals.com, Week 17 injury report (walkthrough note), 2026-12-28: https://www.bengals.com/news/week-17-2026-injury-report-ravens-bengals
+- NFL official injury report, Week 16, read 2026-12-29: https://www.nfl.com/injuries/league/2026/REG16
+- nflverse 2026 roster file, file updated 2026-12-29: https://github.com/nflverse/nflverse-data/releases/download/rosters/roster_2026.csv
 - October baseline: `../cincinnati-bengals.md` and its source list.

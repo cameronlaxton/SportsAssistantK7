@@ -1,56 +1,58 @@
 # Carolina Panthers — Current-Season Profile (2026)
-_Data: data/carolina-panthers.md generated 2026-12-23T14:50:27.931159+00:00, stats window 2026 regular season Weeks 1–15, 14 games (8-6). Last-4 window: Weeks 12–15, 4 games (3-1). Last reviewed 2026-12-23._
+_Data: data/carolina-panthers.md generated 2026-12-29T14:37:08.953672+00:00, stats window 2026 regular season Weeks 1–16, 15 games (9-6). Last-4 window: Weeks 13–16, 4 games (3-1). Last reviewed 2026-12-29._
 
 Baseline: the October release profile `../carolina-panthers.md` (Weeks 1–4) stays as history; where it disagrees with this file, this file is newer.
 
 ## Form
-- 2026 regular season Weeks 1–15, 14 games (8-6). Last-4 window: Weeks 12–15, 4 games (3-1). Offense EPA/play +0.097 (6/32), defense EPA/play allowed +0.056 (25/32); last 4: +0.271 (1/32) and +0.109 (26/32).
-- Season: straight up 8-6, against the spread 7-7, over/under 9-5 (14 games). Last 4: ATS 3-1, O/U 4-0. Past cover counts describe the past; they are not probabilities.
-- 3-1 over the last 4 and NFC South champions after a 45-20 win over Cincinnati. The offense is first in EPA/play over that span (+0.271 (1/32)) without a turnover (0.00 (T-1/32) a game). (Playoff status: Yahoo Sports, 2026-12-22.)
+- 2026 regular season Weeks 1–16, 15 games (9-6). Last-4 window: Weeks 13–16, 4 games (3-1). Offense EPA/play +0.080 (7/32), defense EPA/play allowed +0.032 (T-20/32); last 4: +0.151 (4/32) and +0.018 (18/32).
+- Season: straight up 9-6, against the spread 8-7, over/under 9-6 (15 games). Last 4: ATS 3-1, O/U 3-1. Past cover counts describe the past; they are not probabilities.
+- NFC South champions at 9-6 after a 16-6 win at Pittsburgh. The offense is +0.151 (4/32) over the last 4, though it had three turnovers in Week 16. (Division title: Yahoo Sports, 2026-12-22.)
 
 ## Offensive identity
-- Passing: EPA/dropback +0.129 (8/32), last 4 +0.330 (1/32); sack rate 6.9% (21/32).
-- Running: EPA/designed run +0.046 (1/32), last 4 +0.197 (1/32); success rate 45.1% (13/32); explosive play rate 9.8% (4/32).
-- Style: PROE +1.3 (T-7/32), last 4 -1.3 (T-14/32); plays per game 67.7 (T-2/32). Style ranks are hypotheses: game script and quarterback changes move both.
-- C.Hubbard has 78.9% of last-4 carries with J.Brooks up to 18.3%; the run game leads the league for the season (+0.046 (1/32)) and the last 4 (+0.197 (1/32)). B.Young started every game. The team's EPA/dropback is +0.330 (1/32) over the last 4, which includes two K.Pickett dropbacks.
+- Passing: EPA/dropback +0.120 (8/32), last 4 +0.237 (5/32); sack rate 6.9% (T-19/32).
+- Running: EPA/designed run +0.017 (4/32), last 4 +0.040 (4/32); success rate, all plays 44.7% (14/32); explosive play rate, all plays 9.3% (T-5/32).
+- Style: PROE +1.5 (9/32), last 4 -0.0 (11/32); plays per game 68.3 (2/32). Style ranks are hypotheses: game script and quarterback changes move both.
+- C.Hubbard has 75.9% of last-4 carries and J.Brooks 22.4%. The run game is top-five for the season (+0.017 (4/32)) and the last 4 (+0.040 (4/32)). Fastest neutral tempo in the league (28.5 s (1/32)).
 
 ## Defensive identity
-- Pass defense: EPA/dropback allowed +0.087 (21/32), last 4 +0.080 (16/32); sack rate 4.8% (29/32).
-- Run defense: EPA/designed run allowed +0.002 (29/32), last 4 +0.174 (32/32); success rate allowed 45.3% (18/32); explosive play rate allowed 8.5% (17/32); takeaways per game 1.43 (T-6/32).
-- The run defense is last over the last 4 (EPA/designed run allowed +0.174 (32/32), explosive rate allowed 11.9% (32/32)). The offense has covered for it. Ranks are not opponent-adjusted. Coverage shells are UNVERIFIED: play-by-play does not chart them. FTN charting via nflverse: four-man rush 70.9%, any blitzer 27.5% of charted dropbacks.
+- Pass defense: EPA/dropback allowed +0.058 (T-16/32), last 4 +0.025 (14/32); sack rate 4.7% (T-30/32).
+- Run defense: EPA/designed run allowed -0.013 (27/32), last 4 +0.003 (25/32). All plays: success rate allowed 44.7% (17/32); explosive play rate allowed 8.3% (T-15/32); takeaways per game 1.67 (3/32).
+- Better than two weeks ago: takeaways are 2.25 (T-1/32) a game over the last 4, helped by five from Pittsburgh's inexperienced quarterbacks. Explosives remain a problem (11.7% (31/32)) and the pass rush is thin (4.3% (T-27/32)). Ranks are not opponent-adjusted. Coverage shells are UNVERIFIED: play-by-play does not chart them. FTN charting via nflverse: four-man rush 70.8%, any blitzer 27.3% of charted dropbacks.
 
 ## Usage and quarterback
-- Quarterbacks (season dropbacks, EPA/dropback; last-4 dropbacks from the per-game results table): B.Young 574, +0.126, last 4 144.
-- T.McMillan: target share 24.7% season (115 targets), 22.8% last 4; air-yard share 36.4%.
-- J.Coker: target share 18.3% season (85 targets), 20.3% last 4; air-yard share 23.3%.
-- T.Tremble: target share 12.3% season (57 targets), 17.1% last 4; air-yard share 5.8%.
-- C.Hubbard: target share 11.6% season (54 targets), 14.6% last 4; air-yard share -2.0%.
-- C.Hubbard: carry share 78.7% season (274 carries), 78.9% last 4; EPA/carry +0.148.
-- J.Brooks: carry share 8.3% season (29 carries), 18.3% last 4; EPA/carry -0.102.
+- Quarterbacks (season dropbacks, EPA/dropback; last-4 dropbacks from the per-game results table): B.Young 616, +0.117, last 4 153.
+- T.McMillan: target share 26.1% season (130 targets), 28.7% last 4; air-yard share 36.8%.
+- J.Coker: target share 18.8% season (94 targets), 20.9% last 4; air-yard share 23.6%.
+- T.Tremble: target share 12.0% season (60 targets), 17.1% last 4; air-yard share 6.3%.
+- C.Hubbard: target share 11.6% season (58 targets), 13.2% last 4; air-yard share -1.9%.
+- C.Hubbard: carry share 78.8% season (301 carries), 75.9% last 4; EPA/carry +0.107.
+- J.Brooks: carry share 9.2% season (35 carries), 22.4% last 4; EPA/carry -0.102.
 
 ## Exploitable weaknesses
-- Defense EPA/designed run allowed: +0.002 (29/32) season, +0.174 (32/32) last 4. Falsifier: 16/32 or better over the next two games on a normal sample (20+ dropbacks or 15+ designed runs a game).
-- Defense EPA/play allowed: +0.056 (25/32) season, +0.109 (26/32) last 4. Falsifier: 16/32 or better over the next two games on a normal sample (20+ dropbacks or 15+ designed runs a game).
-- Defense Explosive play rate allowed: 8.5% (17/32) season, 11.9% (32/32) last 4. Falsifier: 16/32 or better over the next two games on a normal sample (20+ dropbacks or 15+ designed runs a game).
+- Defense Sack rate: 4.7% (T-30/32) season, 4.3% (T-27/32) last 4. Falsifier: 16/32 or better over Weeks 17–18 on a normal sample (20+ dropbacks or 15+ designed runs a game).
+- Defense Explosive play rate allowed: 8.3% (T-15/32) season, 11.7% (31/32) last 4. Falsifier: 16/32 or better over Weeks 17–18 on a normal sample (20+ dropbacks or 15+ designed runs a game).
+- Falsifier met over Weeks 15–16, so no longer listed: Defense EPA/designed run allowed -0.076 (14/32), last 4 +0.003 (25/32). Two games is a small sample.
+- Falsifier not met over Weeks 15–16: Defense explosive play rate allowed 10.0% (23/32).
 
 ## Prop-relevant notes
-- Hubbard's volume and efficiency are both strong, though Brooks is taking a real share. T.McMillan (22.8%) and J.Coker (20.3%) lead targets; T.Tremble rose to 17.1% with D.Waller out.
+- T.McMillan (28.7%) had 15 targets in Week 16 and leads J.Coker (20.9%) and T.Tremble (17.1%). Hubbard keeps the volume, with Brooks taking a real share.
 - Judge any prop against the line with shared/prop_research.py; nothing here is a pick.
 
 ## Availability
-- Carolina clinched the NFC South in Week 15, so late-season rest is a question to check; no plan to rest starters was found (UNVERIFIED). (Yahoo Sports, 2026-12-22)
-- Week 15 official game statuses (final, from the NFL injury report): Feleipe Franks (TE, wrist) out; Patrick Jones II (LB, ankle) out; Devin Lloyd (LB, groin) out; Darren Waller (TE, knee) doubtful.
-- The Week 16 practice report for this team was not posted when read on 2026-12-23; Week 16 availability is UNVERIFIED.
-- On a reserve list (mostly injured reserve) in the nflverse roster file updated 2026-12-23: Feleipe Franks (TE), Xavier Legette (WR), Chris Brazzell II (WR).
-- In the season table but no longer on this roster (nflverse roster file): A.Dillon (now Philadelphia's practice squad).
+- No Week 17 plan to rest starters was found after the division title (UNVERIFIED).
+- J.Coker (quadriceps) was questionable for Week 16 and played, with nine targets. (NFL official injury report, Week 16, read 2026-12-29; nflverse play-by-play through Week 16)
+- Week 16 official game statuses (final, from the NFL injury report): Jalen Coker (WR, quadricep) questionable; Ikem Ekwonu (T, knee) questionable; Jaycee Horn (CB, quadricep) questionable; Patrick Jones II (LB, ankle) out; Darren Waller (TE, knee) doubtful.
+- The Week 17 report was not posted when read on 2026-12-29: NFL.com's Week 17 page still showed the Week 16 report. Week 17 availability is UNVERIFIED unless a dated source above says otherwise.
+- On a reserve list (mostly injured reserve) in the nflverse roster file updated 2026-12-29: Feleipe Franks (TE), Xavier Legette (WR), Chris Brazzell II (WR).
+- In the season table but no longer on this roster (nflverse roster file): A.Dillon (now Philadelphia).
 - Check the official NFL injury report for practice designations before using any usage share above: https://www.nfl.com/injuries/
 
 ## Next game
-- Week 16: at PIT, Sunday 2026-12-27 13:00 ET; Acrisure Stadium (outdoors). Schedule line: favored by 3, total 43.5. Rest 7 days vs. 7 days. Lines are the schedule file's snapshot at capture time, not a live price.
+- Week 17: vs. SEA, Sunday 2027-01-03 13:00 ET; Bank of America Stadium (outdoors). Schedule line: underdog by 3, total 45.5. Rest 7 days vs. 9 days. Lines are the schedule file's snapshot at capture time, not a live price.
 
 ## Sources
-- `../data/carolina-panthers.md` (nfl_team_data.py, generated 2026-12-23T14:50:27.931159+00:00) from nflverse play-by-play, schedule and FTN charting; capture URLs, times and sha256 in `../sources/nflverse-source-manifest.json`: all metrics, ranks, usage shares and results.
+- `../data/carolina-panthers.md` (nfl_team_data.py, generated 2026-12-29T14:37:08.953672+00:00) from nflverse play-by-play, schedule and FTN charting; capture URLs, times and sha256 in `../sources/nflverse-source-manifest.json`: all metrics, ranks, usage shares and results. Single-game Week 16 figures and the Weeks 15–16 falsifier ranks were computed from the same captures with nfl_team_data.py's play filter.
 - Yahoo Sports, NFL news live updates, 2026-12-22: https://sports.yahoo.com/nfl/live/nfl-news-injury-updates-week-16-131528276.html
-- NFL official injury report, Week 15, read 2026-12-23: https://www.nfl.com/injuries/league/2026/REG15
-- nflverse 2026 roster file, file updated 2026-12-23: https://github.com/nflverse/nflverse-data/releases/download/rosters/roster_2026.csv
+- NFL official injury report, Week 16, read 2026-12-29: https://www.nfl.com/injuries/league/2026/REG16
+- nflverse 2026 roster file, file updated 2026-12-29: https://github.com/nflverse/nflverse-data/releases/download/rosters/roster_2026.csv
 - October baseline: `../carolina-panthers.md` and its source list.
