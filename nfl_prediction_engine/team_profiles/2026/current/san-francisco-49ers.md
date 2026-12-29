@@ -32,7 +32,7 @@ Baseline: the October release profile `../san-francisco-49ers.md` (Weeks 1–4) 
 - No quality metric without a triggered falsifier ranks 24/32 or worse for the season or the last 4.
 
 ## Prop-relevant notes
-- K.Allen (16.9%) and D.Robinson (8.9%) took the Week 16 targets with Evans and Samuel out; G.Kittle is at 15.3% over the last 4. Their volume falls if either receiver returns.
+- With Evans and Samuel out, D.Robinson (9) and K.Allen (8) led Week 16 targets. Over the last 4 Robinson is at 8.9%, Allen 16.9% and G.Kittle 15.3%. Their volume falls if either receiver returns.
 - Judge any prop against the line with shared/prop_research.py; nothing here is a pick.
 
 ## Availability

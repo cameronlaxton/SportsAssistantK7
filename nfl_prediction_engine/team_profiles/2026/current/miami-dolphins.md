@@ -38,7 +38,7 @@ Baseline: the October release profile `../miami-dolphins.md` (Weeks 1–4) stays
 - Falsifier not met over Weeks 15–16: Offense success rate 35.6% (30/32); Offense EPA/play -0.106 (28/32); Offense EPA/dropback -0.105 (24/32).
 
 ## Prop-relevant notes
-- C.Douglas leads last-4 targets (23.1%) after 13 for 180 yards in Week 16, all from Willis, so the share may not carry over. C.Bell is next (19.2%). Gordon's Week 16 workload fits his season share (51.9%) better than the last 4 (25.8%).
+- C.Douglas leads last-4 targets (23.1%) after 8 catches on 13 targets for 180 yards in Week 16, all from Willis, so the share may not carry over. C.Bell is next (19.2%). Gordon's Week 16 workload fits his season share (51.9%) better than the last 4 (25.8%).
 - Judge any prop against the line with shared/prop_research.py; nothing here is a pick.
 
 ## Availability

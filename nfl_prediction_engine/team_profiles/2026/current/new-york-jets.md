@@ -34,7 +34,7 @@ Baseline: the October release profile `../new-york-jets.md` (Weeks 1–4) stays 
 - Falsifier met over Weeks 15–16, so no longer listed: Defense success rate allowed 40.4% (9/32), last 4 39.0% (4/32); Offense sack rate 6.0% (15/32), last 4 5.2% (T-11/32). Two games is a small sample.
 
 ## Prop-relevant notes
-- G.Wilson leads last-4 targets (26.9%) and had 8 for 126 yards in Week 16, when Klubnik took 33 of the 37 dropbacks. M.Taylor (13.0%), Hall (13.0%) and K.Sadiq (12.0%) are close behind each other.
+- G.Wilson leads last-4 targets (26.9%) and had 7 catches on 8 targets for 126 yards in Week 16, when Klubnik took 33 of the 37 dropbacks. M.Taylor (13.0%), Hall (13.0%) and K.Sadiq (12.0%) are close behind each other.
 - Judge any prop against the line with shared/prop_research.py; nothing here is a pick.
 
 ## Availability

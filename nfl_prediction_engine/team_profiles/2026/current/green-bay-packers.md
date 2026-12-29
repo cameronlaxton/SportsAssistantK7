@@ -36,7 +36,7 @@ Baseline: the October release profile `../green-bay-packers.md` (Weeks 1–4) st
 - Falsifier not met over Weeks 15–16: Offense EPA/designed run -0.037 (17/32).
 
 ## Prop-relevant notes
-- C.Watson leads last-4 targets (28.2%), with M.Golden (19.8%) next. S.Williams is up to 15.3% after 8 for 105 yards in Week 16. Monday game, with extra rest.
+- C.Watson leads last-4 targets (28.2%), with M.Golden (19.8%) next. S.Williams is up to 15.3% after 6 catches on 8 targets for 105 yards in Week 16. Monday game, with extra rest.
 - Judge any prop against the line with shared/prop_research.py; nothing here is a pick.
 
 ## Availability

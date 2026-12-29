@@ -30,8 +30,10 @@ Baseline: the October release profile `../philadelphia-eagles.md` (Weeks 1–4) 
 - Offense Success rate: 37.8% (32/32) season, 40.3% (T-26/32) last 4. Falsifier: 16/32 or better over Weeks 17–18 on a normal sample (20+ dropbacks or 15+ designed runs a game).
 - Offense EPA/play: -0.079 (31/32) season, -0.118 (30/32) last 4. Falsifier: 16/32 or better over Weeks 17–18 on a normal sample (20+ dropbacks or 15+ designed runs a game).
 - Defense EPA/designed run allowed: -0.003 (30/32) season, +0.032 (29/32) last 4. Falsifier: 16/32 or better over Weeks 17–18 on a normal sample (20+ dropbacks or 15+ designed runs a game).
+- Defense Turnovers per game: 0.60 (32/32) season, 1.00 (T-19/32) last 4. Falsifier: 16/32 or better over Weeks 17–18 on a normal sample (20+ dropbacks or 15+ designed runs a game).
+- Offense Explosive play rate: 6.3% (31/32) season, 8.3% (17/32) last 4. Falsifier: 16/32 or better over Weeks 17–18 on a normal sample (20+ dropbacks or 15+ designed runs a game).
 - Backup quarterback: T.McKee is at -0.122 EPA/dropback for the season; his Week 16 start produced -0.347. Falsifier: offense EPA/dropback of 16/32 or better over Weeks 16–17 on 20+ dropbacks a game.
-- Falsifier not met over Weeks 15–16: Offense success rate 38.1% (29/32); Defense turnovers per game 0.00 (T-29/32) (no longer among the largest weaknesses above); Offense explosive play rate 7.6% (20/32) (no longer among the largest weaknesses above).
+- Falsifier not met over Weeks 15–16: Offense success rate 38.1% (29/32); Defense turnovers per game 0.00 (T-29/32); Offense explosive play rate 7.6% (20/32).
 
 ## Prop-relevant notes
 - D.Smith (25.5%) and M.Lemon (20.6%) lead last-4 targets and had seven each from McKee in Week 16. Barkley's 39.5% last-4 carry share is now open. Lowest play volume in the league (59.5 (32/32) a game).

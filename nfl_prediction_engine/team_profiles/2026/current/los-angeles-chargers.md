@@ -32,8 +32,9 @@ Baseline: the October release profile `../los-angeles-chargers.md` (Weeks 1–4)
 - Offense Sack rate: 9.1% (31/32) season, 7.4% (24/32) last 4. Falsifier: 16/32 or better over Weeks 17–18 on a normal sample (20+ dropbacks or 15+ designed runs a game).
 - Offense EPA/designed run: -0.130 (31/32) season, -0.135 (28/32) last 4. Falsifier: 16/32 or better over Weeks 17–18 on a normal sample (20+ dropbacks or 15+ designed runs a game).
 - Offense Explosive play rate: 7.3% (T-27/32) season, 5.7% (28/32) last 4. Falsifier: 16/32 or better over Weeks 17–18 on a normal sample (20+ dropbacks or 15+ designed runs a game).
+- Offense EPA/play: -0.087 (32/32) season, +0.034 (14/32) last 4. Falsifier: 16/32 or better over Weeks 17–18 on a normal sample (20+ dropbacks or 15+ designed runs a game).
 - Falsifier met over Weeks 15–16, so no longer listed: Offense turnovers per game 1.00 (T-9/32), last 4 1.25 (T-15/32). Two games is a small sample.
-- Falsifier not met over Weeks 15–16: Offense sack rate 7.5% (19/32); Offense EPA/play -0.050 (17/32) (no longer among the largest weaknesses above).
+- Falsifier not met over Weeks 15–16: Offense sack rate 7.5% (19/32); Offense EPA/play -0.050 (17/32).
 
 ## Prop-relevant notes
 - Q.Johnston (22.6%) and L.McConkey (21.0%) lead last-4 targets, with D.Njoku at 15.3%. Hampton has volume without efficiency. Short week: Saturday.

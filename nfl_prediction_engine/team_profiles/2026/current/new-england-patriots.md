@@ -37,7 +37,7 @@ Baseline: the October release profile `../new-england-patriots.md` (Weeks 1–4)
 - Falsifier not met over Weeks 15–16: Offense sack rate 11.9% (31/32); Defense sack rate 5.7% (20/32).
 
 ## Prop-relevant notes
-- Stevenson (20.0%) and M.Hollins (20.0%) lead last-4 targets, then H.Henry (16.2%). Hollins had no target in Week 16. Stevenson's carry share (62.8%) was built before he appeared on the report with a knee injury.
+- Stevenson (20.0%) and M.Hollins (20.0%) lead last-4 targets, then H.Henry (16.2%). Hollins had no target in Week 16. Stevenson's carry share (62.8%) includes only six carries in Week 16, when he was questionable with a knee injury.
 - Judge any prop against the line with shared/prop_research.py; nothing here is a pick.
 
 ## Availability

@@ -32,8 +32,9 @@ Baseline: the October release profile `../pittsburgh-steelers.md` (Weeks 1–4) 
 - Offense Success rate: 39.9% (30/32) season, 36.1% (32/32) last 4. Falsifier: 16/32 or better over Weeks 17–18 on a normal sample (20+ dropbacks or 15+ designed runs a game).
 - Offense EPA/play: -0.062 (26/32) season, -0.188 (32/32) last 4. Falsifier: 16/32 or better over Weeks 17–18 on a normal sample (20+ dropbacks or 15+ designed runs a game).
 - Offense EPA/dropback: -0.064 (29/32) season, -0.149 (30/32) last 4. Falsifier: 16/32 or better over Weeks 17–18 on a normal sample (20+ dropbacks or 15+ designed runs a game).
+- Offense EPA/designed run: -0.059 (18/32) season, -0.243 (32/32) last 4. Falsifier: 16/32 or better over Weeks 17–18 on a normal sample (20+ dropbacks or 15+ designed runs a game).
 - First-time starter: D.Allar has eight regular-season dropbacks, behind the run game ranked last over the last 4. Falsifier: offense EPA/play of 16/32 or better over Weeks 17–18.
-- Falsifier not met over Weeks 15–16: Offense EPA/designed run -0.232 (32/32) (no longer among the largest weaknesses above); Offense EPA/play -0.241 (32/32); Offense success rate 34.1% (31/32).
+- Falsifier not met over Weeks 15–16: Offense EPA/designed run -0.232 (32/32); Offense EPA/play -0.241 (32/32); Offense success rate 34.1% (31/32).
 
 ## Prop-relevant notes
 - D.Metcalf leads last-4 targets (25.0%, 40.4% of season air yards), then G.Bernard (16.9%). Allar has eight regular-season dropbacks, so none of these shares describe his passing.

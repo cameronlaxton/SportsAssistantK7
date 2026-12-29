@@ -37,7 +37,7 @@ Baseline: the October release profile `../denver-broncos.md` (Weeks 1–4) stays
 - Falsifier not met over Weeks 15–16: Defense turnovers per game 1.00 (T-17/32).
 
 ## Prop-relevant notes
-- P.Bryant leads last-4 targets (23.9%) after 11 for 131 yards in Week 16; J.Waddle is next (17.6%). C.Sutton is down to 7.7% from 14.2% for the season. Harvey's receiving work (16.9%) matters more than his carries.
+- P.Bryant leads last-4 targets (23.9%) after 10 catches on 11 targets for 131 yards in Week 16; J.Waddle is next (17.6%). C.Sutton is down to 7.7% from 14.2% for the season. Harvey's receiving work (16.9%) matters more than his carries.
 - Judge any prop against the line with shared/prop_research.py; nothing here is a pick.
 
 ## Availability

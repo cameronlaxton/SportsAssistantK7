@@ -33,7 +33,8 @@ Baseline: the October release profile `../atlanta-falcons.md` (Weeks 1–4) stay
 - Offense EPA/dropback: -0.114 (31/32) season, -0.054 (27/32) last 4. Falsifier: 16/32 or better over Weeks 17–18 on a normal sample (20+ dropbacks or 15+ designed runs a game).
 - Defense Sack rate: 4.8% (29/32) season, 4.3% (T-27/32) last 4. Falsifier: 16/32 or better over Weeks 17–18 on a normal sample (20+ dropbacks or 15+ designed runs a game).
 - Offense EPA/play: -0.073 (28/32) season, -0.089 (29/32) last 4. Falsifier: 16/32 or better over Weeks 17–18 on a normal sample (20+ dropbacks or 15+ designed runs a game).
-- Falsifier not met over Weeks 15–16: Offense EPA/dropback -0.090 (22/32); Defense sack rate 4.3% (27/32); Offense turnovers per game 1.50 (T-18/32) (no longer among the largest weaknesses above).
+- Offense Turnovers per game: 1.73 (T-30/32) season, 1.25 (T-15/32) last 4. Falsifier: 16/32 or better over Weeks 17–18 on a normal sample (20+ dropbacks or 15+ designed runs a game).
+- Falsifier not met over Weeks 15–16: Offense EPA/dropback -0.090 (22/32); Defense sack rate 4.3% (27/32); Offense turnovers per game 1.50 (T-18/32).
 
 ## Prop-relevant notes
 - Bi.Robinson (70.7% of season carries) and London (25.1% of season targets) reset everyone's volume if they return. The Jones sample is one game (39 dropbacks), and both stars missed it.

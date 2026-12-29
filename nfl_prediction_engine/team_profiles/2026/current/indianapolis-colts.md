@@ -36,7 +36,8 @@ Baseline: the October release profile `../indianapolis-colts.md` (Weeks 1–4) s
 - Offense Turnovers per game: 1.87 (32/32) season, 2.00 (T-29/32) last 4. Falsifier: 16/32 or better over Weeks 17–18 on a normal sample (20+ dropbacks or 15+ designed runs a game).
 - Offense EPA/dropback: -0.136 (32/32) season, +0.012 (20/32) last 4. Falsifier: 16/32 or better over Weeks 17–18 on a normal sample (20+ dropbacks or 15+ designed runs a game).
 - Defense EPA/designed run allowed: -0.004 (29/32) season, +0.016 (28/32) last 4. Falsifier: 16/32 or better over Weeks 17–18 on a normal sample (20+ dropbacks or 15+ designed runs a game).
-- Falsifier not met over Weeks 15–16: Offense EPA/dropback -0.127 (27/32); Offense EPA/play -0.058 (21/32) (no longer among the largest weaknesses above).
+- Offense EPA/play: -0.075 (29/32) season, +0.015 (18/32) last 4. Falsifier: 16/32 or better over Weeks 17–18 on a normal sample (20+ dropbacks or 15+ designed runs a game).
+- Falsifier not met over Weeks 15–16: Offense EPA/dropback -0.127 (27/32); Offense EPA/play -0.058 (21/32).
 
 ## Prop-relevant notes
 - T.Warren leads last-4 targets (30.2%), with A.Gould up to 17.2% and L.Treadwell at 15.5%. Season shares for K.Allen and J.Downs are history. Richardson's runs cap Taylor's share.
