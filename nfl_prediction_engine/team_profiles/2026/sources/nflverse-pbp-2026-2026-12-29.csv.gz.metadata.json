@@ -1,0 +1,10 @@
+{
+  "key": "nflverse-pbp-2026",
+  "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+  "batch": "20261229T143651Z",
+  "final_host": "release-assets.githubusercontent.com",
+  "retrieved_at": "2026-12-29T14:36:51.778197+00:00",
+  "bytes": 16761413,
+  "sha256": "6a37f1510522eebcc18cca30ab9dcd9c0c88cd9d089feacfefe41812871105e8",
+  "file": "nflverse-pbp-2026-2026-12-29.csv.gz"
+}

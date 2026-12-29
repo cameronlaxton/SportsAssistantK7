@@ -1,0 +1,10 @@
+{
+  "key": "ftn-charting",
+  "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.csv",
+  "batch": "20261229T143651Z",
+  "final_host": "release-assets.githubusercontent.com",
+  "retrieved_at": "2026-12-29T14:36:53.888175+00:00",
+  "bytes": 6892283,
+  "sha256": "358629424bcd381a02b9c5a84664f12bf457574ccc423bec3db6903cadc03068",
+  "file": "ftn-charting-2026-12-29.csv"
+}
