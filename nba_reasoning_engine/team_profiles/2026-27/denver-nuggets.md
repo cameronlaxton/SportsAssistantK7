@@ -1,6 +1,6 @@
 # Denver Nuggets — Tactical Identity (2026-27)
 
-_Data: data/denver-nuggets.md fetched 2026-12-17T12:52:46-05:00, stats window 2026-27 regular season, 24 games (14-10). Last reviewed 2026-12-17._
+_Data: data/denver-nuggets.md fetched 2026-12-29T09:03:33-05:00, stats window 2026-27 regular season, 31 games (18-13). Last reviewed 2026-12-29._
 
 ## Regular-season form through 2026-12-13
 
@@ -8,34 +8,44 @@ _Data: data/denver-nuggets.md fetched 2026-12-17T12:52:46-05:00, stats window 20
 
 Scored 115.3 and allowed 116.1 points per game. The approximate scoring margin of **-0.8 per game** ranks 17 of 30 using the displayed averages. These figures include the effects of pace and opponent strength.
 
-[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. The current-season sections below use the NBA API data fetched 2026-12-14T23:15:52-05:00.
+[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. The current-season sections below use the NBA API data fetched 2026-12-29T09:03:33-05:00, through the December 28 loss to Minnesota.
 
 ## Offensive Philosophy
 
-Jokić and Murray remain the offense: Jokić 24.1 points, 10.4 rebounds and 8.8 assists; Murray 25.6 points at 65.3% TS with 3.1 made threes. The offense is good (ORtg 115.5, T-7/30; eFG% 54.8%, 6/30) and careful (TOV% 13.6%, 4/30), with few threes (3PA share 36.9%, 27/30) and plenty of free throws (FT rate 0.300, 6/30). Spot-ups score 1.10 points (100th percentile), putbacks 1.30 (100th) and pick-and-roll ball-handler play 0.98 (93rd). Transition (1.02, 7th percentile) is weak; roll-man play has recovered to 1.09 (59th). It is less dominant than last season's 1/30 offense; the bench (DeRozan 54.2% TS, Bagley, Brazile) is the likely reason, though that is a hypothesis.
+Murray and Jokić remain the offense: Murray 26.3 points at 64.2% TS with 3.2 made threes, Jokić 23.5 points, 9.9 rebounds and 8.9 assists. The offense is good (ORtg 115.5, 10/30; eFG% 54.8%, 8/30) and careful (TOV% 13.5%, 4/30), with few threes (3PA share 37.6%, 27/30) and plenty of free throws (FT rate 0.288, T-7/30). Putbacks score 1.29 points (100th percentile), off-screen play 1.15 (97th) and pick-and-roll ball-handler play 0.96 (90th). Spot-ups are now closer to average (1.06, 62nd percentile), and transition stays weak (1.07, 28th).
 
-**December 16 trade.** Denver sent Aaron Gordon (28.2 MPG, 10.0 points at 53.3% TS this season), Zeke Nnaji and two future picks to the Clippers for Rui Hachimura, Derrick Jones Jr. and Kris Dunn (Nuggets release; UPI). All three newcomers' 2026-27 lines came with the 27/30 Clippers offense: Hachimura 14.0 points, 2.3 made threes on 5.5 attempts, 56.1% TS; Jones Jr. 10.8 points at 64.9% TS, 1.5 of 3.5 from three; Dunn 6.1 points and 3.7 assists. Hachimura's and Jones Jr.'s three-point volume exceeds Gordon's (0.9 of 3.3), so the low 3PA share could rise; the alternative is that Jokić-centred possessions leave them fewer catch-and-shoot attempts than they had in Los Angeles. Untested until they play for Denver.
+**Two roster changes shape the current team.** On December 16 Denver sent Aaron Gordon and Zeke Nnaji to the Clippers for Rui Hachimura, Derrick Jones Jr. and Kris Dunn, who debuted December 19. On December 28 Denver waived DeMar DeRozan (9.8 points in 20.7 minutes over 26 games). His minutes had already shrunk: 21.8 a game before the newcomers debuted, then 13, 17 and 6, and he missed the last three games for personal reasons. Denver is 4-2 since December 19. Bench scoring now leans on Strawther. The 3PA share is up from 37.0% in the first 25 games to 39.8% in those six (computed from the game logs), as the trade suggested it might, but six games is too few to settle it.
 
 ## Defensive Scheme
 
-The defense is 22/30 (DRtg 116.1). Opponents shoot well (opponent eFG% 55.3%, T-24/30), especially on spot-ups (1.10 allowed, 10th percentile) and in transition (1.16, 21st). The team does not foul (opponent FT rate 0.232, 2/30) and defends isolation well (0.77, 90th). A pattern of staying home on drives but losing shooters would fit, but the coverage is **UNVERIFIED**. The trade swaps Gordon's frontcourt defense for two wings and a guard; the Clippers defense they came from was 21/30 (DRtg 115.6), so any defensive gain is unproven until Denver's numbers move.
+The season defense has moved to average: DRtg 113.9 (15/30), from 116.1 and 22/30 on December 17. Forced TOV% is a strength (15.8%, 8/30) and the team does not foul (opponent FT rate 0.243, 4/30). Off-screen (0.92, 90th percentile), handoff (0.84, 79th) and isolation defense (0.85, 76th) are good. Spot-up defense is better but still below average (1.07 allowed, 34th percentile), and opponent eFG% is 54.4% (T-17/30).
+
+Since the newcomers debuted, opponents have a 51.3% eFG% and 105.8 points a game over six games, against 55.1% and 116.2 over the first 25 (computed from the game logs). Swapping Gordon for two wings and a guard who pressure the ball would fit. Opponent shooting luck over six games is the alternative, and Hachimura played only three of them. The coverage is **UNVERIFIED**.
 
 ## Key Rotation
 
-- Minutes: Jokić 36.3, Murray 36.1 (23 GP), Braun 33.1 (23 GP), Johnson 28.1 (21 GP), DeRozan 21.9, Strawther 18.0 (8 GP), Spencer Jones 17.7 (11 GP), Brazile 17.5, Bagley 12.5.
-- Gordon's 28.2 minutes leave. Incoming minutes, all with the Clippers: Hachimura 29.7 (22 GP), Jones Jr. 27.8 (24 GP), Dunn 23.7 (25 GP). That is about 81 minutes of prior role for 28 departing minutes, so some of Johnson, DeRozan, Brazile, Bagley, Tyus Jones and Strawther's minutes are likely to shrink; who starts at power forward is unknown until Denver plays.
-- Last-10 minutes compared with the October snapshot (from the December 14 review): DeRozan 27.6 to 20.9, Bagley 20.1 to 12.9, Nembhard 23.2 to 12.5, Whitmore 17.1 to 8.0.
-- The December 17, 12:00 PM official injury report for ATL@DEN lists Spencer Jones out (left thumb sprain); DaRon Holmes II (G League assignment), Bryce Hopkins and Cam Whitmore (G League two-way) out. Hachimura, Jones Jr. and Dunn are not listed; whether they are available for their first Denver game is not confirmed by that report.
+- Season minutes: Murray 35.8, Jokić 35.7, Braun 31.6, Hachimura 29.6, Cameron Johnson 27.6, Jones Jr. 26.5, Dunn 23.6, Strawther 19.2 (15 GP), Brazile 18.0, Spencer Jones 16.6 (13 GP), Bagley 13.1. The Hachimura, Jones Jr. and Dunn figures include their Clippers games.
+- The six games since December 19: Murray 34.2, Jokić 33.1, Hachimura 28.6 (3 GP), Braun 25.8, Johnson 25.8, Dunn 23.0, Jones Jr. 21.5, Strawther 20.4, Bagley 14.7, Hopkins 12.8 (3 GP). Jones Jr.'s average includes the 6 minutes before his December 28 injury. Braun has lost the most: he averaged 33.1 before.
+- Strawther has played 21.5 to 25.5 minutes in each of the last four games. Tyus Jones and Nembhard are down to 3.3 and 5.0 minutes (4 GP each) since December 19.
+- The December 28 official injury report (11:00 PM ET) listed Hachimura (illness), Brazile (right thumb sprain) and Spencer Jones (left thumb sprain) out for MIN@DEN, and DeRozan out for personal reasons. Jones Jr. left that game with a right adductor strain. Coach David Adelman said he would know more on December 29. Heavy, citing beat writers, says the absence could be long; no timeline is confirmed.
+- Adelman hoped Hachimura would be back for the December 31 game at Minnesota and called Brazile and Spencer Jones close (Heavy, December 29). Denver was not on the December 29, 9:00 AM ET report.
 
 ## Exploitable Weaknesses
 
-- **Perimeter defense:** spot-up defense at the 10th percentile and opponent eFG% 55.3% (T-24/30). **Falsifier:** opponent eFG% falls under 53.5% over 10 games with the new wings.
-- **Offensive rebounding:** ORB% 28.4% (28/30), though putbacks are efficient when they come. **Falsifier:** ORB% rises into the top 20.
-- **Transition both ways:** 1.02 points per possession on offense (7th percentile) and 1.16 allowed on defense. **Falsifier:** both rise above the 40th percentile.
+- **Spot-up defense:** 1.07 points allowed on 29.6 possessions a game (34th percentile). **Falsifier:** it rises above the 50th percentile with the new wings.
+- **Rebounding:** ORB% 28.3% (T-26/30) and opponent ORB% 32.9% (T-20/30), with putbacks allowed at 1.12 (21st percentile). **Falsifier:** either rebounding rate reaches the top 15.
+- **Transition offense:** 1.07 points on 17.8 possessions a game (28th percentile). Transition defense has recovered to 1.11 allowed (41st). **Falsifier:** the offense rises above the 40th percentile.
+- **Wing depth right now:** Hachimura, Jones Jr., Brazile and Spencer Jones are all hurt or ill. **Falsifier:** two or more are active on December 31.
 
 ## Prop-relevant notes
 
-Jokić's line (35.5 minutes; 10.4 rebounds and 8.4 assists over his last 10) is the anchor. Murray is the volume shooter (7.0 three-point attempts). DeRozan's last-10 minutes are 20.6, and the trade adds three rotation players, so bench scoring roles may narrow further. Hachimura's, Jones Jr.'s and Dunn's season lines were built in a different offense and role with the Clippers; treat them as context, not as Denver baselines, until they have Denver games. Opponent shooters tend to find spot-up looks against Denver.
+The post-trade figures cover six games or fewer, so treat them as small samples.
+
+- **Murray** is taking more on: 19.8 shots, 8.7 three-point attempts and 6.8 assists since December 19, against 17.4, 7.2 and 5.3 before. He had 39 points on December 23 and 38 on December 27.
+- **Jokić's** rebounds are down: 7.7 a game since December 19 against 10.4 before, in 3.3 fewer minutes. Assists held (9.5). In the last three games, all without Hachimura, he averaged 9.3 rebounds and 26.0 points.
+- **Strawther** looks like the main bench beneficiary of DeRozan's exit: 15, 19, 18 and 9 points in the last four games. DeRozan's own shots (7.5 a game for the season) were already mostly gone.
+- **Braun and Cameron Johnson** have lost volume: Braun 7.7 shots from 9.8, Johnson 8.3 from 9.9. Johnson was scoreless on December 28.
+- **Wing minutes if Jones Jr. and Hachimura sit:** on December 28 Braun played 35, Dunn 30, Strawther 26, Johnson 25, Bagley 18 and Hopkins 15. Their return reverses this.
 
 ## Preseason scouting report (October 2026)
 
@@ -125,6 +135,13 @@ Jokić’s points, assists and rebounds have different dependencies; none is lab
 
 ## Sources
 
+- [Generated team data](data/denver-nuggets.md), NBA API via update_nba_data.py, fetched 2026-12-29T09:03:33-05:00: 2026-27 team metrics, Synergy play types and player lines. Splits by date are computed from the player game logs of the same fetch; DeRozan's removal is from CHANGES.md.
+- [Nuggets.com, "Nuggets waive DeMar DeRozan", 2026-12-28](https://www.nba.com/nuggets/news/nuggets-waive-demar-derozan), read 2026-12-29: the waiver and his 26-game line; no reason given.
+- [AP via WTOP, 2026-12-28](https://wtop.com/sports/2026/12/veteran-demar-derozan-released-from-his-contract-with-the-denver-nuggets-ap-source-says/), read 2026-12-29: shrinking role after the trade, last appearance December 23, later absences for personal reasons.
+- [NBA official injury report, 2026-12-28 11:00 PM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_11_00PM.pdf): MIN@DEN statuses above.
+- [NBA official injury report, 2026-12-29 9:00 AM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_09_00AM.pdf): no Denver entry.
+- [Denver Sports, 2026-12-29](https://denversports.com/nba/denver-nuggets/new-fit-same-wolves), read 2026-12-29: Jones Jr. left with a right adductor strain; Adelman to know more Tuesday.
+- [Heavy, 2026-12-29](https://heavy.com/sports/nba/denver-nuggets/denver-nuggets-injury-news-trade/), read 2026-12-29: Adelman on Hachimura, Brazile and Spencer Jones; possible longer absence for Jones Jr., unconfirmed.
 - [Generated team data](data/denver-nuggets.md), NBA API via update_nba_data.py, fetched 2026-12-17T12:52:46-05:00: 2026-27 team metrics, Synergy play types, player lines (incoming players' lines are from their Clippers games); roster moves from CHANGES.md.
 - [Nuggets.com, "Nuggets acquire Rui Hachimura, Derrick Jones Jr. and Kris Dunn", 2026-12-16](https://www.nba.com/nuggets/news/nuggets-acquire-rui-hachimura-derrick-jones-jr-and-kris-dunn), found 2026-12-17: official trade announcement; Gordon and Nnaji to the Clippers.
 - [UPI, 2026-12-17](https://www.upi.com/Sports_News/NBA/2026/12/17/Nuggets-trade-Aaron-Gordon-Clippers-Hachimura-Jones-Dunn/6871797508270), found 2026-12-17: trade terms including Denver's 2031 first-round and 2032 second-round picks.

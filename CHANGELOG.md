@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-29 — NBA daily data refresh
+
+- `update_nba_data.py --season 2026-27` fetched 2026-12-29T09:03:33-05:00; all 30 team data files,
+  the schedule and manifests regenerated. CHANGES.md flagged DEN only.
+- Denver Nuggets identity revised: flagged because DeMar DeRozan was waived Dec 28. The review also covers the six
+  games since the Gordon trade newcomers debuted, the defense moving from 22nd to 15th, and Jones Jr.'s adductor
+  strain with Hachimura, Brazile and Spencer Jones out Dec 28.
+
 ## 2026-12-28 — Scheduled runs research players without a projected volume
 
 - The scheduled worker dropped every prop candidate that had no projected volume, though the guides ask for one only
