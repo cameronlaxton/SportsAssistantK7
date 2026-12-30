@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-30 — The worker reads the official NBA injury report for both agents
+
+- Claude could not open the official PDF in any scheduled run on Dec 29 and 30, and GPT often read an older edition,
+  so every NBA pick was conditional. The host only checked that the PDF opened, then passed on the link. It now reads the
+  newest edition itself, in memory, and gives both agents the rows for their games.
+- Picks lose the blanket "unverified" condition only when both teams have submitted and the edition is at most an
+  hour old. Players listed out are not logged; questionable, doubtful and probable ones carry a condition by name.
+- The late review checks a pick's named players against the report.
+- An edition that is not posted yet answers 403, which the old check treated as a fault instead of stepping back.
+- New requirement for the worker's Python: `pypdf`. Without it the old behavior applies.
+
 ## 2026-12-30 — NBA daily data refresh
 
 - `update_nba_data.py --season 2026-27` fetched 2026-12-30T09:03:22-05:00; all 30 team data files,

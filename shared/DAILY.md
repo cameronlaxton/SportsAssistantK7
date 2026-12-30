@@ -22,11 +22,18 @@ The predictions task runs both configured agents. The five-minute trigger can wa
 even when no games are due. Windows must permit wake timers and the user must stay signed in.
 Prediction ticks wait up to two minutes for DNS and HTTPS before querying schedules. An
 offline tick yields without spending a game attempt. Model calls allow ten minutes each.
-For NBA games the worker retries the official PDF with backoff, then requires the model
-to verify the report. If either step fails, the model is told to use public injury pages (nba.com index, ESPN,
-team beat reports) with URL and time, and new picks and revisions carry a mandatory
-availability condition. Verified markets and successful prop research are still required.
-NFL works the same way with the official inactives: until the model has read them for every game
+For NBA games the worker reads the official injury report itself (`nba_injury_report.py`) and gives both
+agents the rows for their games, so neither has to open the PDF. It takes the newest 15-minute edition that
+opens (the site answers 403 until one is posted), going back at most two hours, in memory only. A game counts as
+verified when both teams have submitted and the edition is at most an hour old. Picks on any other game carry
+the mandatory availability condition. A prop on a player the report lists as out is not logged; one on a
+questionable, doubtful or probable player carries a condition naming him. The late review takes out, available
+and officially unlisted players from the report too; later news that disagrees leaves the pick `unconfirmed`.
+Reading the PDF needs `pypdf` in the worker's Python (`pip install -r nba_reasoning_engine/requirements.txt`).
+Without it, or if the layout changes, the model gets the link and must verify it, as before; if no edition opens,
+it uses public injury pages (nba.com index, ESPN, team beat reports) with URL and time and every pick is
+conditional. predictions.log says which happened. Verified markets and successful prop research are still required.
+NFL has no such file, so the model reads the official inactives: until it has read them for every game
 in the batch, each new pick and revision carries the condition.
 
 A run fails for missing data only when no market was found for any of its games. Anything else the
