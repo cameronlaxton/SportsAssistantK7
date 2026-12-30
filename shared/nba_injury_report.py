@@ -164,18 +164,27 @@ def verified(report: dict | None, key: str, at: datetime) -> bool:
     return all(isinstance(lists.get(team), list) for team in key.split(":")[1].split("@"))
 
 
-def status_of(report: dict | None, key: str, name: str) -> str | None:
-    """The player's listed status in this game, or None when he is not listed."""
+def listed_rows(report: dict | None, key: str) -> list[dict]:
     lists = ((report or {}).get("games") or {}).get(key) or {}
-    return next((r["status"] for listed in lists.values() if isinstance(listed, list) for r in listed if person(r["player"]) == person(name)), None)
+    return [r for listed in lists.values() if isinstance(listed, list) for r in listed]
+
+
+def status_of(report: dict | None, key: str, name: str) -> str | None:
+    """The player's listed status in this game, or None when he is not listed. A name given in part
+    ("Fable") counts when only one listed player has it."""
+    listed = listed_rows(report, key)
+    same = ([r for r in listed if person(r["player"]) == person(name)]
+            or [r for r in listed if words(name) and set(words(name)) <= set(words(r["player"]))
+                and not r.get("not_on_roster")])
+    return same[0]["status"] if len(same) == 1 else None
 
 
 def lookalike(report: dict | None, key: str, name: str) -> str | None:
-    """A listed name that fits nobody on its roster but shares a word with his: it may be him under
-    another spelling, or with part of his surname lost, so the report does not settle his status."""
-    lists = ((report or {}).get("games") or {}).get(key) or {}
-    return next((r["player"] for listed in lists.values() if isinstance(listed, list) for r in listed
-                 if r.get("not_on_roster") and set(words(r["player"])) & set(words(name))), None)
+    """A listed name that may be his, so the report does not settle his status: it fits nobody on its roster
+    but shares a word with his (another spelling, or a surname cut short), or his name is given in part."""
+    mine = set(words(name))
+    return next((r["player"] for r in listed_rows(report, key) if mine and (
+        r.get("not_on_roster") and mine & set(words(r["player"])) or mine <= set(words(r["player"])))), None)
 
 
 def player_status(report: dict, names, keys, rosters: dict, at: datetime) -> list[dict]:

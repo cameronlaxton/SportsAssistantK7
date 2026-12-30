@@ -1168,6 +1168,35 @@ def test_host_report_verifies_and_limits_picks(monkeypatch, tmp_path):
     assert "official_injury_report" in prompts[1]
 
 
+def test_a_revision_for_a_player_listed_out_is_not_used(monkeypatch, tmp_path):
+    board = dict(entries=[], reviews=[dict(id=None, action="revise", reason="line moved",
+                                           replacement=prop(odds=None, player="Star", line=21.5, **FACTS))])
+    _, go = with_report(monkeypatch, tmp_path, official(AAA=[("Star", "Out")], BBB=[]), dict(
+        markets=["fixture"], candidates=[dict(player="Star", stat="points", line=21.5)]), board,
+        prior=[prop(agent="claude", player="Star")])
+    eid, = state(tmp_path)
+    board["reviews"][0]["id"] = eid
+    go()
+    review, = state(tmp_path)[eid]["reviews"]
+    assert review["action"] == "unconfirmed" and "out on the official" in review["reason"]
+
+
+def test_a_traded_players_old_team_does_not_answer_for_his_new_one(monkeypatch, tmp_path):
+    report = official(AAA=[("Mover", "Questionable")], BBB=[])
+    other = KEY.replace("AAA@BBB", "CCC@DDD")
+    report["games"][other] = dict(CCC=[], DDD=[])
+    board = dict(entries=[], reviews=[dict(id=None, action="confirm", reason="fine")])
+    _, go = with_report(monkeypatch, tmp_path, report, dict(markets=["fixture"], candidates=[]), board,
+                        prior=[prop(agent="claude", player="Star", falsifier="Mover is ruled out")])
+    monkeypatch.setattr(d.review_checks, "nba_names", lambda folder: dict(AAA={"Star", "Mover"}, CCC={"Mover"}))
+    monkeypatch.setattr(d, "scoreboard", lambda *a: {KEY: GAME, other: GAME})
+    eid, = state(tmp_path)
+    board["reviews"][0]["id"] = eid
+    d.analyze("nba", {KEY: GAME, other: GAME}, "final", AT.date())
+    review, = state(tmp_path)[eid]["reviews"]
+    assert review["action"] == "unconfirmed" and review["unchecked"] == ["Mover"]
+
+
 def test_a_listed_name_that_may_be_the_player_makes_the_pick_conditional(monkeypatch, tmp_path):
     report = official(AAA=[("Star Longer", "Out")], BBB=[])
     report["games"][KEY]["AAA"][0]["not_on_roster"] = True

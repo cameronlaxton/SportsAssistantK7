@@ -1,7 +1,7 @@
 # File freshness manifest
 
-Generated at: 2026-12-30T23:24:21.473400+00:00
-Inventory ID: `20cebf42fad32ac62a4b9d60ee36f7ae4173ba400372c95a2d243bf3258fb736`
+Generated at: 2026-12-30T23:39:25.143899+00:00
+Inventory ID: `4f3d8ea2c9130a2cfabd5d2946be17291bf4d66446172c873ec47013995a62d0`
 
 Scope: Active KB, engine guides and code, season profiles/JSON, NBA data/schedule/changes/state and source manifests/verification notes. Excludes archives, raw captures/logs, temporary files, tests and generated inventories themselves.
 
@@ -276,12 +276,12 @@ Hashes and full metadata are in MANIFEST.json. Recheck the files actually used b
 | shared/PROP-LAB.md | 2026-12-25T16:41:33.172023-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | shared/PROP-RESEARCH.md | 2026-12-27T08:44:11.726882-05:00 | N/A — reference/code | UNVERIFIED — not stated | UNVERIFIED — not stated | — |
 | shared/bet_ledger.py | 2026-12-28T17:08:45.504560-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
-| shared/daily.py | 2026-12-30T18:23:52.019504-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
+| shared/daily.py | 2026-12-30T18:39:04.904045-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/game_context.py | 2026-12-26T17:20:18.036307-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/ledger_brief.py | 2026-12-27T12:22:22.114868-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/ledger_io.py | 2026-12-25T16:44:39.069794-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/matchup_evidence.py | 2026-12-25T16:41:33.173110-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
-| shared/nba_injury_report.py | 2026-12-30T18:23:52.018694-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
+| shared/nba_injury_report.py | 2026-12-30T18:38:51.838743-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/prop_lab.py | 2026-12-25T16:41:33.173110-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/prop_research.py | 2026-12-26T17:08:03.395057-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/review_checks.py | 2026-12-28T17:08:45.503497-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |

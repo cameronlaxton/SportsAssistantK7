@@ -75,6 +75,16 @@ def test_a_surname_cut_short_by_a_stale_roster_is_flagged():
     assert n.lookalike(stale, DET, "Dan Two Words") == "Dan Words" and n.lookalike(stale, DET, "Idle Hand") is None
 
 
+def test_a_name_given_in_part_still_finds_its_row():
+    r = report()
+    assert n.status_of(r, DET, "Fable") == "Out"
+    assert n.status_of(r, DET, "Story") is None and n.lookalike(r, DET, "Story") == "Al Story Jr."     # not on the roster
+    assert n.status_of(r, DET, "Idle Hand") is None and n.lookalike(r, DET, "Idle Hand") is None
+    r["games"][DET]["DET"].append(dict(player="Bo Fable", status="Out", reason=""))
+    assert n.status_of(r, DET, "Fable") is None and n.lookalike(r, DET, "Fable") == "Sam Fable"
+    assert n.status_of(r, DET, "Bo Fable") == "Out"
+
+
 def test_roster_name_needs_one_match():
     assert n.roster_name("Chris Twin", {"Christopher Twin", "Christian Twin"}) is None
     assert n.roster_name("Chris Twin", {"Chris Twin", "Christian Twin"}) == "Chris Twin"

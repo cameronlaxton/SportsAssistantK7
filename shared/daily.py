@@ -742,6 +742,12 @@ def add_conditions(entry, condition, unverified, report):
         entry["conditions"] = [*have, *missing]
 
 
+def refuse_out(e, report):
+    player = e["selection"].get("player")
+    if player and nba_injury_report.status_of(report, bl.game_key(e), player) == "Out":
+        raise ValueError(f"out on the official {report['edition']:%I:%M %p} ET injury report")
+
+
 def drop_unusable(board, prior, taken, results, sport, games, agent, report=None):
     """Leave out what cannot be logged, so one bad entry does not cost the rest of the run. The
     reasons go to the board's gaps. A review whose replacement fails is kept, as unconfirmed."""
@@ -751,9 +757,7 @@ def drop_unusable(board, prior, taken, results, sport, games, agent, report=None
             check_entry(e, results, sport, games, agent)
             if market_key(e) in taken:
                 raise ValueError("this market already has a call")
-            player = e["selection"].get("player")
-            if player and nba_injury_report.status_of(report, bl.game_key(e), player) == "Out":
-                raise ValueError(f"out on the official {report['edition']:%I:%M %p} ET injury report")
+            refuse_out(e, report)
             taken.add(market_key(e))
             kept.append(e)
         except (ValueError, KeyError, TypeError, AttributeError) as err:
@@ -770,6 +774,7 @@ def drop_unusable(board, prior, taken, results, sport, games, agent, report=None
             check_entry(review["replacement"], results, sport, games, agent)
             if market_key(review["replacement"]) != market_key(logged[review["id"]]):
                 raise ValueError("Review changed market")
+            refuse_out(review["replacement"], report)
         except (ValueError, KeyError, TypeError, AttributeError) as err:
             review.pop("replacement", None)
             review.update(action="confirm", unchecked=[*as_list(review.get("unchecked")), f"the revision ({err})"])
@@ -934,8 +939,12 @@ No fabricated numbers.
     board["gaps"] = list(evidence["gaps"])
     drop_unusable(board, prior, taken, results, sport, games, agent, report if listed else None)
     for review in board["reviews"]:
+        need, answers = needs.get(review["id"], []), evidence.get("player_status")
+        if listed:      # from this pick's own game: a traded player is "unlisted" on his old team's report
+            answers = said + nba_injury_report.player_status(
+                report, sorted({p for n in need for p in n["players"]}), [game_of.get(review["id"])], teams, at)
         review_checks.downgrade(review, review_checks.unchecked(
-            needs.get(review["id"], []), evidence.get("player_status"), official=not conditional and not listed, at=now()))
+            need, answers, official=not conditional and not listed, at=now()))
         if game_of.get(review["id"]) in unverified and review["action"] == "confirm":
             review["reason"] = f"{condition} {review['reason']}"
     guard()
