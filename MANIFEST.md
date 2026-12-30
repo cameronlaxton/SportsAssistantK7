@@ -1,7 +1,7 @@
 # File freshness manifest
 
-Generated at: 2026-12-30T23:20:05.236478+00:00
-Inventory ID: `c13c65c1e4ee5124252f7294f400483e1735862f0c3ec24fa54dcf52277547db`
+Generated at: 2026-12-30T23:23:21.081898+00:00
+Inventory ID: `dfc52b44be9726f33525bdc739bd95be7c8a066987213c3b0e01644013bb4f3c`
 
 Scope: Active KB, engine guides and code, season profiles/JSON, NBA data/schedule/changes/state and source manifests/verification notes. Excludes archives, raw captures/logs, temporary files, tests and generated inventories themselves.
 
@@ -281,7 +281,7 @@ Hashes and full metadata are in MANIFEST.json. Recheck the files actually used b
 | shared/ledger_brief.py | 2026-12-27T12:22:22.114868-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/ledger_io.py | 2026-12-25T16:44:39.069794-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/matchup_evidence.py | 2026-12-25T16:41:33.173110-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
-| shared/nba_injury_report.py | 2026-12-30T18:19:54.575432-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
+| shared/nba_injury_report.py | 2026-12-30T18:23:09.756490-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/prop_lab.py | 2026-12-25T16:41:33.173110-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/prop_research.py | 2026-12-26T17:08:03.395057-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |
 | shared/review_checks.py | 2026-12-28T17:08:45.503497-05:00 | N/A — reference/code | UNVERIFIED — not stated | N/A — code; runtime inputs determine window | — |

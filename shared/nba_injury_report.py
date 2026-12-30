@@ -40,6 +40,23 @@ def read_pdf(data: bytes) -> str:
     return " ".join(" ".join((page.extract_text() or "").split()) for page in PdfReader(BytesIO(data)).pages)
 
 
+def words(name: str) -> list[str]:
+    return [w for w in (person(part) for part in name.split()) if w not in ("", "jr", "sr", "ii", "iii", "iv", "v")]
+
+
+def roster_name(name: str, roster) -> str | None:
+    """The roster's spelling of a player the report names: the same name, the same words in another order
+    ("Yang, Hansen"), or one player with that surname and a longer or shorter first name ("Christopher")."""
+    mine = words(name)
+    for same in (lambda p: person(p) == person(name), lambda p: sorted(words(p)) == sorted(mine),
+                 lambda p: words(p)[1:] == mine[1:] != [] and (words(p)[0].startswith(mine[0])
+                                                             or mine[0].startswith(words(p)[0]))):
+        found = [p for p in roster if same(p)]
+        if found:
+            return found[0] if len({person(p) for p in found}) == 1 else None
+    return None
+
+
 def rows(text: str, roster) -> list[dict]:
     """[{player, status, reason}]. The report runs a reason straight into the next "Last, First", so a
     surname of several words ("Jones Garcia") is recognised from the team's own roster. Raises when a
@@ -52,12 +69,12 @@ def rows(text: str, roster) -> list[dict]:
         before = text[starts[-1][1] if starts else 0:start].split()
         for extra in (2, 1):
             longer = " ".join([*before[-extra:], last])
-            if len(before) >= extra and person(f"{m['first']} {longer}") in known:
+            if len(before) >= extra and all(w[0].isalpha() for w in before[-extra:]) and person(f"{m['first']} {longer}") in known:
                 start, last = start - len(longer) + len(last), longer
                 break
         starts.append((start, m.end(), f"{m['first']} {last}", m["status"]))
     ends = [s[0] for s in starts[1:]] + [len(text)]
-    listed = [dict(player=name, status=status, reason=text[after:end].strip(" -"))
+    listed = [dict(player=roster_name(name, roster) or name, status=status, reason=text[after:end].strip(" -"))
               for (_, after, name, status), end in zip(starts, ends)]
     if text[:starts[0][0] if starts else len(text)].strip() or any(STATUS.search(r["reason"]) for r in listed):
         raise ValueError(f"unread row in: {text[:200]}")
@@ -71,7 +88,7 @@ def parse(text: str, rosters: dict | None = None) -> tuple[datetime, dict]:
     if not head:
         raise ValueError("not an injury report")
     stamp = datetime.strptime(" ".join(head.groups()), "%m/%d/%y %I:%M %p")
-    text = " ".join(PAGE.sub(" ", text).split())
+    text = re.sub(r"(?<=\w)- (?=\w)", "-", " ".join(PAGE.sub(" ", text).split()))     # "Two- Way", "Jackson- Davis"
     games, day, game, marks = {}, None, None, list(MARK.finditer(text))
     for m, after in zip(marks, [*marks[1:], None]):
         if m["date"]:
@@ -150,6 +167,17 @@ def status_of(report: dict | None, key: str, name: str) -> str | None:
     return next((r["status"] for listed in lists.values() if isinstance(listed, list) for r in listed if person(r["player"]) == person(name)), None)
 
 
+def unlisted(report: dict, key: str, team: str, name: str, roster) -> bool:
+    """True when `team` submitted and does not list him. A listed name that is not on the roster and shares
+    a word with his could be him under another spelling, so it settles nothing."""
+    listed = ((report["games"] or {}).get(key) or {}).get(team)
+    if not isinstance(listed, list):
+        return False
+    known = {person(p) for p in roster}
+    strangers = {w for r in listed if person(r["player"]) not in known for w in words(r["player"])}
+    return person(name) not in {person(r["player"]) for r in listed} and not strangers & set(words(name))
+
+
 def player_status(report: dict, names, keys, rosters: dict, at: datetime) -> list[dict]:
     """review_checks rows for the players the official report settles: out, available, or unlisted by
     a team that has submitted. Questionable, doubtful and probable settle nothing."""
@@ -161,7 +189,8 @@ def player_status(report: dict, names, keys, rosters: dict, at: datetime) -> lis
                          if person(name) in {person(p) for p in rosters.get(t, ())}), None)
             if listed == "Out":
                 status = "out"
-            elif listed == "Available" or not listed and team and verified(report, key, at):
+            elif listed == "Available" or (not listed and team and verified(report, key, at)
+                                            and unlisted(report, key, team, name, rosters[team])):
                 status = "plays"
             else:
                 continue

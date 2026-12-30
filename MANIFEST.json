@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T23:20:05.236478+00:00",
-  "inventory_id": "c13c65c1e4ee5124252f7294f400483e1735862f0c3ec24fa54dcf52277547db",
+  "generated_at": "2026-12-30T23:23:21.081898+00:00",
+  "inventory_id": "dfc52b44be9726f33525bdc739bd95be7c8a066987213c3b0e01644013bb4f3c",
   "timezone": "America/Indianapolis",
   "scope": "Active KB, engine guides and code, season profiles/JSON, NBA data/schedule/changes/state and source manifests/verification notes. Excludes archives, raw captures/logs, temporary files, tests and generated inventories themselves.",
   "files": [
@@ -3568,10 +3568,10 @@
     },
     {
       "path": "shared/nba_injury_report.py",
-      "modified_at": "2026-12-30T18:19:54.575432-05:00",
-      "mtime_ns": 1798672794575431553,
-      "size_bytes": 9462,
-      "sha256": "8c1713fb8da2c96e99b5c9fd0b2553fab2db017928ca76895035e00c5b4e8f92",
+      "modified_at": "2026-12-30T18:23:09.756490-05:00",
+      "mtime_ns": 1798672989756489715,
+      "size_bytes": 11239,
+      "sha256": "b785772dd160ed6476bd4313ee1c0e136d9603911cc9455e43bcb0a34d21b275",
       "season": "N/A — reference/code",
       "content_as_of": "UNVERIFIED — not stated",
       "statistical_window": "N/A — code; runtime inputs determine window",

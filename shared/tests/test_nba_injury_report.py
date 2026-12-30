@@ -52,6 +52,33 @@ def test_a_row_that_cannot_be_split_never_makes_a_player_look_unlisted():
         n.parse(HEAD)
 
 
+@pytest.mark.parametrize("listed,roster,status", [
+    ("Cobbler Jr., Christopher", "Chris Cobbler Jr.", "out"),       # longer first name
+    ("Lin, Marlow", "Lin Marlow", "out"),                           # family name first on the roster
+    ("Cobbler, Sam", "Chris Cobbler", None),                        # a stranger with his surname: settles nothing
+    ("Other, Sam", "Chris Cobbler", "plays"),
+])
+def test_names_spelled_differently_never_read_as_unlisted(listed, roster, status):
+    text = flat().replace("Two Words, Dan", listed)
+    rosters = dict(ROSTERS, DET={roster, "Tom da Tale"})
+    games = n.parse(text, rosters)[1]
+    found = n.player_status(report(games=games), [roster], [DET], rosters, AT)
+    assert [r["status"] for r in found] == ([status] if status else [])
+    assert (n.status_of(report(games=games), DET, roster) == "Out") == (status == "out")
+
+
+def test_roster_name_needs_one_match():
+    assert n.roster_name("Chris Twin", {"Christopher Twin", "Christian Twin"}) is None
+    assert n.roster_name("Chris Twin", {"Chris Twin", "Christian Twin"}) == "Chris Twin"
+    assert n.roster_name("Mononym", {"Mononym", "Other Name"}) == "Mononym" and n.roster_name("X Y", ()) is None
+
+
+def test_dashes_do_not_stick_to_names():
+    text = flat().replace("Yarn, Cy Available -", "Yarn, Cy Available - Knot- Bow, Eli Out Rest")
+    listed = n.parse(text, dict(ROSTERS, WAS={"Eli Knot-Bow", "Cy Yarn"}))[1][TOR]["WAS"]
+    assert listed[0]["reason"] == "G League - Two-Way" and listed[2]["reason"] == "" and listed[3]["player"] == "Eli Knot-Bow"
+
+
 def test_verified_needs_both_teams_and_a_current_edition():
     r = report()
     assert n.verified(r, DET, AT) and not n.verified(r, TOR, AT) and not n.verified(r, "2026-01-10:AAA@BBB", AT)
