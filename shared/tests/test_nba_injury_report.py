@@ -67,6 +67,14 @@ def test_names_spelled_differently_never_read_as_unlisted(listed, roster, status
     assert (n.status_of(report(games=games), DET, roster) == "Out") == (status == "out")
 
 
+def test_a_surname_cut_short_by_a_stale_roster_is_flagged():
+    text = flat().replace("Detroit Pistons Two Words", "Detroit Pistons First, Al Out Rest Two Words")
+    games = n.parse(text, dict(ROSTERS, DET={"Tom da Tale", "Idle Hand"}))[1]
+    stale = report(games=games)
+    assert n.verified(stale, DET, AT) and n.status_of(stale, DET, "Dan Two Words") is None
+    assert n.lookalike(stale, DET, "Dan Two Words") == "Dan Words" and n.lookalike(stale, DET, "Idle Hand") is None
+
+
 def test_roster_name_needs_one_match():
     assert n.roster_name("Chris Twin", {"Christopher Twin", "Christian Twin"}) is None
     assert n.roster_name("Chris Twin", {"Chris Twin", "Christian Twin"}) == "Chris Twin"

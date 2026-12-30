@@ -58,7 +58,7 @@ def roster_name(name: str, roster) -> str | None:
 
 
 def rows(text: str, roster) -> list[dict]:
-    """[{player, status, reason}]. The report runs a reason straight into the next "Last, First", so a
+    """[{player, status, reason}], plus not_on_roster when nobody there fits the name. The report runs a reason straight into the next "Last, First", so a
     surname of several words ("Jones Garcia") is recognised from the team's own roster. Raises when a
     row was missed, because a missed player would look unlisted."""
     known = {person(name) for name in roster}
@@ -74,8 +74,11 @@ def rows(text: str, roster) -> list[dict]:
                 break
         starts.append((start, m.end(), f"{m['first']} {last}", m["status"]))
     ends = [s[0] for s in starts[1:]] + [len(text)]
-    listed = [dict(player=roster_name(name, roster) or name, status=status, reason=text[after:end].strip(" -"))
-              for (_, after, name, status), end in zip(starts, ends)]
+    listed = []
+    for (_, after, name, status), end in zip(starts, ends):
+        spelled = roster_name(name, roster)
+        listed.append(dict(player=spelled or name, status=status, reason=text[after:end].strip(" -"),
+                           **({} if spelled else {"not_on_roster": True})))
     if text[:starts[0][0] if starts else len(text)].strip() or any(STATUS.search(r["reason"]) for r in listed):
         raise ValueError(f"unread row in: {text[:200]}")
     return listed
@@ -167,15 +170,12 @@ def status_of(report: dict | None, key: str, name: str) -> str | None:
     return next((r["status"] for listed in lists.values() if isinstance(listed, list) for r in listed if person(r["player"]) == person(name)), None)
 
 
-def unlisted(report: dict, key: str, team: str, name: str, roster) -> bool:
-    """True when `team` submitted and does not list him. A listed name that is not on the roster and shares
-    a word with his could be him under another spelling, so it settles nothing."""
-    listed = ((report["games"] or {}).get(key) or {}).get(team)
-    if not isinstance(listed, list):
-        return False
-    known = {person(p) for p in roster}
-    strangers = {w for r in listed if person(r["player"]) not in known for w in words(r["player"])}
-    return person(name) not in {person(r["player"]) for r in listed} and not strangers & set(words(name))
+def lookalike(report: dict | None, key: str, name: str) -> str | None:
+    """A listed name that fits nobody on its roster but shares a word with his: it may be him under
+    another spelling, or with part of his surname lost, so the report does not settle his status."""
+    lists = ((report or {}).get("games") or {}).get(key) or {}
+    return next((r["player"] for listed in lists.values() if isinstance(listed, list) for r in listed
+                 if r.get("not_on_roster") and set(words(r["player"])) & set(words(name))), None)
 
 
 def player_status(report: dict, names, keys, rosters: dict, at: datetime) -> list[dict]:
@@ -190,7 +190,7 @@ def player_status(report: dict, names, keys, rosters: dict, at: datetime) -> lis
             if listed == "Out":
                 status = "out"
             elif listed == "Available" or (not listed and team and verified(report, key, at)
-                                            and unlisted(report, key, team, name, rosters[team])):
+                                            and not lookalike(report, key, name)):
                 status = "plays"
             else:
                 continue

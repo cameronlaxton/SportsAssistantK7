@@ -1168,6 +1168,17 @@ def test_host_report_verifies_and_limits_picks(monkeypatch, tmp_path):
     assert "official_injury_report" in prompts[1]
 
 
+def test_a_listed_name_that_may_be_the_player_makes_the_pick_conditional(monkeypatch, tmp_path):
+    report = official(AAA=[("Star Longer", "Out")], BBB=[])
+    report["games"][KEY]["AAA"][0]["not_on_roster"] = True
+    _, go = with_report(monkeypatch, tmp_path, report, dict(
+        markets=["fixture"], candidates=[dict(player="Star", stat="points", line=20.5)]),
+        dict(entries=[prop(odds=None, player="Star", **FACTS)], reviews=[]))
+    go()
+    saved, = state(tmp_path).values()
+    assert "lists Star Longer, who may be Star" in saved["conditions"][0] and saved["status"] == "conditional"
+
+
 @pytest.mark.parametrize("why", ["not submitted", "old edition", "unread team", "game missing"])
 def test_host_report_that_does_not_cover_the_game_keeps_the_condition(monkeypatch, tmp_path, why):
     away, home = KEY.split(":")[1].split("@")

@@ -735,6 +735,8 @@ def add_conditions(entry, condition, unverified, report):
     if status in ("Questionable", "Doubtful", "Probable"):
         needed.append(f"{player} is {status.lower()} on the official {report['edition']:%I:%M %p} ET injury report. "
                       "Confirm he is active before tip.")
+    elif player and not status and (other := nba_injury_report.lookalike(report, key, player)):
+        needed.append(f"The official injury report lists {other}, who may be {player}. Confirm he is active before tip.")
     have = as_list(entry.get("conditions"))
     if missing := [c for c in needed if c not in have]:
         entry["conditions"] = [*have, *missing]
