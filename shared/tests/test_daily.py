@@ -39,7 +39,7 @@ def test_dst():
 def fake(monkeypatch, tmp_path):
     monkeypatch.setattr(d, "runtime", tmp_path, raising=False)
     monkeypatch.setattr(d, "wait_for_network", lambda: None)
-    monkeypatch.setattr(d, "nba_report", lambda day: "https://example.invalid/fixture.pdf")
+    monkeypatch.setattr(d, "nba_report", lambda day: dict(url="https://example.invalid/fixture.pdf", edition=AT, games=None))
     monkeypatch.setattr(d, "ledger", tmp_path / "l.jsonl", raising=False)
     monkeypatch.setattr(d, "now", lambda: AT)
     monkeypatch.setattr(d, "scoreboard", lambda *args: {KEY: GAME})
@@ -769,6 +769,8 @@ def test_candidate_without_numeric_line_or_volume_is_skipped_not_fatal(bad):
     ("nfl", dict(stat="receptions", volume_stat="targets", volume=8, volume_why="x"),
      ["--volume-stat", "targets", "--volume", "8.0", "--volume-why", "x"]),
     ("nfl", dict(stat="anytime_tds"), []), ("nfl", dict(stat="targets"), []),
+    ("nba", dict(stat="minutes", volume=20, volume_stat="minutes", volume_why="Coach"),
+     ["--volume-stat", "minutes", "--volume", "20.0", "--volume-why", "Coach"]),
 ])
 def test_volume_is_optional(sport, candidate, flags):
     assert d.projection_args(sport, dict(dict(stat="points", player="A"), **candidate)) == flags
@@ -807,6 +809,27 @@ def test_research_builds_logs_once_and_survives_a_bad_volume(monkeypatch, tmp_pa
         subprocess.CalledProcessError(1, cmd, "", "error: no games for A B")))
     with pytest.raises(ValueError, match="^prop_research.py: error: no games for A B$"):
         d.research("nba", dict(player="A B", stat="points", line=5.5), AT.date(), None, tmp_path)
+
+
+def test_a_refused_volume_falls_back_to_the_players_own_history(monkeypatch, tmp_path):
+    flags = []
+    def run_tools(cmd, **k):
+        if d.Path(cmd[1]).name == "prop_research.py":
+            flags.append([f for f in cmd if f in ("--volume-stat", "--volume")])
+            if "--volume" in cmd:
+                raise subprocess.CalledProcessError(1, cmd, "", "error: volume must be positive")
+        return "tables"
+    monkeypatch.setattr(d.subprocess, "check_output", run_tools)
+    candidate = dict(player="A B", stat="points", line=5.5, volume=-5, volume_why="typo")
+    assert d.research("nba", candidate, AT.date(), None, tmp_path) == "tables"
+    assert flags == [["--volume-stat", "--volume"], ["--volume-stat"]]
+
+
+def test_long_candidate_lists_fit_a_stored_gap():
+    names = [f"Fictional Player{i} points {i}.5" for i in range(40)]
+    line = d.short_list("No host research: ", names)
+    assert len(line) <= 300 and line.endswith(" more") and int(line.split()[-2]) + line.count("points") == 40
+    assert d.short_list("Few: ", names[:2]) == f"Few: {names[0]}, {names[1]}"
 
 
 def test_draft_shapes_the_models_send(monkeypatch, tmp_path):
@@ -1106,24 +1129,84 @@ def test_offline_tick_never_spends_attempt(monkeypatch, tmp_path):
     assert not d.retry_state("nba", AT.date(), "gpt")[1]
 
 
-@pytest.mark.parametrize("available", [True, False])
-def test_nba_pdf_backoff_and_content_check(monkeypatch, available):
-    monkeypatch.setattr(d, "now", lambda: AT)
-    delays, urls = [], []
-    monkeypatch.setattr(d.time, "sleep", delays.append)
-    def report(req, timeout):
-        urls.append(req.full_url)
-        assert req.full_url.startswith("https://ak-static.cms.nba.com/referee/injury/")
-        if len(urls) == 1:
-            raise TimeoutError()
-        if len(urls) == 2:
-            raise d.HTTPError(req.full_url, 404, "not published", {}, None)
-        return BytesIO(b"%PDF-1.7\nfixture\n%%EOF" if available else b"<html>offline")
-    monkeypatch.setattr(d, "urlopen", report)
-    result = d.nba_report(AT.date())
-    assert delays == [2, 4] and len(urls) == 3
-    assert urls[0] == urls[1] and urls[2].endswith("2026-01-10_04_15PM.pdf")
-    assert result == (urls[2] if available else None)
+def official(**lists):
+    """A parsed report for the fixture game: AAA and BBB lists of (player, status)."""
+    rows = {team: None if listed is None else [dict(player=p, status=s, reason="Rest") for p, s in listed]
+            for team, listed in lists.items()}
+    return dict(url="https://example.invalid/r.pdf", edition=GAME["start"] - timedelta(minutes=60), games={KEY: rows})
+
+
+def with_report(monkeypatch, tmp_path, report, *answers, prior=()):
+    fake(monkeypatch, tmp_path)
+    if prior:
+        assert run(tmp_path, "add", write_board(tmp_path, list(prior))) == 0
+    prompts, go = analyzer(monkeypatch, tmp_path, "nba", 40, *answers)
+    monkeypatch.setattr(d, "nba_report", lambda day: report)
+    monkeypatch.setattr(d.review_checks, "nba_names", lambda folder: {
+        "AAA": {"Star", "Guard", "Wing"}, "BBB": {"Center", "Bench"}})
+    return prompts, go
+
+
+FACTS = dict(projection=dict(value=23, method="fixture"), sources=["fixture"])
+
+
+def test_host_report_verifies_and_limits_picks(monkeypatch, tmp_path):
+    away, home = KEY.split(":")[1].split("@")
+    names = ("Star", "Guard", "Wing")
+    prompts, go = with_report(
+        monkeypatch, tmp_path, official(**{away: [("Guard", "Questionable"), ("Wing", "Out")], home: []}),
+        dict(markets=["fixture"], candidates=[dict(player=p, stat="points", line=20.5) for p in names]),
+        dict(entries=[prop(odds=None, player=p, **FACTS) for p in names], reviews=[]))
+    go()
+    saved = {e["selection"]["player"]: e for e in state(tmp_path).values()}
+    assert set(saved) == {"Star", "Guard"}                    # the player listed out is not logged
+    assert saved["Star"]["status"] == "watchlist"             # no blanket condition: the host read the report
+    assert saved["Guard"]["status"] == "conditional"
+    assert "Guard is questionable on the official" in saved["Guard"]["conditions"][0]
+    assert any("Wing" in g and "out on the official" in g for g in bl.read_runs(tmp_path / "l.jsonl")[-1]["gaps"])
+    assert "Do not fetch the PDF" in prompts[0] and '"status": "Questionable"' in prompts[0]
+    assert "official_injury_report" in prompts[1]
+
+
+@pytest.mark.parametrize("why", ["not submitted", "old edition", "unread team", "game missing"])
+def test_host_report_that_does_not_cover_the_game_keeps_the_condition(monkeypatch, tmp_path, why):
+    away, home = KEY.split(":")[1].split("@")
+    report = official(**{away: [], home: None if why == "not submitted" else []})
+    if why == "old edition":
+        report["edition"] -= timedelta(minutes=45)
+    if why == "unread team":
+        report["games"][KEY][home] = "odd text"
+    if why == "game missing":
+        report["games"] = {"2026-01-01:AAA@CCC": {}}
+    _, go = with_report(monkeypatch, tmp_path, report, dict(
+        markets=["fixture"], availability=["fixture"], report_verified=True,
+        candidates=[dict(player="Star", stat="points", line=20.5)]),
+        dict(entries=[prop(odds=None, player="Star", **FACTS)], reviews=[]))
+    go()
+    saved, = state(tmp_path).values()
+    assert saved["conditions"] == [d.NBA_CONDITION]
+
+
+@pytest.mark.parametrize("listed,said,action", [
+    ([], None, "confirm"),                                                # unlisted by a team that submitted
+    ([("Center", "Available")], None, "confirm"),
+    ([("Center", "Questionable")], None, "unconfirmed"),
+    ([("Center", "Questionable")], "plays", "confirm"),                   # sourced news after the report
+    ([], "out", "unconfirmed"),                                           # a late scratch contradicts it
+    ([("Center", "Questionable")], "unlisted", "unconfirmed"),            # the model cannot overrule the report
+])
+def test_host_report_answers_the_late_review(monkeypatch, tmp_path, listed, said, action):
+    call = prop(agent="claude", player="Star", falsifier="Center is ruled out")
+    rows = [] if said is None else [dict(player="Center", status=said, source="https://example.invalid/news",
+                                         as_of=(GAME["start"] - timedelta(minutes=50)).isoformat())]
+    away, home = KEY.split(":")[1].split("@")
+    board = dict(entries=[], reviews=[dict(id=None, action="confirm", reason="fine")])
+    _, go = with_report(monkeypatch, tmp_path, official(**{away: [], home: listed}),
+                        dict(markets=["fixture"], candidates=[], player_status=rows), board, prior=[call])
+    eid, = state(tmp_path)
+    board["reviews"][0]["id"] = eid
+    go()
+    assert state(tmp_path)[eid]["reviews"][0]["action"] == action
 
 
 @pytest.mark.parametrize("failure", ["host", "model", "retry", "verified"])
