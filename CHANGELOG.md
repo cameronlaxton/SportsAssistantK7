@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 — NBA daily data refresh
+
+- `update_nba_data.py --season 2026-27` fetched 2026-12-30T09:03:22-05:00; all 30 team data files,
+  the schedule and manifests regenerated. Nine games were added (18 teams).
+- CHANGES.md flagged no team for review, so no identity was revised.
+
 ## 2026-12-29 — NFL weekly refresh through Week 16
 
 - `update_nfl_data.py --season 2026` saved play-by-play, schedule and FTN charting captures dated 2026-12-29
