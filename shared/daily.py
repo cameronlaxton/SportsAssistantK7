@@ -44,10 +44,6 @@ RETRY_GAP = timedelta(minutes=15)  # a failed batch waits before the next try, s
 NBA_CONDITION = "Official NBA injury report unverified. Confirm player availability and projected roles before tip."
 NFL_CONDITION = "Official NFL inactives unverified. Confirm the players named are active, and their roles, before kickoff."
 
-class StalePrice(ValueError):
-    """A price that is not from the last hour."""
-
-
 class NotReady(ValueError):
     """Input data that a later refresh will supply; not a fault of the worker."""
 
@@ -627,7 +623,7 @@ def validate(raw, sport, games, at, agent="claude"):
     if (valid.get("price") or {}).get("odds") is not None:
         seen = datetime.fromisoformat(valid["price"]["seen_at"])
         if not timedelta() <= at - seen <= timedelta(hours=1):
-            raise StalePrice("Stale or future price")
+            e["price"] = None       # not from the last hour: the call stands without it, as a watchlist idea
     return e
 
 
@@ -644,13 +640,15 @@ def publish(board, games, sport, stage, day, agent="claude"):
         if any(k not in live or live[k]["start"] != g["start"] or phase(live[k], at, sport) != stage
                for k, g in games.items()):
             raise ValueError("Schedule or phase changed during analysis")
-        events, voids, new, gaps = [], [], {}, []
+        events, voids, new, unpriced = [], [], {}, []
+
+        def checked(raw):
+            e = validate(raw, sport, games, at, agent)
+            if e.get("price") is None and raw.get("price"):
+                unpriced.append(call_name(e["selection"]))
+            return e
         for raw in board["entries"]:
-            try:
-                e = validate(raw, sport, games, at, agent)
-            except StalePrice as err:            # it aged out since the draft was checked
-                gaps.append(f"Not logged, {raw['selection'].get('player') or raw['market']}: {err}")
-                continue
+            e = checked(raw)
             key = market_key(e)
             if key in own:
                 raise ValueError("Use a review for an existing market")
@@ -667,14 +665,10 @@ def publish(board, games, sport, stage, day, agent="claude"):
                 raise ValueError("Invalid review")
             reviewed.add(eid)
             if review["action"] == "revise":
-                try:
-                    revised = validate(review["replacement"], sport, games, at, agent)
-                    if market_key(revised) != market_key(state[eid]):
-                        raise ValueError("Review changed market")
-                    review["replacement"] = revised
-                except StalePrice as err:
-                    review.pop("replacement")
-                    review_checks.downgrade(review, [f"the revision ({err})"], confirmed=True)
+                revised = checked(review["replacement"])
+                if market_key(revised) != market_key(state[eid]):
+                    raise ValueError("Review changed market")
+                review["replacement"] = revised
             history = [*state[eid].get("reviews", []), dict(review, at=at.isoformat())]
             events.append(dict(event="annotate", id=eid, at=at.isoformat(), annotation={"reviews": history}))
             if review["action"] == "withdraw":      # phase() above proves this is before tip
@@ -688,6 +682,7 @@ def publish(board, games, sport, stage, day, agent="claude"):
                 if bl.main(["--ledger", str(ledger), "add", "--no-run-record", str(path)], locked=True):
                     raise ValueError("Board rejected")
         bl.append_events(ledger, events + voids + (bl.refresh_parlays(state) if voids else []))
+        gaps = [short_list("Price dropped, not seen within the last hour: ", unpriced)] if unpriced else []
         bl.record_run(ledger, agent, "ok" if new else "no_picks", source="K7-predictions", added=len(new),
                       reviewed=len(events), sport=sport, stage=stage, summary=board.get("summary", ""),
                       gaps=gaps + (board.get("gaps") or []))
@@ -697,6 +692,10 @@ def publish(board, games, sport, stage, day, agent="claude"):
 
 def as_list(value):
     return [] if not value else [str(x) for x in value] if isinstance(value, list) else [str(value)]
+
+
+def call_name(s):
+    return " ".join(str(s[k]) for k in ("player", "team", "side", "line", "stat") if s.get(k) is not None)
 
 
 def short_list(text, names, limit=300):
@@ -748,6 +747,28 @@ def refuse_out(e, report):
         raise ValueError(f"out on the official {report['edition']:%I:%M %p} ET injury report")
 
 
+def clear_settled(review, report, key, rosters, said, at):
+    """Take a name off a review's own `unchecked` list when the official report settles whether he plays and
+    no news the model found (`said`) disagrees. Models often list the prop's own player, whom nobody asked about.
+    Only a full name counts: the report could match "Fable" while the news that disagrees says "Nico Fable"."""
+    named = as_list(review.get("unchecked"))
+    full = {review_checks.person(p) for team in key.split(":")[1].split("@") for p in rosters.get(team, ())}
+
+    def open_question(name):
+        if review_checks.person(name) not in full:
+            return True
+        rows = nba_injury_report.player_status(report, [name], [key], rosters, at)
+        return not rows or review_checks.unchecked([dict(players=[name], status=None)], said + rows,
+                                                   official=False, at=now())
+    left = [name for name in named if open_question(name)]
+    if named and not left:
+        review.pop("unchecked")
+        if review["action"] == "unconfirmed":
+            review["action"] = "confirm"
+    elif named:
+        review["unchecked"] = left
+
+
 def drop_unusable(board, prior, taken, results, sport, games, agent, report=None):
     """Leave out what cannot be logged, so one bad entry does not cost the rest of the run. The
     reasons go to the board's gaps. A review whose replacement fails is kept, as unconfirmed."""
@@ -762,8 +783,7 @@ def drop_unusable(board, prior, taken, results, sport, games, agent, report=None
             kept.append(e)
         except (ValueError, KeyError, TypeError, AttributeError) as err:
             s = e.get("selection") if isinstance(e, dict) else None
-            s = s if isinstance(s, dict) else {}
-            name = " ".join(str(s[k]) for k in ("player", "team", "side", "line", "stat") if s.get(k) is not None)
+            name = call_name(s if isinstance(s, dict) else {})
             dropped.append(f"Not logged, {name or 'unnamed entry'}: {type(err).__name__} {err}")
     board["entries"], board["gaps"] = kept, dropped + board["gaps"]
     logged = {e["id"]: e for e in prior}
@@ -829,6 +849,7 @@ Keep picks conditional on availability, never infer health."""
                  else review_checks.nfl_names(folder / f"{season(day)}.csv.gz"))
         needs = {e["id"]: review_checks.needed(e, teams) for e in prior}
     ask_for = sorted({p for n in needs.values() for need in n for p in need["players"]})
+    own_players = {p for e in prior if (p := (e.get("selection") or {}).get("player"))}
     status_rule = "" if not ask_for else f"""Prior calls would be cancelled by these players' availability: {json.dumps(ask_for)}
 Look each one up and also return player_status: [{{player (exactly as written here), status, source (URL),
 as_of (ISO time with offset when the source was current, today)}}]. status is plays or out only if the source says so by name;
@@ -878,7 +899,8 @@ Do not issue recommendations yet."""
         evidence["official_injury_report"] = nba_injury_report.for_games(report, games)
         said = evidence.get("player_status")        # the host settles who is unlisted; the model adds later news
         said = [r for r in said if isinstance(r, dict) and r.get("status") != "unlisted"] if isinstance(said, list) else []
-        evidence["player_status"] = said + nba_injury_report.player_status(report, ask_for, games, teams, at)
+        evidence["player_status"] = said + nba_injury_report.player_status(
+            report, sorted({*ask_for, *own_players}), games, teams, at)
         unverified = {k for k in games if not nba_injury_report.verified(report, k, at)}
         evidence["report_verified"] = not unverified
     else:
@@ -940,7 +962,9 @@ No fabricated numbers.
     drop_unusable(board, prior, taken, results, sport, games, agent, report if listed else None)
     for review in board["reviews"]:
         need, answers = needs.get(review["id"], []), evidence.get("player_status")
-        if listed:      # from this pick's own game: a traded player is "unlisted" on his old team's report
+        if listed and review["id"] in game_of:
+            clear_settled(review, report, game_of[review["id"]], teams, said, at)
+            # from this pick's own game: a traded player is "unlisted" on his old team's report
             answers = said + nba_injury_report.player_status(
                 report, sorted({p for n in need for p in n["players"]}), [game_of.get(review["id"])], teams, at)
         review_checks.downgrade(review, review_checks.unchecked(

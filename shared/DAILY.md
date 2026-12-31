@@ -29,6 +29,7 @@ verified when both teams have submitted and the edition is at most an hour old. 
 the mandatory availability condition. A prop on a player the report lists as out is not logged; one on a
 questionable, doubtful or probable player carries a condition naming him. The late review takes out, available
 and officially unlisted players from the report too; later news that disagrees leaves the pick `unconfirmed`.
+A player the model itself lists as unchecked, usually the prop's own, is cleared the same way.
 Reading the PDF needs `pypdf` in the worker's Python (`pip install -r nba_reasoning_engine/requirements.txt`).
 Without it, or if the layout changes, the model gets the link and must verify it, as before; if no edition opens,
 it uses public injury pages (nba.com index, ESPN, team beat reports) with URL and time and every pick is
@@ -38,9 +39,10 @@ in the batch, each new pick and revision carries the condition.
 
 A run fails for missing data only when no market was found for any of its games. Anything else the
 model could not get is a gap: the run finishes, and its record in `runs.jsonl` lists up to 12 `gaps`,
-shown in the brief. A drafted pick that cannot be logged (no matching research, a price over an hour
-old, invalid fields, a market that already has a call) is left out and listed there too. A revision
-that cannot be logged leaves the original pick standing, marked `unconfirmed`.
+shown in the brief. A drafted pick that cannot be logged (no matching research, invalid fields, a
+market that already has a call) is left out and listed there too. A revision that cannot be logged leaves
+the original pick standing, marked `unconfirmed`. A price that is not from the last hour is removed and
+listed; the pick is still logged, as a watchlist pick (or conditional, if it has conditions).
 
 ## Install after merge
 
