@@ -748,6 +748,24 @@ def refuse_out(e, report):
         raise ValueError(f"out on the official {report['edition']:%I:%M %p} ET injury report")
 
 
+def clear_settled(review, report, key, rosters, said, at):
+    """Take a name off a review's own `unchecked` list when the official report settles whether he plays and
+    no news the model found (`said`) disagrees. Models often list the prop's own player, whom nobody asked about."""
+    named = as_list(review.get("unchecked"))
+
+    def open_question(name):
+        rows = nba_injury_report.player_status(report, [name], [key], rosters, at)
+        return not rows or review_checks.unchecked([dict(players=[name], status=None)], said + rows,
+                                                   official=False, at=now())
+    left = [name for name in named if open_question(name)]
+    if named and not left:
+        review.pop("unchecked")
+        if review["action"] == "unconfirmed":
+            review["action"] = "confirm"
+    elif named:
+        review["unchecked"] = left
+
+
 def drop_unusable(board, prior, taken, results, sport, games, agent, report=None):
     """Leave out what cannot be logged, so one bad entry does not cost the rest of the run. The
     reasons go to the board's gaps. A review whose replacement fails is kept, as unconfirmed."""
@@ -829,6 +847,7 @@ Keep picks conditional on availability, never infer health."""
                  else review_checks.nfl_names(folder / f"{season(day)}.csv.gz"))
         needs = {e["id"]: review_checks.needed(e, teams) for e in prior}
     ask_for = sorted({p for n in needs.values() for need in n for p in need["players"]})
+    own_players = {p for e in prior if (p := (e.get("selection") or {}).get("player"))}
     status_rule = "" if not ask_for else f"""Prior calls would be cancelled by these players' availability: {json.dumps(ask_for)}
 Look each one up and also return player_status: [{{player (exactly as written here), status, source (URL),
 as_of (ISO time with offset when the source was current, today)}}]. status is plays or out only if the source says so by name;
@@ -878,7 +897,8 @@ Do not issue recommendations yet."""
         evidence["official_injury_report"] = nba_injury_report.for_games(report, games)
         said = evidence.get("player_status")        # the host settles who is unlisted; the model adds later news
         said = [r for r in said if isinstance(r, dict) and r.get("status") != "unlisted"] if isinstance(said, list) else []
-        evidence["player_status"] = said + nba_injury_report.player_status(report, ask_for, games, teams, at)
+        evidence["player_status"] = said + nba_injury_report.player_status(
+            report, sorted({*ask_for, *own_players}), games, teams, at)
         unverified = {k for k in games if not nba_injury_report.verified(report, k, at)}
         evidence["report_verified"] = not unverified
     else:
@@ -940,7 +960,9 @@ No fabricated numbers.
     drop_unusable(board, prior, taken, results, sport, games, agent, report if listed else None)
     for review in board["reviews"]:
         need, answers = needs.get(review["id"], []), evidence.get("player_status")
-        if listed:      # from this pick's own game: a traded player is "unlisted" on his old team's report
+        if listed and review["id"] in game_of:
+            clear_settled(review, report, game_of[review["id"]], teams, said, at)
+            # from this pick's own game: a traded player is "unlisted" on his old team's report
             answers = said + nba_injury_report.player_status(
                 report, sorted({p for n in need for p in n["players"]}), [game_of.get(review["id"])], teams, at)
         review_checks.downgrade(review, review_checks.unchecked(

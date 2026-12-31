@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 — Late reviews no longer call a player unchecked when the official report settles him
+
+- On the first day with the host-read injury report, most late reviews still came out `unconfirmed`: the model listed the
+  prop's own player as unchecked, though both teams had submitted and he was not on the report. The host now gives
+  the model his status and takes a name off that list when the report settles it and no later news disagrees.
+
 ## 2026-12-31 — NBA daily data refresh
 
 - `update_nba_data.py --season 2026-27` fetched 2026-12-31T09:03:32-05:00; all 30 team data files,

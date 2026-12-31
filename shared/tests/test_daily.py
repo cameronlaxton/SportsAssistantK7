@@ -1249,6 +1249,32 @@ def test_host_report_answers_the_late_review(monkeypatch, tmp_path, listed, said
     assert state(tmp_path)[eid]["reviews"][0]["action"] == action
 
 
+@pytest.mark.parametrize("listed,named,said,left", [
+    ([], ["Star"], None, None),                                           # the prop's own player, unlisted
+    ([("Star", "Available")], "Star", None, None),
+    ([("Wing", "Out")], ["Star", "Wing"], None, None),
+    ([("Star", "Questionable")], ["Star"], None, ["Star"]),
+    (None, ["Star"], None, ["Star"]),                                     # his team has not submitted
+    ([], ["Star"], "out", ["Star"]),                                      # a late scratch contradicts the report
+    ([], ["Star", "Star's minutes limit"], None, ["Star's minutes limit"]),
+])
+def test_the_report_settles_names_the_model_lists_as_unchecked(monkeypatch, tmp_path, listed, named, said, left):
+    rows = [] if said is None else [dict(player="Star", status=said, source="https://example.invalid/news",
+                                         as_of=(GAME["start"] - timedelta(minutes=50)).isoformat())]
+    board = dict(entries=[], reviews=[dict(id=None, action="confirm", reason="fine", unchecked=named)])
+    prompts, go = with_report(monkeypatch, tmp_path, official(AAA=listed, BBB=[]),
+                              dict(markets=["fixture"], candidates=[], player_status=rows), board,
+                              prior=[prop(agent="claude", player="Star")])
+    eid, = state(tmp_path)
+    board["reviews"][0]["id"] = eid
+    go()
+    review, = state(tmp_path)[eid]["reviews"]
+    assert review.get("unchecked") == left and review["action"] == ("unconfirmed" if left else "confirm")
+    assert "Prior calls would be cancelled" not in prompts[0]             # he is not looked up on the web
+    if listed == []:
+        assert '"player": "Star", "status": "plays"' in prompts[1]
+
+
 @pytest.mark.parametrize("failure", ["host", "model", "retry", "verified"])
 def test_nba_injury_outage_logs_conditional(monkeypatch, tmp_path, failure):
     fake(monkeypatch, tmp_path)
