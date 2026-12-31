@@ -1,6 +1,6 @@
 # Toronto Raptors — Tactical Identity (2026-27)
 
-_Data: data/toronto-raptors.md fetched 2026-12-14T23:15:52-05:00, stats window 2026-27 regular season, 25 games (10-15). Last reviewed 2026-12-14._
+_Data: data/toronto-raptors.md fetched 2026-12-31T09:03:32-05:00, stats window 2026-27 regular season, 33 games (14-19). Last reviewed 2026-12-31._
 
 ## Regular-season form through 2026-12-13
 
@@ -8,34 +8,47 @@ _Data: data/toronto-raptors.md fetched 2026-12-14T23:15:52-05:00, stats window 2
 
 Scored 113.3 and allowed 112.0 points per game. The approximate scoring margin of **+1.3 per game** ranks 13 of 30 using the displayed averages. These figures include the effects of pace and opponent strength.
 
-[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. The current-season sections below use the NBA API data fetched 2026-12-14T23:15:52-05:00.
-
-The NBA API window used below is 25 games (10-15): it includes games finished before the 2026-12-14T23:15:52-05:00 fetch, so it can run one game past the line above.
+[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. The current-season sections below use the NBA API data fetched 2026-12-31T09:03:32-05:00, through the December 30 win over Washington.
 
 ## Offensive Philosophy
 
-Without Leonard, who has played 2 games, this is Scottie Barnes's offense: 28.7 points at 32.8% usage in 35.3 minutes, and 32.8 points over his last 10. Toronto scores well (ORtg 115.7, 7/30) despite poor shooting (eFG% 52.7%, T-23/30). It makes up the difference with offensive rebounds (ORB% 34.7%, T-3/30), care with the ball (TOV% 13.7%, T-5/30) and free throws (FT rate 0.284, 12/30). It takes few threes (3PA share 37.3%, 27/30). Roll-man (1.16, 83rd percentile) and post-up (1.03, 76th) play work; isolation does not (0.78, 7th). One reading is a downhill, second-chance offense built on Barnes and Poeltl. An alternative is that Barnes's scoring rate is carrying an otherwise thin shot-making group and would cool if he did.
+Scottie Barnes (28.1 points at 32.5% usage, 20 games) has been out since hurting his right knee on December 16, and Leonard, who has played 2 games, had left knee surgery. The offense now runs through RJ Barrett, Immanuel Quickley and Collin Murray-Boyles. It has slipped to average (ORtg 113.6, T-14/30) on poor shooting (eFG% 51.6%, 28/30). Offensive rebounds (ORB% 34.9%, T-3/30), care with the ball (TOV% 14.1%, 6/30) and free throws (FT rate 0.288, T-8/30) keep it there. It takes few threes (3PA share 37.6%, 28/30). Post-ups (1.04, 79th percentile) are the best play type. Spot-ups (0.98, 7th), cuts (1.18, 3rd) and isolation (0.82, 10th) are poor, and roll-man play is now ordinary (1.10, 55th).
+
+In the seven games since December 16 (4-3), Toronto has scored 104.9 points on a 48.7% eFG% with 28.7% three-point shooting, against 111.9 and 52.4% over the first 26 (computed from the game logs). Losing Barnes's shot creation would explain it. Cold three-point shooting over seven games is the alternative.
 
 ## Defensive Scheme
 
-The defense forces turnovers (17.5%, 3/30) but gives up good shots: opponent eFG% 55.5% (T-25/30), DRtg 114.5 (T-17/30), opponent FT rate 0.356 (30/30). Spot-up defense allows 1.14 points per possession (0th percentile), cuts 1.48 (0th) and off-screen actions 1.18 (7th). That pattern fits aggressive help that leaves shooters and cutters open, but the coverage label is **UNVERIFIED**. The alternative is opponents' hot shooting over 25 games.
+The defense forces more turnovers than anyone (17.9%, 1/30) but gives up good shots (opponent eFG% 55.6%, T-27/30) and the most free throws (opponent FT rate 0.334, 30/30). The result is average: DRtg 113.9, T-16/30. Spot-ups (1.17 allowed) and cuts (1.47) are both at the 0th percentile. Handoff (0.83, 83rd percentile) and post-up defense (0.88, 79th) are good, and off-screen defense is below average (1.04, 34th). That pattern fits aggressive help that leaves shooters and cutters open, but the coverage label is **UNVERIFIED**. The alternative is opponents' hot shooting.
+
+Since December 16 opponents have an even higher eFG% (56.9%, against 55.3% over the first 26) but a lower FT rate (0.283 against 0.348) and 108.1 points a game against 111.7. Seven games, two of them against Washington, are too few to call the fouling fixed.
 
 ## Key Rotation
 
-- Minutes: Barnes 35.3, Barrett 33.1 (16 GP), Quickley 32.6, Walter 31.2, Poeltl 26.2 (30.0 over his last 10), Murray-Boyles 23.4, Shead 23.1, Battle 20.3, Graves 18.9 (25.0 over his last 10).
-- Last-10 minutes compared with the October snapshot: Battle 7.1 to 22.7, Poeltl 23.1 to 30.0, Quickley 28.2 to 33.5, Barnes 30.4 to 36.9; Anderson and Malachi Smith dropped out.
-- Leonard: 2 games, 25.8 minutes. He was assigned to Raptors 905 on December 9 while reconditioning after left knee swelling, and the December 14 official injury report still listed him out on G League assignment. His return date is not confirmed.
-- The same report listed Barrett out (right hamstring, injury management), Murray-Boyles out (left shin contusion) and Jackson-Davis out (left ankle sprain) for TOR@CHA.
+- Season minutes: Barnes 34.9 (20 GP), Barrett 33.7 (24 GP), Quickley 32.1, Walter 31.0, Poeltl 26.2, Murray-Boyles 25.1, Shead 23.9, Graves 20.9, Battle 20.3, Martin 13.7.
+- The seven games since December 16: Barrett 35.1, Quickley 31.4 (6 GP), Walter 30.3, Murray-Boyles 29.8, Shead 27.2, Graves 26.1, Poeltl 24.7 (4 GP), Battle 20.6 (4 GP), Martin 15.9. Murray-Boyles averaged 23.4 and Graves 19.5 through December 16.
+- **Barnes:** out with a right knee strain. The team said on December 28 that he has resumed on-court work. No return date is confirmed.
+- **Leonard:** arthroscopic left knee surgery, announced December 17. The team plans an update after the All-Star break and expects him back before the regular season ends.
+- **Quickley:** missed December 30 with a right finger sprain; the coach called him day-to-day. Shead started and had 17 points and 10 assists in 34 minutes.
+- The December 30 official injury report (7:00 PM ET) listed Barnes, Leonard, Quickley and Jackson-Davis (left ankle sprain) out for WAS@TOR. On the December 31, 9:00 AM ET report, Toronto had not yet submitted for the January 1 game against the Clippers.
+- Tyreke Key signed a two-way contract on December 19. He played 18 minutes on December 23 and under one minute on December 30, so his "last-10" minutes drop is a two-game average, not a role change.
 
 ## Exploitable Weaknesses
 
-- **Spot-up and cut defense:** 1.14 and 1.48 points per possession allowed (0th percentile each). **Falsifier:** both move above the 30th percentile over 10 games.
-- **Fouling:** opponent FT rate 0.356 (30/30). **Falsifier:** it falls into the top 20.
-- **Half-court shooting:** eFG% 52.7% (T-23/30) leaves the offense dependent on rebounds and turnovers. **Falsifier:** eFG% climbs above 54% with Leonard back.
+- **Spot-up and cut defense:** 1.17 and 1.47 points per possession allowed (0th percentile each). **Falsifier:** both move above the 30th percentile.
+- **Fouling:** opponent FT rate 0.334 (30/30). **Falsifier:** it falls into the top 20.
+- **Shot-making:** eFG% 51.6% (28/30), with spot-ups at the 7th percentile. Offensive rebounds and few turnovers have to cover for it. **Falsifier:** season eFG% climbs above 54%.
+- **Creation without Barnes:** Toronto is 5-8 without him, scoring 105.4 points a game against 113.7 with him (9-11). **Falsifier:** he returns, or the team averages 113 or more over the next five games without him.
 
 ## Prop-relevant notes
 
-Barnes's usage (32.8%) is the anchor, and it will drop when Leonard returns. Quickley's assists rose to 9.2 over his last 10. Poeltl's minutes and rebounds (8.6 over his last 10) rose while Murray-Boyles played; with Murray-Boyles out, Poeltl's minutes may rise further. Barrett's absence opens wing shots for Walter, Battle (2.1 made threes) and Graves.
+The figures since December 16 cover seven games or fewer, so treat them as small samples. Roles should shrink again when Barnes returns.
+
+- **Barrett:** 21.9 points on 18.4 shots since December 16, against 20.1 on 16.2 before. He scored 28, 27 and a season-high 35 in the last three games; Quickley missed the last of them.
+- **Quickley:** 23.3 points and 7.3 free throw attempts in six games since December 16, against 16.6 and 3.6 before. That includes a 40-point game on December 22. Assists were 6.5, against 7.3. His finger is the open question.
+- **Murray-Boyles:** 16.4 points, 8.7 rebounds and 4.1 assists since December 16, against 10.0, 5.0 and 1.6 before. Poeltl missed three of those seven games.
+- **Shead:** 28.1 minutes and 7.2 assists in the 13 games without Barnes; 24.9 minutes and 5.1 assists over his last 10. Quickley's absence raises his role most.
+- **Poeltl:** 14.4 points and 7.9 rebounds over his last 10, including 20 and 19 points in the last two games.
+- **Graves:** the extra minutes have brought rebounds (5.9 since December 16), not scoring (5.3).
 
 ## Preseason scouting report (October 2026)
 
@@ -121,6 +134,14 @@ Barnes’ rebounds and assists are not automatically role-secure after a new hig
 
 ## Sources
 
+- [Generated team data](data/toronto-raptors.md), NBA API via update_nba_data.py, fetched 2026-12-31T09:03:32-05:00: 2026-27 team metrics, Synergy play types and player lines. Splits by date and with or without Barnes are computed from the player game logs of the same fetch.
+- [NBA official injury report, 2026-12-31 9:00 AM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_09_00AM.pdf): Toronto not yet submitted for LAC@TOR on January 1.
+- [NBA official injury report, 2026-12-30 7:00 PM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_07_00PM.pdf): WAS@TOR statuses above.
+- [ESPN recap, 2026-12-30](https://www.espn.com/nba/recap?gameId=401910221), read 2026-12-31: Quickley out with a sprained right finger; Washington was without Anthony Davis.
+- [NBC Sports, 2026-12-30](https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-30/immanuel-quickley-finger-out-vs-washington), read 2026-12-31: Rajakovic called Quickley day-to-day. [Canadian Press via CFJC, 2026-12-30](https://cfjctoday.com/2026/12/30/quickley-ruled-out-for-raptors-vs-wizards-shead-to-start-at-point-guard/): Shead started in his place.
+- [ClutchPoints via Yahoo Sports, 2026-12-28](https://sports.yahoo.com/nba/articles/raptors-scottie-barnes-gets-critical-203231190.html), read 2026-12-31: team statement on Barnes's right knee strain and return to on-court work.
+- [CBS Sports, 2026-12-17](https://www.cbssports.com/nba/news/kawhi-leonard-injury-update-raptors-knee-surgery/), read 2026-12-31: Leonard's surgery and the planned update after the All-Star break.
+- [TSN, 2026-12-19](https://www.tsn.ca/nba/article/raptors-sign-g-key-to-two-way-contract/), read 2026-12-31: Key's two-way contract.
 - [Generated team data](data/toronto-raptors.md), NBA API via update_nba_data.py, fetched 2026-12-14T23:15:52-05:00: 2026-27 team metrics, Synergy play types, player lines and last-10 minutes; minutes changes from CHANGES.md.
 - [NBA official injury report, 2026-12-14 8:00 PM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_08_00PM.pdf): Leonard out (G League assignment), Barrett, Murray-Boyles and Jackson-Davis out for TOR@CHA.
 - [CP24, 2026-12-09](https://www.cp24.com/news/sports/2026/12/09/kawhi-leonard-assigned-to-raptors-905-as-he-continues-recovery-from-knee-swelling/): Leonard assigned to Raptors 905 while recovering from knee swelling.

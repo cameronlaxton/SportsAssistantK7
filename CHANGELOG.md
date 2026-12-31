@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-31 — NBA daily data refresh
+
+- `update_nba_data.py --season 2026-27` fetched 2026-12-31T09:03:32-05:00; all 30 team data files,
+  the schedule and manifests regenerated. CHANGES.md flagged TOR only.
+- TOR identity revised: the flag was Tyreke Key's two-game minutes average, but the profile predated Barnes's knee
+  strain, Leonard's knee surgery and Quickley's finger sprain. Offense, defense, rotation and prop notes now use 33 games.
+
 ## 2026-12-30 — The worker reads the official NBA injury report for both agents
 
 - Claude could not open the official PDF in any scheduled run on Dec 29 and 30, and GPT often read an older edition,
