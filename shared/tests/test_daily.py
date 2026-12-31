@@ -1280,6 +1280,21 @@ def test_the_report_settles_names_the_model_lists_as_unchecked(monkeypatch, tmp_
         assert '"player": "Star", "status": "plays"' in prompts[1]
 
 
+def test_a_name_given_in_part_is_not_cleared_past_conflicting_news(monkeypatch, tmp_path):
+    news = [dict(player="Nico Fable", status="out", source="https://example.invalid/news",
+                 as_of=(GAME["start"] - timedelta(minutes=50)).isoformat())]
+    board = dict(entries=[], reviews=[dict(id=None, action="confirm", reason="fine", unchecked=["Fable"])])
+    _, go = with_report(monkeypatch, tmp_path, official(AAA=[("Nico Fable", "Available")], BBB=[]),
+                        dict(markets=["fixture"], candidates=[], player_status=news), board,
+                        prior=[prop(agent="claude", player="Nico Fable")])
+    monkeypatch.setattr(d.review_checks, "nba_names", lambda folder: {"AAA": {"Nico Fable"}, "BBB": set()})
+    eid, = state(tmp_path)
+    board["reviews"][0]["id"] = eid
+    go()
+    review, = state(tmp_path)[eid]["reviews"]
+    assert review["action"] == "unconfirmed" and review["unchecked"] == ["Fable"]
+
+
 @pytest.mark.parametrize("failure", ["host", "model", "retry", "verified"])
 def test_nba_injury_outage_logs_conditional(monkeypatch, tmp_path, failure):
     fake(monkeypatch, tmp_path)

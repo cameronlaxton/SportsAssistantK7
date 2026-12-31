@@ -1,6 +1,6 @@
 # File freshness manifest
 
-Generated at: 2026-12-31T23:03:24.440966+00:00
+Generated at: 2026-12-31T23:09:03.417150+00:00
 Inventory ID: `1551a7647b0439e12b9ec27435783e5ee2670b5ae952af6d84d4ecc0a3ed6a92`
 
 Scope: NBA written identities, generated team data, schedule, changes and updater state; archives/raw responses excluded. state.json remains the updater comparison record.

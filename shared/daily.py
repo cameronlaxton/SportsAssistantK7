@@ -749,10 +749,14 @@ def refuse_out(e, report):
 
 def clear_settled(review, report, key, rosters, said, at):
     """Take a name off a review's own `unchecked` list when the official report settles whether he plays and
-    no news the model found (`said`) disagrees. Models often list the prop's own player, whom nobody asked about."""
+    no news the model found (`said`) disagrees. Models often list the prop's own player, whom nobody asked about.
+    Only a full name counts: the report could match "Fable" while the news that disagrees says "Nico Fable"."""
     named = as_list(review.get("unchecked"))
+    full = {review_checks.person(p) for team in key.split(":")[1].split("@") for p in rosters.get(team, ())}
 
     def open_question(name):
+        if review_checks.person(name) not in full:
+            return True
         rows = nba_injury_report.player_status(report, [name], [key], rosters, at)
         return not rows or review_checks.unchecked([dict(players=[name], status=None)], said + rows,
                                                    official=False, at=now())
