@@ -386,8 +386,9 @@ def test_conditional_without_price_and_stale_price(monkeypatch, tmp_path, agent)
     entry = d.validate(call, "nba", {KEY: GAME}, AT, agent)
     assert entry["status"] == "conditional" and entry["agent"] == agent
     call["price"] = {"odds": -110, "book": "Fixture", "seen_at": (AT - timedelta(hours=2)).isoformat()}
-    with pytest.raises(ValueError, match="Stale or future price"):
-        d.validate(call, "nba", {KEY: GAME}, AT, agent)
+    assert d.validate(call, "nba", {KEY: GAME}, AT, agent)["price"] is None
+    call["price"]["seen_at"] = AT.isoformat()
+    assert d.validate(call, "nba", {KEY: GAME}, AT, agent)["price"]["odds"] == -110
 
 
 def test_stale_nba_release(monkeypatch, tmp_path):
@@ -858,9 +859,13 @@ def test_price_that_ages_out_before_publishing(monkeypatch, tmp_path):
                                              replacement=dict(prop(odds=None, player="Old", line=21.5, **facts), price=stale))]),
               {KEY: GAME}, "nba", "final", AT.date())
     after = state(tmp_path)
-    assert [e["selection"]["player"] for e in after.values()] == ["Old", "Fine"]
-    assert after[eid]["reviews"][0]["action"] == "unconfirmed"
-    assert bl.read_runs(tmp_path / "l.jsonl")[-1]["gaps"] == ["Not logged, New: Stale or future price", "a"]
+    assert [e["selection"]["player"] for e in after.values()] == ["Old", "New", "Fine"]
+    new = next(e for e in after.values() if e["selection"]["player"] == "New")
+    assert new["status"] == "watchlist" and new["price"] is None
+    review, = after[eid]["reviews"]
+    assert review["action"] == "revise" and review["replacement"]["price"] is None
+    assert bl.read_runs(tmp_path / "l.jsonl")[-1]["gaps"] == [
+        "Price dropped, not seen within the last hour: New over 20.5 points, Old over 21.5 points", "a"]
 
 
 def test_long_gap_lists_say_how_many_are_left_out(tmp_path):
@@ -1366,13 +1371,13 @@ def test_one_bad_entry_does_not_cost_the_run(monkeypatch, tmp_path):
                          dict(id=revised, action="revise", reason="moved", replacement=prop(player="Revised", line=9.5, **facts))]))
     go()
     after = state(tmp_path)
-    assert [e["selection"]["player"] for e in after.values()] == ["Kept", "Revised", "Good"]
+    assert [e["selection"]["player"] for e in after.values()] == ["Kept", "Revised", "Good", "Stale"]
     assert after[kept]["reviews"][0]["action"] == "confirm"
     review = after[revised]["reviews"][0]
     assert review["action"] == "unconfirmed" and "replacement" not in review
     assert review["unchecked"] == ["the revision (Prop lacks matching research)"]
     gaps = bl.read_runs(tmp_path / "l.jsonl")[-1]["gaps"]
-    assert len(gaps) == 6 and "Unresearched" in gaps[0] and "Stale or future price" in gaps[1]
+    assert len(gaps) == 6 and "Price dropped" in gaps[0] and "Stale" in gaps[0] and "Unresearched" in gaps[1]
     assert "already has a call" in gaps[2] and "already has a call" in gaps[3]
 
 

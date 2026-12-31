@@ -39,9 +39,10 @@ in the batch, each new pick and revision carries the condition.
 
 A run fails for missing data only when no market was found for any of its games. Anything else the
 model could not get is a gap: the run finishes, and its record in `runs.jsonl` lists up to 12 `gaps`,
-shown in the brief. A drafted pick that cannot be logged (no matching research, a price over an hour
-old, invalid fields, a market that already has a call) is left out and listed there too. A revision
-that cannot be logged leaves the original pick standing, marked `unconfirmed`.
+shown in the brief. A drafted pick that cannot be logged (no matching research, invalid fields, a
+market that already has a call) is left out and listed there too. A revision that cannot be logged leaves
+the original pick standing, marked `unconfirmed`. A price that is not from the last hour is removed and
+listed; the pick is still logged, as a watchlist pick (or conditional, if it has conditions).
 
 ## Install after merge
 

@@ -44,10 +44,6 @@ RETRY_GAP = timedelta(minutes=15)  # a failed batch waits before the next try, s
 NBA_CONDITION = "Official NBA injury report unverified. Confirm player availability and projected roles before tip."
 NFL_CONDITION = "Official NFL inactives unverified. Confirm the players named are active, and their roles, before kickoff."
 
-class StalePrice(ValueError):
-    """A price that is not from the last hour."""
-
-
 class NotReady(ValueError):
     """Input data that a later refresh will supply; not a fault of the worker."""
 
@@ -627,7 +623,7 @@ def validate(raw, sport, games, at, agent="claude"):
     if (valid.get("price") or {}).get("odds") is not None:
         seen = datetime.fromisoformat(valid["price"]["seen_at"])
         if not timedelta() <= at - seen <= timedelta(hours=1):
-            raise StalePrice("Stale or future price")
+            e["price"] = None       # not from the last hour: the call stands without it, as a watchlist idea
     return e
 
 
@@ -644,13 +640,15 @@ def publish(board, games, sport, stage, day, agent="claude"):
         if any(k not in live or live[k]["start"] != g["start"] or phase(live[k], at, sport) != stage
                for k, g in games.items()):
             raise ValueError("Schedule or phase changed during analysis")
-        events, voids, new, gaps = [], [], {}, []
+        events, voids, new, unpriced = [], [], {}, []
+
+        def checked(raw):
+            e = validate(raw, sport, games, at, agent)
+            if e.get("price") is None and raw.get("price"):
+                unpriced.append(call_name(e["selection"]))
+            return e
         for raw in board["entries"]:
-            try:
-                e = validate(raw, sport, games, at, agent)
-            except StalePrice as err:            # it aged out since the draft was checked
-                gaps.append(f"Not logged, {raw['selection'].get('player') or raw['market']}: {err}")
-                continue
+            e = checked(raw)
             key = market_key(e)
             if key in own:
                 raise ValueError("Use a review for an existing market")
@@ -667,14 +665,10 @@ def publish(board, games, sport, stage, day, agent="claude"):
                 raise ValueError("Invalid review")
             reviewed.add(eid)
             if review["action"] == "revise":
-                try:
-                    revised = validate(review["replacement"], sport, games, at, agent)
-                    if market_key(revised) != market_key(state[eid]):
-                        raise ValueError("Review changed market")
-                    review["replacement"] = revised
-                except StalePrice as err:
-                    review.pop("replacement")
-                    review_checks.downgrade(review, [f"the revision ({err})"], confirmed=True)
+                revised = checked(review["replacement"])
+                if market_key(revised) != market_key(state[eid]):
+                    raise ValueError("Review changed market")
+                review["replacement"] = revised
             history = [*state[eid].get("reviews", []), dict(review, at=at.isoformat())]
             events.append(dict(event="annotate", id=eid, at=at.isoformat(), annotation={"reviews": history}))
             if review["action"] == "withdraw":      # phase() above proves this is before tip
@@ -688,6 +682,7 @@ def publish(board, games, sport, stage, day, agent="claude"):
                 if bl.main(["--ledger", str(ledger), "add", "--no-run-record", str(path)], locked=True):
                     raise ValueError("Board rejected")
         bl.append_events(ledger, events + voids + (bl.refresh_parlays(state) if voids else []))
+        gaps = [short_list("Price dropped, not seen within the last hour: ", unpriced)] if unpriced else []
         bl.record_run(ledger, agent, "ok" if new else "no_picks", source="K7-predictions", added=len(new),
                       reviewed=len(events), sport=sport, stage=stage, summary=board.get("summary", ""),
                       gaps=gaps + (board.get("gaps") or []))
@@ -697,6 +692,10 @@ def publish(board, games, sport, stage, day, agent="claude"):
 
 def as_list(value):
     return [] if not value else [str(x) for x in value] if isinstance(value, list) else [str(value)]
+
+
+def call_name(s):
+    return " ".join(str(s[k]) for k in ("player", "team", "side", "line", "stat") if s.get(k) is not None)
 
 
 def short_list(text, names, limit=300):
@@ -780,8 +779,7 @@ def drop_unusable(board, prior, taken, results, sport, games, agent, report=None
             kept.append(e)
         except (ValueError, KeyError, TypeError, AttributeError) as err:
             s = e.get("selection") if isinstance(e, dict) else None
-            s = s if isinstance(s, dict) else {}
-            name = " ".join(str(s[k]) for k in ("player", "team", "side", "line", "stat") if s.get(k) is not None)
+            name = call_name(s if isinstance(s, dict) else {})
             dropped.append(f"Not logged, {name or 'unnamed entry'}: {type(err).__name__} {err}")
     board["entries"], board["gaps"] = kept, dropped + board["gaps"]
     logged = {e["id"]: e for e in prior}
