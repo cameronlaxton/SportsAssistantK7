@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-31 — Picks aim for odds of -250 or better
+
+- At the user's request, every pick now aims for -250 or better (-110 and +120 fit, -300 does not): both agents, both
+  sports, all markets. When a line costs more, look for another line on the same idea and rerun the numbers there; if they do not
+  hold up, pass. A target, not a ban. The full rule is "Price target" in `shared/PROP-RESEARCH.md`; AGENTS.md, KBA 09 and 11, the
+  NBA guide and the project instructions point to it. Before this, price was "not a filter": 27 logged singles were
+  steeper than -250, 11 of them on Dec 31.
+- Both scheduled prompts carry the target. Steeper picks are still logged, listed in the run's `gaps`, and noted by
+  `bet_ledger.py add`. Prices that steepen after a pick is logged change nothing.
+
 ## 2026-12-31 — Late reviews no longer call a player unchecked when the official report settles him
 
 - On the first day with the host-read injury report, most late reviews still came out `unconfirmed`: the model listed the

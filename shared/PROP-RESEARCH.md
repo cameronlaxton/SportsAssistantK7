@@ -24,8 +24,8 @@ the other, or belongs in `shared/`.
 
 Lead with the picks and any conditions. For each, connect:
 
-1. **The line:** market, line, side, book, price and time seen. The price is information (heavy
-   juice on an alternate matters), not a filter.
+1. **The line:** market, line, side, book, price and time seen. Aim for -250 or better (see
+   "Price target" below). Within that range the price is information, not a ranking.
 2. **Recent form vs the line:** last 5, last 10, season and current role — games, average, median,
    range, over / push / under at the line, and the average's distance from it.
 3. **Similar situations vs the line:** every split the data supports that fits this game, each with
@@ -43,6 +43,26 @@ Rank picks by how consistently the windows clear the line and how well the conte
 repeat. Examine unders as hard as overs. There is no minimum sample, hit rate or candidate count;
 small samples lower confidence and are labeled. Missing prices produce watchlist ideas. Never
 invent evidence to fill a quota.
+
+### Price target: -250 or better
+
+Every pick aims for American odds of -250 or better: -250, -110 and +120 fit, -251 and -300 do not.
+It applies to both agents, both sports, every market, and singles meant as parlay legs. It is a
+price limit only: no EV, devigging or implied probability is involved.
+
+- **When a line costs more than -250,** look for the same idea at a price that fits: the main line, a
+  less extreme alternate (a higher line for an over, a lower one for an under), another book, or the
+  spread instead of a heavy moneyline. Rerun the performance-vs-line tables at the new line; counts
+  from the easier line do not carry over.
+- **If the numbers do not support the line that fits,** pass. Do not fall back to the steep one.
+- **If no line that fits is offered** after checking, the steep line may still be logged. Its reason
+  says what was checked. Never drop the price or mark it watchlist to get around the target.
+- **No price found** is still a watchlist idea. The target does not apply until a price is seen.
+- **Already logged picks** are never withdrawn or moved to another line because their price got steeper.
+- Bets the user supplies are logged as given.
+
+`bet_ledger.py add` prints a note for a pick past the target, and a scheduled run lists it in `gaps`.
+Neither blocks it.
 
 ## Step 2: build tagged game logs
 

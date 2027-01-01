@@ -109,6 +109,18 @@ def test_grade_game(market, side, line, team, want):
 
 # ---------------------------------------------------------------- CLV (shadow only)
 
+def test_price_target_notes_steep_picks_and_logs_them(tmp_path, capsys):
+    odds = {"Edge": -250, "Steep": -251, "Plus": 120, "Unpriced": None, "Supplied": -900}
+    board = [prop(player=name, odds=o, **({"from_user": True} if name == "Supplied" else {})) for name, o in odds.items()]
+    path = tmp_path / "board.json"
+    path.write_text(json.dumps(board), encoding="utf-8")
+    assert bl.main(["--ledger", str(tmp_path / "l.jsonl"), "add", str(path)]) == 0
+    out = capsys.readouterr().out.splitlines()
+    assert sum(line.startswith("logged") for line in out) == 5
+    noted = [out[i - 1] for i, line in enumerate(out) if "price target" in line]
+    assert len(noted) == 1 and "Steep" in noted[0]
+
+
 def test_clv_line_and_price():
     e = bl.validate_single(prop(line=20.5, odds=-110))
     e["close"] = dict(line=21.5, odds=-110, other_side_odds=-110)

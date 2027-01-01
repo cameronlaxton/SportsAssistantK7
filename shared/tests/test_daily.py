@@ -868,6 +868,23 @@ def test_price_that_ages_out_before_publishing(monkeypatch, tmp_path):
         "Price dropped, not seen within the last hour: New over 20.5 points, Old over 21.5 points", "a"]
 
 
+def test_price_target_is_asked_for_and_reported_not_enforced(monkeypatch, tmp_path):
+    def quoted(player, odds, age=5):
+        seen = (GAME["start"] - timedelta(minutes=40 + age)).isoformat()
+        return dict(prop(odds=None, player=player, projection=dict(value=23, method="fixture"), sources=["fixture"]),
+                    price=dict(odds=odds, book="Fixture", seen_at=seen))
+    entries = [quoted("Edge", -250), quoted("Steep", -660), quoted("OldSteep", -1500, age=300)]
+    prompts, go = analyzer(monkeypatch, tmp_path, "nba", 40, dict(
+        markets=["fixture"], availability=["fixture"], report_verified=True,
+        candidates=[dict(player=p, stat="points", line=20.5) for p in ("Edge", "Steep", "OldSteep")]),
+        dict(entries=entries, reviews=[]))
+    go()
+    assert all("odds of -250" in p for p in prompts) and len(prompts) == 2
+    assert [e["selection"]["player"] for e in state(tmp_path).values()] == ["Edge", "Steep", "OldSteep"]
+    gap, = [g for g in bl.read_runs(tmp_path / "l.jsonl")[-1]["gaps"] if "price target" in g]
+    assert gap == "Steeper than the -250 price target: Steep over 20.5 points (-660), OldSteep over 20.5 points (-1500)"
+
+
 def test_long_gap_lists_say_how_many_are_left_out(tmp_path):
     record = bl.record_run(tmp_path / "l.jsonl", "gpt", "ok", source="t", gaps=[str(i) for i in range(20)])
     assert len(record["gaps"]) == 12 and record["gaps"][-1] == "9 more not listed"

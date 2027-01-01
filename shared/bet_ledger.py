@@ -78,6 +78,7 @@ except ImportError:
 
 LEDGER_VERSION = "2.0.0"
 AGENTS = ("claude", "gpt")
+PRICE_TARGET = -250        # aim for these American odds or better; PROP-RESEARCH.md, "Price target"
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_LEDGER = REPO_ROOT / "ledger_data" / "ledger.jsonl"
 
@@ -171,6 +172,12 @@ def _finite(value) -> bool:
 def _line_key(value) -> str:
     """Lossless canonical text for a numeric line: 20 == 20.0 and -0.0 == 0.0, 20.00001 != 20.00002."""
     return "" if value in (None, "") else repr(float(value) + 0.0)
+
+
+def past_price_target(entry) -> bool:
+    """True when the price taken is steeper than the target (PROP-RESEARCH.md, "Price target"). Never blocks a pick."""
+    odds = (entry.get("price") or {}).get("odds")
+    return odds is not None and odds < PRICE_TARGET
 
 
 def _odds(value, name):
@@ -842,6 +849,8 @@ def cmd_add(args) -> int:
     append_events(path, [dict(event="suggest", id=e["id"], at=_now(), entry=e) for e in new])
     for e in new:
         print(f"logged {e['id']}: {describe(e, known)} [{e['stance']}, {e['status']}]")
+        if e["kind"] == "single" and not e.get("from_user") and past_price_target(e):
+            print(f"  note: steeper than the {PRICE_TARGET} price target; look for a line that fits")
     if not getattr(args, "no_run_record", False):
         by_agent = defaultdict(list)
         for raw in items:
