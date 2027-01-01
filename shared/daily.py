@@ -655,7 +655,7 @@ def publish(board, games, sport, stage, day, agent="claude"):
             if key in new:
                 raise ValueError("Multiple directions or lines for one market")
             new[key] = e
-            if bl.past_price_target(raw):
+            if bl.outside_preferred_odds(raw):
                 steep.append(f"{call_name(e['selection'])} ({raw['price']['odds']})")
         reviewed = set()
         for review in board["reviews"]:
@@ -686,7 +686,7 @@ def publish(board, games, sport, stage, day, agent="claude"):
         bl.append_events(ledger, events + voids + (bl.refresh_parlays(state) if voids else []))
         gaps = [short_list("Price dropped, not seen within the last hour: ", unpriced)] if unpriced else []
         if steep:
-            gaps.append(short_list(f"Steeper than the {bl.PRICE_TARGET} price target: ", steep))
+            gaps.append(short_list(f"Outside the preferred {bl.PREFERRED_ODDS} or better: ", steep))
         bl.record_run(ledger, agent, "ok" if new else "no_picks", source="K7-predictions", added=len(new),
                       reviewed=len(events), sport=sport, stage=stage, summary=board.get("summary", ""),
                       gaps=gaps + (board.get("gaps") or []))
@@ -882,8 +882,9 @@ volume, volume_why for the host research scripts; use nflverse short names for N
 line is a number. volume_stat is one of: {" ".join(VOLUME_STATS[sport])}. Leave
 volume null unless current reporting supports a projected number, with its reason in volume_why; the host then uses the
 player's own recent and season volume. The host runs the scripts on every candidate and gives you the tables next,
-so list at most 40, the ones most worth researching. Aim for odds of {bl.PRICE_TARGET} or better: when a line costs more, find
-the main line or a less extreme alternate that fits and make that line the candidate, since only researched lines can be picked.
+so list at most 40, the ones most worth researching. Odds of {bl.PREFERRED_ODDS} or better are preferred, not
+required: when a line costs more, also list the main line or a less extreme alternate that fits. Keep both as candidates on your
+best ideas, since only researched lines can be picked.
 {injury_rule}
 {status_rule}Work with what you can verify now; there may be no later run. List what you could not get or confirm in gaps (an
 array of short strings, most important first). One missing item never holds back the other games or markets. Return a
@@ -956,10 +957,14 @@ Include n (a nonnegative integer) for factors based on a counted sample; omit n 
 Projection value and method and evidence sources are mandatory for every single, including replacements
 and watchlist entries. Skip unsupported calls rather than inventing a projection or evidence.
 Omit only optional unavailable fields. No missing lines except moneyline. Price is null when you have none
-seen within the last hour; the call is then a watchlist idea. Aim for odds of """ + str(bl.PRICE_TARGET) + """
-or better. If the line costs more, use another line on the same idea that fits, judged on its own research, or skip the call when
-the numbers do not support that line. Log a steeper price only when no line that fits was offered, and say so in the reason.
-Never null a current price to avoid this, and never withdraw or revise a prior call because its price got steeper.
+seen within the last hour; the call is then a watchlist idea. Judge the prediction first: research alone sets
+the stance and whether to make the call. Price is separate. Odds of """ + str(bl.PREFERRED_ODDS) + """ or better are preferred, not required. If the research
+supports a line on the same idea that fits, use that line. If not, log the strongest supported line whatever its price, as close to
+that range as the numbers allow, and say in the reason that it is outside the range and why no line that fits was chosen.
+At """ + str(bl.PARLAY_LEG_ODDS) + """ or steeper a call is a parlay leg, not a single: still log it, and name in the reason the other low-risk call to pair it
+with, from entries or the prior calls and preferably another game, or say that it still needs a partner.
+Never skip a well-supported call because of its price; skip only when the research does not support it. Never null a current
+price to avoid the flag, and never withdraw or revise a prior call because its price got steeper.
 Judge each call on its own evidence: skip
 one that a gap undercuts, and never skip the others for it. Name the gaps that matter in a call's conditions.
 No fabricated numbers.

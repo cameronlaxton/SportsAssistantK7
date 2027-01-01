@@ -78,7 +78,8 @@ except ImportError:
 
 LEDGER_VERSION = "2.0.0"
 AGENTS = ("claude", "gpt")
-PRICE_TARGET = -250        # aim for these American odds or better; PROP-RESEARCH.md, "Price target"
+PREFERRED_ODDS = -250      # preferred, never required: PROP-RESEARCH.md, "Price preference"
+PARLAY_LEG_ODDS = -500     # at this price or steeper a pick is meant as a parlay leg, not a single
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_LEDGER = REPO_ROOT / "ledger_data" / "ledger.jsonl"
 
@@ -174,10 +175,10 @@ def _line_key(value) -> str:
     return "" if value in (None, "") else repr(float(value) + 0.0)
 
 
-def past_price_target(entry) -> bool:
-    """True when the price taken is steeper than the target (PROP-RESEARCH.md, "Price target"). Never blocks a pick."""
+def outside_preferred_odds(entry) -> bool:
+    """True when the price taken is steeper than PREFERRED_ODDS. It flags a pick and never blocks one."""
     odds = (entry.get("price") or {}).get("odds")
-    return odds is not None and odds < PRICE_TARGET
+    return odds is not None and odds < PREFERRED_ODDS
 
 
 def _odds(value, name):
@@ -807,7 +808,10 @@ def describe(e: dict, state: dict | None = None) -> str:
         return "Parlay: " + " + ".join(describe(state[i]) if state else i for i in e["legs"])
     sel, g = e["selection"], e["game"]
     odds = (e.get("price") or {}).get("odds")
-    price = f" ({odds:+d})" if isinstance(odds, int) else ""
+    flag = f", outside {PREFERRED_ODDS}" if outside_preferred_odds(e) else ""
+    if flag and odds <= PARLAY_LEG_ODDS:
+        flag += ", parlay leg"
+    price = f" ({odds:+d}{flag})" if isinstance(odds, int) else ""
     if e["market"] == "player_prop":
         return f"{sel['player']} {sel['side']} {sel['line']} {sel['stat']}{price}"
     if e["market"] == "total":
@@ -849,8 +853,6 @@ def cmd_add(args) -> int:
     append_events(path, [dict(event="suggest", id=e["id"], at=_now(), entry=e) for e in new])
     for e in new:
         print(f"logged {e['id']}: {describe(e, known)} [{e['stance']}, {e['status']}]")
-        if e["kind"] == "single" and not e.get("from_user") and past_price_target(e):
-            print(f"  note: steeper than the {PRICE_TARGET} price target; look for a line that fits")
     if not getattr(args, "no_run_record", False):
         by_agent = defaultdict(list)
         for raw in items:

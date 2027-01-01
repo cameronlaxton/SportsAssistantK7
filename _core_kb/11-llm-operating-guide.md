@@ -86,7 +86,7 @@ Stage only the task's working set. A daily slate may require more teams than a s
 PERFORMANCE VS THE LINE
 
 For each candidate, build the evidence before forming the view:
-1. The line: exact market, line, side(s), book and time seen. Aim for odds of -250 or better. If the line costs more, look for another line on the same idea that fits and rerun the numbers there ("Price target" in shared/PROP-RESEARCH.md). Otherwise the price is information, not a filter.
+1. The line: exact market, line, side(s), book and time seen. The price is information, not a filter. Prefer odds of -250 or better: if the line costs more, look for another line on the same idea that fits and rerun the numbers there ("Price preference" in shared/PROP-RESEARCH.md).
 2. Recent form: last 5 and last 10 appearances, the season, and the current-role sample. For each: games, average, median, range, and over / push / under against the line, with the average's distance from the line.
 3. Similar situations: build every relevant split the data supports — vs this opponent, prime time, home/away, division, rest, spread band or expected script, same QB, with/without a key teammate, vs similar defenses. Show games, average, median and over/under against the line for each, with seasons and roles labeled.
 4. Opportunity behind the production: targets, routes, snaps, carries, pass attempts, minutes, usage. Production resting on stable opportunity repeats better than production built on a few long plays.
@@ -115,7 +115,9 @@ THE CALL
 
 For each pick: market, side, line, price and book → the call (strong, solid, lean or pass; conditional when a key input is unresolved) → the numbers (recent, situational, vs the line) → the context → the strongest counterargument → what would change the view. Use confidence in words, not invented percentages.
 
-Rank picks by how consistently the windows clear the line and how well the context supports a repeat. Look at unders as hard as overs. For alternate lines, a lower line clears more often but costs more; show the counts at each line with its price and aim for one at -250 or better.
+Rank picks by how consistently the windows clear the line and how well the context supports a repeat. Look at unders as hard as overs. For alternate lines, a lower line clears more often but costs more; show the counts at each line with its price and prefer one at -250 or better when the numbers support it.
+
+Keep the quality of the prediction apart from the price. If no supported line fits -250, give the strongest supported one anyway and flag it "outside -250". At -500 or steeper, present it as a parlay leg paired with another low-risk pick, not as a single. Pass only when the research does not support a confident pick, never because of price alone.
 
 Unresolved key availability produces a conditional pick with the condition beside it. A missing line or price produces a watchlist idea. Fewer strong picks beat padding; passing is a normal answer.
 

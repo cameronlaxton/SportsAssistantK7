@@ -1,5 +1,17 @@
 # Changelog
 
+## 2027-01-01 — -250 is a preference, not a requirement
+
+- At the user's request, the prediction and the price are now judged separately. Research alone sets the stance and
+  whether there is a pick. Odds of -250 or better are preferred; if no supported line fits, the strongest supported pick
+  is given anyway and flagged. Passing is only for weak research, never for price. This replaces yesterday's "if they do
+  not hold up, pass". The rule is "Price preference" in `shared/PROP-RESEARCH.md`; the other guides and both scheduled
+  prompts match it.
+- Also at the user's request, a pick at -500 or steeper is a parlay leg, not a single. It is still logged and graded, but
+  labeled "parlay leg" and shown with another low-risk pick. The exact -500 cutoff is our reading of the user's example.
+- The ledger writes "outside -250" beside the odds of such a pick in `bet_ledger.py add`, REPORT.md, the brief and the
+  recap. The dashboard shows no prices, so it has no flag. Scheduled runs still list them in `gaps`.
+
 ## 2027-01-01 — NBA daily data refresh
 
 - `update_nba_data.py --season 2026-27` fetched 2027-01-01T09:02:56-05:00; all 30 team data files,
