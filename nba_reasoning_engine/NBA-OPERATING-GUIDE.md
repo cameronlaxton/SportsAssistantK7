@@ -152,7 +152,8 @@ and players whose role changed. These feed §3 directly.
    situation (vs this opponent, home/away, back-to-back, national TV, with/without a teammate),
    with games, average, median, range and over/push/under counts. It also shows the per-game
    detail of each situational split and a minutes × rate projection compared with the line.
-   - Repeat `--line` for alternates; `--situation TAG=VALUE` adds or overrides a split.
+   - Aim for a line priced -250 or better ("Price target" in `shared/PROP-RESEARCH.md`).
+     Repeat `--line` for alternates; `--situation TAG=VALUE` adds or overrides a split.
    - Use `--volume` (projected minutes) only when current reporting supports it (a restriction, a
      new starter), and say why.
    - Use `--context` for opponent, pace or teammate effects, with the reason; keep it modest

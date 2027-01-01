@@ -28,7 +28,8 @@ as a failed lookup.
 ## 1. Inputs
 
 - [ ] The line, side and book being discussed are the actual quoted ones, with the time seen.
-      The price is noted (heavy juice matters, especially on alternates) but is not a filter.
+- [ ] The price is -250 or better, or a line that fits was looked for and the numbers rerun there
+      ("Price target" in `shared/PROP-RESEARCH.md`). Otherwise the price is noted, not a filter.
 - [ ] Game logs are current: they include the player's latest completed games. If not, update
       them (NBA updater; refreshed nflverse captures for NFL) or use a sourced paste.
 - [ ] Injury status checked, with its time; NBA minutes restrictions and recent role changes too.
@@ -57,7 +58,7 @@ as a failed lookup.
 - [ ] **Lens summary:** in how many windows does the median, and the average, sit above vs below
       the line? Where do windows disagree, and which deserves more weight?
 - [ ] **Alternate lines:** counts at each line beside its price. A lower line clears more often
-      but costs more; choose deliberately.
+      but costs more; aim for one at -250 or better.
 - [ ] **Unders** examined as seriously as overs.
 
 **Honesty checks on the numbers**
