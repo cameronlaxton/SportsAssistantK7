@@ -1,6 +1,6 @@
 # Washington Wizards — Tactical Identity (2026-27)
 
-_Data: data/washington-wizards.md fetched 2026-12-27T09:02:38-05:00, stats window 2026-27 regular season, 32 games (12-20). Last reviewed 2026-12-27._
+_Data: data/washington-wizards.md fetched 2027-01-01T09:02:56-05:00, stats window 2026-27 regular season, 34 games (12-22). Last reviewed 2027-01-01._
 
 ## Regular-season form through 2026-12-13
 
@@ -8,42 +8,46 @@ _Data: data/washington-wizards.md fetched 2026-12-27T09:02:38-05:00, stats windo
 
 Scored 109.1 and allowed 115.1 points per game. The approximate scoring margin of **-6.0 per game** ranks 26 of 30 using the displayed averages. These figures include the effects of pace and opponent strength.
 
-[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. The current-season sections below use the NBA API data fetched 2026-12-27T09:02:38-05:00.
+[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. The current-season sections below use the NBA API data fetched 2027-01-01T09:02:56-05:00.
 
-The NBA API window used below is 32 games (12-20), through the December 26 win over Portland, so it runs past the December 13 results line above.
+The NBA API window used below is 34 games (12-22), through the December 30 loss at Toronto, so it runs past the December 13 results line above.
 
 ## Offensive Philosophy
 
-Washington's offense is T-26/30 (ORtg 110.0) with below-average shooting (eFG% 52.7%, 21/30) and few offensive rebounds (ORB% 28.3%, T-26/30). It protects the ball (TOV% 14.5%, T-9/30) and draws fouls (FT rate 0.292, T-6/30). Anthony Davis leads in scoring and usage (24.3 points, 11.3 rebounds, 27.1% usage) and Trae Young runs it (8.9 assists). Pick-and-roll ball-handler play works (20.9 possessions a game at 0.95 points each, 83rd percentile). Putbacks are efficient when they come (1.18, 97th). Transition (1.01, 7th) and the roll man (1.01, 17th) are the weak spots, and spot-ups are below average (1.03, 31st). One reading is that Young creates good first actions and the finishing around him is thin. An alternative is that rookie Dybantsa's volume at 52.0% TS (23.9% usage) drags the efficiency.
+**Washington traded Anthony Davis to Golden State in a deal completed December 31**, for Draymond Green, Moses Moody, Kristaps Porziņģis and an unprotected 2032 first-round pick. Davis led the team in scoring and usage (24.2 points, 17.6 shots, 27.1% usage) and played 27 of the 34 games behind the numbers below. None of the three players coming back is an established part of the rotation.
+
+The offense was already 27/30 (ORtg 109.7), with below-average shooting (eFG% 52.7%, 24/30) and few offensive rebounds (ORB% 27.8%, 28/30). It draws fouls (FT rate 0.289, 8/30) and is ordinary with the ball (TOV% 14.7%, 13/30). Trae Young runs it (9.1 assists), and pick-and-roll ball-handler play works (0.93 points per possession, 76th percentile, on 20.9 a game). Transition (1.01, 7th), isolation (0.83, 14th) and the roll man (1.00, 24th) are weak. Davis's shots now go mainly to George, Dybantsa and Sarr. One reading is that more volume for Dybantsa (51.7% TS on 24.0% usage) lowers efficiency further. An alternative is that Sarr (59.4% TS) gains most and adds spacing (2.2 made threes over his last 10).
 
 ## Defensive Scheme
 
-The defense is 21/30 (DRtg 115.9) and forces few turnovers (13.6%, T-28/30). It fouls rarely (opponent FT rate 0.240, 3/30) and holds opponents to 53.4% eFG% (11/30). Roll-man (0.90 points per possession, 97th percentile), isolation (0.76, 97th) and putback (0.98, 90th) defense are strong, which fits Davis and Sarr protecting the paint. Spot-up defense (1.11, 3rd) and handoff defense (1.02, 0th) are among the league's worst. The team rating mixes two coaches and games with and without Davis. Coverage labels are **UNVERIFIED**, and no source checked describes a scheme change under the new coach.
+The defense is T-21/30 (DRtg 116.1) and forces few turnovers (13.5%, T-28/30). It fouls rarely (opponent FT rate 0.243, T-3/30) and holds opponents to 53.6% eFG% (11/30). Roll-man (0.92 points per possession, 97th percentile), isolation (0.78, 97th) and putback (0.98, 90th) defense have been strong, but **those interior numbers were built mostly with Davis and are now in doubt**. Spot-up (1.11, 7th) and handoff (1.03, 3rd) defense are among the league's worst. Defensive rebounding was below average even with him (opponent ORB% 32.9%, 23/30). Coverage labels are **UNVERIFIED**, and no source checked describes a scheme change under the interim coach or after the trade.
 
 ## Key Rotation
 
-- **Coach:** Washington fired Brian Keefe after a November 28 loss left it 7-13. Assistant Adam Caporn is interim head coach for the rest of the season. The team is 5-7 since.
-- Season minutes: Davis 34.6 (26 GP), Dybantsa 34.5 (28 GP), Young 34.1, George 33.7, Sarr 26.6, Coulibaly 23.5, Johnson 18.9, Carrington 14.5, Riley 14.2, Middleton 14.0, Ayton 13.0.
-- **Will Riley's role has grown:** 7.6 minutes in 17 appearances through November 28, then 23.7 in 12 games since. He played 41.8 minutes on December 26 with Davis and George out.
-- Coulibaly moved the other way, from 24.9 minutes (19 games) to 21.3 (12 games) over the same split. Ayton appeared in 5 of the 12 games since the change, 3 of them with Davis out.
-- John Ukomadu, on a two-way contract, raised this review flag (last-10 average 1.8 to 7.0). It is one 17-minute game on December 26 in three appearances, not an established role.
-- **Availability on December 26:** the official 1:00 PM ET report listed Davis (mid-back soreness), George (right groin soreness), Champagnie (right foot surgery), Vukčević (left hip impingement) and Watkins (left ACL repair) out. Ayton was available (illness). Middleton did not play; no reason was established.
-- Washington had not submitted its report for December 27 at Cleveland as of 9:00 AM ET. No return date for Davis or George was found.
+- **Coach:** Washington fired Brian Keefe after a November 28 loss left it 7-13. Assistant Adam Caporn is interim head coach for the rest of the season. The team is 5-9 since.
+- Season minutes without Davis: Dybantsa 34.3 (30 GP), Young 34.1, George 33.7 (31 GP), Sarr 26.9, Coulibaly 23.6, Johnson 19.2, Carrington 15.2, Riley 14.5, Middleton 14.0, Ayton 12.9.
+- **Will Riley's role has grown:** 7.6 minutes in 17 appearances through November 28, then 23.6 in 13 since. Coulibaly went from 24.9 (19 games) to 21.9 (14) over the same split, but played 30 on December 30 with Davis, George and Riley out.
+- **Green** is allowed to stay away from the team while the sides explore options, and NBA.com does not expect him to play for Washington this season. His 25.9 minutes and 5.7 assists came with Golden State.
+- **Porziņģis** has not played this season. A buyout was reported as expected; no source checked confirms it is complete.
+- **Moody** has not played this season (torn left patellar tendon, March 2026). ESPN reported on December 29 that he was expected back within about a month.
+- The Wizards reportedly waived Anthony Gill and Tristan Vukčević to make room. Both still appear in the generated roster, and Vukčević is still on the January 1 injury report.
+- **Availability for January 1 against San Antonio** (official 9:00 AM ET report): George (right groin strain), Champagnie (right foot surgery), Vukčević (left hip impingement) and Watkins (left ACL repair) out; Sarr (right thumb sprain) and Riley (migraine) questionable. George last played December 23. No return date was found.
 
 ## Exploitable Weaknesses
 
-- **Spot-up defense:** 1.11 points per possession allowed (3rd percentile) on 26.3 possessions a game. **Falsifier:** it rises above the 30th percentile over 10 games.
-- **Handoff defense:** 1.02 (0th percentile), on only 6.2 possessions a game. **Falsifier:** it rises above the 30th percentile over 10 games.
-- **Few turnovers forced:** 13.6% (T-28/30). **Falsifier:** it rises above 14.5%.
-- **Transition offense:** 1.01 (7th percentile) on 18.6 possessions a game. **Falsifier:** it rises above the 30th percentile over 10 games.
+- **Interior depth after the trade:** Davis supplied 11.3 rebounds a game to a team already 23/30 in opponent ORB% (32.9%) and 28/30 in ORB% (27.8%). **Falsifier:** opponent ORB% stays at or below 32.9% over the next 10 games.
+- **Spot-up defense:** 1.11 points per possession allowed (7th percentile) on 26.3 possessions a game. **Falsifier:** it rises above the 30th percentile over 10 games.
+- **Handoff defense:** 1.03 (3rd percentile), on only 6.1 possessions a game. **Falsifier:** it rises above the 30th percentile over 10 games.
+- **Few turnovers forced:** 13.5% (T-28/30). **Falsifier:** it rises above 14.5%.
+- **Transition offense:** 1.01 (7th percentile) on 18.3 possessions a game. **Falsifier:** it rises above the 30th percentile over 10 games.
 
 ## Prop-relevant notes
 
-- Davis averages 23.0 points and 13.5 rebounds over his last 10 appearances. He has missed 6 of 32 games (team 2-4), including three of the last five. His status decides the frontcourt roles.
-- In the six games without Davis: Sarr 29.6 minutes, 14.7 points, 7.5 rebounds; Ayton 17.1 minutes, 6.7 rebounds; Johnson 23.0 minutes, 11.8 points. Six games is a small sample, and the opponents varied.
-- George has missed one game, December 26. Riley (24 points, 9 rebounds), Sarr (24 points, 10 rebounds) and Carrington (23.3 minutes, 5 assists) took on more that day. One game with Davis also out does not set a pattern.
-- Young's assists are steady: 8.9 for the season, 9.2 over his last 10. Dybantsa is at 17.8 points and 6.6 rebounds over his last 10.
-- Several teams were rumored to want Davis on December 14. The December 27 search found no completed trade; a move would change every role here.
+- **The games without Davis are now the better guide, but there are only seven (2-5).** Sarr averaged 30.0 minutes, 16.0 points, 7.0 rebounds and 12.6 shots in them (26.1, 9.8, 5.8 and 7.5 in 26 games with Davis). Johnson averaged 23.7 minutes and 11.9 points (17.9 and 7.4 in 24 games). Ayton averaged 16.4 minutes and 6.3 rebounds (11.7 and 3.5 in 19 games).
+- George averaged 20.8 points and 5.8 assists in his five games without Davis (17.0 and 4.0 in 26 with). He is hurt, so that role is on hold.
+- Young had fewer assists without Davis: 7.9 in seven games against 9.4 in 27. He had 9 on December 30. Dybantsa's scoring barely moved (18.0 in seven, 17.0 in 23).
+- On December 30, with Davis, George and Riley all out, Johnson played 28 minutes, Ukomadu 26, Carrington 24 and Mann 22. That is one game and does not set a pattern.
+- A Green trade or buyout, or Moody's return, would change the wing and frontcourt minutes again.
 
 ## Preseason scouting report (October 2026)
 
@@ -129,6 +133,12 @@ Young assist chances need finisher minutes and converted shots; a historical agg
 
 ## Sources
 
+- [Generated team data](data/washington-wizards.md), NBA API via update_nba_data.py, fetched 2027-01-01T09:02:56-05:00: team metrics, Synergy play types, player lines and last-10 averages. Records since the coaching change, and splits with and without Davis, were computed from the player game logs in the same fetch.
+- [NBA.com](https://www.nba.com/news/reports-wizards-trade-anthony-davis-to-warriors), updated 2026-12-31, checked 2027-01-01: the completed trade, the expected Porziņģis buyout, Green away from Washington, Moody's injury.
+- [ESPN](https://www.espn.com/nba/story/_/id/50911368/sources-anthony-davis-warriors-wiz-get-draymond-green), 2026-12-29, checked 2027-01-01: trade terms; Moody and Butler rehab status.
+- [Wizard of Awes](https://wizofawes.com/washington-wizards-anthony-davis-trade-win-win-full-details-finalized), 2026-12-31, checked 2027-01-01: trade finalized that evening; Gill and Vukčević waived.
+- [NBA official injury report, 2027-01-01 9:00 AM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_09_00AM.pdf), checked 2027-01-01: Washington's availability for SAS@WAS.
+- [NBA official injury report, 2026-12-30 7:00 PM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_07_00PM.pdf), checked 2027-01-01: Davis (not with team), George and Riley out for WAS@TOR.
 - [Generated team data](data/washington-wizards.md), NBA API via update_nba_data.py, fetched 2026-12-27T09:02:38-05:00: team metrics, Synergy play types, player lines and last-10 averages. Records and minutes since the coaching change, and games without Davis or George, were computed from the player game logs in the same fetch.
 - [NBA official injury report, 2026-12-26 1:00 PM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_01_00PM.pdf), checked 2026-12-27: Washington's availability for POR@WAS.
 - [NBA official injury report, 2026-12-27 9:00 AM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_09_00AM.pdf), checked 2026-12-27: Washington not yet submitted for WAS@CLE.

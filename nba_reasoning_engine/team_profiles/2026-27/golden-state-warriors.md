@@ -1,6 +1,6 @@
 # Golden State Warriors — Tactical Identity (2026-27)
 
-_Data: data/golden-state-warriors.md fetched 2026-12-14T23:15:52-05:00, stats window 2026-27 regular season, 25 games (14-11). Last reviewed 2026-12-14._
+_Data: data/golden-state-warriors.md fetched 2027-01-01T09:02:56-05:00, stats window 2026-27 regular season, 34 games (17-17). Last reviewed 2027-01-01._
 
 ## Regular-season form through 2026-12-13
 
@@ -8,32 +8,46 @@ _Data: data/golden-state-warriors.md fetched 2026-12-14T23:15:52-05:00, stats wi
 
 Scored 112.8 and allowed 112.1 points per game. The approximate scoring margin of **+0.7 per game** ranks 14 of 30 using the displayed averages. These figures include the effects of pace and opponent strength.
 
-[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. The current-season sections below use the NBA API data fetched 2026-12-14T23:15:52-05:00.
+[Team results](https://www.peteratings.com/stats/nba/) and [season cutoff](https://www.peteratings.com/nba/rankings/) checked 2026-12-14. The current-season sections below use the NBA API data fetched 2027-01-01T09:02:56-05:00.
 
-The NBA API window used below is 25 games (14-11): it includes games finished before the 2026-12-14T23:15:52-05:00 fetch, so it can run one game past the line above.
+The NBA API window used below is 34 games (17-17), through the December 30 win over Houston, so it runs past the December 13 results line above.
 
 ## Offensive Philosophy
 
-Curry has played 14 of 25 games and is scoring 29.4 points at 74.0% TS with 4.9 made threes. Without him the offense is built around rookie Lendeborg (19.2 points, 7.6 rebounds, 25.1% usage) and Podziemski (16.3 points, 2.7 made threes). Golden State shoots a lot of threes (3PA share 47.9%, 5/30), shoots them well overall (eFG% 54.5%, T-8/30) and rebounds its misses (ORB% 34.4%, T-5/30), but turns it over (TOV% 17.1%, 27/30). The overall ORtg is 114.2 (T-13/30). Handoffs are the league's best (1.12, 100th percentile); spot-ups (1.00, 18th) and transition (1.04, 10th) are poor. One reading is that the offense depends on Curry's gravity for its spot-up shots. An alternative is that the turnovers are the bigger drag than the shooting.
+**Anthony Davis joined in a trade completed December 31** (Draymond Green, Moses Moody, Kristaps Porziņģis and an unprotected 2032 first-round pick went to Washington). Every team number below was produced without him, and 24 of the 34 games included Green.
+
+Curry has played 19 of 34 games, scoring 28.4 points at 71.2% TS with 4.8 made threes. The team is 12-7 with him and 5-10 without him. Around him are rookie Lendeborg (18.4 points, 7.2 rebounds, 24.8% usage) and Podziemski (17.3 points, 3.0 made threes). The offense is average (ORtg 113.6, T-14/30): it leads the league in assisted baskets (AST% 71.4%, 1/30), shoots many threes (3PA share 47.3%, 6/30) and rebounds its misses (ORB% 34.6%, T-7/30), but turns the ball over (TOV% 16.7%, 27/30) and shoots below average (eFG% 53.5%, T-18/30). Off-screen plays (1.19 points per possession, 100th percentile) and handoffs (1.04, 93rd) are excellent. Transition (0.98, 0th), spot-ups (0.99, 10th) and the roll man (0.97, 10th) are poor.
+
+One reading is that Davis gives the team the interior finisher its roll-man numbers lack. An alternative is that those numbers reflect spacing and passing, which losing Green could make worse: he averaged 5.7 assists, the most on the team. Davis's 27.1% usage in Washington also has to fit beside Curry (31.4%) and Lendeborg.
 
 ## Defensive Scheme
 
-The defense is average (DRtg 113.7, 15/30). Half-court defense is strong: spot-up 0.97 (90th percentile), pick-and-roll ball-handler 0.79 (93rd). Transition defense is the worst in the league (1.19, 0th percentile) on 22.2 possessions a game, which fits the high turnover rate. Coverage labels are **UNVERIFIED**.
+The defense is 18/30 (DRtg 114.3) and forces turnovers (15.6%, 10/30). It is good against spot-ups (0.99, 86th percentile) and pick-and-roll ball-handlers (0.85, 76th), and poor in transition (1.17, 3rd) and isolation (1.01, 21st). Defensive rebounding is below average (opponent ORB% 32.3%, 18/30), and Davis's 11.3 rebounds a game address that directly. Green's departure removes a regular from the group that produced these numbers, so treat them as the old team's. Coverage labels are **UNVERIFIED**, and no source checked describes a scheme with Davis.
 
 ## Key Rotation
 
-- Minutes: Podziemski 33.0, Lendeborg 32.1, Curry 27.4 (14 GP), Green 26.0, Melton 23.3, Bassey 17.5 (21.8 over his last 10), Santos 19.8, Niang 18.5, Richard 18.3, Horford 16.3.
-- Last-10 minutes compared with the October snapshot: Bassey 11.8 to 21.8; Santos 29.6 to 21.3, Horford 24.0 to 15.6, Payton 21.0 to 15.1.
-- The December 14 official injury report listed Butler out (right ACL repair) and Moody out (left patellar tendon) for GSW@MEM, with Green (right shoulder) and Payton (left knee effusion) available. Porziņģis was listed out, not with team.
+- Season minutes: Podziemski 33.3, Lendeborg 32.3, Curry 28.4 (19 GP), Melton 23.3 (24 GP), Santos 21.8, Bassey 18.4, Niang 17.8, Richard 17.4, Horford 16.8, Brandon Williams 16.5, Payton 14.7. Davis averaged 34.5 in 27 games for Washington.
+- **Davis:** ESPN reported on December 30 that he was expected to practice January 1 and debut January 2 against Brooklyn. His last game was December 27 for Washington. No confirmed Warriors lineup was found.
+- **Curry:** out December 28 and 30 with a right knee bone bruise. Kerr called a January 2 return a possibility.
+- **Melton:** last played December 14; the December 30 official report listed left knee injury management. No return date was found.
+- **Butler:** has not played this season (right ACL repair). ESPN described him as in the later stages of rehab on December 29, and NBA.com expects him later this season. No firm date.
+- The December 30 official report also had Payton out (left knee effusion) and Richard questionable (low back); Richard played. Golden State had not submitted its report for January 2 as of 9:00 AM ET January 1.
+- Santos is up to 26.1 minutes over his last 10. Davis's minutes most directly threaten those of Bassey, Horford and Niang; that is an inference, not a report.
 
 ## Exploitable Weaknesses
 
-- **Turnovers feeding transition:** TOV% 17.1% (27/30) and transition defense at the 0th percentile. **Falsifier:** both move to the middle of the league over 10 games.
-- **Spot-up offense without Curry:** 1.00 points per possession (18th percentile). **Falsifier:** it rises above the 50th percentile in games he misses.
+- **Turnovers and transition defense:** TOV% 16.7% (27/30), and transition defense at the 3rd percentile on 21.4 possessions a game. **Falsifier:** both move to the middle of the league over 10 games.
+- **Transition offense:** 0.98 points per possession (0th percentile) on 18.2 possessions a game. **Falsifier:** it rises above the 30th percentile over 10 games.
+- **Spot-up offense:** 0.99 (10th percentile) on 29.2 possessions a game. **Falsifier:** it rises above the 30th percentile over 10 games with Davis.
+- **Isolation defense:** 1.01 (21st percentile), on only 7.0 possessions a game. **Falsifier:** it rises above the 50th percentile over 10 games with Davis.
 
 ## Prop-relevant notes
 
-Curry's line when he plays (29.7 points, 5.5 made threes over his last 10) is the anchor, and his availability changes everyone else's usage. Lendeborg's rebounds (8.0 over his last 10) and Bassey's (8.2 over his last 10 in 21.8 minutes) lead the frontcourt. Green's assists fell to 4.5 over his last 10.
+- **Every Warriors baseline predates Davis.** Lendeborg, Podziemski and the centers built their numbers without a 24-point, 11-rebound big beside them. Davis's own line (24.2 points, 11.3 rebounds, 2.4 assists; 21.9 and 13.2 over his last 10) was built in Washington alongside Trae Young.
+- Curry is at 26.5 points and 4.9 made threes over his last 10. With and without him, Lendeborg's scoring is level (18.6 points in 19 games, 18.3 in 15) but his attempts rise from 13.4 to 16.0.
+- Bassey's rebounds depended on his minutes: 10.0 in 24.4 minutes in the 10 games without Green, 5.5 in 15.7 minutes in 22 games with him. Davis's arrival puts that larger role in doubt.
+- In the 10 games without Green, Lendeborg averaged 5.7 assists (3.7 in 24 games with him) and Podziemski 4.9 in nine games (3.4 in 23 with Green). Curry played only four of those 10 games, so the two absences are mixed together.
+- Brandon Williams is at 14.5 points in 18.1 minutes over his last 10, including 34 on December 28 with Curry out. Curry's return would cut into that.
 
 ## Preseason scouting report (October 2026)
 
@@ -123,6 +137,12 @@ Curry attempts, Green assists, Podziemski creation and Lendeborg’s connective 
 
 ## Sources
 
+- [Generated team data](data/golden-state-warriors.md), NBA API via update_nba_data.py, fetched 2027-01-01T09:02:56-05:00: team metrics, Synergy play types, player lines and last-10 averages. Records and splits with and without Curry and Green were computed from the player game logs in the same fetch.
+- [NBA.com](https://www.nba.com/news/reports-wizards-trade-anthony-davis-to-warriors), updated 2026-12-31, checked 2027-01-01: the completed trade, the expected Porziņģis buyout, Green away from Washington, Moody's injury.
+- [ESPN](https://www.espn.com/nba/story/_/id/50911368/sources-anthony-davis-warriors-wiz-get-draymond-green), 2026-12-29, checked 2027-01-01: trade terms; Moody and Butler rehab status.
+- [ESPN](https://www.espn.com/nba/story/_/id/50927071/warriors-expect-anthony-davis-make-debut-saturday-vs-nets), 2026-12-30, checked 2027-01-01: Davis's expected January 2 debut; Curry's bone bruise and possible return.
+- [NBA official injury report, 2026-12-30 7:00 PM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_07_00PM.pdf), checked 2027-01-01: Butler, Curry, Melton and Payton out, Richard questionable for HOU@GSW.
+- [NBA official injury report, 2027-01-01 9:00 AM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_09_00AM.pdf), checked 2027-01-01: Golden State not yet submitted for BKN@GSW.
 - [Generated team data](data/golden-state-warriors.md), NBA API via update_nba_data.py, fetched 2026-12-14T23:15:52-05:00: 2026-27 team metrics, Synergy play types, player lines and last-10 minutes; minutes changes from CHANGES.md.
 - [NBA official injury report, 2026-12-14 8:00 PM ET](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_08_00PM.pdf): Butler, Moody and Porziņģis out, Green and Payton available for GSW@MEM.
 - [Generated team data](data/golden-state-warriors.md), NBA API, fetched 2026-10-19T12:11:01-04:00: historical window above; roster, departures and coach captured for 2026-27. This generated file was not hand-edited.

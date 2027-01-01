@@ -1,5 +1,13 @@
 # Changelog
 
+## 2027-01-01 — NBA daily data refresh
+
+- `update_nba_data.py --season 2026-27` fetched 2027-01-01T09:02:56-05:00; all 30 team data files,
+  the schedule and manifests regenerated. CHANGES.md flagged GSW and WAS.
+- GSW identity revised: Anthony Davis arrived and Draymond Green, Moody and Porziņģis left in the trade completed
+  December 31. All team numbers predate Davis; Curry, Melton and Butler availability updated.
+- WAS identity revised: the other side of the same trade. Frontcourt roles now lead with the seven games without Davis.
+
 ## 2026-12-31 — Picks aim for odds of -250 or better
 
 - At the user's request, every pick now aims for -250 or better (-110 and +120 fit, -300 does not): both agents, both
