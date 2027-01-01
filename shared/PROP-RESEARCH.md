@@ -24,8 +24,8 @@ the other, or belongs in `shared/`.
 
 Lead with the picks and any conditions. For each, connect:
 
-1. **The line:** market, line, side, book, price and time seen. Aim for -250 or better (see
-   "Price target" below). Within that range the price is information, not a ranking.
+1. **The line:** market, line, side, book, price and time seen. Prefer -250 or better and flag
+   anything steeper (see "Price preference" below). The price is information, not a filter or a ranking.
 2. **Recent form vs the line:** last 5, last 10, season and current role — games, average, median,
    range, over / push / under at the line, and the average's distance from it.
 3. **Similar situations vs the line:** every split the data supports that fits this game, each with
@@ -44,25 +44,38 @@ repeat. Examine unders as hard as overs. There is no minimum sample, hit rate or
 small samples lower confidence and are labeled. Missing prices produce watchlist ideas. Never
 invent evidence to fill a quota.
 
-### Price target: -250 or better
+### Price preference: -250 or better
 
-Every pick aims for American odds of -250 or better: -250, -110 and +120 fit, -251 and -300 do not.
-It applies to both agents, both sports, every market, and singles meant as parlay legs. It is a
-price limit only: no EV, devigging or implied probability is involved.
+Odds of -250 or better are preferred, not required: -250, -110 and +120 fit, -251 and -300 do not.
+This applies to both agents, both sports, every market, and singles meant as parlay legs. No EV,
+devigging or implied probability is involved.
 
-- **When a line costs more than -250,** look for the same idea at a price that fits: the main line, a
-  less extreme alternate (a higher line for an over, a lower one for an under), another book, or the
-  spread instead of a heavy moneyline. Rerun the performance-vs-line tables at the new line; counts
-  from the easier line do not carry over.
-- **If the numbers do not support the line that fits,** pass. Do not fall back to the steep one.
-- **If no line that fits is offered** after checking, the steep line may still be logged. Its reason
-  says what was checked. Never drop the price or mark it watchlist to get around the target.
-- **No price found** is still a watchlist idea. The target does not apply until a price is seen.
+- **Two separate judgments.** First, how good is the prediction: performance against the line,
+  matchup, projection and evidence. That alone sets the stance (strong, solid, lean) and whether it is a
+  pick. Then, is the price attractive: say so beside the pick. A price never raises or lowers the stance.
+- **Look inside the range first.** When a line costs more than -250, check the same idea at a price
+  that fits: the main line, a less extreme alternate (a higher line for an over, a lower one for an
+  under), another book, or the spread instead of a heavy moneyline. Rerun the performance-vs-line
+  tables at that line; counts from the easier line do not carry over. If the research supports it, pick it.
+- **If the research does not support a line that fits, widen the range.** Give the strongest
+  supported line whatever its price, staying as close to -250 as the numbers allow. Do not go to a
+  deeper alternate only to raise the hit rate.
+- **Flag every pick outside the range.** Write "outside -250" beside its odds, and in the reason say why no line
+  that fits was chosen. Never drop the price or mark the pick watchlist to avoid the flag.
+- **At -500 or steeper, the pick is a parlay leg, not a single.** Label it "parlay leg" and show it
+  paired with another low-risk pick: one the research supports strongly, preferably from another game
+  (for the same game, explain how the legs connect). Each leg stands on its own research. If there is no
+  good partner, still show the leg and say it needs one; never pad with a weak leg. Log the
+  leg as its own entry so it is graded, then the parlay itself when one is suggested in chat. Scheduled runs log
+  only the legs and name the partner in the reason. Give a combined price only if a book quotes it.
+- **Pass only when the research does not support a confident pick at any line,** never because
+  nothing fits the price preference.
+- **No price found** is still a watchlist idea.
 - **Already logged picks** are never withdrawn or moved to another line because their price got steeper.
 - Bets the user supplies are logged as given.
 
-`bet_ledger.py add` prints a note for a pick past the target, and a scheduled run lists it in `gaps`.
-Neither blocks it.
+The ledger adds "outside -250", and "parlay leg" at -500 or steeper, wherever it writes out such a pick (`bet_ledger.py add`, REPORT.md, the
+evening brief and the recap), and a scheduled run lists new ones in `gaps`. Nothing is blocked.
 
 ## Step 2: build tagged game logs
 

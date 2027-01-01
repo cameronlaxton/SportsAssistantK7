@@ -109,16 +109,18 @@ def test_grade_game(market, side, line, team, want):
 
 # ---------------------------------------------------------------- CLV (shadow only)
 
-def test_price_target_notes_steep_picks_and_logs_them(tmp_path, capsys):
-    odds = {"Edge": -250, "Steep": -251, "Plus": 120, "Unpriced": None, "Supplied": -900}
+def test_picks_outside_preferred_odds_are_logged_and_flagged(tmp_path, capsys):
+    odds = {"Edge": -250, "Steep": -251, "Almost": -499, "Leg": -500, "Plus": 120, "Unpriced": None, "Supplied": -900}
     board = [prop(player=name, odds=o, **({"from_user": True} if name == "Supplied" else {})) for name, o in odds.items()]
     path = tmp_path / "board.json"
     path.write_text(json.dumps(board), encoding="utf-8")
     assert bl.main(["--ledger", str(tmp_path / "l.jsonl"), "add", str(path)]) == 0
     out = capsys.readouterr().out.splitlines()
-    assert sum(line.startswith("logged") for line in out) == 5
-    noted = [out[i - 1] for i, line in enumerate(out) if "price target" in line]
-    assert len(noted) == 1 and "Steep" in noted[0]
+    assert sum(line.startswith("logged") for line in out) == 7
+    assert [name for name in odds if any(name in line and "outside -250" in line for line in out)] == [
+        "Steep", "Almost", "Leg", "Supplied"]
+    assert [name for name in odds if any(name in line and "parlay leg" in line for line in out)] == ["Leg", "Supplied"]
+    assert any("Steep over 20.5 points (-251, outside -250)" in line for line in out)
 
 
 def test_clv_line_and_price():

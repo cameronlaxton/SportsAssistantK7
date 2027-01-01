@@ -28,8 +28,8 @@ as a failed lookup.
 ## 1. Inputs
 
 - [ ] The line, side and book being discussed are the actual quoted ones, with the time seen.
-- [ ] The price is -250 or better, or a line that fits was looked for and the numbers rerun there
-      ("Price target" in `shared/PROP-RESEARCH.md`). Otherwise the price is noted, not a filter.
+- [ ] The price is noted, not a filter. Prefer -250 or better: if the line costs more, a line that fits
+      was looked for and the numbers rerun there ("Price preference" in `shared/PROP-RESEARCH.md`).
 - [ ] Game logs are current: they include the player's latest completed games. If not, update
       them (NBA updater; refreshed nflverse captures for NFL) or use a sourced paste.
 - [ ] Injury status checked, with its time; NBA minutes restrictions and recent role changes too.
@@ -58,7 +58,7 @@ as a failed lookup.
 - [ ] **Lens summary:** in how many windows does the median, and the average, sit above vs below
       the line? Where do windows disagree, and which deserves more weight?
 - [ ] **Alternate lines:** counts at each line beside its price. A lower line clears more often
-      but costs more; aim for one at -250 or better.
+      but costs more; prefer one at -250 or better when the numbers support it.
 - [ ] **Unders** examined as seriously as overs.
 
 **Honesty checks on the numbers**
@@ -96,6 +96,9 @@ as a failed lookup.
 - [ ] The numbers (recent, situational, vs the line) and the context, briefly.
 - [ ] The strongest counterargument.
 - [ ] What would change the view: a specific injury, role, script or line move.
+- [ ] The stance reflects the prediction only. A pick steeper than -250 is flagged "outside -250".
+- [ ] A pick at -500 or steeper is shown as a parlay leg with another low-risk pick, not as a single.
+- [ ] A pass means the research does not support a pick, never that the price was outside -250.
 - [ ] Missing line or price → watchlist idea, not a pick.
 
 **Sanity checks worth a sentence**

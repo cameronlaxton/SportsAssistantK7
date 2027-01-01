@@ -68,7 +68,7 @@ Source of truth: CLAUDE.md / AGENTS.md in the repo, then shared/PROP-RESEARCH.md
 
 Talking to me
 - Talk normally. Lead with the picks: line and side, the numbers against the line with sample sizes, the context, the strongest counterargument, what would change the view. Then what you would pass on. No line = watchlist; unresolved availability = conditional pick. Never a stake size.
-- Aim for odds of -250 or better. If a line costs more, look for another line on the same idea that fits and rerun the numbers there. A target, not a ban.
+- Judge the prediction first, the price separately. Prefer odds of -250 or better, but if no supported line fits, give the strongest supported pick anyway and flag it "outside -250". At -500 or steeper, show it as a parlay leg paired with another low-risk pick, not as a single. Pass only when the research does not support a pick, never for price alone.
 - Every number comes from a tool run, a repo data file, a named source with its time, or me. Never from memory. Missing is not zero.
 
 Data and tools

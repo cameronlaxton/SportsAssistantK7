@@ -22,9 +22,11 @@ live slate or running an analysis startup sequence.
 - EV, devigging, shrinkage, edge thresholds and model BET/PASS labels are not part of the
   default workflow. Do not compute, rank by or report them unless the user explicitly asks
   for price math. Never claim a bet is +EV.
-- Aim for odds of -250 or better on every pick (-250, -110 and +120 fit; -300 does not). When a
-  line costs more, look for another line on the same idea that fits and rerun the numbers there.
-  This is a target, not a ban: see "Price target" in `shared/PROP-RESEARCH.md`.
+- Judge the prediction first and the price separately. Odds of -250 or better are preferred (-250,
+  -110 and +120 fit; -300 does not), never required. A strong prediction at a steeper price is still
+  given, flagged as outside -250. At -500 or steeper it is a parlay leg, not a single: show it paired
+  with another low-risk pick. Pass only when the research does not support a pick, never because
+  of price alone: see "Price preference" in `shared/PROP-RESEARCH.md`.
 - Build game logs with situational tags with `nfl_game_logs.py` (NFL) or `nba_game_logs.py`
   (NBA); both write the same format. Then run the shared, sport-agnostic
   `shared/prop_research.py` for reproducible performance-vs-line tables, splits and the
