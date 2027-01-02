@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-02 — NBA daily data refresh
+
+- `update_nba_data.py --season 2026-27` fetched 2027-01-02T09:03:11-05:00; all 30 team data files,
+  the schedule and manifests regenerated. CHANGES.md flagged no identities, so none were revised.
+- WAS roster: Anthony Gill and Tristan Vukčević are no longer on the nba_api roster.
+
 ## 2027-01-01 — -250 is a preference, not a requirement
 
 - At the user's request, the prediction and the price are now judged separately. Research alone sets the stance and
